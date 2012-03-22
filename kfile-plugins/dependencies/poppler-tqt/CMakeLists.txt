@@ -38,7 +38,7 @@ install( FILES ${CMAKE_CURRENT_BINARY_DIR}/poppler-tqt.pc DESTINATION ${LIB_INST
 
 install( FILES
     poppler-qt.h poppler-page-transition.h poppler-link-qt3.h
-  DESTINATION ${INCLUDE_INSTALL_DIR}/kde )
+  DESTINATION ${INCLUDE_INSTALL_DIR} )
 
 ##### poppler-tqt (shared) ############################
 
