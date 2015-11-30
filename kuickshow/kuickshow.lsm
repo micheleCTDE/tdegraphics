@@ -1,7 +1,7 @@
 Begin4
 Title:          KuickShow
-Version:        R14.0.2
-Entered-date:   2015-10-25
+Version:        R14.0.3
+Entered-date:   2015-11-30
 Description:    KuickShow is a fast image viewer to browse large galleries.
 Keywords:       TDE Qt Graphics Images Imageviewer Imlib
 Author:         Carsten Pfeiffer <pfeiffer@kde.org>
