@@ -1,7 +1,7 @@
 Begin4
 Title:          MRML
-Version:        R14.0.5
-Entered-date:   2018-07-26
+Version:        R14.0.6
+Entered-date:   2019-03-03
 Description:    MRML (Multimedia Retrieval Markup Language) tdeio-slave for the Trinity Desktop Environment
 Keywords:       Image retrieval, GIFT, MRML, Konqueror, TDE, Qt
 Author:         Carsten Pfeiffer <pfeiffer@kde.org>

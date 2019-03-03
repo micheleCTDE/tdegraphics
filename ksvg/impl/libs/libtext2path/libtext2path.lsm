@@ -1,7 +1,7 @@
 Begin4
 Title:          libtext2path
-Version:        R14.0.5
-Entered-date:   2018-07-26
+Version:        R14.0.6
+Entered-date:   2019-03-03
 Description:    Converts FreeType glyphs to bezier paths
 Keywords:       TDE Qt
 Author:         Nikolas Zimmermann <wildfox@kde.org>
