@@ -15,7 +15,7 @@ cmake_minimum_required( VERSION 2.8 )
 ##### general package setup #####################
 
 project( tdegraphics )
-set( VERSION R14.0.6 )
+set( VERSION R14.0.7 )
 
 
 ##### include essential cmake modules ###########
