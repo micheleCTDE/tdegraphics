@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-09 17:37+0200\n"
+"POT-Creation-Date: 2021-07-07 22:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -151,8 +151,7 @@ msgstr ""
 
 #. GenericName
 #. Name
-#: photobook/photobook.desktop:2
-#: photobook/photobook.desktop:6
+#: photobook/photobook.desktop:2 photobook/photobook.desktop:6
 msgid "Photobook"
 msgstr ""
 
