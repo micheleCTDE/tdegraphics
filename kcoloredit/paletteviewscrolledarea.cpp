@@ -372,7 +372,7 @@ void PaletteViewScrolledArea::mouseMoveEvent(TQMouseEvent* event) {
 			if(abs( event->x() - colorDragPoint.x() ) > 2 ||
 				abs( event->y() - colorDragPoint.y() ) > 2) {
 				TQColor draggedColor = color(colorDragPoint);
-				KColorDrag* colorDrag = KColorDrag::makeDrag(draggedColor, this);
+				KColorDrag* colorDrag = new KColorDrag(draggedColor, this);
 				colorDrag->dragCopy();
 			} else
 				colorChosen = true;

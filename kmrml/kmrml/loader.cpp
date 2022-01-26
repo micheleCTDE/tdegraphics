@@ -21,14 +21,14 @@
 
 #include "loader.h"
 
-Loader *Loader::s_self = 0L;
+Loader *Loader::s_self = nullptr;
 
 KStaticDeleter<Loader> sd;
 
 Loader * Loader::self()
 {
     if ( !s_self )
-        s_self = sd.setObject( new Loader() );
+        sd.setObject( s_self, new Loader() );
 
     return s_self;
 }

@@ -290,7 +290,7 @@ void KuickShow::initGUI( const KURL& startDir )
 
     // remove TQString() parameter -- ellis
     coll->readShortcutSettings( TQString() );
-    m_accel = coll->accel();
+    m_accel = coll->tdeaccel();
 
     // menubar
     KMenuBar *mBar = menuBar();

@@ -83,14 +83,16 @@ PMErrorDialog::PMErrorDialog( const PMMessageList& messages, int errorFlags,
    else
       text->setText( i18n( "There were errors:" ) );
    
-   setButtonOKText( KStdGuiItem::ok().text(),
-                    i18n( "Proceed" ),
-                    i18n( "When clicking <b>Proceed</b>, the program\n"
+   KGuiItem ok = KStdGuiItem::ok();
+   ok.setToolTip( i18n( "Proceed" ) );
+   ok.setWhatsThis( i18n( "When clicking <b>Proceed</b>, the program\n"
                           "will try to proceed with the current action." ) );
-   setButtonCancelText( KStdGuiItem::cancel().text(),
-                        i18n( "&Cancel" ),
-                        i18n( "When clicking <b>Cancel<b>, the program\n"
-                              "will cancel the current action." ) );
+   setButtonOK( ok );
+   KGuiItem cancel = KStdGuiItem::cancel();
+   ok.setToolTip( i18n( "&Cancel" ) );
+   ok.setWhatsThis( i18n( "When clicking <b>Cancel<b>, the program\n"
+                          "will cancel the current action." ) );
+   setButtonCancel( cancel );
       
    if( errorFlags & PMEFatal )
       showButtonOK( false );

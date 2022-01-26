@@ -294,7 +294,7 @@ void PMPovrayWidget::slotSave( )
          if( tempFile )
          {
             tempFile->close( );
-            ok = TDEIO::NetAccess::upload( tempFile->name( ), url );
+            ok = TDEIO::NetAccess::upload( tempFile->name( ), url, (TQWidget*)nullptr );
             tempFile->unlink( );
             file = 0;
          }

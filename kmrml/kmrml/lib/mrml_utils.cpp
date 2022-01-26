@@ -34,7 +34,7 @@ using namespace KMrml;
 
 KStaticDeleter<Util> utils_sd;
 
-Util *Util::s_self = 0L;
+Util *Util::s_self = nullptr;
 
 Util::Util()
 {
@@ -56,7 +56,7 @@ Util::~Util()
 Util *Util::self()
 {
     if ( !s_self )
-        s_self = utils_sd.setObject( new Util() );
+        utils_sd.setObject( s_self, new Util() );
     return s_self;
 }
 
