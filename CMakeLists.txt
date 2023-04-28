@@ -92,9 +92,6 @@ option( BUILD_KVIEW "Build kview" ${BUILD_ALL} )
 option( BUILD_KVIEWSHELL "Build kviewshell" ${BUILD_ALL} )
 option( BUILD_LIBKSCAN "Build libkscan" ${BUILD_ALL} )
 
-# deprecated
-option( BUILD_KMRML "Build kmrml" OFF )
-
 
 ##### configure checks ##########################
 
@@ -145,9 +142,6 @@ tde_conditional_add_subdirectory( BUILD_KVIEW kview )
 tde_conditional_add_subdirectory( BUILD_LIBKSCAN libkscan )
 tde_conditional_add_subdirectory( BUILD_TDEFILE_PLUGINS tdefile-plugins )
 tde_conditional_add_subdirectory( BUILD_TDEICONEDIT tdeiconedit )
-
-# deprecated
-tde_conditional_add_subdirectory( BUILD_KMRML kmrml )
 
 ##### write configure files #####################
 

@@ -41,9 +41,6 @@ tdegraphics is a collection of graphic oriented applications:
 * tdeiconedit
     An icon editor.
 
-* kmrml
-    Connects to a MRML server and find similar images
-
 * kooka
     A raster image scan program, based on SANE and libkscan.
 
