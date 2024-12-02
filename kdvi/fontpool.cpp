@@ -10,7 +10,7 @@
 #include <kinstance.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprocio.h>
 #include <math.h>
 #include <tqapplication.h>

@@ -29,7 +29,7 @@
 #include <tdemessagebox.h>
 #include <kmimetype.h>
 #include <kprinter.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdetempfile.h>
 #include <tdeio/netaccess.h>
 #include <tdelocale.h>

@@ -70,7 +70,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqpainter.h>
 #include <tqbitmap.h> 
 #include <tqimage.h> 

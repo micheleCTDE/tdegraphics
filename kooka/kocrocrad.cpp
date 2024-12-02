@@ -41,7 +41,7 @@
 #include <kseparator.h>
 #include <tdemessagebox.h>
 #include <kurlrequester.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 #include "resource.h"
 #include "kocrocrad.h"

@@ -35,7 +35,7 @@
 #include <tdeio/netaccess.h>
 #include <tdelocale.h>
 #include <kprinter.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdetempfile.h>
 #include <tqlabel.h>
 #include <tqpainter.h>

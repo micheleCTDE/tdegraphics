@@ -21,7 +21,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <kmimetype.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprocio.h>
 #include <kprogress.h>
 #include <tqapplication.h>

@@ -28,7 +28,7 @@
 #include <kinstance.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstandarddirs.h>
 #include <tdeconfigdialog.h>
 

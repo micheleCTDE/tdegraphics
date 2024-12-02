@@ -31,7 +31,7 @@
 #include <tdeconfig.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdialog.h>
 #include <kgenericfactory.h>
 

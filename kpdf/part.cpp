@@ -52,7 +52,7 @@
 #include <tdeio/netaccess.h>
 #include <tdeio/job.h>
 #include <tdepopupmenu.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstandarddirs.h>
 #include <tdetempfile.h>
 #include <ktrader.h>

@@ -58,7 +58,7 @@
 #include <kurldrag.h>
 #include <kstatusbar.h>
 #include <tdeaction.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprinter.h>
 #include <tdeio/job.h>
 #include <kdebug.h>

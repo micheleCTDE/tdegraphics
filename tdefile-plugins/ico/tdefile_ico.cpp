@@ -20,7 +20,7 @@
 #include <config.h>
 #include "tdefile_ico.h"
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdelocale.h>
 #include <kgenericfactory.h>
 #include <kstringvalidator.h>

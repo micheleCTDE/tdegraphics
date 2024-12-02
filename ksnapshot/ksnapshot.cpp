@@ -37,7 +37,7 @@
 #include <kpushbutton.h>
 #include <tdestartupinfo.h>
 #include <kiconloader.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <krun.h>
 
 #include <tqcursor.h>

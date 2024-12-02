@@ -39,7 +39,7 @@
 #include <tdeio/netaccess.h>
 #include <tdelocale.h>
 #include <kprinter.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprogress.h>
 #include <kstandarddirs.h>
 #include <kstdguiitem.h>

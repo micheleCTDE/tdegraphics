@@ -24,7 +24,7 @@
 #include "tdefile_jpeg.h"
 
 #include <kurl.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdelocale.h>
 #include <kgenericfactory.h>
 #include <kdebug.h>

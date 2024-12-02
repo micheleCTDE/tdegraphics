@@ -31,7 +31,7 @@
 #include <tdeconfig.h>
 #include <tdeapplication.h>
 #include <tdetempfile.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <stdlib.h>
 #include <tdespell.h>
 #include <tdespelldlg.h>

@@ -20,7 +20,7 @@
 #include "pmdebug.h"
 #include "pmdragwidget.h"
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdemessagebox.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>
