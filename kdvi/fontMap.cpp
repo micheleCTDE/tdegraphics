@@ -9,7 +9,7 @@
 #ifdef HAVE_FREETYPE
 
 #include <kdebug.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <tqfile.h>
 
 #include "fontMap.h"
@@ -31,7 +31,7 @@ fontMap::fontMap()
   // way to give both options at the same time, there is seemingly no
   // other way than to try both options one after another. We use the
   // teTeX 3.0 format first.
-  KProcIO proc;
+  TDEProcIO proc;
   proc << "kpsewhich" << "--format=map" << "ps2pk.map";
   if (proc.start(TDEProcess::Block) == false) {
     kdError(4700) << "fontMap::fontMap(): kpsewhich could not be started." << endl;

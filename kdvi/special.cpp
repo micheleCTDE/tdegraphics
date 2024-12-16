@@ -11,7 +11,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <kmimetype.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <tqdir.h>
 #include <tqfile.h>
 #include <tqfileinfo.h>

@@ -9,7 +9,7 @@
 
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <kprogress.h>
 #include <tqapplication.h>
 #include <tqframe.h>
@@ -83,7 +83,7 @@ void fontProgressDialog::increaseNumSteps(const TQString& explanation)
 }
 
 
-void fontProgressDialog::setTotalSteps(int steps, KProcIO *proc)
+void fontProgressDialog::setTotalSteps(int steps, TDEProcIO *proc)
 {
   procIO = proc;
   if (ProgressBar1 != 0) {

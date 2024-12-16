@@ -9,7 +9,7 @@
 #ifdef HAVE_FREETYPE
 
 #include <kdebug.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <tqfile.h>
 #include <tqstringlist.h>
 
@@ -25,7 +25,7 @@ fontEncoding::fontEncoding(const TQString &encName)
 
   _isValid = false;
   // Use kpsewhich to find the encoding file.
-  KProcIO proc;
+  TDEProcIO proc;
   TQString encFileName;
   proc << "kpsewhich" << encName;
   if (proc.start(TDEProcess::Block) == false) {

@@ -22,7 +22,7 @@
 #include <tdelocale.h>
 #include <kmimetype.h>
 #include <tdeprocess.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <kprogress.h>
 #include <tqapplication.h>
 #include <tqbitmap.h>
@@ -290,7 +290,7 @@ void dviRenderer::prescan_ParsePSHeaderSpecial(const TQString& cp)
   // to find it.
   if (!TQFile::exists(_file)) {
     // Otherwise, use kpsewhich to find the eps file.
-    KProcIO proc;
+    TDEProcIO proc;
     proc << "kpsewhich" << cp;
     proc.start(TDEProcess::Block);
     proc.readln(_file);

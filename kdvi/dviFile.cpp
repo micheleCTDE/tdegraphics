@@ -57,7 +57,7 @@
 #include <tqdir.h>
 #include <tqfileinfo.h>
 #include <stdlib.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 
 extern "C" {
 #include "dvi.h"
@@ -375,7 +375,7 @@ TQString dvifile::convertPDFtoPS(const TQString &PDFFilename)
   tmpfile.unlink();
 
   // Use pdf2ps to do the conversion
-  KProcIO proc;
+  TDEProcIO proc;
   proc << "pdf2ps" << PDFFilename << convertedFileName;
   if (proc.start(TDEProcess::Block) == false) 
     convertedFileName = TQString(); // Indicates that conversion failed, won't try again.
