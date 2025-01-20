@@ -367,7 +367,7 @@ void OptionsDialog::geomtoggled(){
 }
 
 void OptionsDialog::slotHelp(){
-  kapp->invokeHelp();
+  tdeApp->invokeHelp();
 }
 
 

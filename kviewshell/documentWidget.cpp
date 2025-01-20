@@ -187,7 +187,7 @@ void DocumentWidget::paintEvent(TQPaintEvent *e)
   if (!isVisible())
   {
     //kdDebug() << "widget of page " << pageNr << " is not visible. Abort rendering" << endl;
-    kapp->processEvents();
+    tdeApp->processEvents();
     return;
   }
 
@@ -687,7 +687,7 @@ void DocumentWidget::delayedRequestPage()
 
     //kdDebug() << "delayedRequest: widget of page " << pageNr << " is not visible. Abort rendering" << endl;
     pixmapRequested = false;
-    kapp->processEvents();
+    tdeApp->processEvents();
     return;
   }
 
@@ -699,7 +699,7 @@ void DocumentWidget::delayedRequestPage()
   // displayed one after another. Widthout it all widgets are updated after all the rendering
   // is completed. This is especially noticable in overview mode. After the change to a seperate
   // rendering thread this will probably not be needed anymore.
-  kapp->processEvents();
+  tdeApp->processEvents();
 }
 
 TQSize DocumentWidget::pageSize() const

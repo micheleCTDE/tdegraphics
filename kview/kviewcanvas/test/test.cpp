@@ -26,7 +26,7 @@ KImageViewerTest::KImageViewerTest()
     else
     {
         KMessageBox::error(this, "Could not find our Part!");
-        kapp->quit();
+        tdeApp->quit();
     }
 }
 

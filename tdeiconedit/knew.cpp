@@ -71,7 +71,7 @@ void createStandardTemplates(TDEIconTemplateContainer *list)
 
 void TDEIconTemplateContainer::save()
 {
-  TDEConfig *k = kapp->config();
+  TDEConfig *k = tdeApp->config();
   k->setGroup("Templates");
   
   TQStringList names;
@@ -91,7 +91,7 @@ void TDEIconTemplateContainer::save()
 TDEIconTemplateContainer::TDEIconTemplateContainer() : TQValueList<TDEIconTemplate>()
 {  
   TQStrList names;
-  TDEConfig *k = kapp->config();
+  TDEConfig *k = tdeApp->config();
   k->setGroup("Templates");
   k->readListEntry("Names", names);
   for(int i = 0; i < (int)names.count(); i++)

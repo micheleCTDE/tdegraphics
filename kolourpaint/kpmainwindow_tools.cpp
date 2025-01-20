@@ -392,7 +392,7 @@ void kpMainWindow::slotToolSelected (kpTool *tool)
 // private
 void kpMainWindow::readLastTool ()
 {
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupTools);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupTools);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     m_lastToolNumber = cfg->readNumEntry (kpSettingLastTool, -1);
@@ -424,7 +424,7 @@ void kpMainWindow::saveLastTool ()
         return;
 
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupTools);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupTools);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     cfg->writeEntry (kpSettingLastTool, number);

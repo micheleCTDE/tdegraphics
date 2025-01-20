@@ -295,7 +295,7 @@ void TopLevel::setupStatusBar()
 
 void TopLevel::readSettings()
 {
-  config = kapp->config();
+  config = tdeApp->config();
 
   applyMainWindowSettings( config, "MainWindowSettings" );
 
@@ -358,7 +358,7 @@ bool TopLevel::queryClose()
 
 void TopLevel::writeSettings()
 {
-  config = kapp->config();
+  config = tdeApp->config();
 
   config->setGroup("General Options");
 
@@ -723,7 +723,7 @@ void TopLevel::printIt( KPrinter &printer, TQPainter &painter )
   TQPaintDeviceMetrics dm(painter.device());
 
   TQApplication::setOverrideCursor( waitCursor );
-  kapp->processEvents();
+  tdeApp->processEvents();
 
   const bool fullpage = printer.option(APP_KFAX_SCALE_FULLPAGE) == "true";
   const bool center_h = printer.option(APP_KFAX_CENTER_HORZ) == "true";

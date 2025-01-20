@@ -534,7 +534,7 @@ TDEIconConfig::TDEIconConfig(TQWidget *parent)
                          parent, "configDialog", true, true)
 {
   setHelp(TQString());
-  //KWin::setIcons(winId(), kapp->icon(), kapp->miniIcon());
+  //KWin::setIcons(winId(), tdeApp->icon(), tdeApp->miniIcon());
   connect(this, TQ_SIGNAL(finished()), this, TQ_SLOT(finis()));
 
   TQVBox* page = addVBoxPage(i18n("Icon Templates"), TQString(), loadIcon("icons"));

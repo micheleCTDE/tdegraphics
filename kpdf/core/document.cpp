@@ -1068,7 +1068,7 @@ void KPDFDocument::processLink( const KPDFLink * link )
             const KPDFLinkBrowse * browse = static_cast< const KPDFLinkBrowse * >( link );
             // if the url is a mailto one, invoke mailer
             if ( browse->url().startsWith( "mailto:", false ) )
-                kapp->invokeMailer( browse->url() );
+                tdeApp->invokeMailer( browse->url() );
             else
             {
                 TQString url = browse->url();

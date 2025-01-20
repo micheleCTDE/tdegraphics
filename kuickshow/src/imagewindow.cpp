@@ -101,7 +101,7 @@ void ImageWindow::init()
 
     // give the image window a different WM_CLASS
     XClassHint hint;
-    hint.res_name = const_cast<char*>( kapp->name() );
+    hint.res_name = const_cast<char*>( tdeApp->name() );
     hint.res_class = const_cast<char*>( "ImageWindow" );
     XSetClassHint( x11Display(), winId(), &hint );
 
@@ -312,7 +312,7 @@ void ImageWindow::updateGeometry( int imWidth, int imHeight )
                             "%3 (%1 x %2)" );
     caption = caption.arg( m_kuim->originalWidth() ).
               arg( m_kuim->originalHeight() ).arg( m_kuim->url().prettyURL() );
-    setCaption( kapp->makeStdCaption( caption ) );
+    setCaption( tdeApp->makeStdCaption( caption ) );
 }
 
 

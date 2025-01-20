@@ -168,9 +168,9 @@ void KViewBrowser::setupDirLister()
 		kdDebug( 4630 ) << "open KDirLister for " << url << endl;
 		m_pDirLister->openURL( KURL( url ));
 		while( ! m_pDirLister->isFinished() )
-			kapp->processEvents();
+			tdeApp->processEvents();
 		//while( ! m_pFileItemList )
-			//kapp->processEvents();
+			//tdeApp->processEvents();
 		TQApplication::restoreOverrideCursor();
 	}
 }

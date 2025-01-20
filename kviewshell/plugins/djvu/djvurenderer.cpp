@@ -403,7 +403,7 @@ bool DjVuRenderer::initializeDocument()
   for(TQ_UINT16 i=0; i<numPages; i++) {
     // Keep the GUI updated
     if (i%100 == 0)
-      kapp->processEvents();
+      tdeApp->processEvents();
     
     GP<DjVuFile>  djvuFile = document->get_djvu_file(i);
     int resolution;
@@ -611,7 +611,7 @@ bool DjVuRenderer::convertToPSFile( DjVuToPS &converter, TQString filename, TQVa
   delete pdialog;
 
   //  This is to keep the GUI updated.
-  kapp->processEvents();
+  tdeApp->processEvents();
   
   obs->flush();
   return !iscancelled;
@@ -639,7 +639,7 @@ void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
     pdialog->progressBar()->setTotalSteps(to-from+1);
     pdialog->progressBar()->setFormat(TQString());
     pdialog->show();
-    kapp->processEvents();
+    tdeApp->processEvents();
   }
   
   // set the document pointer temporarily to 0, so that no-one tries
@@ -658,7 +658,7 @@ void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
       document_new->remove_page(from-1); 
       pdialog->progressBar()->setProgress(i-from);
       pdialog->progressBar()->setFormat(i18n("deleting page %1").arg(i));
-      kapp->processEvents();
+      tdeApp->processEvents();
     }
     delete pdialog;
   }
@@ -712,7 +712,7 @@ void DjVuRenderer::printerInfoCallBack(int page_num, int page_count, int, DjVuTo
     G_THROW("STOP");
   
   //  This is to keep the GUI updated.
-  kapp->processEvents();
+  tdeApp->processEvents();
 }
 
 

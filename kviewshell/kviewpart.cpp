@@ -724,7 +724,7 @@ bool KViewPart::openFile()
     bool progress_dialog_was_cancelled = false;
     while ((read = filterDev->readBlock(buf.data(), buf.size())) > 0)
     {
-      kapp->processEvents();
+      tdeApp->processEvents();
       progress_dialog_was_cancelled = prog->wasCancelled();
       if (progress_dialog_was_cancelled)
         break;
@@ -856,7 +856,7 @@ bool KViewPart::openFile()
     // is at first show at a very small zoomlevel before the zoom switches to the right value.
     // This makes the plugin switching actually slower.
     // TODO: Get rid of this without causing nasty artifacts.
-    kapp->processEvents();
+    tdeApp->processEvents();
     initializeMultiPage();
     partManager->setActivePart(this);
 

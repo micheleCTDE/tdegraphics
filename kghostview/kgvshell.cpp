@@ -151,7 +151,7 @@ KGVShell::~KGVShell()
 void
 KGVShell::slotQuit()
 {
-    kapp->closeAllWindows();
+    tdeApp->closeAllWindows();
 }
 
 void KGVShell::slotShowMenubar()
@@ -263,7 +263,7 @@ KGVShell::openStdin()
 	wrtn = _tmpFile->file()->writeBlock( buf.data(), read );
 	if( read != wrtn )
 	    break;
-	kapp->processEvents();
+	tdeApp->processEvents();
     }
 
     if( read != 0 ) {
@@ -329,13 +329,13 @@ void KGVShell::slotUpdateFullScreen()
 	toolBar()->hide();
 	m_gvpart->updateFullScreen( true );
 	showFullScreen();
-	kapp->installEventFilter( m_fsFilter );
+	tdeApp->installEventFilter( m_fsFilter );
 	if ( m_gvpart->document()->isOpen() )
 		m_gvpart->slotFitToPage();
     }
     else
     {
-	kapp->removeEventFilter( m_fsFilter );
+	tdeApp->removeEventFilter( m_fsFilter );
 	m_gvpart->updateFullScreen( false );
 	menuBar()->show();
 #if TDE_VERSION >= TDE_MAKE_VERSION(3,1,90)

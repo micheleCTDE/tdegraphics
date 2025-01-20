@@ -192,7 +192,7 @@ KuickShow::KuickShow( const char *name )
 
     if ( s_viewers.isEmpty() || isDir ) {
         initGUI( startDir );
-	if (!kapp->isRestored()) // during session management, readProperties() will show()
+	if (!tdeApp->isRestored()) // during session management, readProperties() will show()
             show();
     }
 
@@ -212,7 +212,7 @@ KuickShow::~KuickShow()
 
     FileCache::shutdown();
     free( id );
-    kapp->quit();
+    tdeApp->quit();
 
     delete kdata;
 }
@@ -873,7 +873,7 @@ bool KuickShow::eventFilter( TQObject *o, TQEvent *e )
 {
     if ( m_delayedRepeatItem ) // we probably need to install an eventFilter over
 	{
-        return true;    // kapp, to make it really safe
+        return true;    // tdeApp, to make it really safe
 	}
 
     bool ret = false;
@@ -1079,7 +1079,7 @@ void KuickShow::configuration()
     dialog = new KuickConfigDialog( fileWidget->actionCollection(), 0L,
                                     "dialog", false );
     dialog->resize( 540, 510 );
-    dialog->setIcon( kapp->miniIcon() );
+    dialog->setIcon( tdeApp->miniIcon() );
 
     connect( dialog, TQ_SIGNAL( okClicked() ),
              this, TQ_SLOT( slotConfigApplied() ) );

@@ -55,7 +55,7 @@ void TDEIconEdit::init()
   setMinimumSize( 600, 540 );
 
   windowList.append(this);
-  setCaption(kapp->caption());
+  setCaption(tdeApp->caption());
 
   m_paletteToolBar = 0L;
   statusbar = 0L;
@@ -141,7 +141,7 @@ void TDEIconEdit::init()
 
   setCentralWidget(gridview);
 
-  applyMainWindowSettings( kapp->config(), "MainWindowSettings" );
+  applyMainWindowSettings( tdeApp->config(), "MainWindowSettings" );
   updateProperties();
 
   updateAccels();
@@ -155,7 +155,7 @@ TDEIconEdit::~TDEIconEdit()
 
     if (windowList.count() < 1)
     {
-        kapp->quit();
+        tdeApp->quit();
     }
 }
 
@@ -214,8 +214,8 @@ void TDEIconEdit::readProperties(TDEConfig *config)
 */
 void TDEIconEdit::writeConfig()
 {
-    TDEConfig *config = kapp->config();
-    m_actRecent->saveEntries( kapp->config() );
+    TDEConfig *config = tdeApp->config();
+    m_actRecent->saveEntries( tdeApp->config() );
 
     TDEIconEditProperties::self()->save();
 
@@ -253,7 +253,7 @@ void TDEIconEdit::setupActions()
   m_actRecent = KStdAction::openRecent(this,
       TQ_SLOT(slotOpenRecent(const KURL&)), actionCollection());
   m_actRecent->setMaxItems(15); // FIXME should be configurable!
-  m_actRecent->loadEntries(kapp->config());
+  m_actRecent->loadEntries(tdeApp->config());
 
   action = KStdAction::save(this, TQ_SLOT(slotSave()), actionCollection());
   action->setWhatsThis(i18n("Save\n\nSave the current icon"));

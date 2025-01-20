@@ -319,7 +319,7 @@ TDEIconEditGrid::TDEIconEditGrid(TQImage *image, KCommandHistory* h, TQWidget *p
     setNumCols(32);
     fill(TRANSPARENT);
 
-    connect( kapp->clipboard(), TQ_SIGNAL(dataChanged()), TQ_SLOT(checkClipboard()));
+    connect( tdeApp->clipboard(), TQ_SIGNAL(dataChanged()), TQ_SLOT(checkClipboard()));
     connect( h, TQ_SIGNAL(commandExecuted()), this, TQ_SLOT(updatePreviewPixmap() ));    
     createCursors();
 
@@ -1035,7 +1035,7 @@ void TDEIconEditGrid::load( TQImage *image)
             setColor((y*numCols())+x, *l, false);
         }
         //kdDebug(4640) << "Row: " << y << endl;
-        kapp->processEvents(200);
+        tdeApp->processEvents(200);
     }
 
     updateColors();
@@ -1118,7 +1118,7 @@ TQImage TDEIconEditGrid::clipboardImage(bool &ok)
   {
     TQCString format = fileFormats.current();
     TQCString type = "image/" + format.lower();
-    if (kapp->clipboard()->data()->provides(type ) )
+    if (tdeApp->clipboard()->data()->provides(type ) )
     {
       oneIsSupported = true;
     }
@@ -1130,7 +1130,7 @@ TQImage TDEIconEditGrid::clipboardImage(bool &ok)
      return TQImage();
   }
 
-  TQImage image = kapp->clipboard()->image();
+  TQImage image = tdeApp->clipboard()->image();
   ok = !image.isNull();
   if ( ok )
   {
@@ -1213,7 +1213,7 @@ TQImage TDEIconEditGrid::getSelection(bool cut)
 
 void TDEIconEditGrid::editCopy(bool cut)
 {
-    kapp->clipboard()->setImage(getSelection(cut));
+    tdeApp->clipboard()->setImage(getSelection(cut));
     isselecting = false;
 }
 

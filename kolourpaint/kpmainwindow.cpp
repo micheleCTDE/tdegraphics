@@ -103,7 +103,7 @@ double kpMainWindow::configColorSimilarity () const
 // public
 void kpMainWindow::configSetColorSimilarity (double val)
 {
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     cfg->writeEntry (kpSettingColorSimilarity, m_configColorSimilarity = val);
@@ -118,7 +118,7 @@ void kpMainWindow::readGeneralSettings ()
     kdDebug () << "\tkpMainWindow(" << name () << ")::readGeneralSettings()" << endl;
 #endif
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     m_configFirstTime = cfg->readBoolEntry (kpSettingFirstTime, true);
@@ -147,7 +147,7 @@ void kpMainWindow::readThumbnailSettings ()
     kdDebug () << "\tkpMainWindow(" << name () << ")::readThumbnailSettings()" << endl;
 #endif
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupThumbnail);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupThumbnail);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     m_configThumbnailShown = cfg->readBoolEntry (kpSettingThumbnailShown, false);
@@ -208,7 +208,7 @@ void kpMainWindow::init ()
 
     // TDEConfig::readEntry() does not actually reread from disk, hence doesn't
     // realise what other processes have done e.g. Settings / Show Path
-    kapp->config ()->reparseConfiguration ();
+    tdeApp->config ()->reparseConfiguration ();
 #if DEBUG_KP_MAIN_WINDOW
     kdDebug () << "\tTIME: reparseConfig = " << time.restart () << "msec" << endl;
 #endif
@@ -298,7 +298,7 @@ void kpMainWindow::init ()
         m_toolToolBar->setBarPos (TDEToolBar::Left);
         m_colorToolBar->setBarPos (TDEToolBar::Bottom);
 
-        TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+        TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
         TDEConfigBase *cfg = cfgGroupSaver.config ();
 
         cfg->writeEntry (kpSettingFirstTime, m_configFirstTime = false);

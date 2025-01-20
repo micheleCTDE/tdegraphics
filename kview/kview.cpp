@@ -145,7 +145,7 @@ KView::KView()
 	else
 	{
 		KMessageBox::error( this, i18n( "An error occurred while loading the KViewViewer KPart. Check your installation." ) );
-		TQTimer::singleShot( 0, kapp, TQ_SLOT( quit() ) );
+		TQTimer::singleShot( 0, tdeApp, TQ_SLOT( quit() ) );
 	}
 }
 
@@ -653,7 +653,7 @@ TQSize KView::barSize( int mainwinwidth, BarSizeFrom from )
 				width += toolBar()->width();
 				break;
 			case TDEToolBar::Flat:
-				height += kapp->style().pixelMetric( TQStyle::PM_DockWindowHandleExtent );
+				height += tdeApp->style().pixelMetric( TQStyle::PM_DockWindowHandleExtent );
 				break;
 			case TDEToolBar::Floating:
 				break;

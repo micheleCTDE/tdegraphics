@@ -138,7 +138,7 @@ void KColorGrid::paintEvent(TQPaintEvent *e)
       matrix.reset();
       p.setWorldMatrix( matrix );
     }
-    //kapp->processEvents();
+    //tdeApp->processEvents();
   }
 
   matrix.translate(-urect.x(),-urect.y());

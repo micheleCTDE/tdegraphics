@@ -900,7 +900,7 @@
 
 	<appendix id="installation">
 		<title>Installation</title>
-		<sect1 id="getting-kapp">
+		<sect1 id="getting-tdeApp">
 			<title>How to obtain &kpdf;</title>
 			&install.intro.documentation;
 		</sect1>

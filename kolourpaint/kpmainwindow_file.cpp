@@ -71,7 +71,7 @@ void kpMainWindow::setupFileMenuActions ()
     m_actionOpen = KStdAction::open (this, TQ_SLOT (slotOpen ()), ac);
 
     m_actionOpenRecent = KStdAction::openRecent (this, TQ_SLOT (slotOpenRecent (const KURL &)), ac);
-    m_actionOpenRecent->loadEntries (kapp->config ());
+    m_actionOpenRecent->loadEntries (tdeApp->config ());
 #if DEBUG_KP_MAIN_WINDOW
     kdDebug () << "\trecent URLs=" << m_actionOpenRecent->items () << endl;
 #endif
@@ -146,7 +146,7 @@ void kpMainWindow::addRecentURL (const KURL &url)
         return;
 
 
-    TDEConfig *cfg = kapp->config ();
+    TDEConfig *cfg = tdeApp->config ();
 
     // TDEConfig::readEntry() does not actually reread from disk, hence doesn't
     // realise what other processes have done e.g. Settings / Show Path
@@ -232,9 +232,9 @@ TQSize kpMainWindow::defaultDocSize () const
 {
     // TDEConfig::readEntry() does not actually reread from disk, hence doesn't
     // realise what other processes have done e.g. Settings / Show Path
-    kapp->config ()->reparseConfiguration ();
+    tdeApp->config ()->reparseConfiguration ();
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     TQSize docSize = cfg->readSizeEntry (kpSettingLastDocSize);
@@ -261,7 +261,7 @@ void kpMainWindow::saveDefaultDocSize (const TQSize &size)
     kdDebug () << "\tCONFIG: saving Last Doc Size = " << size << endl;
 #endif
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     cfg->writeEntry (kpSettingLastDocSize, size);
@@ -605,11 +605,11 @@ KURL kpMainWindow::askForSaveURL (const TQString &caption,
 #define SETUP_READ_CFG()                                                          \
     if (!reparsedConfiguration)                                                   \
     {                                                                             \
-        kapp->config ()->reparseConfiguration ();                                 \
+        tdeApp->config ()->reparseConfiguration ();                                 \
         reparsedConfiguration = true;                                             \
     }                                                                             \
                                                                                   \
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), forcedSaveOptionsGroup);    \
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), forcedSaveOptionsGroup);    \
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
 
@@ -715,7 +715,7 @@ KURL kpMainWindow::askForSaveURL (const TQString &caption,
         newSaveOptions.printDebug ("\tnewSaveOptions");
     #endif
 
-        TDEConfigGroupSaver cfgGroupSaver (kapp->config (), forcedSaveOptionsGroup);
+        TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), forcedSaveOptionsGroup);
         TDEConfigBase *cfg = cfgGroupSaver.config ();
 
         // Save options user forced - probably want to use them in future
@@ -1262,7 +1262,7 @@ void kpMainWindow::slotMail ()
         }
     }
 
-    kapp->invokeMailer (
+    tdeApp->invokeMailer (
         TQString()/*to*/,
         TQString()/*cc*/,
         TQString()/*bcc*/,

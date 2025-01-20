@@ -995,26 +995,13 @@ capabilities, screen resolution, special expansion cards, etc.
 specific OS, (you wrote a graphical LILO configurator for example) put this
 information here.
 
-
 <para>
 In order to successfully use &kuickshow;, you need &kde; 1.1. Foobar.lib is
 required in order to support the advanced &kuickshow; features. &kuickshow; uses
 about 5 megs of memory to run, but this may vary depending on your
 platform and configuration.
 </para>
-
-<para>
-All required libraries as well as &kuickshow; itself can be found
-on <ulink url="ftp://ftp.kapp.org">The &kuickshow; home page</ulink>.
-</para>
 -->
-
-<!-- For a list of updates, you may refer to the application web site
-or the ChangeLog file, or ... 
-<para>
-You can find a list of changes at <ulink
-url="http://apps.kde.org/kapp">http://apps.kde.org/kapp</ulink>.
-</para>-->
 </sect1>
 
 <sect1 id="compilation">

@@ -158,8 +158,8 @@ void KViewShell::slotQuit()
     menuBar()->show();
     view->slotSetFullPage(false); 
   }
-  kapp->closeAllWindows();
-  kapp->quit();
+  tdeApp->closeAllWindows();
+  tdeApp->quit();
 }
 
 
@@ -168,7 +168,7 @@ void KViewShell::readSettings()
   resize(600, 300); // default size if the config file specifies no size
   setAutoSaveSettings( "General" ); // apply mainwindow settings (size, toolbars, etc.)
 
-  TDEConfig *config = kapp->config();
+  TDEConfig *config = tdeApp->config();
   config->setGroup("General");
 
   recent->loadEntries(config, "Recent Files");
@@ -191,7 +191,7 @@ void KViewShell::readSettings()
 
 void KViewShell::writeSettings()
 {
-  TDEConfig *config = kapp->config();
+  TDEConfig *config = tdeApp->config();
   config->setGroup( "General" );
   recent->saveEntries(config, "Recent Files");
 

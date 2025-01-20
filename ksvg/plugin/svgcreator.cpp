@@ -68,7 +68,7 @@ bool SVGCreator::create(const TQString &path, int width, int height, TQImage &im
 	m_finished = false;
 
 	while(!m_finished) {
-		kapp->processOneEvent();
+		tdeApp->processOneEvent();
 	}
 
 	doc->deref();

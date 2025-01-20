@@ -19,7 +19,7 @@ void DlgGeneral::showEvent( TQShowEvent * )
 #if KPDF_FORCE_DRM
     kcfg_ObeyDRM->hide();
 #else
-    if (kapp->authorize("skip_drm")) kcfg_ObeyDRM->show();
+    if (tdeApp->authorize("skip_drm")) kcfg_ObeyDRM->show();
     else kcfg_ObeyDRM->hide();
 #endif
 }

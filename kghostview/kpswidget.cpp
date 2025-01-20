@@ -298,7 +298,7 @@ void KPSWidget::setupWidget()
     {
 	setEraseColor( white );
 	setFixedSize( newWidth, newHeight );
-	kapp->processEvents();
+	tdeApp->processEvents();
 
 	_backgroundPixmap.resize( size() );
 	_backgroundPixmap.fill( white );
@@ -367,7 +367,7 @@ bool KPSWidget::startInterpreter()
     connect( _process, TQ_SIGNAL( wroteStdin( TDEProcess*) ),
              this, TQ_SLOT( gs_input( TDEProcess* ) ) );
 
-    kapp->flushX();
+    tdeApp->flushX();
 
     // Finally fire up the interpreter.
     kdDebug(4500) << "KPSWidget: starting interpreter" << endl;

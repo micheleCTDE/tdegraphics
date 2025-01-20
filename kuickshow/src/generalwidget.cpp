@@ -112,7 +112,7 @@ GeneralWidget::~GeneralWidget()
 
 void GeneralWidget::slotURLClicked( const TQString & url )
 {
-  kapp->invokeBrowser( url );
+  tdeApp->invokeBrowser( url );
 }
 
 void GeneralWidget::loadSettings( const KuickData& data )

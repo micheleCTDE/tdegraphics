@@ -116,7 +116,7 @@ void kpMainWindow::slotShowPathToggled ()
     slotUpdateCaption ();
 
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupGeneral);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupGeneral);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     cfg->writeEntry (kpSettingShowPath, m_configShowPath);
@@ -165,7 +165,7 @@ void kpMainWindow::slotConfigureToolBars ()
         tool ()->endShapeInternal ();
 
 
-    //saveMainWindowSettings (kapp->config (), autoSaveGroup ());
+    //saveMainWindowSettings (tdeApp->config (), autoSaveGroup ());
 
     KEditToolbar dialog (actionCollection (),
                          TQString()/*default ui.rc file*/,
@@ -198,7 +198,7 @@ void kpMainWindow::slotNewToolBarConfig ()
         TQString::fromLatin1 ("ToolBarSettingsChanged"));
 
     //createGUI();
-    //applyMainWindowSettings (kapp->config (), autoSaveGroup ());
+    //applyMainWindowSettings (tdeApp->config (), autoSaveGroup ());
 }
 
 

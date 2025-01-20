@@ -41,7 +41,7 @@
 
 
 KColorEditApp::KColorEditApp() : TDEMainWindow(0) {
-  config=kapp->config();
+  config=tdeApp->config();
 
   ///////////////////////////////////////////////////////////////////
   // call inits to invoke all other construction parts
@@ -74,7 +74,7 @@ void KColorEditApp::initActions()
   m_actRecent = KStdAction::openRecent( this,
           TQ_SLOT( slotFileOpenRecent( const KURL& ) ), actionCollection() );
 
-  ( void ) new TDEAction( i18n("New &Window"), kapp->miniIcon(), TDEShortcut(),
+  ( void ) new TDEAction( i18n("New &Window"), tdeApp->miniIcon(), TDEShortcut(),
           this, TQ_SLOT( slotFileNewWindow() ), actionCollection(),
           "file_new_window" );
 

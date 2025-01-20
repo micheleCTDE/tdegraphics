@@ -52,7 +52,7 @@ namespace KImageViewer
    if( ! ( widget && m_canvas ) )
    {
      KMessageBox::error( this, "Could not find the Canvas!" );
-     kapp->quit();
+     tdeApp->quit();
    }
    setCentralWidget( widget );
    connect( widget, TQ_SIGNAL( contextPress( const TQPoint & ) ), TQ_SLOT( mySlot( const TQPoint & ) ) );

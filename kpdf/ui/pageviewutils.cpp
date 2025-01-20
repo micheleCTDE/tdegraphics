@@ -26,7 +26,7 @@ PageViewMessage::PageViewMessage( TQWidget * parent )
 {
     setFocusPolicy( TQWidget::NoFocus );
     setBackgroundMode( NoBackground );
-    setPaletteBackgroundColor(kapp->palette().color(TQPalette::Active, TQColorGroup::Background));
+    setPaletteBackgroundColor(tdeApp->palette().color(TQPalette::Active, TQColorGroup::Background));
     // if the layout is LtR, we can safely place it in the right position
     if ( !TQApplication::reverseLayout() )
         move( 10, 10 );

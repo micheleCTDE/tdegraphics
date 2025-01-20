@@ -60,8 +60,6 @@
 
 #include <tdeglobal.h>
 
-#define kApp TDEApplication::kApplication()
-
 KSnapshot::KSnapshot(TQWidget *parent, const char *name, bool grabCurrent)
   : DCOPObject("interface"), 
     KDialogBase(parent, name, true, TQString(), Help|User1, User1, 
@@ -139,7 +137,7 @@ KSnapshot::KSnapshot(TQWidget *parent, const char *name, bool grabCurrent)
     }
 
     TDEAccel* accel = new TDEAccel(this);
-    accel->insert(TDEStdAccel::Quit, kapp, TQ_SLOT(quit()));
+    accel->insert(TDEStdAccel::Quit, tdeApp, TQ_SLOT(quit()));
     accel->insert( "QuickSave", i18n("Quick Save Snapshot &As..."),
 		   i18n("Save the snapshot to the file specified by the user without showing the file dialog."),
 		   CTRL+SHIFT+Key_S, this, TQ_SLOT(slotSave()));
@@ -606,7 +604,7 @@ int KSnapshot::grabMode()
 
 void KSnapshot::updateCaption()
 {
-    setCaption( kApp->makeStdCaption( filename.fileName(), true, modified ) );
+    setCaption( tdeApp->makeStdCaption( filename.fileName(), true, modified ) );
 }
 
 void KSnapshot::slotMovePointer(int x, int y)

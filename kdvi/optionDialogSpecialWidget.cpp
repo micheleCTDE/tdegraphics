@@ -123,7 +123,7 @@ void optionDialogSpecialWidget::slotComboBox(int item)
 
 void optionDialogSpecialWidget::slotExtraHelpButton( const TQString & )
 {
-  kapp->invokeHelp( "inv-search", "kdvi" );
+  tdeApp->invokeHelp( "inv-search", "kdvi" );
 }
 
 void optionDialogSpecialWidget::apply()

@@ -144,7 +144,7 @@ void ThumbnailWidget::setThumbnail()
     // When we are fast scrolling thru the document. Many paint events are created, that
     // are often not needed anymore at the time the eventloop executes them.
     //kdDebug() << "Delayed request Abort Thumbnail drawing for page " << pageNumber << endl;
-    kapp->processEvents();
+    tdeApp->processEvents();
     return;
   }
 
@@ -157,7 +157,7 @@ void ThumbnailWidget::setThumbnail()
     setFixedHeight(thumbnail.height() + 2);
 
   update();
-  kapp->processEvents();
+  tdeApp->processEvents();
 }
 
 

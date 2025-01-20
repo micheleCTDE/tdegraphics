@@ -795,7 +795,7 @@ void KGVPart::slotMimetypeError()
     kdDebug(4500) << "KGVPart::slotMimetypeError()" << endl;
     _mimetypeScanner = 0;
     emit started( 0 );
-    //kapp->processEvents();
+    //tdeApp->processEvents();
     emit canceled( TQString() );
 }
 

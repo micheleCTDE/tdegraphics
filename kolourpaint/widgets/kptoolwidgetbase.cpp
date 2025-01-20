@@ -172,7 +172,7 @@ TQPair <int, int> kpToolWidgetBase::defaultSelectedRowAndCol () const
 
     if (name ())
     {
-        TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupTools);
+        TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupTools);
         TDEConfigBase *cfg = cfgGroupSaver.config ();
 
         TQString nameString = TQString::fromLatin1 (name ());
@@ -215,7 +215,7 @@ void kpToolWidgetBase::saveSelectedAsDefault () const
     if (!name ())
         return;
 
-    TDEConfigGroupSaver cfgGroupSaver (kapp->config (), kpSettingsGroupTools);
+    TDEConfigGroupSaver cfgGroupSaver (tdeApp->config (), kpSettingsGroupTools);
     TDEConfigBase *cfg = cfgGroupSaver.config ();
 
     TQString nameString = TQString::fromLatin1 (name ());

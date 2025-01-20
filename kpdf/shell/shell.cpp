@@ -209,7 +209,7 @@ Shell::applyNewToolbarConfig()
 
 void Shell::slotQuit()
 {
-    kapp->closeAllWindows();
+    tdeApp->closeAllWindows();
 }
 
 // only called when starting the program

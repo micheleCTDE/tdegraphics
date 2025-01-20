@@ -35,7 +35,7 @@ TDEIconEditProperties* TDEIconEditProperties::self()
 
 TDEIconEditProperties::TDEIconEditProperties() : TQObject()
 {
-    TDEConfig *config = kapp->config();
+    TDEConfig *config = tdeApp->config();
 
     config->setGroup( "Appearance" );
 
@@ -92,7 +92,7 @@ TDEIconEditProperties::~TDEIconEditProperties()
 
 void TDEIconEditProperties::save()
 {
-    TDEConfig *config = kapp->config();
+    TDEConfig *config = tdeApp->config();
 
     config->setGroup( "Appearance" );
 

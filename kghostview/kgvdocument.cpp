@@ -314,7 +314,7 @@ void KGVDocument::scanDSC()
 	/*
 	if( clock.elapsed() > 10 )
 	{
-	    kapp->processEvents();
+	    tdeApp->processEvents();
 	    clock.start();
 	}
 	*/

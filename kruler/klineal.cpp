@@ -94,7 +94,7 @@ KLineal::KLineal(TQWidget*parent,const char* name):TDEMainWindow(parent,name){
   mCurrentCursor = mNorthCursor;
   setMinimumSize(60,60);
   setMaximumSize(8000,8000);
-  TDEConfig *cfg = kapp->config();
+  TDEConfig *cfg = tdeApp->config();
   TQColor defaultColor = DEFAULT_RULER_COLOR;
   TQFont defaultFont(TDEGlobalSettings::generalFont().family(), 8);
   defaultFont.setPixelSize(8);
@@ -164,7 +164,7 @@ KLineal::KLineal(TQWidget*parent,const char* name):TDEMainWindow(parent,name){
   mMenu->insertSeparator();
   mMenu->insertItem(SmallIcon( "help" ), KStdGuiItem::help().text(), helpMenu());
   mMenu->insertSeparator();
-  mMenu->insertItem(SmallIcon( "system-log-out" ), KStdGuiItem::quit().text(), kapp, TQ_SLOT(quit()), CTRL+Key_Q);
+  mMenu->insertItem(SmallIcon( "system-log-out" ), KStdGuiItem::quit().text(), tdeApp, TQ_SLOT(quit()), CTRL+Key_Q);
   mLastClickPos = geometry().topLeft()+TQPoint(width()/2, height()/2);
 }
 
@@ -420,7 +420,7 @@ void KLineal::setColor(const TQColor &color) {
 * save the ruler color to the config file
 */
 void KLineal::saveSettings() {
-  TDEConfig *cfg = kapp->config(); // new TDEConfig(locateLocal("config", kapp->name()+"rc"));
+  TDEConfig *cfg = tdeApp->config(); // new TDEConfig(locateLocal("config", tdeApp->name()+"rc"));
   if (cfg) {
       TQColor color = mColor;
       cfg->setGroup(CFG_GROUP_SETTINGS);
@@ -500,7 +500,7 @@ void KLineal::keyPressEvent(TQKeyEvent *e) {
 	TQPoint dist(0,0);
 	switch (e->key()) {
 	case Key_F1:
-    	kapp->invokeHelp();
+    	tdeApp->invokeHelp();
  			break;
   	case Key_Left:
     	dist.setX(-1);

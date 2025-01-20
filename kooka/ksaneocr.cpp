@@ -489,7 +489,7 @@ void KSANEOCR::startOCRProcess( void )
    /* starting the animation, setting fields disabled */
    m_ocrProcessDia->startOCR();
 
-   kapp->processEvents();
+   tdeApp->processEvents();
    if( m_ocrEngine == OCRAD )
    {
        startOCRAD();

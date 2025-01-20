@@ -50,7 +50,7 @@ int main( int argc, char** argv )
     TDEApplication app;
     TDECmdLineArgs* args = TDECmdLineArgs::parsedArgs();
 
-    if( kapp->isRestored() )
+    if( tdeApp->isRestored() )
 	RESTORE( KGVShell )
     else {
 	KGVShell* shell = new KGVShell;
