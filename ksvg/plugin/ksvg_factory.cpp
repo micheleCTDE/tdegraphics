@@ -22,7 +22,7 @@
 #include <kinstance.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "ksvg_plugin.h"
 #include "ksvg_factory.moc"

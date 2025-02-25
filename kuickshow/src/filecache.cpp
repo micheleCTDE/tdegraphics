@@ -3,7 +3,7 @@
 #include <tqstring.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ktempdir.h>
 
 #include "filecache.h"

@@ -25,7 +25,7 @@
 #include <tdeapplication.h>
 #include <kuserprofile.h>
 #include <krun.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 // local includes
 #include "document.h"

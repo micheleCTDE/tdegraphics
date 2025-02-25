@@ -37,7 +37,7 @@
 #include <tdefiletreeviewitem.h>
 #include <kimageeffect.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kprogress.h>
 
 #include "thumbview.h"

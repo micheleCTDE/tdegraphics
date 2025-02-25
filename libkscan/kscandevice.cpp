@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <unistd.h>
 #include "kgammatable.h"

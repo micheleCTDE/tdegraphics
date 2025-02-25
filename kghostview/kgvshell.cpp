@@ -26,7 +26,7 @@
 #include <klibloader.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstatusbar.h>
 #include <kstdaction.h>
 #include <tdestdaccel.h>

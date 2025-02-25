@@ -18,7 +18,7 @@
 #include "pmdocumentationmap.h"
 
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tqfile.h>
 #include <tqdom.h>

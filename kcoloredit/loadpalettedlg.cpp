@@ -23,7 +23,7 @@
 #include <tqstringlist.h>
 #include <tqpushbutton.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kpalette.h>
 #include <tdefiledialog.h>
 

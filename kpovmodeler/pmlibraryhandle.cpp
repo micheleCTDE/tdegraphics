@@ -29,7 +29,7 @@
 
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "pmdebug.h"
 

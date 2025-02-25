@@ -27,7 +27,7 @@
 #include <tqcombobox.h>
 #include <tqwidgetstack.h>
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfig.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>

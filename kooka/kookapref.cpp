@@ -34,7 +34,7 @@
 #include <kdebug.h>
 #include <knuminput.h>
 #include <kcolorbutton.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tqlayout.h>
 #include <tqtooltip.h>

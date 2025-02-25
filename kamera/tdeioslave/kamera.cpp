@@ -34,7 +34,7 @@
 
 #include <kdebug.h>
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfig.h>
 #include <ksimpleconfig.h>
 #include <tdelocale.h>

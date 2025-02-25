@@ -28,7 +28,7 @@
 #include <tdemainwindow.h>
 #include <knotifyclient.h>
 #include <tdepopupmenu.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <twin.h>
 #include <kstdguiitem.h>
 

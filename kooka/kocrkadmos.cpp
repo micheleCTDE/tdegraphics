@@ -51,7 +51,7 @@
 
 #include <kscanslider.h>
 #include <tqcheckbox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqstringlist.h>
 
 

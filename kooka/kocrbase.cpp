@@ -49,7 +49,7 @@
 #include "kookaimage.h"
 
 #include <kscanslider.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdefilemetainfo.h>
 #include <ksconfig.h>
 #include <tqstringlist.h>

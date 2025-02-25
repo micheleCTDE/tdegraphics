@@ -53,7 +53,7 @@
 #include <tdeio/job.h>
 #include <tdepopupmenu.h>
 #include <tdeprocess.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetempfile.h>
 #include <ktrader.h>
 #include <kxmlguiclient.h>

@@ -21,7 +21,7 @@
 #include "pmdockwidget_private.h"
 
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 #include <kfilterdev.h>
 #include <tdepopupmenu.h>

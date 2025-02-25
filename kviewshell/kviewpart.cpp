@@ -30,7 +30,7 @@
 #include <tdeparts/genericfactory.h>
 #include <tdeparts/partmanager.h>
 #include <kprogress.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstdaction.h>
 #include <tdetempfile.h>
 #include <ktrader.h>

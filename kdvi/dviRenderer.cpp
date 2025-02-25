@@ -41,7 +41,7 @@
 #include <kprinter.h>
 #include <tdeprocess.h>
 #include <kprogress.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstdguiitem.h>
 
 #include "documentWidget.h"

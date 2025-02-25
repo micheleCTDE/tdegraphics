@@ -23,7 +23,7 @@
 #include <tqlabel.h>
 
 #include <twin.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "imlibwidget.h"
 #include "kurlwidget.h"

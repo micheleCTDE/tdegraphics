@@ -51,7 +51,7 @@
 #include <kprotocolinfo.h>
 #include <kstatusbar.h>
 #include <kstdaction.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdestartupinfo.h>
 #include <tdetoolbar.h>
 #include <kurlcombobox.h>

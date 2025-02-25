@@ -38,7 +38,7 @@
 #include <tdemessagebox.h>
 #include <tdetempfile.h>
 #include <tdeio/netaccess.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kfilterdev.h>
 #include <tdefiledialog.h>
 

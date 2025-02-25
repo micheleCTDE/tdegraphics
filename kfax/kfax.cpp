@@ -41,7 +41,7 @@
 
 #include <tdelocale.h>
 #include <tdeaboutdata.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <tdefiledialog.h>
 #include <tdefilemetainfo.h>

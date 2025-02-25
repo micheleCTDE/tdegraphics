@@ -34,7 +34,7 @@
 #include <tdelocale.h>
 #include <kcombobox.h>
 #include <tdeaction.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "previewer.h"
 #include "img_canvas.h"

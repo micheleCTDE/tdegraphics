@@ -22,7 +22,7 @@
 #include "pmdebug.h"
 
 #include <tqfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 bool isCategory( TQDomElement& e )
 {

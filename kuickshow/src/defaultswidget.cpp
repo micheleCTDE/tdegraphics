@@ -26,7 +26,7 @@
 #include <kdialog.h>
 #include <tdelocale.h>
 #include <knuminput.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "imlibwidget.h"
 #include "defaultswidget.h"

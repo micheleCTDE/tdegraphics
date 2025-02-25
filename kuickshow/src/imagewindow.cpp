@@ -53,7 +53,7 @@
 #include <kpropertiesdialog.h>
 #include <tdestdaccel.h>
 #include <kstdguiitem.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobalsettings.h>
 #include <tdetempfile.h>
 #include <twin.h>

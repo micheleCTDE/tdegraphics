@@ -42,7 +42,7 @@ Copyright (c) 2004,2005 Charles Samuels <charles@kde.org>
 #include <tdeparts/componentfactory.h>
 #include <tdeaction.h>
 #include <tdestdaccel.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 Previews::Previews(PhotoBook *parent, const TQStringList &mimetypes)
 	: KFileIconView(parent, 0)
