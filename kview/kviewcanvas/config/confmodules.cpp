@@ -25,7 +25,7 @@
 #include <tqframe.h>
 
 #include <tdelocale.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kcolorbutton.h>
 #include <tdelistview.h>
 #include <knuminput.h>

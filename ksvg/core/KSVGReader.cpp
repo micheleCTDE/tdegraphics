@@ -22,7 +22,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tqmap.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <KSVGCanvas.h>
 #include "KSVGReader.moc"
 #include "SVGSVGElementImpl.h"
@@ -167,7 +167,7 @@ bool InputHandler::startDocument()
 	m_currentNode = 0;
 	m_noRendering = false;
 
-	KSimpleConfig config("ksvgpluginrc");
+	TDESimpleConfig config("ksvgpluginrc");
 	config.setGroup("Rendering");
 	m_progressive = config.readBoolEntry("ProgressiveRendering", true);
 

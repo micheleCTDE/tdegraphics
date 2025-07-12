@@ -36,7 +36,7 @@
 #include <kinstance.h>
 #include <tdestandarddirs.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdelocale.h>
 #include <kprotocolinfo.h>
 #include <tdeio/slaveconfig.h>
@@ -95,7 +95,7 @@ m_camera(NULL)
 	// (will init m_camera, since the m_camera's configuration is empty)
 	m_camera = 0;
 	m_file = NULL;
-	m_config = new KSimpleConfig(KProtocolInfo::config("camera"));
+	m_config = new TDESimpleConfig(KProtocolInfo::config("camera"));
 	m_context = gp_context_new();
 	actiondone = true;
 	cameraopen = false;

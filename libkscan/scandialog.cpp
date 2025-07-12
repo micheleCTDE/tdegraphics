@@ -31,7 +31,7 @@
 #include <tdelocale.h>
 #include <kdebug.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kled.h>
 #include <tdeglobalsettings.h>
 #include <kscandevice.h>

@@ -24,7 +24,7 @@
 #include <tqlayout.h>
 
 #include <kgenericfactory.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeaction.h>
 #include <kiconloader.h>
 #include <tdemessagebox.h>
@@ -53,7 +53,7 @@ KKameraConfig::KKameraConfig(TQWidget *parent, const char *name, const TQStringL
 {
 	m_devicePopup = new TDEPopupMenu(this);
 	m_actions = new TDEActionCollection(this);
-	m_config = new KSimpleConfig(KProtocolInfo::config("camera"));
+	m_config = new TDESimpleConfig(KProtocolInfo::config("camera"));
 
 	m_context = gp_context_new();
 	if (m_context) {

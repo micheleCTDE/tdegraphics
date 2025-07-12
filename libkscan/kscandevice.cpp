@@ -46,7 +46,7 @@
 #include "devselector.h"
 #include "imgscaninfo.h"
 
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 #define MIN_PREVIEW_DPI 75
 #define UNDEF_SCANNERNAME I18N_NOOP( "undefined" )
@@ -1504,7 +1504,7 @@ TQString KScanDevice::getConfig( const TQString& key, const TQString& def ) cons
 {
     TQString confFile = SCANNER_DB_FILE;
 
-    KSimpleConfig scanConfig( confFile, true );
+    TDESimpleConfig scanConfig( confFile, true );
     scanConfig.setGroup( shortScannerName() );
 
     return scanConfig.readEntry( key, def );
@@ -1523,7 +1523,7 @@ void KScanDevice::slStoreConfig( const TQString& key, const TQString& val )
     {
         kdDebug(29000) << "Storing config " << key << " in Group " << scannerName << endl;
 
-        KSimpleConfig scanConfig( confFile );
+        TDESimpleConfig scanConfig( confFile );
         scanConfig.setGroup( scannerName );
         scanConfig.writeEntry( key, val );
         scanConfig.sync();

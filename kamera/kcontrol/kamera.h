@@ -38,7 +38,7 @@ class TQIconViewItem;
 
 class KCamera;
 class KameraDeviceSelectDialog;
-class KSimpleConfig;
+class TDESimpleConfig;
 class TDEIconView;
 class TDEActionCollection;
 class TDEToolBar;
@@ -92,7 +92,7 @@ private:
 private:
 	typedef TQMap<TQString, KCamera *> CameraDevicesMap;
 	
-	KSimpleConfig *m_config;
+	TDESimpleConfig *m_config;
 	CameraDevicesMap m_devices;
 	bool m_cancelPending;
 

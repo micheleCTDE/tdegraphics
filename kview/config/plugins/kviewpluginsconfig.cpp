@@ -22,7 +22,7 @@
 #include <kgenericfactory.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kplugininfo.h>
 
 typedef KGenericFactory<KViewPluginsConfig, TQWidget> KViewPluginsConfigFactory;
@@ -31,7 +31,7 @@ K_EXPORT_COMPONENT_FACTORY( kcm_kviewpluginsconfig, KViewPluginsConfigFactory( "
 KViewPluginsConfig::KViewPluginsConfig( TQWidget * parent, const char *, const TQStringList & args )
 	: KSettings::PluginPage( KViewPluginsConfigFactory::instance(), parent, args )
 {
-	m_config = new KSimpleConfig( "kviewrc" );
+	m_config = new TDESimpleConfig( "kviewrc" );
 	pluginSelector()->addPlugins( TQString::fromAscii( "kview" ), i18n( "Application" ), TQString(), m_config );
 	pluginSelector()->setShowEmptyConfigPage( false );
 }

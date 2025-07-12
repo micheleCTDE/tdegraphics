@@ -172,7 +172,7 @@ PhotoBook::PhotoBook(TQWidget *parent, PhotoBookPart *part, const char *name)
 		// is this the correct way to get the supported mimetypes?
 		if (mViewer)
 		{
-			KSimpleConfig e(locate("services", service->desktopEntryPath()));
+			TDESimpleConfig e(locate("services", service->desktopEntryPath()));
 			e.setGroup("Desktop Entry");
 			mimetypes = TQStringList::split(';', e.readEntry("MimeType"));
 			break;

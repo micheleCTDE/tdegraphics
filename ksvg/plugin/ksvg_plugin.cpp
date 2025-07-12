@@ -24,7 +24,7 @@
 #include <tdefiledialog.h>
 #include <tdelocale.h>
 #include <tdetempfile.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeaboutapplication.h>
 
 #include "ksvg_widget.h"
@@ -124,7 +124,7 @@ KSVGPlugin::KSVGPlugin(TQWidget *wparent, const char *, TQObject *parent, const 
 	ksvgd->fontKerningAction = new TDEToggleAction(i18n("Use Font &Kerning"), "zoom-fit-best", Key_F8, this, TQ_SLOT(slotFontKerning()), actionCollection(), "font_kerning");
 	ksvgd->progressiveAction = new TDEToggleAction(i18n("Use &Progressive Rendering"), "", Key_F9, this, TQ_SLOT(slotProgressiveRendering()), actionCollection(), "progressive");
 
-	KSimpleConfig config("ksvgpluginrc", true);
+	TDESimpleConfig config("ksvgpluginrc", true);
 	config.setGroup("Rendering");
 	ksvgd->fontKerningAction->setChecked(config.readBoolEntry("FontKerning", true));
 	ksvgd->progressiveAction->setChecked(config.readBoolEntry("ProgressiveRendering", true));
@@ -266,7 +266,7 @@ void KSVGPlugin::slotViewMemory()
 
 void KSVGPlugin::slotFontKerning()
 {
-	KSimpleConfig config("ksvgpluginrc", false);
+	TDESimpleConfig config("ksvgpluginrc", false);
 	config.setGroup("Rendering");
 	config.writeEntry("FontKerning", ksvgd->fontKerningAction->isChecked());
 
@@ -283,14 +283,14 @@ void KSVGPlugin::slotFontKerning()
 
 void KSVGPlugin::slotProgressiveRendering()
 {
-	KSimpleConfig config("ksvgpluginrc", false);
+	TDESimpleConfig config("ksvgpluginrc", false);
 	config.setGroup("Rendering");
 	config.writeEntry("ProgressiveRendering", ksvgd->progressiveAction->isChecked());
 }
 
 void KSVGPlugin::slotRenderingBackend()
 {
-	KSimpleConfig config("ksvgpluginrc", false);
+	TDESimpleConfig config("ksvgpluginrc", false);
 	config.setGroup("Canvas");
 	config.writeEntry("ActiveCanvas", KSVG::CanvasFactory::self()->internalNameFor(ksvgd->renderingBackendAction->currentText()));
 	config.sync();

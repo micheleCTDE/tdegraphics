@@ -21,7 +21,7 @@
 #include <tqfile.h>
 
 #include <kdebug.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeparts/componentfactory.h>
 
 #include "KSVGCanvas.h"
@@ -88,7 +88,7 @@ KSVGCanvas *CanvasFactory::loadCanvas(int width, int height)
 {
 	queryCanvas();
 
-	KSimpleConfig *config = new KSimpleConfig("ksvgpluginrc", false);
+	TDESimpleConfig *config = new TDESimpleConfig("ksvgpluginrc", false);
 	config->setGroup("Canvas");
 	TQString load = config->readEntry("ActiveCanvas", "libart");
 	delete config;

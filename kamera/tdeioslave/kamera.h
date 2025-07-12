@@ -27,7 +27,7 @@
 #include <tdeio/slavebase.h>
 #include <gphoto2.h>
 
-class KSimpleConfig;
+class TDESimpleConfig;
 
 class KameraProtocol : public TDEIO::SlaveBase
 {
@@ -49,7 +49,7 @@ public:
 private:
 	Camera *m_camera;
 	CameraAbilities m_abilities;
-	KSimpleConfig *m_config;
+	TDESimpleConfig *m_config;
 
 	GPContext	*m_context;
 

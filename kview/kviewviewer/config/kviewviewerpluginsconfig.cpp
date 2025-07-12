@@ -22,7 +22,7 @@
 #include <kgenericfactory.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kplugininfo.h>
 
 #include <tqstring.h>
@@ -33,7 +33,7 @@ K_EXPORT_COMPONENT_FACTORY( kcm_kviewviewerpluginsconfig, KViewViewerPluginsConf
 KViewViewerPluginsConfig::KViewViewerPluginsConfig( TQWidget * parent, const char *, const TQStringList & args )
 	: KSettings::PluginPage( KViewViewerPluginsConfigFactory::instance(), parent, args )
 {
-	m_config = new KSimpleConfig( "kviewviewerrc" );
+	m_config = new TDESimpleConfig( "kviewviewerrc" );
 	pluginSelector()->addPlugins( TQString::fromAscii( "kviewviewer" ), i18n( "Viewer" ), TQString(), m_config );
 	pluginSelector()->setShowEmptyConfigPage( false );
 }
