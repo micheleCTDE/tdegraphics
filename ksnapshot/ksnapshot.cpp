@@ -22,7 +22,7 @@
 #include <kprinter.h>
 #include <tdeio/netaccess.h>
 #include <ksavefile.h>
-#include <tdestandarddirs.h>
+#include <kstandarddirs.h>
 #include <tdetempfile.h>
 #include <kde_file.h>
 
