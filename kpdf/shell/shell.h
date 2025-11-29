@@ -111,6 +111,7 @@ namespace KPDF
     void slotUpdateFullScreen();
     void slotShowMenubar();
     void delayedOpen();
+    void slotShutDown();
 
     void slotCloseTabRequest(TQWidget *w);
     void slotChangeTab(KParts::Part *part);
@@ -150,6 +151,7 @@ namespace KPDF
     TQToolButton *m_addTabButton, *m_removeTabButton;
     TQPopupMenu *m_tabsContextMenu;
     bool m_menuBarWasShown, m_toolBarWasShown;
+    bool m_shuttingDown;
     KURL m_openUrl; // delayed open
     int m_workingTab;
   };
