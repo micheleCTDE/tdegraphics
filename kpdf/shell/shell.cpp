@@ -103,7 +103,7 @@ void Shell::init()
           this, TQ_SLOT(createGUI(KParts::Part*)));
   connect(m_manager, TQ_SIGNAL(activePartChanged(KParts::Part*)),
           this, TQ_SLOT(slotChangeTab(KParts::Part*)));
-  connect(tdeApp, TQ_SIGNAL(shutDown()),
+  connect(kapp, TQ_SIGNAL(shutDown()),
           this, TQ_SLOT(slotShutDown()));
 
   setCentralWidget(m_tabs);
