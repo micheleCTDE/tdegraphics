@@ -225,7 +225,7 @@ void PMGLView::initializeGL( )
                   XStandardColormap* c;
                   int n;
                   Atom hp_cmaps = XInternAtom( display, "_HP_RGB_SMOOTH_MAP_LIST",
-                                               TRUE );
+                                               True );
 
                   if( hp_cmaps && ( vi->visual->c_class == TrueColor )
                       && ( vi->depth == 8 ) )
@@ -257,7 +257,7 @@ void PMGLView::initializeGL( )
 
                if( XmuLookupStandardColormap( display, vi->screen, vi->visualid,
                                               vi->depth, XA_RGB_DEFAULT_MAP,
-                                              FALSE, TRUE ) )
+                                              False, True ) )
                {
                   if( XGetRGBColormaps( display, RootWindow( display, vi->screen ),
                                         &c, &n, XA_RGB_DEFAULT_MAP ) )
