@@ -36,7 +36,7 @@ class TQRect;
 class TDEAction;
 class TDEToggleAction;
 class TDERecentFilesAction;
-class KWinModule;
+class TWinModule;
 class TQStringList;
 class KProgress;
 
@@ -102,7 +102,7 @@ class KView : public KParts::MainWindow
 
 		KImageViewer::Viewer * m_pViewer;
 		KImageViewer::Canvas * m_pCanvas;
-		KWinModule * m_pWinModule;
+		TWinModule * m_pWinModule;
 
 		// Actions:
 		TDEAction * m_paOpenFile;

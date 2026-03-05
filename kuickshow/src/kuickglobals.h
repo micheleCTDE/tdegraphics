@@ -24,7 +24,7 @@
 class KuickGlobals
 {
 public:
-    KWinModule winModule;
+    TWinModule winModule;
 
 
 };

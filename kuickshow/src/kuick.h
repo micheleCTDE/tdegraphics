@@ -57,7 +57,7 @@ public:
 	return s_self;
     }
 
-    KWinModule winModule;
+    TWinModule winModule;
 
 private:
     Kuick() {}
