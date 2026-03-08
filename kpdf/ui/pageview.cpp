@@ -248,9 +248,7 @@ void PageView::setupActions( TDEActionCollection * ac )
     // Zoom actions ( higher scales takes lots of memory! )
     d->aZoom = new TDESelectAction( i18n( "Zoom" ), "viewmag", 0, this, TQ_SLOT( slotZoom() ), ac, "zoom_to" );
     d->aZoom->setEditable( true );
-#if KDE_IS_VERSION(3,4,89)
     d->aZoom->setMaxComboViewCount( 13 );
-#endif
     updateZoomText();
 
     KStdAction::zoomIn( this, TQ_SLOT( slotZoomIn() ), ac, "zoom_in" );
