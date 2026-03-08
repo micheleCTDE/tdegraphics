@@ -799,11 +799,9 @@ void Part::slotFind()
     dlg.setHasCursor( false );
     if ( !m_searchHistory.empty() )
         dlg.setFindHistory( m_searchHistory );
-#if KDE_IS_VERSION(3,3,90)
     dlg.setSupportsBackwardsFind( false );
     dlg.setSupportsWholeWordsFind( false );
     dlg.setSupportsRegularExpressionFind( false );
-#endif
     if ( savedCaseSensitive )
     {
         dlg.setOptions( dlg.options() | KFindDialog::CaseSensitive );

@@ -402,9 +402,7 @@ HoverButton::HoverButton( TQWidget * parent )
     : TQPushButton( parent )
 {
     setMouseTracking( true );
-#if KDE_IS_VERSION(3,3,90)
     TDEAcceleratorManager::setNoAccel( this );
-#endif
 }
 
 void HoverButton::enterEvent( TQPaintEvent * e )
