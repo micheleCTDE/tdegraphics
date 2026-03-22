@@ -41,7 +41,6 @@
 #include <kprinter.h>
 #include <tdeprint/kprintdialogpage.h>
 #include <kstdaction.h>
-#include <tdeversion.h>
 #include <tdeparts/genericfactory.h>
 #include <kurldrag.h>
 #include <tdefiledialog.h>

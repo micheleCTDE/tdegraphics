@@ -18,7 +18,6 @@
 
 #include <tqkeycode.h>
 
-#include <tdeversion.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
 #include <tdelocale.h>
@@ -42,9 +41,7 @@ FileWidget::FileWidget( const KURL& url, TQWidget *parent, const char *name )
 {
     setEnableDirHighlighting( true );
 
-#if TDE_VERSION >= 310
     setViewConfig( TDEGlobal::config(), "Filebrowser" );
-#endif
     readConfig( TDEGlobal::config(), "Filebrowser" );
     setView( KFile::Default );
 

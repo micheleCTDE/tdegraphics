@@ -151,19 +151,11 @@ bool PMPovrayWidget::render( const TQByteArray& scene, const PMRenderMode& m,
       w += 16;
       h += 16;
 
-#if ( ( TDE_VERSION_MAJOR == 3 ) && ( TDE_VERSION_MINOR <= 1 ) )
-      TQWidget* dw = TQApplication::desktop( );
-      if( w > dw->width( ) )
-         w = dw->width( );
-      if( h > dw->height( ) )
-         h = dw->height( );
-#else
       TQRect dw = TDEGlobalSettings::desktopGeometry(this);
       if( w > dw.width() )
          w = dw.width();
       if( h > dw.height() )
          h = dw.height();
-#endif
       resize( w, h );
    }
 

@@ -18,7 +18,6 @@
 #include <tqpainter.h>
 #include <kiconloader.h>
 #include <tdeaccelmanager.h>
-#include <tdeversion.h>
 
 // local includes
 #include "core/document.h"
