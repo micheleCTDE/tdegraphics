@@ -24,18 +24,9 @@
 #include <tdeconfig.h>
 #include <kdebug.h>
 #include <tdeinstance.h>
-#include <tdeversion.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-
-// KLineEditDlg is depricated as of 3.2. use KInputDialog instead
-#if TDE_VERSION >= TDE_MAKE_VERSION(3,1,90)
-  #include <kinputdialog.h>
-#else
-  #include <tqvalidator.h>
-  #include <tqwidget.h>
-  #include <klineeditdlg.h>
-#endif
+#include <kinputdialog.h>
 
 #include <config.h>
 #include <stdlib.h>
@@ -115,18 +106,11 @@ void KGVMiniWidget::setPSWidget( KPSWidget* psWidget )
 
 void KGVMiniWidget::goToPage()
 {
-#if TDE_VERSION >= TDE_MAKE_VERSION(3,1,90)
 	int num;
 	bool ok = false;
 	num = KInputDialog::getInteger(i18n("Go to Page"), i18n("Page:"), 1,
 		1, dsc()->page_count(), 1, 10, &ok, _part->widget());
 	if (ok) goToPage( num-1 );
-#else
-    TQString num;
-    bool b = false;
-    num = KLineEditDlg::getText(i18n("Go to Page"), i18n("Page:"), TQString(), &b, _part->widget(), new TQIntValidator(1, dsc()->page_count(), this));
-    if (b) goToPage( num.toInt() - 1 );
-#endif
 }
 
 void KGVMiniWidget::info()

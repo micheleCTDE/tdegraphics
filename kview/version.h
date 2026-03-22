@@ -1,3 +1,0 @@
-#ifndef KVIEW_VERSION
-#define KVIEW_VERSION TDE_VERSION_STRING
-#endif

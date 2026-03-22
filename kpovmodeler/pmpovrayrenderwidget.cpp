@@ -113,10 +113,8 @@ bool PMPovrayRenderWidget::render( const TQByteArray& scene,
                << "+K0.0" << "+KFI1" << "+KFF1" << "+KI0.0" << "+KF0.0"
                << "+SF1" << "+EF1" << "-KC" << "-D";
 
-#if ( ( TDE_VERSION_MAJOR == 2 ) && ( TDE_VERSION_MINOR >= 9 ) ) || ( TDE_VERSION_MAJOR == 3 )
    if( !documentURL.isEmpty( ) && documentURL.isLocalFile( ) )
       m_pProcess->setWorkingDirectory( documentURL.directory( ) );
-#endif
 
    m_rcvHeader = true;
    m_rcvHeaderBytes = 0;
@@ -407,25 +405,15 @@ TQSize PMPovrayRenderWidget::sizeHint( ) const
 void PMPovrayRenderWidget::saveConfig( TDEConfig* cfg )
 {
    cfg->setGroup( "Povray" );
-#if ( ( TDE_VERSION_MAJOR == 3 ) && ( TDE_VERSION_MINOR <= 1 ) )
-   cfg->writeEntry( "PovrayCommand", s_povrayCommand );
-   cfg->writeEntry( "LibraryPaths", s_libraryPaths );
-#else
    cfg->writePathEntry( "PovrayCommand", s_povrayCommand );
    cfg->writePathEntry( "LibraryPaths", s_libraryPaths );
-#endif
 }
 
 void PMPovrayRenderWidget::restoreConfig( TDEConfig* cfg )
 {
    cfg->setGroup( "Povray" );
-#if ( ( TDE_VERSION_MAJOR == 3 ) && ( TDE_VERSION_MINOR <= 1 ) )
-   s_povrayCommand = cfg->readEntry( "PovrayCommand", s_povrayCommand );
-   s_libraryPaths = cfg->readListEntry( "LibraryPaths" );
-#else
    s_povrayCommand = cfg->readPathEntry( "PovrayCommand", s_povrayCommand );
    s_libraryPaths = cfg->readPathListEntry( "LibraryPaths" );
-#endif
 }
 
 void PMPovrayRenderWidget::startDrag( )

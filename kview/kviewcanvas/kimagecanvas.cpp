@@ -18,7 +18,6 @@
 
 #include "kimagecanvas.h"
 #include "kimageholder.h"
-#include "version.h"
 #include "config/defaults.h"
 
 #include <tqcolor.h>

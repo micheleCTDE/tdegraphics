@@ -40,7 +40,6 @@
 #include <tdeconfig.h>
 #include <kcursor.h>
 #include <kdebug.h>
-#include <tdeversion.h>
 #ifdef KDE_USE_FINAL
 #undef Unsorted
 #endif
@@ -924,11 +923,7 @@ void ImageWindow::saveImage()
     KuickData tmp;
     TQCheckBox *keepSize = new TQCheckBox( i18n("Keep original image size"), 0L);
     keepSize->setChecked( true );
-    KFileDialog dlg( m_saveDirectory, tmp.fileFilter, this, "filedialog", true
-#if TDE_VERSION >= 310
-                     ,keepSize
-#endif
-                   );
+    KFileDialog dlg( m_saveDirectory, tmp.fileFilter, this, "filedialog", true ,keepSize);
 
     TQString selection = m_saveDirectory.isEmpty() ?
                             m_kuim->url().url() :
@@ -961,10 +956,6 @@ void ImageWindow::saveImage()
     TQString lastDir = dlg.baseURL().path(+1);
     if ( lastDir != m_saveDirectory )
         m_saveDirectory = lastDir;
-
-#if TDE_VERSION < 310
-    delete keepSize;
-#endif
 }
 
 bool ImageWindow::saveImage( const KURL& dest, bool keepOriginalSize )

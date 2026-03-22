@@ -17,7 +17,7 @@
 */
 
 #include "kview.h"
-#include "version.h"
+#include <tdeversion.h>
 #include <tdeapplication.h>
 #include <tdeaboutdata.h>
 #include <tdecmdlineargs.h>
@@ -34,7 +34,7 @@ static TDECmdLineOptions options[] =
 extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 {
 	TDEAboutData about( "kview", I18N_NOOP( "KView" ),
-			KVIEW_VERSION, description,
+			TDE_VERSION_STRING, description,
 			TDEAboutData::License_GPL,
 			I18N_NOOP( "(c) 1997-2002, The KView Developers" ) );
 	about.addAuthor( "Matthias Kretz", I18N_NOOP( "Maintainer" ), "kretz@kde.org" );

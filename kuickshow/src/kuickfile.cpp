@@ -1,7 +1,6 @@
 #include <tqfile.h>
 
 #include <kdebug.h>
-#include <tdeversion.h>
 #include <tdeinstance.h>
 #include <tdelocale.h>
 #include <kprogress.h>
@@ -160,10 +159,6 @@ void KuickFile::slotResult( TDEIO::Job *job )
 
 	    if ( m_progress ) {
 	        m_progress->setProgress( 100 );
-#define BUGGY_VERSION TDE_MAKE_VERSION(3,5,2)
-	        if ( KDE::version() <= BUGGY_VERSION ) {
-	            m_progress->topLevelWidget()->hide(); // ### workaround broken KProgressDialog
-	        }
 	    }
     }
 }

@@ -35,7 +35,6 @@
 #include <tdecmdlineargs.h>
 #include <tdeconfig.h>
 #include <kcursor.h>
-#include <tdeversion.h>
 #include <tdefiledialog.h>
 #include <tdefilemetainfo.h>
 #include <tdeglobal.h>
@@ -1125,9 +1124,6 @@ void KuickShow::about()
 
     aboutWidget->adjustSize();
 
-#if TDE_VERSION >= 310
-    KDialog::centerOnScreen( aboutWidget );
-#else
 // Not fixed because it must be dead code now.
     TQDesktopWidget *desktop = TQApplication::desktop();
     int screen = desktop->screenNumber( aboutWidget );
@@ -1137,7 +1133,6 @@ void KuickShow::about()
     TQRect r = desktop->screenGeometry( screen );
     aboutWidget->move( r.center().x() - aboutWidget->width()/2,
                        r.center().y() - aboutWidget->height()/2 );
-#endif
 
     aboutWidget->show();
 }
