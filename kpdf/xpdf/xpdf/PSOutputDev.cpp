@@ -943,7 +943,7 @@ static void outputToFile(void *stream, char *data, int len) {
   fwrite(data, 1, len, (FILE *)stream);
 }
 
-PSOutputDev::PSOutputDev(char *fileName, XRef *xrefA, Catalog *catalog,
+PSOutputDev::PSOutputDev(char *fileName, char *pstitle, XRef *xrefA, Catalog *catalog,
 			 int firstPage, int lastPage, PSOutMode modeA,
 			 int imgLLXA, int imgLLYA, int imgURXA, int imgURYA,
 			 GBool forceRasterizeA,
@@ -1000,13 +1000,13 @@ PSOutputDev::PSOutputDev(char *fileName, XRef *xrefA, Catalog *catalog,
     }
   }
 
-  init(outputToFile, f, fileTypeA,
+  init(outputToFile, f, fileTypeA, pstitle,
        xrefA, catalog, firstPage, lastPage, modeA,
        imgLLXA, imgLLYA, imgURXA, imgURYA, manualCtrlA);
 }
 
 void PSOutputDev::init(PSOutputFunc outputFuncA, void *outputStreamA,
-		       PSFileType fileTypeA, XRef *xrefA, Catalog *catalog,
+		       PSFileType fileTypeA, char *pstitle, XRef *xrefA, Catalog *catalog,
 		       int firstPage, int lastPage, PSOutMode modeA,
 		       int imgLLXA, int imgLLYA, int imgURXA, int imgURYA,
 		       GBool manualCtrlA) {
@@ -1100,10 +1100,10 @@ void PSOutputDev::init(PSOutputFunc outputFuncA, void *outputStreamA,
       writeHeader(firstPage, lastPage,
 		  catalog->getPage(firstPage)->getMediaBox(),
 		  catalog->getPage(firstPage)->getCropBox(),
-		  catalog->getPage(firstPage)->getRotate());
+		  catalog->getPage(firstPage)->getRotate(), pstitle);
     } else {
       box = new PDFRectangle(0, 0, 1, 1);
-      writeHeader(firstPage, lastPage, box, box, 0);
+      writeHeader(firstPage, lastPage, box, box, 0, pstitle);
       delete box;
     }
     if (mode != psModeForm) {
@@ -1199,7 +1199,7 @@ PSOutputDev::~PSOutputDev() {
 
 void PSOutputDev::writeHeader(int firstPage, int lastPage,
 			      PDFRectangle *mediaBox, PDFRectangle *cropBox,
-			      int pageRotate) {
+			      int pageRotate, char *pstitle) {
   Object info, obj1;
   double x1, y1, x2, y2;
 
@@ -1221,12 +1221,10 @@ void PSOutputDev::writeHeader(int firstPage, int lastPage,
     writePSTextLine(obj1.getString());
   }
   obj1.free();
-  if (info.isDict() && info.dictLookup("Title", &obj1)->isString()) {
-    writePS("%%Title: ");
-    writePSTextLine(obj1.getString());
-  }
-  obj1.free();
   info.free();
+  if(pstitle) {
+    writePSFmt("%%Title: {0:s}\n", pstitle);
+  }
   writePSFmt("%%LanguageLevel: {0:d}\n",
 	     (level == psLevel1 || level == psLevel1Sep) ? 1 :
 	     (level == psLevel2 || level == psLevel2Sep) ? 2 : 3);
