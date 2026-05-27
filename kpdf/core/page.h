@@ -10,15 +10,19 @@
 #ifndef _KPDF_PAGE_H_
 #define _KPDF_PAGE_H_
 
+#include <memory>
+
+#include <tqcolor.h>
 #include <tqmap.h>
 #include <tqvaluelist.h>
 
 class TQPixmap;
 class TQRect;
+class Annotation;
 class TextPage;
 class KPDFPageTransition;
-class HighlightRect;
-class Annotation;
+
+struct HighlightRect;
 
 /**
  * @short A rect in normalized [0,1] coordinates.
@@ -110,7 +114,7 @@ class KPDFPage
 
         // operations: set/delete contents (by KPDFDocument)
         void setPixmap( int p_id, TQPixmap * pixmap );
-        void setSearchPage( TextPage * text );
+        void setSearchPage( std::unique_ptr<TextPage> text );
         void setBookmark( bool state );
         void setObjectRects( const TQValueList< ObjectRect * > rects );
         void setHighlight( int s_id, NormalizedRect * &r, const TQColor & color );
@@ -130,7 +134,7 @@ class KPDFPage
         bool m_bookmarked;
 
         TQMap< int, TQPixmap * > m_pixmaps;
-        TextPage * m_text;
+        std::unique_ptr<TextPage> m_text;
         TQValueList< ObjectRect * > m_rects;
         TQValueList< HighlightRect * > m_highlights;
         //TQValueList< Annotation * > m_annotations;

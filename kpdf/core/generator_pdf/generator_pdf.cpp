@@ -9,6 +9,7 @@
  ***************************************************************************/
 
 // qt/kde includes
+#include <memory>
 #include <tqfile.h>
 #include <tqevent.h>
 #include <tqimage.h>
@@ -26,17 +27,19 @@
 #include <tdemessagebox.h>
 #include <kdebug.h>
 
-// xpdf includes
-#include "xpdf/Object.h"
-#include "xpdf/Dict.h"
-#include "xpdf/Annot.h"
-#include "xpdf/PSOutputDev.h"
-#include "xpdf/TextOutputDev.h"
-#include "xpdf/Link.h"
-#include "xpdf/ErrorCodes.h"
-#include "xpdf/UnicodeMap.h"
-#include "xpdf/Outline.h"
-#include "goo/GList.h"
+// poppler includes
+#include <Object.h>
+#include <Dict.h>
+#include <Annot.h>
+#include <PDFDoc.h>
+#include <PSOutputDev.h>
+#include <TextOutputDev.h>
+#include <Link.h>
+#include <ErrorCodes.h>
+#include <UnicodeMap.h>
+#include <Outline.h>
+#include <PageTransition.h>
+#include <goo/gmem.h>
 
 // local includes
 #include "generator_pdf.h"
@@ -105,7 +108,7 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
     }
 #endif
     // create PDFDoc for the given file
-    pdfdoc = new PDFDoc( new GString( TQFile::encodeName( filePath ) ), 0, 0 );
+    pdfdoc = new PDFDoc( std::make_unique<GooString>( TQFile::encodeName( filePath ) ) );
 
     // if the file didn't open correctly it might be encrypted, so ask for a pass
     bool firstInput = true;
@@ -139,23 +142,22 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
         // 1.B. if not retrieved, ask the password using the kde password dialog
         if ( password.isNull() )
         {
-        TQString prompt;
+            TQString prompt;
             if ( firstInput )
-            prompt = i18n( "Please insert the password to read the document:" );
-        else
-            prompt = i18n( "Incorrect password. Try again:" );
+                prompt = i18n( "Please insert the password to read the document:" );
+            else
+                prompt = i18n( "Incorrect password. Try again:" );
             firstInput = false;
 
             // if the user presses cancel, abort opening
             if ( KPasswordDialog::getPassword( password, prompt, wallet ? &keep : 0 ) != KPasswordDialog::Accepted )
-            break;
+                break;
         }
 
         // 2. reopen the document using the password
-        GString * pwd2 = new GString( password.utf8() );
-            delete pdfdoc;
-        pdfdoc = new PDFDoc( new GString( TQFile::encodeName( filePath ) ), pwd2, pwd2 );
-            delete pwd2;
+        std::optional<GooString> pwd2 { password.utf8() };
+        delete pdfdoc;
+        pdfdoc = new PDFDoc( std::make_unique<GooString>( TQFile::encodeName( filePath ) ), pwd2, pwd2 );
 
         // 3. if the password is correct and the user chose to remember it, store it to the wallet
         if ( pdfdoc->isOk() && wallet && /*safety check*/ wallet->isOpen() && keep > 0 )
@@ -208,8 +210,10 @@ const DocumentInfo * PDFGenerator::generateDocumentInfo()
         docInfo.set( "mimeType", "application/pdf" );
         if ( pdfdoc )
         {
-            docInfo.set( "format", i18n( "PDF v. <version>", "PDF v. %1" )
-                         .arg( TQString::number( pdfdoc->getPDFVersion() ) ), i18n( "Format" ) );
+            docInfo.set( "format", i18n( "PDF v. <version>", "PDF v. %1.%2" )
+                             .arg( pdfdoc->getPDFMajorVersion() )
+                             .arg( pdfdoc->getPDFMinorVersion() ),
+                         i18n( "Format" ) );
             docInfo.set( "encryption", pdfdoc->isEncrypted() ? i18n( "Encrypted" ) : i18n( "Unencrypted" ),
                          i18n("Security") );
             docInfo.set( "optimization", pdfdoc->isLinearized() ? i18n( "Yes" ) : i18n( "No" ),
@@ -243,14 +247,13 @@ const DocumentSynopsis * PDFGenerator::generateDocumentSynopsis()
     if ( !outline )
         return NULL;
 
-    GList * items = outline->getItems();
-    if ( !items || items->getLength() < 1 )
+    const std::vector<OutlineItem *> *items = outline->getItems();
+    if ( !items || items->size() < 1 )
         return NULL;
 
     docLock.lock();
     docSyn = DocumentSynopsis();
-    if ( items->getLength() > 0 )
-        addSynopsisChildren( &docSyn, items );
+    addSynopsisChildren( &docSyn, *items );
     docLock.unlock();
 
     docSynopsisDirty = false;
@@ -342,7 +345,8 @@ void PDFGenerator::generatePixmap( PixmapRequest * request )
 void PDFGenerator::generateSyncTextPage( KPDFPage * page )
 {
     // build a TextPage...
-    TextOutputDev td(NULL, gTrue, gFalse, gFalse);
+    TextOutputDev td( /*fileName*/ nullptr, /*physLayoutA*/ true , /*fixedPitchA*/ 0.,
+                      /*rawOrderA*/ false, /*append*/ false);
     docLock.lock();
     pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
     // ..and attach it to the page
@@ -364,9 +368,7 @@ void PDFGenerator::putFontInfo(TDEListView *list)
 {
     Page *page;
     Dict *resDict;
-    Annots *annots;
-    Object obj1, obj2;
-    int pg, i;
+    int pg;
 
     Ref *fonts;
     int fontsLen;
@@ -389,22 +391,19 @@ void PDFGenerator::putFontInfo(TDEListView *list)
         {
             scanFonts(resDict, list, &fonts, fontsLen, fontsSize, &visitedXObjects);
         }
-        annots = new Annots(pdfdoc->getXRef(), pdfdoc->getCatalog(), page->getAnnots(&obj1));
-        obj1.free();
-        for (i = 0; i < annots->getNumAnnots(); ++i)
+
+        for (const auto &annot: page->getAnnots()->getAnnots())
         {
-            if (annots->getAnnot(i)->getAppearance(&obj1)->isStream())
+            Object apperance = annot->getAppearance();
+            if (apperance.isStream())
             {
-                obj1.streamGetDict()->lookup("Resources", &obj2);
-                if (obj2.isDict())
+                Object resources = apperance.streamGetDict()->lookup("Resources");
+                if (resources.isDict())
                 {
-                    scanFonts(obj2.getDict(), list, &fonts, fontsLen, fontsSize, &visitedXObjects);
+                    scanFonts(resources.getDict(), list, &fonts, fontsLen, fontsSize, &visitedXObjects);
                 }
-                obj2.free();
             }
-            obj1.free();
         }
-        delete annots;
     }
     gfree(fonts);
 
@@ -450,8 +449,6 @@ bool PDFGenerator::print( KPrinter& printer )
     }
 
     KTempFile tf( TQString(), ".ps" );
-    globalParams->setPSPaperWidth(paperWidth);
-    globalParams->setPSPaperHeight(paperHeight);
     TQString pstitle = getDocumentInfo("Title", true);
     if ( pstitle.isEmpty() )
     {
@@ -471,11 +468,18 @@ bool PDFGenerator::print( KPrinter& printer )
 
       printer.setDocName(pstitle);
     }
-    else
-    {
-      pstitlechar = 0;
+
+    // PSOutputDev in poppler has a great API, that forces us to provide full list of pages
+    std::vector<int> pages(pdfdoc->getNumPages());
+    for(int i=1; i<pdfdoc->getNumPages(); i++) {
+        pages[i]=i;
     }
-    PSOutputDev *psOut = new PSOutputDev(const_cast<char*>(tf.name().latin1()), const_cast<char*>(pstitlechar), pdfdoc->getXRef(), pdfdoc->getCatalog(), 1, pdfdoc->getNumPages(), psModePS, marginLeft, marginBottom, paperWidth - marginRight, paperHeight - marginTop, forceRasterize);
+
+    PSOutputDev *psOut = new PSOutputDev( tf.name().latin1(), pdfdoc, const_cast<char *>( pstitlechar ),
+        pages, psModePS, paperWidth, paperHeight, /* noCrop = */ false, /* bool duplexA = */ true,
+        marginLeft, marginBottom, paperWidth - marginRight, paperHeight - marginTop,
+        forceRasterize ? psAlwaysRasterize : psRasterizeWhenNeeded
+    );
 
     if (psOut->isOk())
     {
@@ -507,7 +511,8 @@ bool PDFGenerator::print( KPrinter& printer )
         docLock.lock();
         for ( ; pIt != pEnd; ++pIt )
         {
-            pdfdoc->displayPage(psOut, *pIt, 72, 72, 0, false, globalParams->getPSCrop(), gTrue);
+            pdfdoc->displayPage(psOut, /* page = */ *pIt, /*hDPI = */ 72, /* vDPI = */ 72, /* rotate = */ 0,
+                    /* useMediaBox = */ false, /* crop = */ false, /* printing = */ true);
         }
         docLock.unlock();
 
@@ -524,7 +529,7 @@ bool PDFGenerator::print( KPrinter& printer )
     }
 }
 
-static TQString unicodeToTQString(Unicode* u, int len) {
+static TQString unicodeToTQString(const Unicode* u, int len) {
     TQString ret;
     ret.setLength(len);
     TQChar* qch = (TQChar*) ret.unicode();
@@ -533,23 +538,23 @@ static TQString unicodeToTQString(Unicode* u, int len) {
     return ret;
 }
 
-static TQString UnicodeParsedString(GString *s1) {
-    GBool isUnicode;
-    int i;
-    Unicode u;
+static TQString UnicodeParsedString(const GooString *s1) {
+    bool isUnicode;
+    size_t i;
     TQString result;
     if ( ( s1->getChar(0) & 0xff ) == 0xfe && ( s1->getChar(1) & 0xff ) == 0xff )
     {
-        isUnicode = gTrue;
+        isUnicode = true;
         i = 2;
     }
     else
     {
-        isUnicode = gFalse;
+        isUnicode = false;
         i = 0;
     }
-    while ( i < s1->getLength() )
+    while ( i < s1->size() )
     {
+        Unicode u;
         if ( isUnicode )
         {
             u = ( ( s1->getChar(i) & 0xff ) << 8 ) | ( s1->getChar(i+1) & 0xff );
@@ -570,7 +575,7 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
     if ( key == "StartFullScreen" )
     {
         // asking for the 'start in fullscreen mode' (pdf property)
-        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::FullScreen )
+        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::pageModeFullScreen )
             return "yes";
     }
     else if ( key == "NamedViewport" && !option.isEmpty() )
@@ -578,12 +583,12 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
         // asking for the page related to a 'named link destination'. the
         // option is the link name. @see addSynopsisChildren.
         DocumentViewport viewport;
-        GString * namedDest = new GString( option.utf8() );
+        GooString * namedDest = new GooString( option.utf8() );
         docLock.lock();
-        LinkDest * destination = pdfdoc->findDest( namedDest );
+        std::unique_ptr<LinkDest> destination = pdfdoc->findDest( namedDest );
         if ( destination )
         {
-            fillViewportFromLink( viewport, destination );
+            fillViewportFromLink( viewport, destination.get() );
         }
         docLock.unlock();
         delete namedDest;
@@ -592,7 +597,7 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
     }
     else if ( key == "OpenTOC" )
     {
-        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::UseOutlines )
+        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::pageModeOutlines )
             return "yes";
     }
     return TQString();
@@ -611,8 +616,8 @@ bool PDFGenerator::reparseConfig()
         paperColor = color;
         SplashColor splashCol;
         splashCol[0] = paperColor.red();
-	splashCol[1] = paperColor.green();
-	splashCol[2] = paperColor.blue();
+        splashCol[1] = paperColor.green();
+        splashCol[2] = paperColor.blue();
         // rebuild the output device using the new paper color and initialize it
         docLock.lock();
         delete kpdfOutputDev;
@@ -628,49 +633,43 @@ bool PDFGenerator::reparseConfig()
 
 void PDFGenerator::scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize, TQValueVector<Ref> *visitedXObjects)
 {
-    Object obj1, obj2, xObjDict, xObj, xObj2, resObj;
-    Ref r;
-    GfxFontDict *gfxFontDict;
-    GfxFont *font;
-    int i;
+    std::unique_ptr<GfxFontDict> gfxFontDict;
 
     // scan the fonts in this resource dictionary
-    gfxFontDict = NULL;
-    resDict->lookupNF("Font", &obj1);
-    if (obj1.isRef())
+    const Object & fontObj = resDict->lookupNF("Font");
+    if (fontObj.isRef())
     {
-        obj1.fetch(pdfdoc->getXRef(), &obj2);
-        if (obj2.isDict())
+        Object fetchedFontObj = fontObj.fetch(pdfdoc->getXRef());
+        if (fetchedFontObj.isDict())
         {
-            r = obj1.getRef();
-            gfxFontDict = new GfxFontDict(pdfdoc->getXRef(), &r, obj2.getDict());
+            gfxFontDict = std::make_unique<GfxFontDict>(pdfdoc->getXRef(), fetchedFontObj.getRef(), *fetchedFontObj.getDict());
         }
-        obj2.free();
     }
-    else if (obj1.isDict())
+    else if (fontObj.isDict())
     {
-        gfxFontDict = new GfxFontDict(pdfdoc->getXRef(), NULL, obj1.getDict());
+        gfxFontDict = std::make_unique<GfxFontDict>(pdfdoc->getXRef(), Ref(), *fontObj.getDict());
     }
     if (gfxFontDict)
     {
-        for (i = 0; i < gfxFontDict->getNumFonts(); ++i)
+        for (int i = 0; i < gfxFontDict->getNumFonts(); ++i)
         {
-            if ((font = gfxFontDict->getFont(i))) scanFont(font, list, fonts, fontsLen, fontsSize);
+            std::shared_ptr<GfxFont> font = gfxFontDict->getFont(i);
+            if (font) {
+                scanFont(font.get(), list, fonts, fontsLen, fontsSize);
+            }
         }
-        delete gfxFontDict;
     }
-    obj1.free();
 
     // recursively scan any resource dictionaries in objects in this
     // resource dictionary
-    resDict->lookup("XObject", &xObjDict);
+    Object xObjDict = resDict->lookup("XObject");
     if (xObjDict.isDict()) {
-        for (i = 0; i < xObjDict.dictGetLength(); ++i) {
-            xObjDict.dictGetValNF(i, &xObj);
+        for (int i = 0; i < xObjDict.dictGetLength(); ++i) {
+            const Object &xObj = xObjDict.dictGetValNF(i);
             if (xObj.isRef()) {
                 bool alreadySeen = false;
                 // check for an already-seen XObject
-                for (int k = 0; k < visitedXObjects->count(); ++k) {
+                for (size_t k = 0; k < visitedXObjects->count(); ++k) {
                     if (xObj.getRef().num == visitedXObjects->at(k).num &&
                         xObj.getRef().gen == visitedXObjects->at(k).gen) {
                             alreadySeen = true;
@@ -678,35 +677,29 @@ void PDFGenerator::scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int 
                 }
 
                 if (alreadySeen) {
-                    xObj.free();
                     continue;
                 }
 
                 visitedXObjects->append(xObj.getRef());
             }
 
-            xObj.fetch(pdfdoc->getXRef(), &xObj2);
+            Object xObj2 = xObj.fetch(pdfdoc->getXRef());
 
             if (xObj2.isStream()) {
-                xObj2.streamGetDict()->lookup("Resources", &resObj);
+                Object resObj = xObj2.streamGetDict()->lookup("Resources");
                 if (resObj.isDict() && resObj.getDict() != resDict) {
                     scanFonts(resObj.getDict(), list, fonts, fontsLen, fontsSize, visitedXObjects);
                 }
-                resObj.free();
             }
-            xObj.free();
-            xObj2.free();
         }
     }
-    xObjDict.free();
 }
 
-void PDFGenerator::scanFont(GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize)
+void PDFGenerator::scanFont(const GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize)
 {
     Ref fontRef, embRef;
     Object fontObj, toUnicodeObj;
-    GString *name;
-    GBool emb;
+    bool emb;
     int i;
 
     TQString fontTypeNames[12] = {
@@ -736,32 +729,28 @@ void PDFGenerator::scanFont(GfxFont *font, TDEListView *list, Ref **fonts, int &
     }
 
     // font name
-    name = font->getOrigName();
+    std::optional<std::string> name = font->getName();
 
     // check for an embedded font
-    if (font->getType() == fontType3) emb = gTrue;
+    if (font->getType() == fontType3) emb = true;
     else emb = font->getEmbeddedFontID(&embRef);
 
     TQString sName, sEmb, sPath;
-    if (name)
-    {
-        sName = name->getCString();
-        if (!emb)
-        {
-            DisplayFontParam *dfp = globalParams->getDisplayFont(name);
-            if (dfp)
-            {
-                if (dfp -> kind == displayFontT1) sPath = dfp->t1.fileName->getCString();
-                else sPath = dfp->tt.fileName->getCString();
+    if (name) {
+        sName = name->c_str();
+        if (!emb) {
+            std::optional<std::string> fontPath = globalParams->findFontFile(*name);
+            if (fontPath) {
+                sPath = TQFile::decodeName(fontPath->c_str());
             }
-            else sPath = i18n("-");
+            else sPath = i18n("Embeded font location", "-");
         }
-        else sPath = i18n("-");
+        else sPath = i18n("Embeded font location", "-");
     }
     else
     {
-        sName = i18n("[none]");
-        sPath = i18n("-");
+        sName = i18n("Name value for font with no name", "[none]");
+        sPath = i18n("Path value for font with no name", "-");
     }
     sEmb = emb ? i18n("Yes") : i18n("No");
     new TDEListViewItem(list, sName, fontTypeNames[font->getType()], sEmb, sPath);
@@ -779,26 +768,20 @@ TQString PDFGenerator::getDocumentInfo( const TQString & data, bool canReturnNul
 // note: MUTEX is LOCKED while calling this
 {
     // [Albert] Code adapted from pdfinfo.cpp on xpdf
-    Object info;
     if ( !pdfdoc )
         return canReturnNull ? TQString() : i18n( "Unknown" );
 
-    pdfdoc->getDocInfo( &info );
+    Object info = pdfdoc->getDocInfo();
     if ( !info.isDict() )
         return canReturnNull ? TQString() : i18n( "Unknown" );
 
-    Object obj;
     Dict *infoDict = info.getDict();
 
-    if ( infoDict->lookup( (char*)data.latin1(), &obj )->isString() )
+    if ( Object obj = infoDict->lookup( (char*)data.latin1()); obj.isString() )
     {
         TQString result = UnicodeParsedString(obj.getString());
-        obj.free();
-        info.free();
         return result;
     }
-    obj.free();
-    info.free();
     return canReturnNull ? TQString() : i18n( "Unknown" );
 }
 
@@ -809,21 +792,20 @@ TQString PDFGenerator::getDocumentDate( const TQString & data ) const
     if ( !pdfdoc )
         return i18n( "Unknown Date" );
 
-    Object info;
-    pdfdoc->getDocInfo( &info );
+    Object info = pdfdoc->getDocInfo();
     if ( !info.isDict() )
         return i18n( "Unknown Date" );
 
-    Object obj;
+    ;
     int year, mon, day, hour, min, sec;
     Dict *infoDict = info.getDict();
-    UnicodeMap *uMap = globalParams->getTextEncoding();
+    const UnicodeMap *uMap = globalParams->getTextEncoding();
     TQString result;
 
     if ( !uMap )
         return i18n( "Unknown Date" );
 
-    if ( infoDict->lookup( (char*)data.latin1(), &obj )->isString() )
+    if ( Object obj = infoDict->lookup( (char*)data.latin1()); obj.isString() )
     {
         TQString s = UnicodeParsedString(obj.getString());
         if ( s[0] == 'D' && s[1] == ':' )
@@ -843,48 +825,39 @@ TQString PDFGenerator::getDocumentDate( const TQString & data ) const
     }
     else
         result = i18n( "Unknown Date" );
-    obj.free();
-    info.free();
     return result;
 }
 
-void PDFGenerator::addSynopsisChildren( TQDomNode * parent, GList * items )
+void PDFGenerator::addSynopsisChildren( TQDomNode * parent, const std::vector<OutlineItem *> &items )
 {
-    int numItems = items->getLength();
-    for ( int i = 0; i < numItems; ++i )
+    for ( size_t i = 0, n = items.size(); i < n; ++i )
     {
         // iterate over every object in 'items'
-        OutlineItem * outlineItem = (OutlineItem *)items->get( i );
+        OutlineItem * outlineItem = items[i];
 
         // 1. create element using outlineItem's title as tagName
         TQString name;
-        Unicode * uniChar = outlineItem->getTitle();
-        int titleLength = outlineItem->getTitleLength();
-        name = unicodeToTQString(uniChar, titleLength);
+        const std::vector<Unicode> &uniChar = outlineItem->getTitle();
+        name = unicodeToTQString(uniChar.data(), uniChar.size());
         if ( name.isEmpty() )
             continue;
         TQDomElement item = docSyn.createElement( name );
         parent->appendChild( item );
 
         // 2. find the page the link refers to
-        LinkAction * a = outlineItem->getAction();
+        const LinkAction * a = outlineItem->getAction();
         if ( a && ( a->getKind() == actionGoTo || a->getKind() == actionGoToR ) )
         {
             // page number is contained/referenced in a LinkGoTo
-            LinkGoTo * g = static_cast< LinkGoTo * >( a );
-            LinkDest * destination = g->getDest();
+            const LinkGoTo * g = static_cast<const LinkGoTo * >( a );
+            const LinkDest * destination = g->getDest();
             if ( !destination && g->getNamedDest() )
             {
                 // no 'destination' but an internal 'named reference'. we could
                 // get the destination for the page now, but it's VERY time consuming,
                 // so better storing the reference and provide the viewport as metadata
                 // on demand
-                GString *s = g->getNamedDest();
-                TQChar *charArray = new TQChar[s->getLength()];
-                for (int i = 0; i < s->getLength(); ++i) charArray[i] = TQChar(s->getCString()[i]);
-                TQString option(charArray, s->getLength());
-                item.setAttribute( "ViewportName", option );
-                delete[] charArray;
+                item.setAttribute( "ViewportName", TQString::fromUtf8(g->getNamedDest()->c_str()) );
             }
             else if ( destination && destination->isOk() )
             {
@@ -894,8 +867,8 @@ void PDFGenerator::addSynopsisChildren( TQDomNode * parent, GList * items )
             }
             if ( a->getKind() == actionGoToR )
             {
-                LinkGoToR * g2 = static_cast< LinkGoToR * >( a );
-                item.setAttribute( "ExternalFileName", g2->getFileName()->getCString() );
+                const LinkGoToR * g2 = static_cast<const LinkGoToR * >( a );
+                item.setAttribute( "ExternalFileName", g2->getFileName()->c_str() );
             }
         }
 
@@ -903,20 +876,19 @@ void PDFGenerator::addSynopsisChildren( TQDomNode * parent, GList * items )
 
         // 3. recursively descend over children
         outlineItem->open();
-        GList * children = outlineItem->getKids();
+        const std::vector<OutlineItem *> *children = outlineItem->getKids();
         if ( children )
-            addSynopsisChildren( &item, children );
+            addSynopsisChildren( &item, *children );
     }
 }
 
-void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, LinkDest *destination )
+void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkDest *destination )
 {
     if ( !destination->isPageRef() )
         viewport.pageNumber = destination->getPageNum() - 1;
     else
     {
-        Ref ref = destination->getPageRef();
-        viewport.pageNumber = pdfdoc->findPage( ref.num, ref.gen ) - 1;
+        viewport.pageNumber = pdfdoc->findPage( destination->getPageRef() ) - 1;
     }
 
     if (viewport.pageNumber < 0) return;
@@ -932,7 +904,8 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, LinkDest *d
                 double CTM[6];
                 Page *page = pdfdoc->getCatalog()->getPage( viewport.pageNumber + 1 );
                 // TODO remember to change this if we implement DPI and/or rotation
-                page->getDefaultCTM(CTM, 72.0, 72.0, 0, gFalse, gTrue);
+                page->getDefaultCTM(CTM, /*hDPI = */ 72.0, /* vDPI = */ 72.0, /* rotate = */ 0,
+                                    /* useMediaBox = */ false, /* upsideDown = */ true);
 
                 int left, top;
                 // this is OutputDev::cvtUserToDev
@@ -961,73 +934,74 @@ void PDFGenerator::addTransition( int pageNumber, KPDFPage * page )
     if ( !pdfPage )
         return;
 
-    PageTransition *pdfTransition = pdfPage->getTransition();
-    if ( !pdfTransition || pdfTransition->getType() == PageTransition::Replace )
+    Object transitionObj = pdfPage->getTrans();
+    PageTransition pdfTransition { &transitionObj };
+    if ( pdfTransition.getType() == transitionReplace )
         return;
 
     KPDFPageTransition *transition = new KPDFPageTransition();
-    switch ( pdfTransition->getType() ) {
-        case PageTransition::Replace:
+    switch ( pdfTransition.getType() ) {
+        case transitionReplace:
             // won't get here, added to avoid warning
             break;
-        case PageTransition::Split:
+        case transitionSplit:
             transition->setType( KPDFPageTransition::Split );
             break;
-        case PageTransition::Blinds:
+        case transitionBlinds:
             transition->setType( KPDFPageTransition::Blinds );
             break;
-        case PageTransition::Box:
+        case transitionBox:
             transition->setType( KPDFPageTransition::Box );
             break;
-        case PageTransition::Wipe:
+        case transitionWipe:
             transition->setType( KPDFPageTransition::Wipe );
             break;
-        case PageTransition::Dissolve:
+        case transitionDissolve:
             transition->setType( KPDFPageTransition::Dissolve );
             break;
-        case PageTransition::Glitter:
+        case transitionGlitter:
             transition->setType( KPDFPageTransition::Glitter );
             break;
-        case PageTransition::Fly:
+        case transitionFly:
             transition->setType( KPDFPageTransition::Fly );
             break;
-        case PageTransition::Push:
+        case transitionPush:
             transition->setType( KPDFPageTransition::Push );
             break;
-        case PageTransition::Cover:
+        case transitionCover:
             transition->setType( KPDFPageTransition::Cover );
             break;
-        case PageTransition::Uncover:
+        case transitionUncover:
             transition->setType( KPDFPageTransition::Uncover );
             break;
-        case PageTransition::Fade:
+        case transitionFade:
             transition->setType( KPDFPageTransition::Fade );
             break;
     }
 
-    transition->setDuration( pdfTransition->getDuration() );
+    transition->setDuration( pdfTransition.getDuration() );
 
-    switch ( pdfTransition->getAlignment() ) {
-        case PageTransition::Horizontal:
+    switch ( pdfTransition.getAlignment() ) {
+        case transitionHorizontal:
             transition->setAlignment( KPDFPageTransition::Horizontal );
             break;
-        case PageTransition::Vertical:
+        case transitionVertical:
             transition->setAlignment( KPDFPageTransition::Vertical );
             break;
     }
 
-    switch ( pdfTransition->getDirection() ) {
-        case PageTransition::Inward:
+    switch ( pdfTransition.getDirection() ) {
+        case transitionInward:
             transition->setDirection( KPDFPageTransition::Inward );
             break;
-        case PageTransition::Outward:
+        case transitionOutward:
             transition->setDirection( KPDFPageTransition::Outward );
             break;
     }
 
-    transition->setAngle( pdfTransition->getAngle() );
-    transition->setScale( pdfTransition->getScale() );
-    transition->setIsRectangular( pdfTransition->isRectangular() == gTrue );
+    transition->setAngle( pdfTransition.getAngle() );
+    transition->setScale( pdfTransition.getScale() );
+    transition->setIsRectangular( pdfTransition.isRectangular() == true );
 
     page->setTransition( transition );
 }
@@ -1067,13 +1041,13 @@ void PDFGenerator::customEvent( TQCustomEvent * event )
     // 2. put thread's generated data into the KPDFPage
     PixmapRequest * request = static_cast< PixmapRequest * >( event->data() );
     TQImage * outImage = generatorThread->takeImage();
-    TextPage * outTextPage = generatorThread->takeTextPage();
+    std::unique_ptr<TextPage> outTextPage { generatorThread->takeTextPage() };
     TQValueList< ObjectRect * > outRects = generatorThread->takeObjectRects();
 
     request->page->setPixmap( request->id, new TQPixmap( *outImage ) );
     delete outImage;
     if ( outTextPage )
-        request->page->setSearchPage( outTextPage );
+        request->page->setSearchPage( std::move(outTextPage) );
     if ( !outRects.isEmpty() )
         request->page->setObjectRects( outRects );
 
@@ -1090,26 +1064,26 @@ void PDFGenerator::customEvent( TQCustomEvent * event )
 
 /** The  PDF Pixmap Generator Thread  **/
 
-struct PPGThreadPrivate
+class PDFPixmapGeneratorThread::Private
 {
+public:
     // reference to main objects
     PDFGenerator * generator;
     PixmapRequest * currentRequest;
 
     // internal temp stored items. don't delete this.
     TQImage * m_image;
-    TextPage * m_textPage;
+    std::unique_ptr<TextPage> m_textPage;
     TQValueList< ObjectRect * > m_rects;
     bool m_rectsTaken;
 };
 
 PDFPixmapGeneratorThread::PDFPixmapGeneratorThread( PDFGenerator * gen )
-    : d( new PPGThreadPrivate() )
+    : d( new PDFPixmapGeneratorThread::Private() )
 {
     d->generator = gen;
     d->currentRequest = 0;
     d->m_image = 0;
-    d->m_textPage = 0;
     d->m_rectsTaken = true;
 }
 
@@ -1118,7 +1092,6 @@ PDFPixmapGeneratorThread::~PDFPixmapGeneratorThread()
     // delete internal objects if the class is deleted before the gui thread
     // takes the data
     delete d->m_image;
-    delete d->m_textPage;
     if ( !d->m_rectsTaken && d->m_rects.count() )
     {
         TQValueList< ObjectRect * >::iterator it = d->m_rects.begin(), end = d->m_rects.end();
@@ -1178,11 +1151,9 @@ TQImage * PDFPixmapGeneratorThread::takeImage() const
     return img;
 }
 
-TextPage * PDFPixmapGeneratorThread::takeTextPage() const
+std::unique_ptr<TextPage> PDFPixmapGeneratorThread::takeTextPage() const
 {
-    TextPage * tp = d->m_textPage;
-    d->m_textPage = 0;
-    return tp;
+    return std::move(d->m_textPage);
 }
 
 TQValueList< ObjectRect * > PDFPixmapGeneratorThread::takeObjectRects() const
@@ -1215,7 +1186,7 @@ void PDFPixmapGeneratorThread::run()
     d->generator->docLock.lock();
 
     // 1. set OutputDev parameters and Generate contents
-    d->generator->kpdfOutputDev->setParams( width, height, 
+    d->generator->kpdfOutputDev->setParams( width, height,
                                             genObjectRects, genObjectRects, true /*thread safety*/ );
     d->generator->pdfdoc->displayPage( d->generator->kpdfOutputDev, page->number() + 1,
                                        fakeDpiX, fakeDpiY, d->currentRequest->rotation, false, true, false );
@@ -1235,12 +1206,13 @@ void PDFPixmapGeneratorThread::run()
 
     if ( genTextPage )
     {
-        TextOutputDev td(NULL, gTrue, gFalse, gFalse);
+        TextOutputDev td( /*fileName*/ nullptr, /*physLayoutA*/ false , /*fixedPitchA*/ 0.,
+                          /*rawOrderA*/ false, /*append*/ false );
         d->generator->pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
         // ..and attach it to the page
         d->m_textPage = td.takeText();
     }
-    
+
     // 3. [UNLOCK] mutex
     d->generator->docLock.unlock();
 

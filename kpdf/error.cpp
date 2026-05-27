@@ -15,8 +15,9 @@
 #include <stdio.h>
 #include <stddef.h>
 #include <stdarg.h>
-#include "xpdf/GlobalParams.h"
-#include "xpdf/Error.h"
+
+#include <GlobalParams.h>
+#include <Error.h>
 
 #include <tqstring.h>
 

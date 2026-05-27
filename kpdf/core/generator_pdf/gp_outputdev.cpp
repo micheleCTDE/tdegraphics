@@ -23,14 +23,18 @@
 #include <tqpixmap.h>
 #include <tqimage.h>
 
+#include <Annot.h>
+#include <GfxState.h>
+#include <Link.h>
+#include <PDFDoc.h>
+#include <TextOutputDev.h>
+
 #include "gp_outputdev.h"
 #include "generator_pdf.h"
 #include "core/document.h" // for DocumentViewport
 #include "core/page.h"
 #include "core/link.h"
-#include "xpdf/Link.h"
-#include "xpdf/GfxState.h"
-#include "xpdf/TextOutputDev.h"
+
 #include "splash/SplashBitmap.h"
 
 //NOTE: XPDF/Splash *implementation dependant* code is marked with '###'
@@ -38,7 +42,7 @@
 /** KPDFOutputDev implementation **/
 
 KPDFOutputDev::KPDFOutputDev( SplashColor paperColor )
-    : SplashOutputDev( splashModeRGB8, 4, false, paperColor ),
+    : SplashOutputDev( splashModeRGB8, /* bitmapRowPadA = */ 4, paperColor ),
     m_doc( 0 ), m_pixmap( 0 ), m_image( 0 )
 {
 }
@@ -51,7 +55,7 @@ KPDFOutputDev::~KPDFOutputDev()
 void KPDFOutputDev::initDevice( PDFDoc * pdfDoc )
 {
     m_doc = pdfDoc;
-    startDoc( pdfDoc->getXRef() );
+    startDoc( pdfDoc );
 }
 
 void KPDFOutputDev::setParams( int width, int height, bool genL, bool genI, bool safe )
@@ -103,16 +107,15 @@ void KPDFOutputDev::endPage()
     // construct a qimage SHARING the raw bitmap data in memory
     TQImage * img = new TQImage( dataPtr, bw, bh, 32, 0, 0, TQImage::IgnoreEndian );*/
     TQImage * img = new TQImage( bw, bh, 32 );
-    SplashColorPtr pixel = new Guchar[4];
+    SplashColor pixel;
     for (int i = 0; i < bw; i++)
     {
         for (int j = 0; j < bh; j++)
-	{
-           getBitmap()->getPixel(i, j, pixel);
-           img->setPixel( i, j, tqRgb( pixel[0], pixel[1], pixel[2] ) );
-	}
+        {
+            getBitmap()->getPixel(i, j, pixel);
+            img->setPixel( i, j, tqRgb( pixel[0], pixel[1], pixel[2] ) );
+        }
     }
-    delete [] pixel;
 
     // use the TQImage or convert it immediately to TQPixmap for better
     // handling and memory unloading
@@ -138,10 +141,10 @@ void KPDFOutputDev::endPage()
 
     // destroy the shared descriptor and (###) unload underlying xpdf bitmap
     delete img;
-    SplashOutputDev::startPage( 0, NULL );
+    SplashOutputDev::startPage( 0, nullptr, nullptr );
 }
 
-void KPDFOutputDev::processLink( Link * link, Catalog * catalog )
+void KPDFOutputDev::processLink( AnnotLink * link )
 {
     if ( !link->isOk() )
         return;
@@ -168,16 +171,17 @@ void KPDFOutputDev::processLink( Link * link, Catalog * catalog )
             m_rects.push_front( rect );
         }
     }
-    SplashOutputDev::processLink( link, catalog );
+    SplashOutputDev::processLink( link );
 }
 
 void KPDFOutputDev::drawImage( GfxState *state, Object *ref, Stream *str,
-    int _width, int _height, GfxImageColorMap *colorMap, int *maskColors, GBool inlineImg )
+    int _width, int _height, GfxImageColorMap *colorMap, bool interpolate,
+    const int *maskColors, bool inlineImg )
 {
     if ( m_generateImages )
     {
         // find out image rect from the Coord Transform Matrix
-        double * ctm = state->getCTM();
+        const std::array<double, 6> &ctm = state->getCTM();
         int left = (int)ctm[4],
             top = (int)ctm[5],
             width = (int)ctm[0],
@@ -207,7 +211,7 @@ void KPDFOutputDev::drawImage( GfxState *state, Object *ref, Stream *str,
             m_rects.push_back( rect );
         }
     }
-    SplashOutputDev::drawImage( state, ref, str, _width, _height, colorMap, maskColors, inlineImg );
+    SplashOutputDev::drawImage( state, ref, str, _width, _height, colorMap, interpolate, maskColors, inlineImg );
 }
 //END - OutputDev hooked calls
 
@@ -254,7 +258,7 @@ KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
             {
             LinkGoToR * g = (LinkGoToR *) a;
             // copy link file
-            const char * fileName = g->getFileName()->getCString();
+            const char * fileName = g->getFileName()->c_str();
             // ceate link: fileName, namedDest, object pointer
             link = new KPDFLinkGoto( (TQString)fileName, decodeViewport( g->getNamedDest(), g->getDest() ) );
             }
@@ -263,14 +267,14 @@ KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
         case actionLaunch:
             {
             LinkLaunch * e = (LinkLaunch *)a;
-            GString * p = e->getParams();
-            link = new KPDFLinkExecute( e->getFileName()->getCString(), p ? p->getCString() : 0 );
+            const GooString * p = e->getParams();
+            link = new KPDFLinkExecute( e->getFileName()->c_str(), p ? p->c_str() : 0 );
             }
             break;
 
         case actionNamed:
             {
-            const char * name = ((LinkNamed *)a)->getName()->getCString();
+            const char * name = ((LinkNamed *)a)->getName().c_str();
             if ( !strcmp( name, "NextPage" ) )
                 link = new KPDFLinkAction( KPDFLinkAction::PageNext );
             else if ( !strcmp( name, "PrevPage" ) )
@@ -297,7 +301,7 @@ KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
             break;
 
         case actionURI:
-            link = new KPDFLinkBrowse( ((LinkURI *)a)->getURI()->getCString() );
+            link = new KPDFLinkBrowse( ((LinkURI *)a)->getURI().c_str() );
             break;
 
         case actionMovie:
@@ -321,21 +325,20 @@ KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
     return link;
 }
 
-DocumentViewport KPDFOutputDev::decodeViewport( GString * namedDest, LinkDest * dest )
+DocumentViewport KPDFOutputDev::decodeViewport( const GooString * namedDest, const LinkDest * dest )
 // note: this function is called when processing a page, when the MUTEX is already LOCKED
 {
     DocumentViewport vp( -1 );
-    bool deleteDest = false;
+    std::unique_ptr<LinkDest> destKeeper;
 
     if ( namedDest && !dest )
     {
-        deleteDest = true;
-        dest = m_doc->findDest( namedDest );
+        destKeeper = m_doc->findDest( namedDest );
+        dest = destKeeper.get();
     }
 
     if ( !dest || !dest->isOk() )
     {
-        if (deleteDest) delete dest;
         return vp;
     }
 
@@ -344,8 +347,7 @@ DocumentViewport KPDFOutputDev::decodeViewport( GString * namedDest, LinkDest * 
         vp.pageNumber = dest->getPageNum() - 1;
     else
     {
-        Ref ref = dest->getPageRef();
-        vp.pageNumber = m_doc->findPage( ref.num, ref.gen ) - 1;
+        vp.pageNumber = m_doc->findPage( dest->getPageRef() ) - 1;
     }
 
     // get destination position
@@ -390,7 +392,6 @@ DocumentViewport KPDFOutputDev::decodeViewport( GString * namedDest, LinkDest * 
             break;
     }
 
-    if (deleteDest) delete dest;
     return vp;
 }
 //END - private helpers

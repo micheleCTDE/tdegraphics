@@ -13,14 +13,12 @@ project( libpoppler-tqt )
 
 ##### configure checks ##########################
 
-include( ConfigureChecks.cmake )
-
 include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_BINARY_DIR}
   ${TDE_INCLUDE_DIR}
   ${TQT_INCLUDE_DIRS}
-  ${CMAKE_SOURCE_DIR}/tdefile-plugins/dependencies/poppler-tqt
   ${POPPLER_INCLUDE_DIRS}
 )
 

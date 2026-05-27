@@ -11,23 +11,26 @@
 #ifndef _KPDF_GENERATOR_PDF_H_
 #define _KPDF_GENERATOR_PDF_H_
 
+#include <memory>
+#include <vector>
+
 #include <tqmutex.h>
 #include <tqcolor.h>
 #include <tqstring.h>
 #include <tqthread.h>
+
 #include "core/generator.h"
 #include "core/document.h"
-#include "core/link.h"
 
 class Dict;
 class GfxFont;
 class LinkDest;
 class Ref;
 class PDFDoc;
-class GList;
 class TextPage;
 
 class ObjectRect;
+class OutlineItem;
 class KPDFOutputDev;
 class PDFPixmapGeneratorThread;
 
@@ -87,15 +90,15 @@ class PDFGenerator : public Generator
         friend class PDFPixmapGeneratorThread;
 
         void scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize, TQValueVector<Ref> *visitedXObjects);
-        void scanFont(GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize);
+        void scanFont(const GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize);
 
-        void fillViewportFromLink( DocumentViewport &viewport, LinkDest *destination );
+        void fillViewportFromLink( DocumentViewport &viewport, const LinkDest *destination );
 
         // private functions for accessing document informations via PDFDoc
         TQString getDocumentInfo( const TQString & data, bool canReturnNull = false ) const;
         TQString getDocumentDate( const TQString & data ) const;
         // private function for creating the document synopsis hieracy
-        void addSynopsisChildren( TQDomNode * parent, GList * items );
+        void addSynopsisChildren( TQDomNode * parent, const std::vector<OutlineItem *> &items );
         // private function for creating the transition information
         void addTransition( int pageNumber, KPDFPage * page );
         // (async related) receive data from the generator thread
@@ -137,14 +140,15 @@ class PDFPixmapGeneratorThread : public TQThread
 
         // methods for getting contents from the GUI thread
         TQImage * takeImage() const;
-        TextPage * takeTextPage() const;
+        std::unique_ptr<TextPage> takeTextPage() const;
         TQValueList< ObjectRect * > takeObjectRects() const;
 
     private:
         // can't be called from the outside (but from startGeneration)
         void run();
 
-        class PPGThreadPrivate * d;
+        class Private;
+        Private* d;
 };
 
 #endif

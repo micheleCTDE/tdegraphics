@@ -20,13 +20,16 @@
 #endif
 
 #include <tqvaluelist.h>
-#include "xpdf/PDFDoc.h" // for 'Object'
-#include "xpdf/SplashOutputDev.h"
+#include <SplashOutputDev.h>
 
+class TQImage;
 class TQPixmap;
+
 class KPDFLink;
 class ObjectRect;
 class DocumentViewport;
+class LinkAction;
+class LinkDest;
 
 /**
  * @short A SplashOutputDev renderer that grabs text and links.
@@ -60,10 +63,11 @@ class KPDFOutputDev : public SplashOutputDev
         // End a page.
         virtual void endPage();
         //----- link borders
-        virtual void processLink(Link *link, Catalog *catalog);
+        virtual void processLink(AnnotLink *link);
         //----- image drawing
         virtual void drawImage(GfxState *state, Object *ref, Stream *str, int width, int height,
-                             GfxImageColorMap *colorMap, int *maskColors, GBool inlineImg);
+                               GfxImageColorMap *colorMap, bool interpolate, const int *maskColors,
+                               bool inlineImg);
 
     private:
         // delete all interal objects and data
@@ -71,7 +75,7 @@ class KPDFOutputDev : public SplashOutputDev
         // generate a valid KPDFLink subclass (or null) from a xpdf's LinkAction
         KPDFLink * generateLink( LinkAction * a );
         // fills up a Viewport structure out of a given LinkGoto link
-        DocumentViewport decodeViewport( GString *, class LinkDest * );
+        DocumentViewport decodeViewport( const GooString *, const LinkDest * );
 
         // generator switches and parameters
         bool m_qtThreadSafety;

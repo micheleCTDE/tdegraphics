@@ -58,8 +58,9 @@
 #include <kxmlguiclient.h>
 #include <kxmlguifactory.h>
 
+#include <GlobalParams.h>
+
 // local includes
-#include "xpdf/GlobalParams.h"
 #include "part.h"
 #include "ui/pageview.h"
 #include "ui/thumbnaillist.h"
@@ -131,11 +132,11 @@ Part::Part(TQWidget *parentWidget, const char *widgetName,
 	// create browser extension (for printing when embedded into browser)
 	m_bExtension = new BrowserExtension(this);
 
-	// xpdf 'extern' global class (m_count is a static instance counter)
-	//if ( m_count ) TODO check if we need to insert these lines..
-	//	delete globalParams;
-	globalParams = new GlobalParams("");
-	globalParams->setupBaseFonts(NULL);
+	// poppler's 'extern' global class (m_count is a static instance counter)
+	if ( m_count == 0 ) {
+        globalParams.reset(new GlobalParams());
+        globalParams->setupBaseFonts(NULL);
+    }
 	m_count++;
 
 	// we need an instance
@@ -339,7 +340,7 @@ Part::~Part()
 
     delete m_document;
     if ( --m_count == 0 )
-        delete globalParams;
+        globalParams.reset();
 }
 
 bool Part::isKPDFShell()

@@ -13,19 +13,20 @@
 #include <tqmap.h>
 #include <kdebug.h>
 
+// poppler includes
+#include <TextOutputDev.h>
+
 // local includes
 #include "page.h"
 #include "pagetransition.h"
 #include "link.h"
-#include "conf/settings.h"
-#include "xpdf/TextOutputDev.h"
 
 
 /** class KPDFPage **/
 
 KPDFPage::KPDFPage( uint page, float w, float h, int r )
     : m_number( page ), m_rotation( r ), m_width( w ), m_height( h ),
-    m_bookmarked( false ), m_text( 0 ), m_transition( 0 )
+    m_bookmarked( false ), m_transition( 0 )
 {
     setRotation( r );
 }
@@ -34,7 +35,6 @@ KPDFPage::~KPDFPage()
 {
     deletePixmapsAndRects();
     deleteHighlights();
-    delete m_text;
     delete m_transition;
 }
 
@@ -47,9 +47,9 @@ void KPDFPage::rotate90degrees()
         // avoid Division-By-Zero problems in the program
 
         if ( m_width <= 0 )
-        m_width = 1;
+            m_width = 1;
         if ( m_height <= 0 )
-        m_height = 1;
+            m_height = 1;
 
         deletePixmapsAndRects();
     }
@@ -152,15 +152,27 @@ NormalizedRect * KPDFPage::findText( const TQString & text, bool strictCase, Nor
     bool found = false;
     while ( !found )
     {
-        if ( dir == FromTop )
-            found = m_text->findText( const_cast<Unicode*>(static_cast<const Unicode*>(u)), len, gTrue, gTrue, gFalse, gFalse, strictCase, gFalse, &sLeft, &sTop, &sRight, &sBottom );
-        else if ( dir == NextMatch )
-            found = m_text->findText( const_cast<Unicode*>(static_cast<const Unicode*>(u)), len, gFalse, gTrue, gTrue, gFalse, strictCase, gFalse, &sLeft, &sTop, &sRight, &sBottom );
-        else if ( dir == PrevMatch )
-            // FIXME: this doesn't work as expected (luckily backward search isn't yet used)
-	    // TODO: check if the new xpdf 3.01 code is able of searching backwards
-            found = m_text->findText( const_cast<Unicode*>(static_cast<const Unicode*>(u)), len, gTrue, gFalse, gFalse, gTrue, strictCase, gTrue, &sLeft, &sTop, &sRight, &sBottom );
+        bool startAtTop  = false, stopAtBottom = false,
+             startAtLast = false, stopAtLast   = false,
+             backward   = false;
 
+        switch(dir) {
+        case FromTop:
+            startAtTop   = true;
+            stopAtBottom = true;
+            break;
+        case NextMatch:
+            stopAtBottom = true;
+            startAtLast  = true;
+            break;
+        case PrevMatch:
+            startAtTop = true;
+            stopAtLast = true;
+            backward   = true;
+            break;
+        }
+        found = m_text->findText( u.data(), len, startAtTop, stopAtBottom, startAtLast, stopAtLast,
+                strictCase, backward, /*wholeWord*/ false, &sLeft, &sTop, &sRight, &sBottom );
         // if not found (even in case unsensitive search), terminate
         if ( !found )
             break;
@@ -180,9 +192,9 @@ const TQString KPDFPage::getText( const NormalizedRect & rect ) const
         top = (int)( rect.top * m_height ),
         right = (int)( rect.right * m_width ),
         bottom = (int)( rect.bottom * m_height );
-    GString * text = m_text->getText( left, top, right, bottom );
-    TQString result = TQString::fromUtf8( text->getCString() );
-    delete text;
+    GooString text = m_text->getText( PDFRectangle(left, top, right, bottom), eolUnix, /*physLayout=*/false );
+    TQString result = TQString::fromUtf8( text.toStr().c_str() );
+
     return result; 
 }
 
@@ -208,10 +220,9 @@ void KPDFPage::setPixmap( int id, TQPixmap * pixmap )
     m_pixmaps[id] = pixmap;
 }
 
-void KPDFPage::setSearchPage( TextPage * tp )
+void KPDFPage::setSearchPage( std::unique_ptr<TextPage> tp )
 {
-    delete m_text;
-    m_text = tp;
+    m_text = std::move(tp);
 }
 
 void KPDFPage::setBookmark( bool state )
