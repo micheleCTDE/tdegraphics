@@ -23,7 +23,6 @@
 #include "core/document.h"
 
 class Dict;
-class GfxFont;
 class LinkDest;
 class Ref;
 class PDFDoc;
@@ -88,9 +87,6 @@ class PDFGenerator : public Generator
     private:
         // friend class to access private document related variables
         friend class PDFPixmapGeneratorThread;
-
-        void scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize, TQValueVector<Ref> *visitedXObjects);
-        void scanFont(const GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize);
 
         void fillViewportFromLink( DocumentViewport &viewport, const LinkDest *destination );
 

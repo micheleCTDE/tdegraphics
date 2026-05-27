@@ -31,6 +31,7 @@
 #include <Object.h>
 #include <Dict.h>
 #include <Annot.h>
+#include <FontInfo.h>
 #include <PDFDoc.h>
 #include <PSOutputDev.h>
 #include <TextOutputDev.h>
@@ -70,6 +71,8 @@
  * it might only block the gui thread by 1) waiting for the mutex to unlock
  * in async thread and 2) doing the 'heavy' print operation.
  */
+
+static TQString fontTypeName(FontInfo::Type t);
 
 PDFGenerator::PDFGenerator( KPDFDocument * doc )
     : Generator( doc ), pdfdoc( 0 ), kpdfOutputDev( 0 ), ready( true ),
@@ -366,14 +369,6 @@ bool PDFGenerator::hasFonts() const
 
 void PDFGenerator::putFontInfo(TDEListView *list)
 {
-    Page *page;
-    Dict *resDict;
-    int pg;
-
-    Ref *fonts;
-    int fontsLen;
-    int fontsSize;
-
     list->addColumn(i18n("Name"));
     list->addColumn(i18n("Type"));
     list->addColumn(i18n("Embedded"));
@@ -381,31 +376,21 @@ void PDFGenerator::putFontInfo(TDEListView *list)
 
     docLock.lock();
 
-    fonts = NULL;
-    fontsLen = fontsSize = 0;
-    TQValueVector<Ref> visitedXObjects;
-    for (pg = 1; pg <= pdfdoc->getNumPages(); ++pg)
-    {
-        page = pdfdoc->getCatalog()->getPage(pg);
-        if ((resDict = page->getResourceDict()))
-        {
-            scanFonts(resDict, list, &fonts, fontsLen, fontsSize, &visitedXObjects);
-        }
+    FontInfoScanner scanner(pdfdoc, 0);
+    for( const FontInfo *fi : scanner.scan(pdfdoc->getNumPages())) {
+        const std::optional<std::string> &name = fi->getName();
+        const std::optional<std::string> &path = fi->getFile();
 
-        for (const auto &annot: page->getAnnots()->getAnnots())
-        {
-            Object apperance = annot->getAppearance();
-            if (apperance.isStream())
-            {
-                Object resources = apperance.streamGetDict()->lookup("Resources");
-                if (resources.isDict())
-                {
-                    scanFonts(resources.getDict(), list, &fonts, fontsLen, fontsSize, &visitedXObjects);
-                }
-            }
-        }
+        TQString sName = name ?
+            TQString::fromUtf8(name->c_str()) :
+            i18n("Name value for font with no name", "[none]");
+        TQString sPath = path ?
+            TQFile::decodeName(path->c_str()) :
+            i18n("Path value for font with no path e.g. embedded", "-");
+        TQString sEmb = fi->getEmbedded() ? i18n("Yes") : i18n("No");
+
+        new TDEListViewItem(list, sName, fontTypeName(fi->getType()), sEmb, sPath);
     }
-    gfree(fonts);
 
     docLock.unlock();
 }
@@ -631,137 +616,23 @@ bool PDFGenerator::reparseConfig()
 }
 //END Generator inherited functions
 
-void PDFGenerator::scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize, TQValueVector<Ref> *visitedXObjects)
-{
-    std::unique_ptr<GfxFontDict> gfxFontDict;
-
-    // scan the fonts in this resource dictionary
-    const Object & fontObj = resDict->lookupNF("Font");
-    if (fontObj.isRef())
-    {
-        Object fetchedFontObj = fontObj.fetch(pdfdoc->getXRef());
-        if (fetchedFontObj.isDict())
-        {
-            gfxFontDict = std::make_unique<GfxFontDict>(pdfdoc->getXRef(), fetchedFontObj.getRef(), *fetchedFontObj.getDict());
-        }
+static TQString fontTypeName(FontInfo::Type t) {
+    switch(t) {
+    case FontInfo::unknown       : return i18n("unknown");
+    case FontInfo::Type1         : return i18n("Type 1");
+    case FontInfo::Type1C        : return i18n("Type 1C");
+    case FontInfo::Type1COT      : return i18n("OT means OpenType", "Type 1C (OT)");
+    case FontInfo::Type3         : return i18n("Type 3");
+    case FontInfo::TrueType      : return i18n("TrueType");
+    case FontInfo::TrueTypeOT    : return i18n("OT means OpenType", "TrueType (OT)");
+    case FontInfo::CIDType0      : return i18n("CID Type 0");
+    case FontInfo::CIDType0C     : return i18n("CID Type 0C");
+    case FontInfo::CIDType0COT   : return i18n("OT means OpenType", "CID Type 0C (OT)");
+    case FontInfo::CIDTrueType   : return i18n("CID TrueType");
+    case FontInfo::CIDTrueTypeOT : return i18n("OT means OpenType", "CID TrueType (OT)");
     }
-    else if (fontObj.isDict())
-    {
-        gfxFontDict = std::make_unique<GfxFontDict>(pdfdoc->getXRef(), Ref(), *fontObj.getDict());
-    }
-    if (gfxFontDict)
-    {
-        for (int i = 0; i < gfxFontDict->getNumFonts(); ++i)
-        {
-            std::shared_ptr<GfxFont> font = gfxFontDict->getFont(i);
-            if (font) {
-                scanFont(font.get(), list, fonts, fontsLen, fontsSize);
-            }
-        }
-    }
-
-    // recursively scan any resource dictionaries in objects in this
-    // resource dictionary
-    Object xObjDict = resDict->lookup("XObject");
-    if (xObjDict.isDict()) {
-        for (int i = 0; i < xObjDict.dictGetLength(); ++i) {
-            const Object &xObj = xObjDict.dictGetValNF(i);
-            if (xObj.isRef()) {
-                bool alreadySeen = false;
-                // check for an already-seen XObject
-                for (size_t k = 0; k < visitedXObjects->count(); ++k) {
-                    if (xObj.getRef().num == visitedXObjects->at(k).num &&
-                        xObj.getRef().gen == visitedXObjects->at(k).gen) {
-                            alreadySeen = true;
-                    }
-                }
-
-                if (alreadySeen) {
-                    continue;
-                }
-
-                visitedXObjects->append(xObj.getRef());
-            }
-
-            Object xObj2 = xObj.fetch(pdfdoc->getXRef());
-
-            if (xObj2.isStream()) {
-                Object resObj = xObj2.streamGetDict()->lookup("Resources");
-                if (resObj.isDict() && resObj.getDict() != resDict) {
-                    scanFonts(resObj.getDict(), list, fonts, fontsLen, fontsSize, visitedXObjects);
-                }
-            }
-        }
-    }
-}
-
-void PDFGenerator::scanFont(const GfxFont *font, TDEListView *list, Ref **fonts, int &fontsLen, int &fontsSize)
-{
-    Ref fontRef, embRef;
-    Object fontObj, toUnicodeObj;
-    bool emb;
-    int i;
-
-    TQString fontTypeNames[12] = {
-        i18n("unknown"),
-        i18n("Type 1"),
-        i18n("Type 1C"),
-        i18n("OT means OpenType", "Type 1C (OT)"),
-        i18n("Type 3"),
-        i18n("TrueType"),
-        i18n("OT means OpenType", "TrueType (OT)"),
-        i18n("CID Type 0"),
-        i18n("CID Type 0C"),
-        i18n("OT means OpenType", "CID Type 0C (OT)"),
-        i18n("CID TrueType"),
-        i18n("OT means OpenType", "CID TrueType (OT)")
-    };
-
-    fontRef = *font->getID();
-
-    // check for an already-seen font
-    for (i = 0; i < fontsLen; ++i)
-    {
-        if (fontRef.num == (*fonts)[i].num && fontRef.gen == (*fonts)[i].gen)
-        {
-            return;
-        }
-    }
-
-    // font name
-    std::optional<std::string> name = font->getName();
-
-    // check for an embedded font
-    if (font->getType() == fontType3) emb = true;
-    else emb = font->getEmbeddedFontID(&embRef);
-
-    TQString sName, sEmb, sPath;
-    if (name) {
-        sName = name->c_str();
-        if (!emb) {
-            std::optional<std::string> fontPath = globalParams->findFontFile(*name);
-            if (fontPath) {
-                sPath = TQFile::decodeName(fontPath->c_str());
-            }
-            else sPath = i18n("Embeded font location", "-");
-        }
-        else sPath = i18n("Embeded font location", "-");
-    }
-    else
-    {
-        sName = i18n("Name value for font with no name", "[none]");
-        sPath = i18n("Path value for font with no name", "-");
-    }
-    sEmb = emb ? i18n("Yes") : i18n("No");
-    new TDEListViewItem(list, sName, fontTypeNames[font->getType()], sEmb, sPath);
-
-    // add this font to the list
-    if (fontsLen == fontsSize)
-    {
-        fontsSize += 32;
-        *fonts = (Ref *)grealloc(*fonts, fontsSize * sizeof(Ref));
-    }
-    (*fonts)[fontsLen++] = *font->getID();
+    Q_ASSERT("Unexpected FontInfo::Type value");
+    return i18n("unknown");
 }
 
 TQString PDFGenerator::getDocumentInfo( const TQString & data, bool canReturnNull ) const
