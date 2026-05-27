@@ -9,6 +9,10 @@
 #
 #################################################
 
+if( NOT BUILD_POPPLER_TQT )
+  include( "${TDE_CMAKE_DIR}/poppler-tqt.cmake" )
+endif( NOT BUILD_POPPLER_TQT )
+
 include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}
   ${CMAKE_BINARY_DIR}

@@ -91,6 +91,7 @@ option( BUILD_KUICKSHOW "Build kuickshow" ${BUILD_ALL} )
 option( BUILD_KVIEW "Build kview" ${BUILD_ALL} )
 option( BUILD_KVIEWSHELL "Build kviewshell" ${BUILD_ALL} )
 option( BUILD_LIBKSCAN "Build libkscan" ${BUILD_ALL} )
+option( BUILD_POPPLER_TQT "Build poppler bindings for tqt" ${BUILD_ALL} )
 
 
 ##### configure checks ##########################
@@ -140,6 +141,7 @@ tde_conditional_add_subdirectory( BUILD_KSVG ksvg )
 tde_conditional_add_subdirectory( BUILD_KUICKSHOW kuickshow )
 tde_conditional_add_subdirectory( BUILD_KVIEW kview )
 tde_conditional_add_subdirectory( BUILD_LIBKSCAN libkscan )
+tde_conditional_add_subdirectory( BUILD_POPPLER_TQT poppler-tqt )
 tde_conditional_add_subdirectory( BUILD_TDEFILE_PLUGINS tdefile-plugins )
 tde_conditional_add_subdirectory( BUILD_TDEICONEDIT tdeiconedit )
 

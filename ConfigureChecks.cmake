@@ -52,7 +52,7 @@ endif( )
 
 
 ##### poppler ################################
-if( ( BUILD_TDEFILE_PLUGINS AND WITH_PDF ) OR BUILD_KPDF )
+if( BUILD_POPPLER_TQT OR BUILD_KPDF )
     pkg_search_module( POPPLER poppler )
     if( POPPLER_FOUND )
       set( HAVE_POPPLER 1 )
