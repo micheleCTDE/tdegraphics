@@ -616,7 +616,7 @@ bool PDFGenerator::reparseConfig()
 }
 //END Generator inherited functions
 
-static TQString fontTypeName(FontInfo::Type t) {
+static TQString fontTypeName( FontInfo::Type t ) {
     switch(t) {
     case FontInfo::unknown       : return i18n("unknown");
     case FontInfo::Type1         : return i18n("Type 1");
