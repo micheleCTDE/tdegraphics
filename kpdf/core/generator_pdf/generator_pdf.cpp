@@ -72,7 +72,7 @@
  * in async thread and 2) doing the 'heavy' print operation.
  */
 
-static TQString fontTypeName(FontInfo::Type t);
+static TQString fontTypeName( FontInfo::Type t );
 
 PDFGenerator::PDFGenerator( KPDFDocument * doc )
     : Generator( doc ), pdfdoc( 0 ), kpdfOutputDev( 0 ), ready( true ),
