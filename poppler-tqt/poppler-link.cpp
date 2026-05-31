@@ -27,19 +27,21 @@
 
 namespace Poppler {
 
+	static void cvtUserToDev(::Page *page, double xu, double yu, double *xd, double *yd);
+
 	LinkDestination::LinkDestination(const LinkDestinationData &data)
 	{
-		bool deleteDest = false;
 		CONST_064 LinkDest *ld = data.ld;
+		std::unique_ptr<CONST_064 LinkDest> ldKeeper;
 
 		if ( data.namedDest && !ld )
 		{
-			deleteDest = true;
 #			if (POPPLER_VERSION_C >= 86000)
-			ld = data.doc->doc.findDest( data.namedDest ).get();
+			ldKeeper = data.doc->doc.findDest( data.namedDest );
 #			else
-			ld = data.doc->doc.findDest( data.namedDest );
+			ldKeeper.reset(data.doc->doc.findDest( data.namedDest ));
 #			endif
+			ld = ldKeeper.get();
 		}
 		
 		if (!ld) return;
@@ -68,22 +70,21 @@ namespace Poppler {
 		m_changeTop = ld->getChangeTop();
 		m_changeZoom = ld->getChangeZoom();
 		
-		int leftAux = 0, topAux = 0, rightAux = 0, bottomAux = 0;
-		
-#if defined(HAVE_SPLASH)
-		SplashOutputDev *sod = data.doc->getOutputDev();
-		sod->cvtUserToDev( left, top, &leftAux, &topAux );
-		sod->cvtUserToDev( right, bottom, &rightAux, &bottomAux );
-#endif
-		
-		m_left = leftAux;
-		m_top = topAux;
-		m_right = rightAux;
-		m_bottom = bottomAux;
-		
-#		if (POPPLER_VERSION_C < 86000)
-		if (deleteDest) delete ld;
-#		endif
+		if ( ::Page *page; m_pageNum > 0
+		  && m_pageNum <= data.doc->doc.getNumPages()
+		  && (page = data.doc->doc.getPage(m_pageNum))
+		) {
+			double leftAux = 0, topAux = 0, rightAux = 0, bottomAux = 0;
+			cvtUserToDev( page, left, top, &leftAux, &topAux );
+			cvtUserToDev( page, right, bottom, &rightAux, &bottomAux );
+
+			m_left   = leftAux   / page->getCropWidth()  ;
+			m_top    = topAux    / page->getCropHeight() ;
+			m_right  = rightAux  / page->getCropWidth()  ;
+			m_bottom = bottomAux / page->getCropHeight() ;
+		} else {
+			m_pageNum = 0;
+		}
 	}
 	
 	LinkDestination::LinkDestination(const TQString &description)
@@ -268,6 +269,15 @@ namespace Poppler {
 	Link::LinkType LinkMovie::linkType() const
 	{
 		return Movie;
+	}
+
+	static void cvtUserToDev(::Page *page, double xu, double yu, double *xd, double *yd)
+	{
+		double ctm[6];
+
+		page->getDefaultCTM(ctm, 72.0, 72.0, 0, false, true);
+		*xd = ctm[0] * xu + ctm[2] * yu + ctm[4];
+		*yd = ctm[1] * xu + ctm[3] * yu + ctm[5];
 	}
 
 }
