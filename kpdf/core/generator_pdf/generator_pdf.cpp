@@ -46,6 +46,7 @@
 #include <poppler-qt.h>
 #include <poppler-private.h>
 #undef public
+#include <poppler-link-qt3.h>
 
 // local includes
 #include "generator_pdf.h"
@@ -85,7 +86,7 @@ static const int defaultPageHeight = 842;
 
 PDFGenerator::PDFGenerator( KPDFDocument * doc )
     : Generator( doc ), kpdfOutputDev( 0 ), ready( true ),
-    pixmapRequest( 0 ), docInfoDirty( true ), docSynopsisDirty( true )
+    pixmapRequest( 0 ), docInfoDirty( true )
 {
     // generate kpdfOutputDev and cache page color
     reparseConfig();
@@ -255,27 +256,20 @@ const DocumentInfo * PDFGenerator::generateDocumentInfo()
 
 const DocumentSynopsis * PDFGenerator::generateDocumentSynopsis()
 {
-    if ( !docSynopsisDirty )
-        return &docSyn;
-
     if ( !pdfdoc )
         return NULL;
 
-    Outline * outline = pdfdoc->data->doc.getOutline();
-    if ( !outline )
-        return NULL;
+    if ( !docSyn ) {
+        docSyn = std::make_unique<DocumentSynopsis>();
 
-    const std::vector<OutlineItem *> *items = outline->getItems();
-    if ( !items || items->size() < 1 )
-        return NULL;
-
-    docLock.lock();
-    docSyn = DocumentSynopsis();
-    addSynopsisChildren( &docSyn, *items );
-    docLock.unlock();
-
-    docSynopsisDirty = false;
-    return &docSyn;
+        std::unique_ptr<TQDomDocument> toc { pdfdoc->toc() };
+        if (toc) {
+            // The poppler-tqt's TOC structure is very similar to our own, but
+            // still requires some conversion.
+            addSynopsisChildren(docSyn.get(), toc->childNodes());
+        }
+    }
+    return docSyn.get();
 }
 
 bool PDFGenerator::isAllowed( int permissions )
@@ -529,75 +523,33 @@ bool PDFGenerator::print( KPrinter& printer )
     }
 }
 
-static TQString unicodeToTQString(const Unicode* u, int len) {
-    TQString ret;
-    ret.setLength(len);
-    TQChar* qch = (TQChar*) ret.unicode();
-    for (;len;--len)
-      *qch++ = (TQChar) *u++;
-    return ret;
-}
-
-static TQString UnicodeParsedString(const GooString *s1) {
-    bool isUnicode;
-    size_t i;
-    TQString result;
-    if ( ( s1->getChar(0) & 0xff ) == 0xfe && ( s1->getChar(1) & 0xff ) == 0xff )
-    {
-        isUnicode = true;
-        i = 2;
-    }
-    else
-    {
-        isUnicode = false;
-        i = 0;
-    }
-    while ( i < s1->size() )
-    {
-        Unicode u;
-        if ( isUnicode )
-        {
-            u = ( ( s1->getChar(i) & 0xff ) << 8 ) | ( s1->getChar(i+1) & 0xff );
-            i += 2;
-        }
-        else
-        {
-            u = s1->getChar(i) & 0xff;
-            ++i;
-        }
-        result += unicodeToTQString( &u, 1 );
-    }
-    return result;
-}
-
 TQString PDFGenerator::getMetaData( const TQString & key, const TQString & option )
 {
     if ( key == "StartFullScreen" )
     {
         // asking for the 'start in fullscreen mode' (pdf property)
-        if ( pdfdoc->data->doc.getCatalog()->getPageMode() == Catalog::pageModeFullScreen )
+        if ( pdfdoc->getPageMode() == Poppler::Document::FullScreen )
             return "yes";
     }
     else if ( key == "NamedViewport" && !option.isEmpty() )
     {
-        // asking for the page related to a 'named link destination'. the
-        // option is the link name. @see addSynopsisChildren.
         DocumentViewport viewport;
-        GooString * namedDest = new GooString( option.utf8() );
+        // as.get()king for the page related to a 'named link destination'. the
+        // option is the link name. @see addSynopsisChildren.
         docLock.lock();
-        std::unique_ptr<LinkDest> destination = pdfdoc->data->doc.findDest( namedDest );
+        std::unique_ptr<Poppler::LinkDestination> destination {pdfdoc->linkDestination(option)};
+
         if ( destination )
         {
             fillViewportFromLink( viewport, destination.get() );
         }
         docLock.unlock();
-        delete namedDest;
         if ( viewport.pageNumber >= 0 )
             return viewport.toString();
     }
     else if ( key == "OpenTOC" )
     {
-        if ( pdfdoc->data->doc.getCatalog()->getPageMode() == Catalog::pageModeOutlines )
+        if ( pdfdoc->getPageMode() ==  Poppler::Document::UseOutlines )
             return "yes";
     }
     return TQString();
@@ -686,68 +638,48 @@ TQString PDFGenerator::getDocumentDate( const TQString & data ) const
     }
 }
 
-void PDFGenerator::addSynopsisChildren( TQDomNode * parent, const std::vector<OutlineItem *> &items )
+void PDFGenerator::addSynopsisChildren( TQDomNode * parent, const TQDomNodeList &tocItems )
 {
-    for ( size_t i = 0, n = items.size(); i < n; ++i )
+    for ( uint i = 0, n=tocItems.count(); i<n; i++)
     {
-        // iterate over every object in 'items'
-        OutlineItem * outlineItem = items[i];
-
-        // 1. create element using outlineItem's title as tagName
-        TQString name;
-        const std::vector<Unicode> &uniChar = outlineItem->getTitle();
-        name = unicodeToTQString(uniChar.data(), uniChar.size());
-        if ( name.isEmpty() )
+        if ( !tocItems.item(i).isElement() ) {
             continue;
-        TQDomElement item = docSyn.createElement( name );
+        }
+        // 1. copy element using its tagName
+        const TQDomElement tocElement = tocItems.item(i).toElement();
+        TQDomElement item = docSyn->createElement( tocElement.nodeName() );
         parent->appendChild( item );
 
-        // 2. find the page the link refers to
-        const LinkAction * a = outlineItem->getAction();
-        if ( a && ( a->getKind() == actionGoTo || a->getKind() == actionGoToR ) )
-        {
-            // page number is contained/referenced in a LinkGoTo
-            const LinkGoTo * g = static_cast<const LinkGoTo * >( a );
-            const LinkDest * destination = g->getDest();
-            if ( !destination && g->getNamedDest() )
-            {
-                // no 'destination' but an internal 'named reference'. we could
-                // get the destination for the page now, but it's VERY time consuming,
-                // so better storing the reference and provide the viewport as metadata
-                // on demand
-                item.setAttribute( "ViewportName", TQString::fromLatin1(g->getNamedDest()->c_str()) );
-            }
-            else if ( destination && destination->isOk() )
-            {
+        // 2. copy the link reference attributes.
+        if ( TQString destStr = tocElement.attribute( "DestinationName" ); !destStr.isNull() ) {
+            // no 'destination' but an internal 'named reference'. we could
+            // get the destination for the page now, but it's VERY time consuming,
+            // so better storing the reference and provide the viewport as metadata
+            // on demand
+            item.setAttribute( "ViewportName", destStr );
+        }
+        if ( TQString destStr = tocElement.attribute( "Destination" ); !destStr.isNull() ) {
+                Poppler::LinkDestination linkDest(destStr);
                 DocumentViewport vp;
-                fillViewportFromLink( vp, destination );
+                fillViewportFromLink( vp, &linkDest );
                 item.setAttribute( "Viewport", vp.toString() );
-            }
-            if ( a->getKind() == actionGoToR )
-            {
-                const LinkGoToR * g2 = static_cast<const LinkGoToR * >( a );
-                item.setAttribute( "ExternalFileName", g2->getFileName()->c_str() );
-            }
+        }
+        if ( TQString destStr = tocElement.attribute( "ExternalFileName" ); !destStr.isNull() ) {
+            item.setAttribute( "ExternalFileName", destStr );
+        }
+        if ( TQString openStr = tocElement.attribute( "Open" ); !openStr.isNull() ) {
+            item.setAttribute( "Open", openStr );
         }
 
-        item.setAttribute( "Open", TQVariant( (bool)outlineItem->isOpen() ).toString() );
-
         // 3. recursively descend over children
-        outlineItem->open();
-        const std::vector<OutlineItem *> *children = outlineItem->getKids();
-        if ( children )
-            addSynopsisChildren( &item, *children );
+        if ( tocElement.hasChildNodes() )
+            addSynopsisChildren( &item, tocElement.childNodes() );
     }
 }
 
-void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkDest *destination )
+void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const Poppler::LinkDestination *destination )
 {
-    if ( !destination->isPageRef() )
-        viewport.pageNumber = destination->getPageNum() - 1;
-    else
-    {
-        viewport.pageNumber = pdfdoc->data->doc.findPage( destination->getPageRef() ) - 1;
-    }
+    viewport.pageNumber = destination->pageNumber() - 1;
 
     if (viewport.pageNumber < 0) return;
     if (viewport.pageNumber >= pdfdoc->getNumPages()) return;
@@ -757,21 +689,12 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkD
 //     switch ( destination->getKind() )
 //     {
 //         case destXYZ:
-            if (destination->getChangeLeft() || destination->getChangeTop())
+            if (destination->isChangeLeft() || destination->isChangeTop())
             {
-                double CTM[6];
-                Page *page = pdfdoc->data->doc.getCatalog()->getPage( viewport.pageNumber + 1 );
                 // TODO remember to change this if we implement DPI and/or rotation
-                page->getDefaultCTM(CTM, /*hDPI = */ 72.0, /* vDPI = */ 72.0, /* rotate = */ 0,
-                                    /* useMediaBox = */ false, /* upsideDown = */ true);
-
-                int left, top;
-                // this is OutputDev::cvtUserToDev
-                left = (int)(CTM[0] * destination->getLeft() + CTM[2] * destination->getTop() + CTM[4] + 0.5);
-                top = (int)(CTM[1] * destination->getLeft() + CTM[3] * destination->getTop() + CTM[5] + 0.5);
-
-                viewport.rePos.normalizedX = (double)left / (double)page->getCropWidth();
-                viewport.rePos.normalizedY = (double)top / (double)page->getCropHeight();
+                // Note this snippet was borrowed from KDE's okular
+                viewport.rePos.normalizedX = destination->left();
+                viewport.rePos.normalizedY = destination->top();
                 viewport.rePos.enabled = true;
                 viewport.rePos.pos = DocumentViewport::TopLeft;
             }

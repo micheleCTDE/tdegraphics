@@ -23,11 +23,11 @@
 #include "core/document.h"
 
 class Dict;
-class LinkDest;
 class Ref;
 class TextPage;
 namespace Poppler {
     class Document;
+    class LinkDestination;
 }
 
 class ObjectRect;
@@ -90,13 +90,13 @@ class PDFGenerator : public Generator
         // friend class to access private document related variables
         friend class PDFPixmapGeneratorThread;
 
-        void fillViewportFromLink( DocumentViewport &viewport, const LinkDest *destination );
+        void fillViewportFromLink( DocumentViewport &viewport, const Poppler::LinkDestination *destination );
 
         // private functions for accessing document informations via PDFDoc
         TQString getDocumentInfo( const TQString & data, bool canReturnNull = false ) const;
         TQString getDocumentDate( const TQString & data ) const;
         // private function for creating the document synopsis hieracy
-        void addSynopsisChildren( TQDomNode * parent, const std::vector<OutlineItem *> &items );
+        void addSynopsisChildren( TQDomNode * parent, const TQDomNodeList &tocIitems );
         // private function for creating the transition information
         void addTransition( int pageNumber, KPDFPage * page );
         // (async related) receive data from the generator thread
@@ -116,8 +116,7 @@ class PDFGenerator : public Generator
         PixmapRequest * pixmapRequest;
         bool docInfoDirty;
         DocumentInfo docInfo;
-        bool docSynopsisDirty;
-        DocumentSynopsis docSyn;
+        std::unique_ptr<DocumentSynopsis> docSyn;
 };
 
 
