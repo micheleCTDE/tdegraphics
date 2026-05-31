@@ -18,7 +18,6 @@ include_directories(
   ${CMAKE_BINARY_DIR}
   ${TDE_INCLUDE_DIR}
   ${TQT_INCLUDE_DIRS}
-  ${CMAKE_SOURCE_DIR}/tdefile-plugins/dependencies/poppler-tqt
 )
 
 link_directories(

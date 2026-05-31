@@ -52,7 +52,7 @@ tde_add_library( poppler-tqt SHARED AUTOMOC
   LINK ${POPPLER_LIBRARIES} ${TQT_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
 )
-
+target_include_directories( poppler-tqt-shared PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} )
 
 ##### install cmake export file #################
 
