@@ -217,26 +217,26 @@ const DocumentInfo * PDFGenerator::generateDocumentInfo()
     {
         docLock.lock();
         // compile internal structure reading properties from PDFDoc
-        docInfo.set( "title", getDocumentInfo("Title"), i18n("Title") );
-        docInfo.set( "subject", getDocumentInfo("Subject"), i18n("Subject") );
-        docInfo.set( "author", getDocumentInfo("Author"), i18n("Author") );
-        docInfo.set( "keywords", getDocumentInfo("Keywords"), i18n("Keywords") );
-        docInfo.set( "creator", getDocumentInfo("Creator"), i18n("Creator") );
-        docInfo.set( "producer", getDocumentInfo("Producer"), i18n("Producer") );
-        docInfo.set( "creationDate", getDocumentDate("CreationDate"), i18n("Created") );
-        docInfo.set( "modificationDate", getDocumentDate("ModDate"), i18n("Modified") );
+        docInfo.set( "title"    , getDocumentInfo("Title"   ), i18n( "Title"    ) );
+        docInfo.set( "subject"  , getDocumentInfo("Subject" ), i18n( "Subject"  ) );
+        docInfo.set( "author"   , getDocumentInfo("Author"  ), i18n( "Author"   ) );
+        docInfo.set( "keywords" , getDocumentInfo("Keywords"), i18n( "Keywords" ) );
+        docInfo.set( "creator"  , getDocumentInfo("Creator" ), i18n( "Creator"  ) );
+        docInfo.set( "producer" , getDocumentInfo("Producer"), i18n( "Producer" ) );
+        docInfo.set( "creationDate"     , getDocumentDate( "CreationDate" ), i18n( "Created"  ) );
+        docInfo.set( "modificationDate" , getDocumentDate( "ModDate"      ), i18n( "Modified" ) );
         docInfo.set( "mimeType", "application/pdf" );
         if ( pdfdoc )
         {
-            docInfo.set( "format", i18n( "PDF v. <version>", "PDF v. %1.%2" )
-                             .arg( pdfdoc->data->doc.getPDFMajorVersion() )
-                             .arg( pdfdoc->data->doc.getPDFMinorVersion() ),
+            int major, minor;
+            pdfdoc->getPdfVersion(&major, &minor);
+            docInfo.set( "format", i18n( "PDF v. <version>", "PDF v. %1.%2" ).arg(major, minor),
                          i18n( "Format" ) );
-            docInfo.set( "encryption", pdfdoc->data->doc.isEncrypted() ? i18n( "Encrypted" ) : i18n( "Unencrypted" ),
+            docInfo.set( "encryption", pdfdoc->isEncrypted() ? i18n( "Encrypted" ) : i18n( "Unencrypted" ),
                          i18n("Security") );
-            docInfo.set( "optimization", pdfdoc->data->doc.isLinearized() ? i18n( "Yes" ) : i18n( "No" ),
+            docInfo.set( "optimization", pdfdoc->isLinearized() ? i18n( "Yes" ) : i18n( "No" ),
                          i18n("Optimized") );
-            docInfo.set( "pages", TQString::number( pdfdoc->data->doc.getCatalog()->getNumPages() ), i18n("Pages") );
+            docInfo.set( "pages", TQString::number( pdfdoc->getNumPages() ), i18n("Pages") );
         }
         else
         {
@@ -664,65 +664,26 @@ static TQString fontTypeName( FontInfo::Type t ) {
 TQString PDFGenerator::getDocumentInfo( const TQString & data, bool canReturnNull ) const
 // note: MUTEX is LOCKED while calling this
 {
-    // [Albert] Code adapted from pdfinfo.cpp on xpdf
     if ( !pdfdoc )
         return canReturnNull ? TQString() : i18n( "Unknown" );
 
-    Object info = pdfdoc->data->doc.getDocInfo();
-    if ( !info.isDict() )
-        return canReturnNull ? TQString() : i18n( "Unknown" );
-
-    Dict *infoDict = info.getDict();
-
-    if ( Object obj = infoDict->lookup( (char*)data.latin1()); obj.isString() )
-    {
-        TQString result = UnicodeParsedString(obj.getString());
-        return result;
-    }
-    return canReturnNull ? TQString() : i18n( "Unknown" );
+    TQString rv = pdfdoc->getInfo( data );
+    return !rv.isNull() || canReturnNull ? rv : i18n( "Unknown" );
 }
 
 TQString PDFGenerator::getDocumentDate( const TQString & data ) const
 // note: MUTEX is LOCKED while calling this
 {
-    // [Albert] Code adapted from pdfinfo.cpp on xpdf
     if ( !pdfdoc )
         return i18n( "Unknown Date" );
 
-    Object info = pdfdoc->data->doc.getDocInfo();
-    if ( !info.isDict() )
+    TQDateTime dt = pdfdoc->getDate( data );
+
+    if ( dt.isValid() ) {
+        return dt.toString();
+    } else {
         return i18n( "Unknown Date" );
-
-    ;
-    int year, mon, day, hour, min, sec;
-    Dict *infoDict = info.getDict();
-    const UnicodeMap *uMap = globalParams->getTextEncoding();
-    TQString result;
-
-    if ( !uMap )
-        return i18n( "Unknown Date" );
-
-    if ( Object obj = infoDict->lookup( (char*)data.latin1()); obj.isString() )
-    {
-        TQString s = UnicodeParsedString(obj.getString());
-        if ( s[0] == 'D' && s[1] == ':' )
-            s = s.mid(2);
-
-        if ( !s.isEmpty() && sscanf( s.latin1(), "%4d%2d%2d%2d%2d%2d", &year, &mon, &day, &hour, &min, &sec ) == 6 )
-        {
-            TQDate d( year, mon, day );  //CHECK: it was mon-1, Jan->0 (??)
-            TQTime t( hour, min, sec );
-            if ( d.isValid() && t.isValid() )
-                result = TDEGlobal::locale()->formatDateTime( TQDateTime(d, t), false, true );
-            else
-                result = s;
-        }
-        else
-            result = s;
     }
-    else
-        result = i18n( "Unknown Date" );
-    return result;
 }
 
 void PDFGenerator::addSynopsisChildren( TQDomNode * parent, const std::vector<OutlineItem *> &items )
