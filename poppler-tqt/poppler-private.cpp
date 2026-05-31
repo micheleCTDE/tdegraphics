@@ -138,19 +138,7 @@ void DocumentData::addTocChildren( TQDomDocument * docSyn, TQDomNode * parent, O
                 // get the destination for the page now, but it's VERY time consuming,
                 // so better storing the reference and provide the viewport on demand
                 CONST_064 GooString *s = g->getNamedDest();
-#               if (POPPLER_VERSION_C >= 25010000)
-                int sLen = s->size();
-#               else
-                int sLen = s->getLength();
-#               endif
-                TQChar *charArray = new TQChar[sLen];
-                for (int i = 0; i < sLen; ++i)
-                {
-                    charArray[i] = TQChar(s->GOO_GET_CSTR()[i]);
-                }
-                TQString aux(charArray, sLen);
-                item.setAttribute( "DestinationName", aux );
-                delete[] charArray;
+                item.setAttribute( "DestinationName", TQString::fromLatin1( s->GOO_GET_CSTR() ) );
             }
             else if ( destination && destination->isOk() )
             {
