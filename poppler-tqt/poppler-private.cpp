@@ -152,7 +152,12 @@ void DocumentData::addTocChildren( TQDomDocument * docSyn, TQDomNode * parent, O
             }
         }
 
+        // Whether the item should be open by default
+        item.setAttribute( "Open", outlineItem->isOpen() ? "true" : "false" );
+
         // 3. recursively descend over children
+        // Note: OutlineItem::open() loads data for getKids(); it is necessary on older poppler
+        //       versions; it has nothing to do with OutlineItem::isOpen()
         outlineItem->open();
         OUTLINE_ITEMS_TYPE * children = outlineItem->getKids();
         if ( children )
