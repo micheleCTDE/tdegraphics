@@ -25,8 +25,10 @@
 class Dict;
 class LinkDest;
 class Ref;
-class PDFDoc;
 class TextPage;
+namespace Poppler {
+    class Document;
+}
 
 class ObjectRect;
 class OutlineItem;
@@ -102,7 +104,7 @@ class PDFGenerator : public Generator
 
         // xpdf dependant stuff
         TQMutex docLock;
-        PDFDoc * pdfdoc;
+        std::unique_ptr<Poppler::Document> pdfdoc;
         KPDFOutputDev * kpdfOutputDev;
         TQColor paperColor;
 

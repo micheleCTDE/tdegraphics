@@ -9,6 +9,10 @@
 #
 #################################################
 
+if( NOT BUILD_POPPLER_TQT )
+  include( "${TDE_CMAKE_DIR}/libpoppler-tqt.cmake" )
+endif( NOT BUILD_POPPLER_TQT )
+
 add_subdirectory( conf )
 add_subdirectory( core )
 add_subdirectory( ui )
@@ -50,7 +54,7 @@ tde_add_kpart( libkpdfpart AUTOMOC
   LINK
     kpdfconf-static kpdfui-static kpdfcore-static generatorkimgio-static
     generatorpdf-static tdeutils-shared tdeprint-shared tdeparts-shared
-    ${POPPLER_LIBRARIES}
+    ${POPPLER_LIBRARIES} poppler-tqt-shared
   DEPENDENCIES kpdfconf-static
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )

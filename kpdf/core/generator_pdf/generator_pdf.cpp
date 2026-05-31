@@ -42,6 +42,11 @@
 #include <PageTransition.h>
 #include <goo/gmem.h>
 
+#define private public //< FIXME [poppler-migration] a temporary hack to access to poppler internals
+#include <poppler-qt.h>
+#include <poppler-private.h>
+#undef public
+
 // local includes
 #include "generator_pdf.h"
 #include "gp_outputdev.h"
@@ -72,10 +77,14 @@
  * in async thread and 2) doing the 'heavy' print operation.
  */
 
+static int pageRotation( Poppler::Page::Orientation o );
 static TQString fontTypeName( FontInfo::Type t );
 
+static const int defaultPageWidth = 595;
+static const int defaultPageHeight = 842;
+
 PDFGenerator::PDFGenerator( KPDFDocument * doc )
-    : Generator( doc ), pdfdoc( 0 ), kpdfOutputDev( 0 ), ready( true ),
+    : Generator( doc ), kpdfOutputDev( 0 ), ready( true ),
     pixmapRequest( 0 ), docInfoDirty( true ), docSynopsisDirty( true )
 {
     // generate kpdfOutputDev and cache page color
@@ -95,7 +104,6 @@ PDFGenerator::~PDFGenerator()
     // remove other internal objects
     docLock.lock();
     delete kpdfOutputDev;
-    delete pdfdoc;
     docLock.unlock();
 }
 
@@ -111,14 +119,19 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
     }
 #endif
     // create PDFDoc for the given file
-    pdfdoc = new PDFDoc( std::make_unique<GooString>( TQFile::encodeName( filePath ) ) );
+    pdfdoc.reset( Poppler::Document::load(filePath) );
 
-    // if the file didn't open correctly it might be encrypted, so ask for a pass
+    if ( !pdfdoc ) {
+        return false;
+    }
+
+    // check if the file is encrypted and ask for a pass if so
     bool firstInput = true;
     bool triedWallet = false;
     TDEWallet::Wallet * wallet = 0;
     int keep = 1;
-    while ( !pdfdoc->isOk() && pdfdoc->getErrorCode() == errEncrypted )
+
+    while ( pdfdoc->isLocked() )
     {
         TQString password;
 
@@ -153,41 +166,43 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
             firstInput = false;
 
             // if the user presses cancel, abort opening
-            if ( KPasswordDialog::getPassword( password, prompt, wallet ? &keep : 0 ) != KPasswordDialog::Accepted )
-                break;
+            if ( KPasswordDialog::getPassword( password, prompt, wallet ? &keep : 0 ) != KPasswordDialog::Accepted ) {
+                pdfdoc.reset();
+                return false;
+            }
         }
 
         // 2. reopen the document using the password
-        std::optional<GooString> pwd2 { password.utf8() };
-        delete pdfdoc;
-        pdfdoc = new PDFDoc( std::make_unique<GooString>( TQFile::encodeName( filePath ) ), pwd2, pwd2 );
+        bool isUnlocked = pdfdoc->unlock( password.utf8() );
 
         // 3. if the password is correct and the user chose to remember it, store it to the wallet
-        if ( pdfdoc->isOk() && wallet && /*safety check*/ wallet->isOpen() && keep > 0 )
+        if ( isUnlocked && wallet && /*safety check*/ wallet->isOpen() && keep > 0 )
         {
             TQString goodPass = password;
             wallet->writePassword( filePath.section('/', -1, -1), goodPass );
         }
     }
-    if ( !pdfdoc->isOk() )
-    {
-        delete pdfdoc;
-        pdfdoc = 0;
-        return false;
-    }
 
     // initialize output device for rendering current pdf
-    kpdfOutputDev->initDevice( pdfdoc );
+    kpdfOutputDev->initDevice( &pdfdoc->data->doc ); //< FIXME-poppler: convert
 
     // build Pages (currentPage was set -1 by deletePages)
     uint pageCount = pdfdoc->getNumPages();
     pagesVector.resize( pageCount );
     for ( uint i = 0; i < pageCount ; i++ )
     {
-        KPDFPage * page = new KPDFPage( i, pdfdoc->getPageCropWidth(i+1),
-                                        pdfdoc->getPageCropHeight(i+1),
-                                        pdfdoc->getPageRotate(i+1) );
-        addTransition( i, page );
+        KPDFPage * page;
+        std::unique_ptr<Poppler::Page> p { pdfdoc->getPage(i) };
+
+        if (p) {
+            // TODO if we implement custom DPI, scale pSize *72.0 / dpi
+            const TQSize pSize = p->pageSize(); //< FIXME this should be float, but poppler-tqt doesn't have API for that yet
+            int rotation = pageRotation( p->orientation() );
+            page = new KPDFPage( i, pSize.width(), pSize.height(), rotation );
+            addTransition( i, page );
+        } else {
+            page = new KPDFPage(i, defaultPageWidth, defaultPageHeight, 0);
+        }
         pagesVector[i] = page;
     }
 
@@ -214,14 +229,14 @@ const DocumentInfo * PDFGenerator::generateDocumentInfo()
         if ( pdfdoc )
         {
             docInfo.set( "format", i18n( "PDF v. <version>", "PDF v. %1.%2" )
-                             .arg( pdfdoc->getPDFMajorVersion() )
-                             .arg( pdfdoc->getPDFMinorVersion() ),
+                             .arg( pdfdoc->data->doc.getPDFMajorVersion() )
+                             .arg( pdfdoc->data->doc.getPDFMinorVersion() ),
                          i18n( "Format" ) );
-            docInfo.set( "encryption", pdfdoc->isEncrypted() ? i18n( "Encrypted" ) : i18n( "Unencrypted" ),
+            docInfo.set( "encryption", pdfdoc->data->doc.isEncrypted() ? i18n( "Encrypted" ) : i18n( "Unencrypted" ),
                          i18n("Security") );
-            docInfo.set( "optimization", pdfdoc->isLinearized() ? i18n( "Yes" ) : i18n( "No" ),
+            docInfo.set( "optimization", pdfdoc->data->doc.isLinearized() ? i18n( "Yes" ) : i18n( "No" ),
                          i18n("Optimized") );
-            docInfo.set( "pages", TQString::number( pdfdoc->getCatalog()->getNumPages() ), i18n("Pages") );
+            docInfo.set( "pages", TQString::number( pdfdoc->data->doc.getCatalog()->getNumPages() ), i18n("Pages") );
         }
         else
         {
@@ -246,7 +261,7 @@ const DocumentSynopsis * PDFGenerator::generateDocumentSynopsis()
     if ( !pdfdoc )
         return NULL;
 
-    Outline * outline = pdfdoc->getOutline();
+    Outline * outline = pdfdoc->data->doc.getOutline();
     if ( !outline )
         return NULL;
 
@@ -322,10 +337,10 @@ void PDFGenerator::generatePixmap( PixmapRequest * request )
     // 1. Set OutputDev parameters and Generate contents
     // note: thread safety is set on 'false' for the GUI (this) thread
     kpdfOutputDev->setParams( request->width, request->height, genObjectRects, genObjectRects, false );
-    pdfdoc->displayPage( kpdfOutputDev, page->number() + 1, fakeDpiX, fakeDpiY, request->rotation,
+    pdfdoc->data->doc.displayPage( kpdfOutputDev, page->number() + 1, fakeDpiX, fakeDpiY, request->rotation,
                          false, true, false );
     if ( genObjectRects )
-        pdfdoc->processLinks( kpdfOutputDev, page->number() + 1 );
+        pdfdoc->data->doc.processLinks( kpdfOutputDev, page->number() + 1 );
 
     // 2. Take data from outputdev and attach it to the Page
     page->setPixmap( request->id, kpdfOutputDev->takePixmap() );
@@ -351,7 +366,7 @@ void PDFGenerator::generateSyncTextPage( KPDFPage * page )
     TextOutputDev td( /*fileName*/ nullptr, /*physLayoutA*/ true , /*fixedPitchA*/ 0.,
                       /*rawOrderA*/ false, /*append*/ false);
     docLock.lock();
-    pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
+    pdfdoc->data->doc.displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
     // ..and attach it to the page
     page->setSearchPage( td.takeText() );
     docLock.unlock();
@@ -376,7 +391,7 @@ void PDFGenerator::putFontInfo(TDEListView *list)
 
     docLock.lock();
 
-    FontInfoScanner scanner(pdfdoc, 0);
+    FontInfoScanner scanner(&pdfdoc->data->doc, 0);
     for( const FontInfo *fi : scanner.scan(pdfdoc->getNumPages())) {
         const std::optional<std::string> &name = fi->getName();
         const std::optional<std::string> &path = fi->getFile();
@@ -460,7 +475,7 @@ bool PDFGenerator::print( KPrinter& printer )
         pages[i]=i;
     }
 
-    PSOutputDev *psOut = new PSOutputDev( tf.name().latin1(), pdfdoc, const_cast<char *>( pstitlechar ),
+    PSOutputDev *psOut = new PSOutputDev( tf.name().latin1(), &pdfdoc->data->doc, const_cast<char *>( pstitlechar ),
         pages, psModePS, paperWidth, paperHeight, /* noCrop = */ false, /* bool duplexA = */ true,
         marginLeft, marginBottom, paperWidth - marginRight, paperHeight - marginTop,
         forceRasterize ? psAlwaysRasterize : psRasterizeWhenNeeded
@@ -496,7 +511,7 @@ bool PDFGenerator::print( KPrinter& printer )
         docLock.lock();
         for ( ; pIt != pEnd; ++pIt )
         {
-            pdfdoc->displayPage(psOut, /* page = */ *pIt, /*hDPI = */ 72, /* vDPI = */ 72, /* rotate = */ 0,
+            pdfdoc->data->doc.displayPage(psOut, /* page = */ *pIt, /*hDPI = */ 72, /* vDPI = */ 72, /* rotate = */ 0,
                     /* useMediaBox = */ false, /* crop = */ false, /* printing = */ true);
         }
         docLock.unlock();
@@ -560,7 +575,7 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
     if ( key == "StartFullScreen" )
     {
         // asking for the 'start in fullscreen mode' (pdf property)
-        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::pageModeFullScreen )
+        if ( pdfdoc->data->doc.getCatalog()->getPageMode() == Catalog::pageModeFullScreen )
             return "yes";
     }
     else if ( key == "NamedViewport" && !option.isEmpty() )
@@ -570,7 +585,7 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
         DocumentViewport viewport;
         GooString * namedDest = new GooString( option.utf8() );
         docLock.lock();
-        std::unique_ptr<LinkDest> destination = pdfdoc->findDest( namedDest );
+        std::unique_ptr<LinkDest> destination = pdfdoc->data->doc.findDest( namedDest );
         if ( destination )
         {
             fillViewportFromLink( viewport, destination.get() );
@@ -582,7 +597,7 @@ TQString PDFGenerator::getMetaData( const TQString & key, const TQString & optio
     }
     else if ( key == "OpenTOC" )
     {
-        if ( pdfdoc->getCatalog()->getPageMode() == Catalog::pageModeOutlines )
+        if ( pdfdoc->data->doc.getCatalog()->getPageMode() == Catalog::pageModeOutlines )
             return "yes";
     }
     return TQString();
@@ -608,13 +623,24 @@ bool PDFGenerator::reparseConfig()
         delete kpdfOutputDev;
         kpdfOutputDev = new KPDFOutputDev( splashCol );
         if ( pdfdoc )
-            kpdfOutputDev->initDevice( pdfdoc );
+            kpdfOutputDev->initDevice( &pdfdoc->data->doc );
         docLock.unlock();
         return true;
     }
     return false;
 }
 //END Generator inherited functions
+
+static int pageRotation( Poppler::Page::Orientation o ) {
+    switch (o) {
+        case Poppler::Page::Portrait   : return 0;
+        case Poppler::Page::Landscape  : return 90;
+        case Poppler::Page::UpsideDown : return 180;
+        case Poppler::Page::Seascape   : return 270;
+    }
+    Q_ASSERT("Unexpected Poppler:Page:Orientation value");
+    return 0;
+}
 
 static TQString fontTypeName( FontInfo::Type t ) {
     switch(t) {
@@ -642,7 +668,7 @@ TQString PDFGenerator::getDocumentInfo( const TQString & data, bool canReturnNul
     if ( !pdfdoc )
         return canReturnNull ? TQString() : i18n( "Unknown" );
 
-    Object info = pdfdoc->getDocInfo();
+    Object info = pdfdoc->data->doc.getDocInfo();
     if ( !info.isDict() )
         return canReturnNull ? TQString() : i18n( "Unknown" );
 
@@ -663,7 +689,7 @@ TQString PDFGenerator::getDocumentDate( const TQString & data ) const
     if ( !pdfdoc )
         return i18n( "Unknown Date" );
 
-    Object info = pdfdoc->getDocInfo();
+    Object info = pdfdoc->data->doc.getDocInfo();
     if ( !info.isDict() )
         return i18n( "Unknown Date" );
 
@@ -759,7 +785,7 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkD
         viewport.pageNumber = destination->getPageNum() - 1;
     else
     {
-        viewport.pageNumber = pdfdoc->findPage( destination->getPageRef() ) - 1;
+        viewport.pageNumber = pdfdoc->data->doc.findPage( destination->getPageRef() ) - 1;
     }
 
     if (viewport.pageNumber < 0) return;
@@ -773,7 +799,7 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkD
             if (destination->getChangeLeft() || destination->getChangeTop())
             {
                 double CTM[6];
-                Page *page = pdfdoc->getCatalog()->getPage( viewport.pageNumber + 1 );
+                Page *page = pdfdoc->data->doc.getCatalog()->getPage( viewport.pageNumber + 1 );
                 // TODO remember to change this if we implement DPI and/or rotation
                 page->getDefaultCTM(CTM, /*hDPI = */ 72.0, /* vDPI = */ 72.0, /* rotate = */ 0,
                                     /* useMediaBox = */ false, /* upsideDown = */ true);
@@ -801,7 +827,7 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const LinkD
 
 void PDFGenerator::addTransition( int pageNumber, KPDFPage * page )
 {
-    Page *pdfPage = pdfdoc->getCatalog()->getPage( pageNumber + 1 );
+    Page *pdfPage = pdfdoc->data->doc.getCatalog()->getPage( pageNumber + 1 );
     if ( !pdfPage )
         return;
 
@@ -1059,10 +1085,10 @@ void PDFPixmapGeneratorThread::run()
     // 1. set OutputDev parameters and Generate contents
     d->generator->kpdfOutputDev->setParams( width, height,
                                             genObjectRects, genObjectRects, true /*thread safety*/ );
-    d->generator->pdfdoc->displayPage( d->generator->kpdfOutputDev, page->number() + 1,
+    d->generator->pdfdoc->data->doc.displayPage( d->generator->kpdfOutputDev, page->number() + 1,
                                        fakeDpiX, fakeDpiY, d->currentRequest->rotation, false, true, false );
     if ( genObjectRects )
-        d->generator->pdfdoc->processLinks( d->generator->kpdfOutputDev, page->number() + 1 );
+        d->generator->pdfdoc->data->doc.processLinks( d->generator->kpdfOutputDev, page->number() + 1 );
 
     // 2. grab data from the OutputDev and store it locally (note takeIMAGE)
 #ifndef NDEBUG
@@ -1079,7 +1105,7 @@ void PDFPixmapGeneratorThread::run()
     {
         TextOutputDev td( /*fileName*/ nullptr, /*physLayoutA*/ false , /*fixedPitchA*/ 0.,
                           /*rawOrderA*/ false, /*append*/ false );
-        d->generator->pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
+        d->generator->pdfdoc->data->doc.displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
         // ..and attach it to the page
         d->m_textPage = td.takeText();
     }

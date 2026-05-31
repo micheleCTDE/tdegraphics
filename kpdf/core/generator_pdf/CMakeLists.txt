@@ -28,6 +28,6 @@ tde_add_library( generatorpdf STATIC_PIC
   SOURCES
     generator_pdf.cpp gp_outputdev.cpp
   CXX_FEATURES ${POPPLER_CXX_FEATURES}
-  LINK ${POPPLER_LIBRARIES}
+  LINK ${POPPLER_LIBRARIES} poppler-tqt-shared
   DEPENDENCIES kpdfconf-static
 )
