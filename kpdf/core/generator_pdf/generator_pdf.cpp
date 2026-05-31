@@ -715,7 +715,7 @@ void PDFGenerator::addSynopsisChildren( TQDomNode * parent, const std::vector<Ou
                 // get the destination for the page now, but it's VERY time consuming,
                 // so better storing the reference and provide the viewport as metadata
                 // on demand
-                item.setAttribute( "ViewportName", TQString::fromUtf8(g->getNamedDest()->c_str()) );
+                item.setAttribute( "ViewportName", TQString::fromLatin1(g->getNamedDest()->c_str()) );
             }
             else if ( destination && destination->isOk() )
             {
