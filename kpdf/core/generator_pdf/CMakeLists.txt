@@ -13,6 +13,7 @@ include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}/../..
   ${CMAKE_CURRENT_SOURCE_DIR}/../..
   ${CMAKE_BINARY_DIR}
+  ${CMAKE_SOURCE_DIR}/poppler-tqt
   ${TDE_INCLUDE_DIR}
   ${TQT_INCLUDE_DIRS}
   ${POPPLER_INCLUDE_DIRS}
