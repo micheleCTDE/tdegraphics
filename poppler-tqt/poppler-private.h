@@ -24,6 +24,7 @@
 #define POPPLER_PRIVATE_H
 
 #include <tqdom.h>
+#include <tqfile.h>
 
 #include <config.h>
 #include <Object.h>
@@ -80,6 +81,8 @@ class OutlineItem;
 #define FONTS_LIST_GET(goo, i) (::FontInfo*)goo->get(i)
 #define FIND_PAGE_ARGS(ref)	ref.num, ref.gen
 #endif
+
+#include "poppler-qt.h"
 
 namespace Poppler {
     
@@ -140,6 +143,48 @@ class DocumentData {
   bool locked;
   FontInfoScanner *m_fontInfoScanner;
   SplashOutputDev *m_outputDev;
+};
+
+class FontInfoData
+{
+  public:
+    FontInfoData()
+    {
+        isEmbedded = false;
+        isSubset = false;
+        type = Poppler::FontInfo::unknown;
+    }
+
+    explicit FontInfoData(::FontInfo *fi)
+    {
+        const std::optional<std::string> &fiName = fi->getName();
+        if (fiName) {
+            // FIXME: technically the font name can be in some other rare encoding,
+            //        but as for now there is no meaningful way to query it.
+            fontName = TQString::fromUtf8(fiName->c_str());
+        }
+        const std::optional<std::string> &fiFile = fi->getFile();
+        if (fiFile) {
+            fontFile = TQFile::decodeName(fiFile->c_str());
+        }
+        const std::optional<std::string> &fiSubstituteName = fi->getSubstituteName();
+        if (fiSubstituteName) {
+            fontSubstituteName = TQString::fromUtf8(fiSubstituteName->c_str());
+        }
+        isEmbedded = fi->getEmbedded();
+        isSubset = fi->getSubset();
+        type = (Poppler::FontInfo::Type)fi->getType();
+    }
+
+    FontInfoData(const FontInfoData &fid) = default;
+    FontInfoData &operator=(const FontInfoData &) = default;
+
+    TQString fontName;
+    TQString fontSubstituteName;
+    TQString fontFile;
+    bool isEmbedded:1;
+    bool isSubset:1;
+    FontInfo::Type type:4;
 };
 
 }

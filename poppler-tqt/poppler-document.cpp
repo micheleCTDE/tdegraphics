@@ -157,16 +157,9 @@ bool Document::scanForFonts( int numPages, TQValueList<FontInfo> *fontList ) con
   }
 #endif
 
-  for ( int i = 0; i < FONTS_LIST_LENGTH(items); ++i ) {
-    TQString fontName;
+  for ( size_t i = 0; i < FONTS_LIST_LENGTH(items); ++i ) {
     ::FontInfo *fontInfo = FONTS_LIST_GET(items, i);
-    if (fontInfo->getName())
-      fontName = fontInfo->getName()->GOO_GET_CSTR();
-
-    FontInfo font(fontName,
-                  fontInfo->getEmbedded(),
-                  fontInfo->getSubset(),
-                  (Poppler::FontInfo::Type)(fontInfo->getType()));
+    Poppler::FontInfo font{FontInfoData(fontInfo)};
     fontList->append(font);
   }
 # if (POPPLER_VERSION_C >= 82000)

@@ -65,10 +65,10 @@ class TextBox
 };
 
 
+class FontInfoData;
 /**
   Container class for information about a font within a PDF document
 */
-class FontInfoData;
 class FontInfo {
 public:
   enum Type {
@@ -86,22 +86,43 @@ public:
     CIDTrueTypeOT
   };
 
+  /// \cond PRIVATE
   /**
-    Create a new font information container
+    Create a new font information container.
   */
-  FontInfo( const TQString &fontName, const bool isEmbedded,
-            const bool isSubset, Type type );
-
   FontInfo();
-  
+
+  /**
+    Create a new font information container.
+  */
+  explicit FontInfo(const FontInfoData &fid);
+  /// \endcond
+
+  /**
+    Copy constructor.
+  */
   FontInfo( const FontInfo &fi );
 
+  /**
+    Destructor.
+  */
   ~FontInfo();
 
   /**
     The name of the font. Can be TQString() if the font has no name
   */
   const TQString &name() const;
+
+  /**
+    The name of the substitute font. Can be a null QString if the font has no substitute font
+    */
+  const TQString &substituteName() const;
+
+  /**
+    The path of the font file used to represent this font on this system,
+    or a null string is the font is embedded
+    */
+  const TQString &file() const;
 
   /**
     Whether the font is embedded in the file, or not

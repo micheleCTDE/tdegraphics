@@ -17,42 +17,23 @@
  */
 
 #include "poppler-qt.h"
+#include "poppler-private.h"
 
 namespace Poppler {
 
-class FontInfoData
+FontInfo::FontInfo( const FontInfoData &fid )
 {
-	public:
-		TQString fontName;
-		bool isEmbedded;
-		bool isSubset;
-		FontInfo::Type type;
-};
-
-FontInfo::FontInfo( const TQString &fontName, const bool isEmbedded, const bool isSubset, Type type )
-{
-	data = new FontInfoData();
-	data->fontName = fontName;
-	data->isEmbedded = isEmbedded;
-	data->isSubset = isSubset;
-	data->type = type;
+	data = new FontInfoData(fid);
 }
 
 FontInfo::FontInfo( const FontInfo &fi )
 {
-	data = new FontInfoData();
-	data->fontName = fi.data->fontName;
-	data->isEmbedded = fi.data->isEmbedded;
-	data->isSubset = fi.data->isSubset;
-	data->type = fi.data->type;
+	data = new FontInfoData(*fi.data);
 }
 
 FontInfo::FontInfo()
 {
 	data = new FontInfoData();
-	data->isEmbedded = false;
-	data->isSubset = false;
-	data->type = unknown;
 }
 
 FontInfo::~FontInfo()
@@ -63,6 +44,16 @@ FontInfo::~FontInfo()
 const TQString &FontInfo::name() const
 {
 	return data->fontName;
+}
+
+const TQString &FontInfo::substituteName() const
+{
+	return data->fontSubstituteName;
+}
+
+const TQString &FontInfo::file() const
+{
+	return data->fontFile;
 }
 
 bool FontInfo::isEmbedded() const
