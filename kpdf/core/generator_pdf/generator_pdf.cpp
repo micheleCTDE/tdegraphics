@@ -79,7 +79,7 @@
  */
 
 static int pageRotation( Poppler::Page::Orientation o );
-static TQString fontTypeName( FontInfo::Type t );
+static TQString fontTypeName( Poppler::FontInfo::Type t );
 
 static const int defaultPageWidth = 595;
 static const int defaultPageHeight = 842;
@@ -384,21 +384,19 @@ void PDFGenerator::putFontInfo(TDEListView *list)
     list->addColumn(i18n("File"));
 
     docLock.lock();
+    for( const Poppler::FontInfo &fi : pdfdoc->fonts() ) {
+        TQString name = fi.name();
+        TQString path = fi.file();
 
-    FontInfoScanner scanner(&pdfdoc->data->doc, 0);
-    for( const FontInfo *fi : scanner.scan(pdfdoc->getNumPages())) {
-        const std::optional<std::string> &name = fi->getName();
-        const std::optional<std::string> &path = fi->getFile();
+        if ( name.isEmpty() ) {
+            name = i18n("Name value for font with no name", "[none]");
+        }
+        if ( path.isEmpty() ) {
+            path = i18n("Path value for font with no path e.g. embedded", "-");
+        }
+        TQString emb = fi.isEmbedded() ? i18n("Yes") : i18n("No");
 
-        TQString sName = name ?
-            TQString::fromUtf8(name->c_str()) :
-            i18n("Name value for font with no name", "[none]");
-        TQString sPath = path ?
-            TQFile::decodeName(path->c_str()) :
-            i18n("Path value for font with no path e.g. embedded", "-");
-        TQString sEmb = fi->getEmbedded() ? i18n("Yes") : i18n("No");
-
-        new TDEListViewItem(list, sName, fontTypeName(fi->getType()), sEmb, sPath);
+        new TDEListViewItem(list, name, fontTypeName(fi.type()), emb, path);
     }
 
     docLock.unlock();
@@ -594,20 +592,20 @@ static int pageRotation( Poppler::Page::Orientation o ) {
     return 0;
 }
 
-static TQString fontTypeName( FontInfo::Type t ) {
+static TQString fontTypeName( Poppler::FontInfo::Type t ) {
     switch(t) {
-    case FontInfo::unknown       : return i18n("unknown");
-    case FontInfo::Type1         : return i18n("Type 1");
-    case FontInfo::Type1C        : return i18n("Type 1C");
-    case FontInfo::Type1COT      : return i18n("OT means OpenType", "Type 1C (OT)");
-    case FontInfo::Type3         : return i18n("Type 3");
-    case FontInfo::TrueType      : return i18n("TrueType");
-    case FontInfo::TrueTypeOT    : return i18n("OT means OpenType", "TrueType (OT)");
-    case FontInfo::CIDType0      : return i18n("CID Type 0");
-    case FontInfo::CIDType0C     : return i18n("CID Type 0C");
-    case FontInfo::CIDType0COT   : return i18n("OT means OpenType", "CID Type 0C (OT)");
-    case FontInfo::CIDTrueType   : return i18n("CID TrueType");
-    case FontInfo::CIDTrueTypeOT : return i18n("OT means OpenType", "CID TrueType (OT)");
+    case Poppler::FontInfo::unknown       : return i18n("unknown");
+    case Poppler::FontInfo::Type1         : return i18n("Type 1");
+    case Poppler::FontInfo::Type1C        : return i18n("Type 1C");
+    case Poppler::FontInfo::Type1COT      : return i18n("OT means OpenType", "Type 1C (OT)");
+    case Poppler::FontInfo::Type3         : return i18n("Type 3");
+    case Poppler::FontInfo::TrueType      : return i18n("TrueType");
+    case Poppler::FontInfo::TrueTypeOT    : return i18n("OT means OpenType", "TrueType (OT)");
+    case Poppler::FontInfo::CIDType0      : return i18n("CID Type 0");
+    case Poppler::FontInfo::CIDType0C     : return i18n("CID Type 0C");
+    case Poppler::FontInfo::CIDType0COT   : return i18n("OT means OpenType", "CID Type 0C (OT)");
+    case Poppler::FontInfo::CIDTrueType   : return i18n("CID TrueType");
+    case Poppler::FontInfo::CIDTrueTypeOT : return i18n("OT means OpenType", "CID TrueType (OT)");
     }
     Q_ASSERT("Unexpected FontInfo::Type value");
     return i18n("unknown");
