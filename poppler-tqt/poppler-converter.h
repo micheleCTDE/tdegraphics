@@ -1,4 +1,4 @@
-/* poppler-converter.h: qt interface to poppler
+/* poppler-converter.h: TQt interface to poppler
  * Copyright (C) 2005, Net Integration Technologies, Inc.
  * Copyright (C) 2005, 2007, Brad Hards <bradh@frogmouth.net>
  * Copyright (C) 2005-2015, 2017-2022, Albert Astals Cid <aacid@kde.org>

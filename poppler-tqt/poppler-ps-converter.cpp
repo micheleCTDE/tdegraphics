@@ -1,4 +1,4 @@
-/* poppler-ps-converter.cc: qt interface to poppler
+/* poppler-ps-converter.cpp: TQt interface to poppler
  * Copyright (C) 2007, 2009, 2010, 2015, 2020, 2022, Albert Astals Cid <aacid@kde.org>
  * Copyright (C) 2008, Pino Toscano <pino@kde.org>
  * Copyright (C) 2010 Hib Eris <hib@hiberis.nl>

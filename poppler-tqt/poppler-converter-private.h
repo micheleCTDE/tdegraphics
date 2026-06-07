@@ -1,4 +1,4 @@
-/* poppler-converter-private.h: Qt interface to poppler
+/* poppler-converter-private.h: TQt interface to poppler
  * Copyright (C) 2007, 2009, 2018, Albert Astals Cid <aacid@kde.org>
  * Copyright (C) 2008, Pino Toscano <pino@kde.org>
  * Copyright (C) 2025, g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>

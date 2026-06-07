@@ -1,4 +1,4 @@
-/* poppler-base-converter.cc: qt interface to poppler
+/* poppler-base-converter.cpp: TQt interface to poppler
  * Copyright (C) 2007, 2009, 2025, Albert Astals Cid <aacid@kde.org>
  * Copyright (C) 2008, Pino Toscano <pino@kde.org>
  *
