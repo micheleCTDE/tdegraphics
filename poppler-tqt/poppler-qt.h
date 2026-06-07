@@ -31,6 +31,8 @@
 #include <tqdom.h>
 #include <tqpixmap.h>
 
+#include <memory>
+
 namespace Poppler {
 
 class Document;
@@ -224,6 +226,7 @@ class Page {
     PageData *data;
 };
 
+class PSConverter;
 class DocumentData;
 
 class Document {
@@ -282,6 +285,11 @@ public:
   // int width = metrics.width();
   // int height = metrics.height();
   bool print(const TQString &fileName, TQValueList<int> pageList, double hDPI, double vDPI, int rotate, int paperWidth, int paperHeight);
+
+  /**
+    Gets a new PS converter for this document.
+   */
+  std::unique_ptr<Poppler::PSConverter> psConverter() const;
 
   /**
     The fonts within the PDF document.

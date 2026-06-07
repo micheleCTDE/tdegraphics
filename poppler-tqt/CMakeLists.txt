@@ -35,7 +35,7 @@ install( FILES ${CMAKE_CURRENT_BINARY_DIR}/poppler-tqt.pc DESTINATION ${PKGCONFI
 ##### headers ###################################
 
 install( FILES
-    poppler-qt.h poppler-page-transition.h poppler-link-qt3.h
+    poppler-qt.h poppler-page-transition.h poppler-link-qt3.h poppler-converter.h
   DESTINATION ${INCLUDE_INSTALL_DIR} )
 
 
@@ -43,10 +43,10 @@ install( FILES
 
 tde_add_library( poppler-tqt SHARED AUTOMOC
   SOURCES
-    poppler-document.cpp poppler-fontinfo.cpp
-    poppler-link.cpp poppler-page.cpp
-    poppler-page-transition.cpp poppler-page-transition-private.h
-    poppler-private.cpp poppler-private.h
+    poppler-base-converter.cpp poppler-document.cpp poppler-fontinfo.cpp
+    poppler-link.cpp poppler-page-transition-private.h
+    poppler-page-transition.cpp poppler-page.cpp poppler-private.cpp
+    poppler-private.h poppler-ps-converter.cpp
   VERSION 0.0.0
   CXX_FEATURES ${POPPLER_CXX_FEATURES}
   LINK ${POPPLER_LIBRARIES} ${TQT_LIBRARIES}

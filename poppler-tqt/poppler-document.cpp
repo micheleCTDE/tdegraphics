@@ -20,6 +20,7 @@
  */
 
 #include <config.h>
+#include <memory>
 #include <poppler-qt.h>
 #include <tqfile.h>
 #include <GlobalParams.h>
@@ -31,7 +32,9 @@
 #include <SplashOutputDev.h>
 #include <splash/SplashBitmap.h>
 #include <DateInfo.h>
+
 #include "poppler-private.h"
+#include "poppler-converter.h"
 
 #if (POPPLER_VERSION_C < 71000)
 #undef bool
@@ -400,32 +403,23 @@ bool Document::print(const TQString &fileName, TQValueList<int> pageList, double
 
 bool Document::print(const TQString &file, TQValueList<int> pageList, double hDPI, double vDPI, int rotate, int paperWidth, int paperHeight)
 {
-#if (POPPLER_VERSION_C >= 30000)
-  std::vector<int> pages;
-  TQValueList<int>::iterator it;
-  for (it = pageList.begin();  it != pageList.end();  ++it ) {
-	pages.push_back(*it);
-  }
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), NULL, pages, psModePS, paperWidth, paperHeight);
-#elif (POPPLER_VERSION_C >= 20000)
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
-#elif (POPPLER_VERSION_C >= 16000)
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), data->doc.getXRef(), data->doc.getCatalog(), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
-#else
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), data->doc.getXRef(), data->doc.getCatalog(), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
-#endif
+  std::unique_ptr<PSConverter> converter = psConverter();
 
-  if (psOut->isOk()) {
-    TQValueList<int>::iterator it;
-    for (it = pageList.begin(); it != pageList.end(); ++it )
-      data->doc.displayPage(psOut, *it, hDPI, vDPI, rotate, gFalse, gTrue, gTrue);
+  converter->setOutputFileName(file);
+  converter->setPageList(pageList);
+  converter->setHDPI(hDPI);
+  converter->setVDPI(vDPI);
+  converter->setRotate(rotate);
+  converter->setPaperWidth(paperWidth);
+  converter->setPaperHeight(paperHeight);
 
-    delete psOut;
-    return true;
-  } else {
-    delete psOut;
-    return false;
-  }
+  return converter->convert();
+}
+
+std::unique_ptr<PSConverter> Document::psConverter() const
+{
+  // Cannot use std::make_unique, because the PSConverter constructor is private
+  return std::unique_ptr<PSConverter>(new PSConverter(data));
 }
 
 }

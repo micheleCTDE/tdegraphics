@@ -19,7 +19,7 @@
 
 #include "poppler-converter-private.h"
 
-#include <QtCore/QFile>
+#include <tqfile.h>
 
 namespace Poppler {
 
@@ -27,17 +27,17 @@ BaseConverterPrivate::BaseConverterPrivate() = default;
 
 BaseConverterPrivate::~BaseConverterPrivate() = default;
 
-QIODevice *BaseConverterPrivate::openDevice()
+TQIODevice *BaseConverterPrivate::openDevice()
 {
     if (!iodev) {
         Q_ASSERT(!outputFileName.isEmpty());
-        auto *f = new QFile(outputFileName);
+        auto *f = new TQFile(outputFileName);
         iodev = f;
         ownIodev = true;
     }
     Q_ASSERT(iodev);
     if (!iodev->isOpen()) {
-        if (!iodev->open(QIODevice::WriteOnly)) {
+        if (!iodev->open(IO_WriteOnly)) {
             if (ownIodev) {
                 delete iodev;
                 iodev = nullptr;
@@ -65,22 +65,26 @@ BaseConverter::~BaseConverter()
     delete d_ptr;
 }
 
-void BaseConverter::setOutputFileName(const QString &outputFileName)
+#ifndef TQ_D
+#define TQ_D(Class) Class##Private *d = static_cast<Class##Private*>(d_ptr)
+#endif
+
+void BaseConverter::setOutputFileName(const TQString &outputFileName)
 {
-    Q_D(BaseConverter);
+    TQ_D(BaseConverter);
     d->outputFileName = outputFileName;
 }
 
-void BaseConverter::setOutputDevice(QIODevice *device)
+void BaseConverter::setOutputDevice(TQIODevice *device)
 {
-    Q_D(BaseConverter);
+    TQ_D(BaseConverter);
     d->iodev = device;
     d->ownIodev = false;
 }
 
 BaseConverter::Error BaseConverter::lastError() const
 {
-    Q_D(const BaseConverter);
+    TQ_D(const BaseConverter);
     return d->lastError;
 }
 

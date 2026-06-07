@@ -50,14 +50,13 @@
 #ifndef __POPPLER_CONVERTER_H__
 #define __POPPLER_CONVERTER_H__
 
-#include <QtCore/QByteArray>
-#include <QtCore/QIODevice>
-#include <QtCore/QVariant>
-
-#include "poppler-export.h"
+#include <tqiodevice.h>
+#include <tqvariant.h>
+#include <tqvaluevector.h>
 
 namespace Poppler {
 
+#if 0 // FIXME: PDFConverter is not ported
 /**
  * The various types of error strings.
  *
@@ -65,7 +64,8 @@ namespace Poppler {
  */
 enum class ErrorStringType
 {
-    /**The string should be treated like a error cod. It could be a hex code, a position in the poppler sources or something similar*/
+    /**The string should be treated like a error code. It could be a hex code,
+     * a position in the poppler sources or something similar*/
     ErrorCodeString,
     /**The string should be treated as an advanced error message that can be shown to user */
     UserString
@@ -78,22 +78,23 @@ enum class ErrorStringType
  */
 struct ErrorString
 {
-    QVariant data;
+    TQVariant data;
     ErrorStringType type;
 };
+#endif
 
 class DocumentData;
 
 class BaseConverterPrivate;
 class PSConverterPrivate;
-class PDFConverterPrivate;
+// class PDFConverterPrivate; //< FIXME: PDFConverter is not ported
 
 /**
    \brief Base converter.
 
    This is the base class for the converters.
 */
-class POPPLER_QT6_EXPORT BaseConverter
+class BaseConverter
 {
     friend class Document;
 
@@ -104,12 +105,12 @@ public:
     virtual ~BaseConverter();
 
     /** Sets the output file name. You must set this or the output device. */
-    void setOutputFileName(const QString &outputFileName);
+    void setOutputFileName(const TQString &outputFileName);
 
     /**
      * Sets the output device. You must set this or the output file name.
      */
-    void setOutputDevice(QIODevice *device);
+    void setOutputDevice(TQIODevice *device);
 
     /**
       Does the conversion.
@@ -134,12 +135,13 @@ public:
 protected:
     /// \cond PRIVATE
     explicit BaseConverter(BaseConverterPrivate &dd);
-    Q_DECLARE_PRIVATE(BaseConverter)
     BaseConverterPrivate *d_ptr;
     /// \endcond
 
 private:
-    Q_DISABLE_COPY(BaseConverter)
+    // Disable copy constructor
+    BaseConverter(const BaseConverter&) = delete;
+    BaseConverter operator=(const BaseConverter&) = delete;
 };
 
 /**
@@ -156,7 +158,7 @@ width = dummy.width();
 height = dummy.height();
    \endcode
 */
-class POPPLER_QT6_EXPORT PSConverter : public BaseConverter
+class PSConverter : public BaseConverter
 {
     friend class Document;
 
@@ -166,14 +168,13 @@ public:
      */
     enum PSOption
     {
-        Printing = 0x00000001, ///< The PS is generated for printing purposes
-        StrictMargins = 0x00000002,
-        ForceRasterization = 0x00000004,
-        PrintToEPS = 0x00000008, ///< Output EPS instead of PS
-        HideAnnotations = 0x00000010, ///< Don't print annotations
-        ForceOverprintPreview = 0x00000020 ///< Force rasterized overprint preview during conversion \since 23.09
+        Printing              = 0x00000001, ///< The PS is generated for printing purposes
+        StrictMargins         = 0x00000002,
+        ForceRasterization    = 0x00000004,
+        PrintToEPS            = 0x00000008, ///< Output EPS instead of PS
+        HideAnnotations       = 0x00000010, ///< Don't print annotations
+        ForceOverprintPreview = 0x00000020, ///< Force rasterized overprint preview during conversion \since 23.09
     };
-    Q_DECLARE_FLAGS(PSOptions, PSOption)
 
     /**
       Destructor.
@@ -181,12 +182,12 @@ public:
     ~PSConverter() override;
 
     /** Sets the list of pages to print. Mandatory. */
-    void setPageList(const QList<int> &pageList);
+    void setPageList(const TQValueList<int> &pageList);
 
     /**
       Sets the title of the PS Document. Optional
     */
-    void setTitle(const QString &title);
+    void setTitle(const TQString &title);
 
     /**
       Sets the horizontal DPI. Defaults to 72.0
@@ -258,14 +259,14 @@ public:
     /**
       Sets the options for the PS export.
      */
-    void setPSOptions(PSOptions options);
+    void setPSOptions(int /*PSOptions*/ options);
 
     /**
       The currently set options for the PS export.
 
       The default flags are: Printing.
      */
-    PSOptions psOptions() const;
+    int /*PSOptions*/ psOptions() const;
 
     /**
       Sets a function that will be called each time a page is converted.
@@ -277,11 +278,14 @@ public:
     bool convert() override;
 
 private:
-    Q_DECLARE_PRIVATE(PSConverter)
-    Q_DISABLE_COPY(PSConverter)
+    // Disable copy constructor
+    PSConverter (const PSConverter&) = delete;
+    PSConverter operator=(const PSConverter&) = delete;
 
     explicit PSConverter(DocumentData *document);
 };
+
+#if 0 // FIXME: as for now PDFConverted was never ported from poppler-qt6
 
 /**
    Converts a PDF to PDF (thus saves a copy of the document).
@@ -512,9 +516,8 @@ private:
     explicit PDFConverter(DocumentData *document);
 };
 
-}
+#endif // 0
 
-Q_DECLARE_OPERATORS_FOR_FLAGS(Poppler::PDFConverter::PDFOptions)
-Q_DECLARE_OPERATORS_FOR_FLAGS(Poppler::PSConverter::PSOptions)
+}
 
 #endif

@@ -25,7 +25,7 @@
  * Foundation, Inc., 51 Franklin Street - Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-#include "poppler-qt6.h"
+#include "poppler-qt.h"
 
 #include "poppler-private.h"
 #include "poppler-converter-private.h"
@@ -34,7 +34,7 @@
 
 static void outputToQIODevice(void *stream, const char *data, size_t len)
 {
-    static_cast<QIODevice *>(stream)->write(data, len);
+    static_cast<TQIODevice *>(stream)->writeBlock(data, len);
 }
 
 namespace Poppler {
@@ -45,8 +45,8 @@ public:
     PSConverterPrivate();
     ~PSConverterPrivate() override;
 
-    QList<int> pageList;
-    QString title;
+    TQValueList<int> pageList;
+    TQString title;
     double hDPI = 72;
     double vDPI = 72;
     int rotate = 0;
@@ -56,7 +56,7 @@ public:
     int marginBottom = 0;
     int marginLeft = 0;
     int marginTop = 0;
-    PSConverter::PSOptions opts;
+    int /* PSConverter::PSOption */ opts;
     void (*pageConvertedCallback)(int page, void *payload) = nullptr;
     void *pageConvertedPayload = nullptr;
 };
@@ -65,83 +65,87 @@ PSConverterPrivate::PSConverterPrivate() : opts(PSConverter::Printing) { }
 
 PSConverterPrivate::~PSConverterPrivate() = default;
 
+#ifndef TQ_D
+#define TQ_D(Class) Class##Private *d = static_cast<Class##Private*>(d_ptr)
+#endif
+
 PSConverter::PSConverter(DocumentData *document) : BaseConverter(*new PSConverterPrivate())
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->document = document;
 }
 
 PSConverter::~PSConverter() = default;
 
-void PSConverter::setPageList(const QList<int> &pageList)
+void PSConverter::setPageList(const TQValueList<int> &pageList)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->pageList = pageList;
 }
 
-void PSConverter::setTitle(const QString &title)
+void PSConverter::setTitle(const TQString &title)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->title = title;
 }
 
 void PSConverter::setHDPI(double hDPI)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->hDPI = hDPI;
 }
 
 void PSConverter::setVDPI(double vDPI)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->vDPI = vDPI;
 }
 
 void PSConverter::setRotate(int rotate)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->rotate = rotate;
 }
 
 void PSConverter::setPaperWidth(int paperWidth)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->paperWidth = paperWidth;
 }
 
 void PSConverter::setPaperHeight(int paperHeight)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->paperHeight = paperHeight;
 }
 
 void PSConverter::setRightMargin(int marginRight)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->marginRight = marginRight;
 }
 
 void PSConverter::setBottomMargin(int marginBottom)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->marginBottom = marginBottom;
 }
 
 void PSConverter::setLeftMargin(int marginLeft)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->marginLeft = marginLeft;
 }
 
 void PSConverter::setTopMargin(int marginTop)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->marginTop = marginTop;
 }
 
 void PSConverter::setStrictMargins(bool strictMargins)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     if (strictMargins) {
         d->opts |= StrictMargins;
     } else {
@@ -151,7 +155,7 @@ void PSConverter::setStrictMargins(bool strictMargins)
 
 void PSConverter::setForceOverprintPreview(bool forceOverprintPreview)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     if (forceOverprintPreview) {
         d->opts |= ForceOverprintPreview;
     } else {
@@ -161,7 +165,7 @@ void PSConverter::setForceOverprintPreview(bool forceOverprintPreview)
 
 void PSConverter::setForceRasterize(bool forceRasterize)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     if (forceRasterize) {
         d->opts |= ForceRasterization;
     } else {
@@ -169,21 +173,21 @@ void PSConverter::setForceRasterize(bool forceRasterize)
     }
 }
 
-void PSConverter::setPSOptions(PSConverter::PSOptions options)
+void PSConverter::setPSOptions(int options)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->opts = options;
 }
 
-PSConverter::PSOptions PSConverter::psOptions() const
+int PSConverter::psOptions() const
 {
-    Q_D(const PSConverter);
+    TQ_D(const PSConverter);
     return d->opts;
 }
 
 void PSConverter::setPageConvertedCallback(void (*callback)(int page, void *payload), void *payload)
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->pageConvertedCallback = callback;
     d->pageConvertedPayload = payload;
 }
@@ -198,7 +202,7 @@ static bool annotDisplayDecideCbk(Annot *annot, void *user_data)
 
 bool PSConverter::convert()
 {
-    Q_D(PSConverter);
+    TQ_D(PSConverter);
     d->lastError = NoError;
 
     Q_ASSERT(!d->pageList.isEmpty());
@@ -210,13 +214,13 @@ bool PSConverter::convert()
         return false;
     }
 
-    QIODevice *dev = d->openDevice();
+    TQIODevice *dev = d->openDevice();
     if (!dev) {
         d->lastError = OpenOutputError;
         return false;
     }
 
-    QByteArray pstitle8Bit = d->title.toLocal8Bit();
+    TQCString pstitle8Bit = d->title.local8Bit();
     char *pstitlechar;
     if (!d->title.isEmpty()) {
         pstitlechar = pstitle8Bit.data();
@@ -225,11 +229,11 @@ bool PSConverter::convert()
     }
 
     std::vector<int> pages;
-    Q_FOREACH (int page, d->pageList) {
+    for(int page: d->pageList) {
         pages.push_back(page);
     }
 
-    auto *psOut = new PSOutputDev(outputToQIODevice, dev, pstitlechar, d->document->doc.get(), pages, (d->opts & PrintToEPS) ? psModeEPS : psModePS, d->paperWidth, d->paperHeight, false, false, d->marginLeft, d->marginBottom,
+    auto *psOut = new PSOutputDev(outputToQIODevice, dev, pstitlechar, &d->document->doc, pages, (d->opts & PrintToEPS) ? psModeEPS : psModePS, d->paperWidth, d->paperHeight, false, false, d->marginLeft, d->marginBottom,
                                   d->paperWidth - d->marginRight, d->paperHeight - d->marginTop, (d->opts & ForceRasterization) ? psAlwaysRasterize : psRasterizeWhenNeeded);
     if (d->opts & ForceOverprintPreview) {
         psOut->setForceRasterize(psAlwaysRasterize);
@@ -245,8 +249,8 @@ bool PSConverter::convert()
     if (psOut->isOk()) {
         bool isPrinting = (d->opts & Printing) != 0;
         bool showAnnotations = (d->opts & HideAnnotations) == 0;
-        Q_FOREACH (int page, d->pageList) {
-            d->document->doc->displayPage(psOut, page, d->hDPI, d->vDPI, d->rotate, false, true, isPrinting, nullptr, nullptr, annotDisplayDecideCbk, &showAnnotations, true);
+        for(int page: d->pageList) {
+            d->document->doc.displayPage(psOut, page, d->hDPI, d->vDPI, d->rotate, false, true, isPrinting, nullptr, nullptr, annotDisplayDecideCbk, &showAnnotations, true);
             if (d->pageConvertedCallback) {
                 (*d->pageConvertedCallback)(page, d->pageConvertedPayload);
             }

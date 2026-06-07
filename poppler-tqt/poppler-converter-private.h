@@ -21,7 +21,7 @@
 #ifndef POPPLER_QT6_CONVERTER_PRIVATE_H
 #define POPPLER_QT6_CONVERTER_PRIVATE_H
 
-#include <QtCore/QString>
+#include <tqstring.h>
 #include "poppler-converter.h"
 
 class QIODevice;
@@ -39,16 +39,16 @@ public:
     BaseConverterPrivate(const BaseConverterPrivate &) = delete;
     BaseConverterPrivate &operator=(const BaseConverterPrivate &) = delete;
 
-    QIODevice *openDevice();
+    TQIODevice *openDevice();
     void closeDevice();
 
     DocumentData *document = nullptr;
-    QString outputFileName;
-    QIODevice *iodev = nullptr;
+    TQString outputFileName;
+    TQIODevice *iodev = nullptr;
     bool ownIodev : 1 = true;
     BaseConverter::Error lastError;
-    PDFConverter::SigningResult lastSigningResult;
-    ErrorString lastSigningErrorDetails;
+    // PDFConverter::SigningResult lastSigningResult; //< FIXME: PDFConverter is not ported
+    // ErrorString lastSigningErrorDetails; //< FIXME: PDFConverter is not ported
 };
 
 }
