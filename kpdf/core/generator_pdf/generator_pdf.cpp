@@ -40,7 +40,6 @@
 #include <ErrorCodes.h>
 #include <UnicodeMap.h>
 #include <Outline.h>
-#include <PageTransition.h>
 #include <goo/gmem.h>
 
 #define private public //< FIXME [poppler-migration] a temporary hack to access to poppler internals
@@ -48,6 +47,7 @@
 #include <poppler-private.h>
 #undef public
 #include <poppler-link-qt3.h>
+#include <poppler-page-transition.h>
 
 // local includes
 #include "generator_pdf.h"
@@ -704,78 +704,77 @@ void PDFGenerator::fillViewportFromLink( DocumentViewport &viewport, const Poppl
 
 void PDFGenerator::addTransition( int pageNumber, KPDFPage * page )
 {
-    Page *pdfPage = pdfdoc->data->doc.getCatalog()->getPage( pageNumber + 1 );
+    Poppler::Page *pdfPage = pdfdoc->getPage( pageNumber + 1 );
     if ( !pdfPage )
         return;
 
-    Object transitionObj = pdfPage->getTrans();
-    PageTransition pdfTransition { &transitionObj };
-    if ( pdfTransition.getType() == transitionReplace )
+    Poppler::PageTransition *pdfTransition = pdfPage->getTransition();
+    if ( pdfTransition->type() == Poppler::PageTransition::Replace )
         return;
 
     KPDFPageTransition *transition = new KPDFPageTransition();
-    switch ( pdfTransition.getType() ) {
-        case transitionReplace:
+    switch ( pdfTransition->type() ) {
+        case Poppler::PageTransition::Replace:
             // won't get here, added to avoid warning
             break;
-        case transitionSplit:
+        case Poppler::PageTransition::Split:
             transition->setType( KPDFPageTransition::Split );
             break;
-        case transitionBlinds:
+        case Poppler::PageTransition::Blinds:
             transition->setType( KPDFPageTransition::Blinds );
             break;
-        case transitionBox:
+        case Poppler::PageTransition::Box:
             transition->setType( KPDFPageTransition::Box );
             break;
-        case transitionWipe:
+        case Poppler::PageTransition::Wipe:
             transition->setType( KPDFPageTransition::Wipe );
             break;
-        case transitionDissolve:
+        case Poppler::PageTransition::Dissolve:
             transition->setType( KPDFPageTransition::Dissolve );
             break;
-        case transitionGlitter:
+        case Poppler::PageTransition::Glitter:
             transition->setType( KPDFPageTransition::Glitter );
             break;
-        case transitionFly:
+        case Poppler::PageTransition::Fly:
             transition->setType( KPDFPageTransition::Fly );
             break;
-        case transitionPush:
+        case Poppler::PageTransition::Push:
             transition->setType( KPDFPageTransition::Push );
             break;
-        case transitionCover:
+        case Poppler::PageTransition::Cover:
             transition->setType( KPDFPageTransition::Cover );
             break;
-        case transitionUncover:
+        case Poppler::PageTransition::Uncover:
             transition->setType( KPDFPageTransition::Uncover );
             break;
-        case transitionFade:
+        case Poppler::PageTransition::Fade:
             transition->setType( KPDFPageTransition::Fade );
             break;
     }
 
-    transition->setDuration( pdfTransition.getDuration() );
+    transition->setDuration( pdfTransition->duration() );
 
-    switch ( pdfTransition.getAlignment() ) {
-        case transitionHorizontal:
+    switch ( pdfTransition->alignment() ) {
+        case Poppler::PageTransition::Horizontal:
             transition->setAlignment( KPDFPageTransition::Horizontal );
             break;
-        case transitionVertical:
+        case Poppler::PageTransition::Vertical:
             transition->setAlignment( KPDFPageTransition::Vertical );
             break;
     }
 
-    switch ( pdfTransition.getDirection() ) {
-        case transitionInward:
+    switch ( pdfTransition->direction() ) {
+        case Poppler::PageTransition::Inward:
             transition->setDirection( KPDFPageTransition::Inward );
             break;
-        case transitionOutward:
+        case Poppler::PageTransition::Outward:
             transition->setDirection( KPDFPageTransition::Outward );
             break;
     }
 
-    transition->setAngle( pdfTransition.getAngle() );
-    transition->setScale( pdfTransition.getScale() );
-    transition->setIsRectangular( pdfTransition.isRectangular() == true );
+    transition->setAngle( pdfTransition->angle() );
+    transition->setScale( pdfTransition->scale() );
+    transition->setIsRectangular( pdfTransition->isRectangular() );
 
     page->setTransition( transition );
 }
