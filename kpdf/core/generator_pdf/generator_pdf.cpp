@@ -9,6 +9,7 @@
  ***************************************************************************/
 
 // qt/kde includes
+#include "poppler-converter.h"
 #include <memory>
 #include <tqfile.h>
 #include <tqevent.h>
@@ -404,16 +405,49 @@ void PDFGenerator::putFontInfo(TDEListView *list)
 
 bool PDFGenerator::print( KPrinter& printer )
 {
-    // PageSize is a CUPS artificially created setting
-    TQString ps = printer.option("PageSize");
-    int paperWidth, paperHeight;
-    int marginTop, marginLeft, marginRight, marginBottom;
-    marginTop = (int)printer.option("kde-margin-top").toDouble();
-    marginLeft = (int)printer.option("kde-margin-left").toDouble();
-    marginRight = (int)printer.option("kde-margin-right").toDouble();
-    marginBottom = (int)printer.option("kde-margin-bottom").toDouble();
-    bool forceRasterize = printer.option("kde-kpdf-forceRaster").toInt();
+    std::unique_ptr<Poppler::PSConverter> converter = pdfdoc->psConverter();
 
+    // Set the output filename
+    KTempFile tf( TQString(), ".ps" );
+    converter->setOutputFileName(tf.name());
+
+    // Set the document title
+    TQString pstitle = getDocumentInfo("Title", true);
+    if ( pstitle.isEmpty() )
+    {
+        pstitle = m_document->currentDocument().fileName( false );
+    }
+    converter->setTitle(pstitle);
+
+    // this looks non-unicode-safe and it is. anything other than ASCII is not specified
+    // and some printers actually stop printing when they encounter non-ASCII characters in the
+    // Postscript %%Title tag
+    TQCString pstitle8Bit = pstitle.latin1();
+    if (!pstitle.isEmpty())
+    {
+      for (unsigned char* p = (unsigned char*) pstitle8Bit.data(); *p; ++p)
+          if (*p >= 0x80)
+              *p = '?';
+
+      printer.setDocName(pstitle);
+    }
+
+    // Set the page list
+    TQValueList<int> pageList;
+    if (!printer.previewOnly())
+    {
+        pageList = printer.pageList();
+    }
+    else
+    {
+        for(int i = 1; i <= pdfdoc->getNumPages(); i++) pageList.append(i);
+    }
+    converter->setPageList(pageList);
+
+    // Set te page size
+    int paperWidth, paperHeight;
+    TQString ps = printer.option("PageSize");
+    // PageSize is a CUPS artificially created setting
     if (ps.find(TQRegExp("w\\d+h\\d+")) == 0)
     {
         // size not supported by TQt, CUPS gives us the size as wWIDTHhHEIGHT, at least on the printers i tester
@@ -439,84 +473,45 @@ bool PDFGenerator::print( KPrinter& printer )
         paperWidth = metrics.width();
         paperHeight = metrics.height();
     }
+    converter->setPaperWidth(paperWidth);
+    converter->setPaperHeight(paperHeight);
 
-    KTempFile tf( TQString(), ".ps" );
-    TQString pstitle = getDocumentInfo("Title", true);
-    if ( pstitle.isEmpty() )
-    {
-        pstitle = m_document->currentDocument().fileName( false );
+    // Set the margins
+    double marginTop, marginLeft, marginRight, marginBottom;
+    marginTop = (int)printer.option("kde-margin-top").toDouble();
+    marginLeft = (int)printer.option("kde-margin-left").toDouble();
+    marginRight = (int)printer.option("kde-margin-right").toDouble();
+    marginBottom = (int)printer.option("kde-margin-bottom").toDouble();
+    converter->setTopMargin(marginTop);
+    converter->setLeftMargin(marginLeft);
+    converter->setRightMargin(marginRight);
+    converter->setBottomMargin(marginBottom);
+
+    // Additinal flags: ForceRasterization
+    converter->setForceRasterize(printer.option("kde-kpdf-forceRaster").toInt());
+
+    // Additinal flags: StrictMargins
+    double xScale = ((double)paperWidth - marginLeft - marginRight) / (double)paperWidth;
+    double yScale = ((double)paperHeight - marginBottom - marginTop) / (double)paperHeight;
+    if ( abs((int)(xScale * 100) - (int)(yScale * 100)) > 5 ) {
+        int result = KMessageBox::questionYesNo(m_document->widget(),
+                                   i18n("The margins you specified change the page aspect ratio. Do you want to print with the aspect ratio changed or do you want the margins to be adapted so that the aspect ratio is preserved?"),
+                                   i18n("Aspect ratio change"),
+                                   i18n("Print with specified margins"),
+                                   i18n("Print adapting margins to keep aspect ratio"),
+                                   "kpdfStrictlyObeyMargins");
+        if (result == KMessageBox::Yes) {
+            converter->setStrictMargins( true );
+        }
     }
-    // this looks non-unicode-safe and it is. anything other than ASCII is not specified
-    // and some printers actually stop printing when they encounter non-ASCII characters in the
-    // Postscript %%Title tag
-    TQCString pstitle8Bit = pstitle.latin1();
-    const char* pstitlechar;
-    if (!pstitle.isEmpty())
-    {
-      pstitlechar = pstitle8Bit.data();
-      for (unsigned char* p = (unsigned char*) pstitle8Bit.data(); *p; ++p)
-          if (*p >= 0x80)
-              *p = '?';
 
-      printer.setDocName(pstitle);
-    }
+    // Note: originally the implemantation used to set also the "duplex" flag, but I see no reason for that
 
-    // PSOutputDev in poppler has a great API, that forces us to provide full list of pages
-    std::vector<int> pages(pdfdoc->getNumPages());
-    for(int i=1; i<pdfdoc->getNumPages(); i++) {
-        pages[i]=i;
-    }
-
-    PSOutputDev *psOut = new PSOutputDev( tf.name().latin1(), &pdfdoc->data->doc, const_cast<char *>( pstitlechar ),
-        pages, psModePS, paperWidth, paperHeight, /* noCrop = */ false, /* bool duplexA = */ true,
-        marginLeft, marginBottom, paperWidth - marginRight, paperHeight - marginTop,
-        forceRasterize ? psAlwaysRasterize : psRasterizeWhenNeeded
-    );
-
-    if (psOut->isOk())
-    {
-        double xScale = ((double)paperWidth - (double)marginLeft - (double)marginRight) / (double)paperWidth;
-        double yScale = ((double)paperHeight - (double)marginBottom - (double)marginTop) / (double)paperHeight;
-
-        if ( abs((int)(xScale * 100) - (int)(yScale * 100)) > 5 ) {
-            int result = KMessageBox::questionYesNo(m_document->widget(),
-                                       i18n("The margins you specified change the page aspect ratio. Do you want to print with the aspect ratio changed or do you want the margins to be adapted so that the aspect ratio is preserved?"),
-                                       i18n("Aspect ratio change"),
-                                       i18n("Print with specified margins"),
-                                       i18n("Print adapting margins to keep aspect ratio"),
-                                       "kpdfStrictlyObeyMargins");
-            if (result == KMessageBox::Yes) psOut->setScale(xScale, yScale);
-        }
-
-        TQValueList<int> pageList;
-
-        if (!printer.previewOnly())
-        {
-            pageList = printer.pageList();
-        }
-        else
-        {
-            for(int i = 1; i <= pdfdoc->getNumPages(); i++) pageList.append(i);
-        }
-
-        TQValueList<int>::const_iterator pIt = pageList.begin(), pEnd = pageList.end();
-        docLock.lock();
-        for ( ; pIt != pEnd; ++pIt )
-        {
-            pdfdoc->data->doc.displayPage(psOut, /* page = */ *pIt, /*hDPI = */ 72, /* vDPI = */ 72, /* rotate = */ 0,
-                    /* useMediaBox = */ false, /* crop = */ false, /* printing = */ true);
-        }
-        docLock.unlock();
-
-        // needs to be here so that the file is flushed, do not merge with the one
-        // in the else
-        delete psOut;
+    // Actually do the conversion
+    if (converter->convert()) {
         printer.printFiles(tf.name(), true);
         return true;
-    }
-    else
-    {
-        delete psOut;
+    } else {
         return false;
     }
 }
