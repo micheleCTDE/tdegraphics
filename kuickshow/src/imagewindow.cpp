@@ -1002,6 +1002,8 @@ bool ImageWindow::saveImage( const KURL& dest, bool keepOriginalSize )
         	success = TDEIO::NetAccess::upload( saveFile, dest, const_cast<ImageWindow*>( this ) );
         }
                                     
+        // 'saveIm' contains a copy made out of 'myIm' in 'm_kuim', there is no point
+        // in keeping 'saveIm' in the imlib cache, so use 'Imlib_kill_image' for it
         Imlib_kill_image( id, saveIm );
     }
 
@@ -1094,25 +1096,16 @@ bool ImageWindow::autoRotate( KuickImage *kuim )
     if ( kdata->autoRotation && ImlibWidget::autoRotate( kuim ) )
         return true;
 
-    else // rotation by metadata not available or not configured
-    {
-        // only apply default mods to newly loaded images
+    // rotation by metadata not available or not configured
+    int flipMode = 0;
+    if ( kdata->flipVertically )
+        flipMode |= FlipVertical;
+    if ( kdata->flipHorizontally )
+        flipMode |= FlipHorizontal;
+    kuim->flipAbs( flipMode );
 
-        // ### actually we should have a dirty flag ("neverManuallyFlipped")
-        if ( kuim->flipMode() == FlipNone )
-        {
-            int flipMode = 0;
-            if ( kdata->flipVertically )
-                flipMode |= FlipVertical;
-            if ( kdata->flipHorizontally )
-                flipMode |= FlipHorizontal;
-
-            kuim->flipAbs( flipMode );
-        }
-
-        if ( kuim->absRotation() == ROT_0 )
-            kuim->rotateAbs( kdata->rotation );
-    }
+    if ( kdata->rotation != ROT_0 )
+        kuim->rotate( kdata->rotation );
 
     return true;
 }

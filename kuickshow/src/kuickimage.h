@@ -47,42 +47,49 @@ public:
   bool		rotateAbs( Rotation rot );
   void 		flip( FlipMode flipMode );
   bool 		flipAbs( int mode );
-  ImlibImage *	imlibImage()	const { return myIm;      }
+  ImlibImage *	imlibImage()	const { return myIm.im; }
   Pixmap& 	pixmap();
   void 		renderPixmap();
-//  const TQString& filename() 	const { return myFilename;}
   const KuickFile& file()       const { return *myFile; }
   const KURL& url()             const { return myFile->url(); }
 
-  void 		setDirty( bool d )    { myIsDirty = d;    }
-  bool 		isDirty() 	const { return myIsDirty; }
-  Rotation      absRotation()   const { return myRotation; }
-  FlipMode      flipMode()      const { return myFlipMode; }
-
-  static ImlibImage * toImage( ImlibData *id, TQImage& image );
+  void		setDirty( bool d )    { myIsDirty = d;    }
+  bool		isDirty()       const { return myIsDirty; }
+  Rotation      absRotation()   const { return myIm.rot; }
+  bool		flipMode()      const { return myIm.flip; }
 
 private:
-  void      fastResize( int newWidth, int newHeight );
-  bool 		smoothResize( int width, int height );
-  /**
-   * Note: caller must delete it!
-   */
-  TQImage * 	newTQImage() const;
+  void fastResize( int newWidth, int newHeight );
+  bool smoothResize( int width, int height );
+  void saveOrigImage();
+  void restoreOrigImage();
+  void orientOrigImage();
+  void rotateImage(ImlibImage *image, Rotation rot);
+
+  TQImage* getNewTQImage() const; // Note: caller must delete returned image
+  static ImlibImage* toImage(ImlibData *id, TQImage &image);
 
   const KuickFile * myFile;
 
   int 		myWidth;
   int 		myHeight;
-  ImlibImage * 	myOrigIm;
-  ImlibImage * 	myIm;
+  int 		myOrigWidth;
+  int 		myOrigHeight;
+
   ImlibData  * 	myId;
   Pixmap 	myPixmap;
   bool 		myIsDirty;
 
-  int 		myOrigWidth;
-  int 		myOrigHeight;
-  Rotation 	myRotation;
-  FlipMode 	myFlipMode;
+  // Image dihedral state, to track rotation and flipping
+  struct ImDHState
+  {
+    ImlibImage *im;
+    Rotation rot; // track rotation
+    bool flip;    // track horizontal flipping
+  };
+
+  ImDHState myIm;
+  ImDHState myOrigIm;
 
 signals:
   void 		startRendering();
