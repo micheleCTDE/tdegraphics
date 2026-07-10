@@ -483,7 +483,6 @@ const TQColor& ImlibWidget::backgroundColor() const
     return myBackgroundColor;
 }
 
-
 void ImlibWidget::setImageModifier()
 {
     if ( !m_kuim )
@@ -491,6 +490,14 @@ void ImlibWidget::setImageModifier()
 
     Imlib_set_image_modifier( id, m_kuim->imlibImage(), &mod );
     m_kuim->setDirty( true );
+}
+
+void ImlibWidget::resetImageModifier()
+{
+    mod.brightness = ImlibOffset;
+    mod.contrast = ImlibOffset;
+    mod.gamma = ImlibOffset;
+    setImageModifier();
 }
 
 int ImlibWidget::imageWidth() const
