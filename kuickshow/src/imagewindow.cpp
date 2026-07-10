@@ -944,11 +944,13 @@ void ImageWindow::saveImage()
                                    "have write permission to the file.");
                 KMessageBox::sorry( this, tmp, i18n("File Saving Failed"));
             }
-			else
-			{
-	            if ( url.equals( m_kuim->url() )) {
-	                Imlib_apply_modifiers_to_rgb( id, m_kuim->imlibImage() );
-	            }
+            else
+            {
+                if ( url.equals( m_kuim->url() ))
+                {
+                    Imlib_apply_modifiers_to_rgb( id, m_kuim->imlibImage() );
+                    resetImageModifier();
+                }
             }
         }
     }
