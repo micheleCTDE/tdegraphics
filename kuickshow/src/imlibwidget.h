@@ -100,8 +100,6 @@ public:
   int 		brightness() 		 const; // ### no impl!
   int 		contrast()		 const; // ### no impl!
   int 		gamma() 		 const; // ### no impl!
-  Rotation 	rotation() 		 const;
-  FlipMode	flipMode() 		 const;
 
   int 		imageWidth() 		 const;
   int 		imageHeight() 		 const;

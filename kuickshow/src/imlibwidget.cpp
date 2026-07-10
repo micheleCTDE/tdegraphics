@@ -260,16 +260,6 @@ void ImlibWidget::setGamma( int factor )
 }
 
 
-Rotation ImlibWidget::rotation() const 
-{ 
-    return m_kuim ? m_kuim->absRotation() : ROT_0; 
-}
-
-FlipMode ImlibWidget::flipMode()  const 
-{ 
-    return m_kuim ? m_kuim->flipMode() : FlipNone; 
-}
-
 void ImlibWidget::zoomImage( float factor )
 {
     if ( factor == 1 || factor == 0 || !m_kuim )
@@ -367,8 +357,8 @@ void ImlibWidget::setRotation( Rotation rot )
 {
     if ( m_kuim )
     {
-        if ( m_kuim->rotateAbs( rot ) )
-            autoUpdate( true );
+        m_kuim->rotate( rot );
+        autoUpdate( true );
     }
 }
 
@@ -643,14 +633,12 @@ KuickImage * ImageCache::getKuimage( KuickFile * file,
 //                (tms2.tv_usec - tms1.tv_usec)/1000);
 // #endif	
 
-        slotIdle();
 	if ( !im ) {
-            slotBusy();
 	    im = loadImageWithTQt( file->localFile() );
-            slotIdle();
-	    if ( !im )
-		return 0L;
 	}
+	slotIdle();
+	if ( !im )
+	    return 0L;
 
 	Imlib_set_image_modifier( myId, im, &mod );
 	kuim = new KuickImage( file, im, myId );
