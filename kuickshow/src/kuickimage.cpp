@@ -13,8 +13,6 @@ KuickImage::KuickImage( const KuickFile * file, ImlibImage *im, ImlibData *id)
     myOrigHeight = myHeight;
     myIsDirty    = true;
     myIm.im      = im;
-    myIm.rot     = ROT_0;
-    myIm.flip    = false;
     myOrigIm.im  = nullptr;
 }
 
@@ -84,98 +82,74 @@ void KuickImage::renderPixmap()
     myIsDirty = false;
 }
 
-void KuickImage::rotateImage(ImlibImage *image, Rotation rot)
-{
-    if (rot == ROT_180)
-    {
-	// rotate 180 degrees
-	Imlib_flip_image_horizontal(myId, image);
-	Imlib_flip_image_vertical(myId, image);
-    }
-    else if (rot == ROT_90 || rot == ROT_270)
-    {
-	// 'Imlib_rotate_image' does not rotate an image but actually
-	// transpose it against the top-left/bottom-right diagonal.
-	Imlib_rotate_image(myId, image, 0);
-	if (rot == ROT_90)
-	{
-	    // rotate 90 degrees
-	    Imlib_flip_image_horizontal(myId, image);
+void KuickImage::flipRotateImage(ImOrientedImage *image, FlipRotation fr) {
+    // Note: 'Imlib_rotate_image' does not rotate an image but actually
+    //       transpose it against the top-left/bottom-right diagonal.
+    if (!fr.flip) {
+	switch (fr.rot) {
+	case ROT_0:
+	    break;
+	case ROT_90:
+	    Imlib_rotate_image(myId, image->im, 0);
+	    Imlib_flip_image_horizontal(myId, image->im);
+	    break;
+	case ROT_180:
+	    Imlib_flip_image_horizontal(myId, image->im);
+	    Imlib_flip_image_vertical(myId, image->im);
+	    break;
+	case ROT_270:
+	    Imlib_rotate_image(myId, image->im, 0);
+	    Imlib_flip_image_vertical(myId, image->im);
+	    break;
 	}
-	else if (rot == ROT_270)
-	{
-	    // rotate 270 degrees
-	    Imlib_flip_image_vertical(myId, image);
+    } else {
+	switch (fr.rot) {
+	case ROT_0:
+	    Imlib_flip_image_horizontal(myId, image->im);
+	    break;
+	case ROT_90:
+	    Imlib_rotate_image(myId, image->im, 0);
+	    Imlib_flip_image_horizontal(myId, image->im);
+	    Imlib_flip_image_vertical(myId, image->im);
+	    break;
+	case ROT_180:
+	    Imlib_flip_image_vertical(myId, image->im);
+	    break;
+	case ROT_270:
+	    Imlib_rotate_image(myId, image->im, 0);
+	    break;
 	}
     }
+
+    image->orient *= fr;
 }
 
-void KuickImage::rotate(Rotation rot)
-{
-    rotateImage(myIm.im, rot);
-    if (rot == ROT_90 || rot == ROT_270)
+void KuickImage::flipRotate( FlipRotation fr ) {
+    flipRotateImage(&myIm, fr);
+    if (fr.rot == ROT_90 || fr.rot == ROT_270)
     {
 	tqSwap(myWidth, myHeight);
     }
-    myIm.rot = (Rotation)((!myIm.flip ? (myIm.rot + rot) : (myIm.rot - rot + 4)) % 4);
     myIsDirty = true;
 }
 
-bool KuickImage::rotateAbs(Rotation rot)
+bool KuickImage::flipRotateAbs(FlipRotation fr)
 {
-    if (myIm.rot == rot)
-    {
+    FlipRotation diff = myIm.orient.transitionTo(fr);
+    if(diff.isNoop()) {
 	return false;
     }
 
-    int diff = (rot - myIm.rot + 4) % 4;
-    rotate((Rotation)diff);
+    flipRotate(diff);
     return true;
 }
-
-void KuickImage::flip(FlipMode flipMode)
-{
-    if (flipMode & FlipHorizontal)
-    {
-	Imlib_flip_image_horizontal(myId, myIm.im);
-	myIm.flip = !myIm.flip;
-    }
-    if (flipMode & FlipVertical)
-    {
-	Imlib_flip_image_vertical(myId, myIm.im);
-	myIm.flip = !myIm.flip;
-	myIm.rot = (Rotation)((myIm.rot + 2) % 4);
-    }
-
-    myIsDirty = true;
-}
-
-bool KuickImage::flipAbs(int mode)
-{
-    Rotation reqRot = (mode & FlipVertical) ? ROT_180 : ROT_0;
-    bool reqFlip = (mode == FlipHorizontal) || (mode == FlipVertical);
-    bool changed = false;
-    if (myIm.flip ^ reqFlip)
-    {
-	flip(FlipHorizontal);
-	changed = true;
-    }
-    int diff = ((!myIm.flip ? (reqRot - myIm.rot) : (myIm.rot - reqRot)) + 4 ) % 4;
-    if (diff != 0)
-    {
-	rotate((Rotation)diff);
-	changed = true;
-    }
-    return changed;
-}
-
 
 void KuickImage::restoreOriginalSize()
 {
     restoreOrigImage();
     myWidth = myOrigWidth;
     myHeight = myOrigHeight;
-    if (myIm.rot == ROT_90 || myIm.rot == ROT_270)
+    if (myIm.orient.rot == ROT_90 || myIm.orient.rot == ROT_270)
     {
 	tqSwap(myWidth, myHeight);
     }
@@ -266,21 +240,11 @@ void KuickImage::restoreOrigImage()
 // Rotate/flip 'myOrigIm' to match the current orientation of 'myIm'
 void KuickImage::orientOrigImage()
 {
-    if (!myOrigIm.im || (myOrigIm.rot == myIm.rot && myOrigIm.flip == myIm.flip))
+    if (!myOrigIm.im)
     {
 	return;
     }
-    if (myOrigIm.flip ^ myIm.flip)
-    {
-	Imlib_flip_image_horizontal(myId, myOrigIm.im);
-	myOrigIm.flip = !myOrigIm.flip;
-    }
-    if (myOrigIm.rot != myIm.rot)
-    {
-	int diff = ((!myIm.flip ? (myIm.rot - myOrigIm.rot) : (myOrigIm.rot - myIm.rot)) + 4) % 4;
-	rotateImage(myOrigIm.im, (Rotation)diff);
-	myOrigIm.rot = myIm.rot;
-    }
+    flipRotateImage(&myOrigIm, myOrigIm.orient.transitionTo(myIm.orient));
 }
 
 TQImage* KuickImage::getNewTQImage() const

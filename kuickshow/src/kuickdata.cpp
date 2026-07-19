@@ -113,7 +113,7 @@ void KuickData::load()
   idata->load( kc );
 
   // compatibility with KuickShow <= 0.8.3
-  switch ( rotation )
+  switch ( (int) rotation )
   {
       case 90:
           rotation = ROT_90;
