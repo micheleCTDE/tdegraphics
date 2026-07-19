@@ -317,35 +317,33 @@ bool ImlibWidget::autoRotate( KuickImage *kuim )
         //  4:      flipped vertically
         //  5:      ROT 90 -> flip horizontally
         //  6:      ROT 90
-        //  7:      ROT 90 -> flip vertically
+        //  7:      ROT 270 -> flip horizontally
         //  8:      ROT 270
 
         case 1:
         default:
-            kuim->rotateAbs( ROT_0 );
+            kuim->flipRotateAbs( FlipRotation( ROT_0 ) );
             break;
         case 2:
-            kuim->flipAbs( FlipHorizontal );
+            kuim->flipRotateAbs( FlipRotation::hflip() );
             break;
         case 3:
-            kuim->rotateAbs( ROT_180 );
+            kuim->flipRotateAbs( FlipRotation( ROT_180 ) );
             break;
         case 4:
-            kuim->flipAbs( FlipVertical );
+            kuim->flipRotateAbs( FlipRotation::vflip() );
             break;
         case 5:
-            kuim->rotateAbs( ROT_90 );
-            kuim->flipAbs( FlipHorizontal );
+            kuim->flipRotateAbs( FlipRotation( ROT_90 ) * FlipRotation::hflip() );
             break;
         case 6:
-            kuim->rotateAbs( ROT_90 );
+            kuim->flipRotateAbs( FlipRotation( ROT_90 ) );
             break;
         case 7:
-            kuim->rotateAbs( ROT_90 );
-            kuim->flipAbs( FlipVertical );
+            kuim->flipRotateAbs( FlipRotation( ROT_270 ) * FlipRotation::hflip() );
             break;
         case 8:
-            kuim->rotateAbs( ROT_270 );
+            kuim->flipRotateAbs( FlipRotation( ROT_270 ) );
             break;
     }
 
@@ -419,9 +417,9 @@ void ImlibWidget::flipVert()
 void ImlibWidget::setFlipMode( int mode )
 {
     if ( !m_kuim )
-        return;
+	return;
 
-    if ( m_kuim->flipAbs( mode ) )
+    if ( m_kuim->flipRotateAbs( FlipRotation::fromFlipMode( (FlipMode) mode ) ) )
 	autoUpdate();
 }
 

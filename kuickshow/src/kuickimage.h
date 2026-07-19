@@ -43,10 +43,10 @@ public:
 
   void 		resize( int width, int height, KuickImage::ResizeMode mode );
   void 		restoreOriginalSize();
-  void		rotate( Rotation rot );
-  bool		rotateAbs( Rotation rot );
-  void 		flip( FlipMode flipMode );
-  bool 		flipAbs( int mode );
+  void 		rotate( Rotation rot ) { flipRotate(rot); }
+  void 		flip( FlipMode flipMode ) { flipRotate( FlipRotation::fromFlipMode(flipMode) ); }
+  void 		flipRotate( FlipRotation fr );
+  bool 		flipRotateAbs( FlipRotation fr );
   ImlibImage *	imlibImage()	const { return myIm.im; }
   Pixmap& 	pixmap();
   void 		renderPixmap();
@@ -55,16 +55,23 @@ public:
 
   void		setDirty( bool d )    { myIsDirty = d;    }
   bool		isDirty()       const { return myIsDirty; }
-  Rotation      absRotation()   const { return myIm.rot; }
-  bool		flipMode()      const { return myIm.flip; }
+  Rotation	absRotation()   const { return myIm.orient.rot; }
+  bool		flipMode()      const { return myIm.orient.flip; }
 
 private:
+  // Image with its attached dihedral state, to track rotation and flipping
+  struct ImOrientedImage
+  {
+    ImlibImage *im;
+    FlipRotation orient;
+  };
+
   void fastResize( int newWidth, int newHeight );
   bool smoothResize( int width, int height );
   void saveOrigImage();
   void restoreOrigImage();
   void orientOrigImage();
-  void rotateImage(ImlibImage *image, Rotation rot);
+  void flipRotateImage(ImOrientedImage *image, FlipRotation fr);
 
   TQImage* getNewTQImage() const; // Note: caller must delete returned image
   static ImlibImage* toImage(ImlibData *id, TQImage &image);
@@ -80,16 +87,8 @@ private:
   Pixmap 	myPixmap;
   bool 		myIsDirty;
 
-  // Image dihedral state, to track rotation and flipping
-  struct ImDHState
-  {
-    ImlibImage *im;
-    Rotation rot; // track rotation
-    bool flip;    // track horizontal flipping
-  };
-
-  ImDHState myIm;
-  ImDHState myOrigIm;
+  ImOrientedImage myIm;
+  ImOrientedImage myOrigIm;
 
 signals:
   void 		startRendering();

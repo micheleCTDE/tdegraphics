@@ -1097,15 +1097,15 @@ bool ImageWindow::autoRotate( KuickImage *kuim )
         return true;
 
     // rotation by metadata not available or not configured
-    int flipMode = 0;
+    FlipRotation op;
     if ( kdata->flipVertically )
-        flipMode |= FlipVertical;
+        op = FlipRotation::vflip();
     if ( kdata->flipHorizontally )
-        flipMode |= FlipHorizontal;
-    kuim->flipAbs( flipMode );
-
+        op *= FlipRotation::hflip();
     if ( kdata->rotation != ROT_0 )
-        kuim->rotate( kdata->rotation );
+        op *= kdata->rotation;
+
+    kuim->flipRotateAbs( op );
 
     return true;
 }
