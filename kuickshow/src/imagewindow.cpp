@@ -964,11 +964,10 @@ bool ImageWindow::saveImage( const KURL& dest, bool keepOriginalSize )
 {
     int w = keepOriginalSize ? m_kuim->originalWidth()  : m_kuim->width();
     int h = keepOriginalSize ? m_kuim->originalHeight() : m_kuim->height();
-    if ( m_kuim->absRotation() == ROT_90 || m_kuim->absRotation() == ROT_270 )
+    if ( keepOriginalSize && (m_kuim->absRotation() == ROT_90 || m_kuim->absRotation() == ROT_270 ) )
         tqSwap( w, h );
 
-    ImlibImage *saveIm = Imlib_clone_scaled_image( id, m_kuim->imlibImage(),
-                                                   w, h );
+    ImlibImage *saveIm = Imlib_clone_scaled_image( id, m_kuim->imlibImage(), w, h );
     bool success = false;
 
 	TQString saveFile;
@@ -1034,13 +1033,12 @@ void ImageWindow::autoScale( KuickImage *kuim )
 {
     int newW = kuim->originalWidth();
     int newH = kuim->originalHeight();
+    if ( kuim->absRotation() == ROT_90 || kuim->absRotation() == ROT_270 )
+        tqSwap( newW, newH );
 
     TQSize s = maxImageSize();
     int mw = s.width();
     int mh = s.height();
-
-    if ( kuim->absRotation() == ROT_90 || kuim->absRotation() == ROT_270 )
-        tqSwap( newW, newH );
 
     bool doIt = false;
 

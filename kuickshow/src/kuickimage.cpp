@@ -13,7 +13,7 @@ KuickImage::KuickImage( const KuickFile * file, ImlibImage *im, ImlibData *id)
     myOrigHeight = myHeight;
     myIsDirty    = true;
     myIm.im      = im;
-    myOrigIm.im  = nullptr;
+    mySavedIm.im = nullptr;
 }
 
 KuickImage::~KuickImage()
@@ -24,12 +24,12 @@ KuickImage::~KuickImage()
 	myPixmap = 0L;
     }
 
-    if ( myOrigIm.im )
+    if ( mySavedIm.im )
     {
-	// In this case, the original image loaded from file is in 'myOrigIm.im' while
+	// In this case, the original image loaded from file is in 'mySavedIm.im' while
 	// 'myIm.im' contains a copy made out of it. There is no point in keeping
 	// 'myIm.im' in the imlib cache, so use 'Imlib_kill_image' for it
-	Imlib_destroy_image( myId, myOrigIm.im );
+	Imlib_destroy_image( myId, mySavedIm.im );
 	Imlib_kill_image( myId, myIm.im );
     }
     else
@@ -146,7 +146,7 @@ bool KuickImage::flipRotateAbs(FlipRotation fr)
 
 void KuickImage::restoreOriginalSize()
 {
-    restoreOrigImage();
+    restoreSavedImage();
     myWidth = myOrigWidth;
     myHeight = myOrigHeight;
     if (myIm.orient.rot == ROT_90 || myIm.orient.rot == ROT_270)
@@ -159,17 +159,14 @@ void KuickImage::restoreOriginalSize()
 void KuickImage::resize( int width, int height, KuickImage::ResizeMode mode )
 {
     if ( myWidth == width && myHeight == height )
+    {
 	return;
-
-    if ( mode == KuickImage::SMOOTH )
-    {
-	if ( !smoothResize( width, height ) )
-	    fastResize( width, height );
     }
-    else
+    if ( mode == KuickImage::SMOOTH && smoothResize( width, height ) )
     {
-	fastResize( width, height );
+	return;
     }
+    fastResize( width, height );
 }
 
 
@@ -188,7 +185,7 @@ bool KuickImage::smoothResize( int newWidth, int newHeight )
     // Save original image to enhance quality of multiple smooth resizing
     saveOrigImage();
     // Orient original image to match current image state
-    orientOrigImage();
+    orientSavedImage();
 
     TQImage *image = getNewTQImage();
     // Note: TQImage::ScaleMin seems to have a bug (off-by-one, sometimes results in width being 1 pixel too small)
@@ -207,49 +204,49 @@ bool KuickImage::smoothResize( int newWidth, int newHeight )
 
     // If the resize operation failes, restore the original image
     // to make sure we still show something on the screen
-    restoreOrigImage();
+    restoreSavedImage();
     return false;
 }
 
-// Store a reference to 'myIm.im' in 'myOrigIm.im' before modifying it, so we
+// Store a reference to 'myIm.im' in 'mySavedIm.im' before modifying it, so we
 // can keep using the original-resolution pixels in smoothResize().
 void KuickImage::saveOrigImage()
 {
-    if (myOrigIm.im)
+    if (mySavedIm.im)
     {
 	return;
     }
-    myOrigIm = myIm;
+    mySavedIm = myIm;
     myIm.im = nullptr;
 }
 
-void KuickImage::restoreOrigImage()
+void KuickImage::restoreSavedImage()
 {
-    if (!myOrigIm.im)
+    if (!mySavedIm.im)
     {
 	return;
     }
-    orientOrigImage();
-    // 'myIm.im' contains a copy made out of 'myOrigIm.im', there is no point in keeping
+    orientSavedImage();
+    // 'myIm.im' contains a copy made out of 'mySavedIm.im', there is no point in keeping
     // 'myIm.im' in the imlib cache, so use 'Imlib_kill_image' for it
     Imlib_kill_image(myId, myIm.im);
-    myIm = myOrigIm;
-    myOrigIm.im = nullptr;
+    myIm = mySavedIm;
+    mySavedIm.im = nullptr;
 }
 
-// Rotate/flip 'myOrigIm' to match the current orientation of 'myIm'
-void KuickImage::orientOrigImage()
+// Rotate/flip 'mySavedIm' to match the current orientation of 'myIm'
+void KuickImage::orientSavedImage()
 {
-    if (!myOrigIm.im)
+    if (!mySavedIm.im)
     {
 	return;
     }
-    flipRotateImage(&myOrigIm, myOrigIm.orient.transitionTo(myIm.orient));
+    flipRotateImage(&mySavedIm, mySavedIm.orient.transitionTo(myIm.orient));
 }
 
 TQImage* KuickImage::getNewTQImage() const
 {
-    ImlibImage *im = myOrigIm.im;
+    ImlibImage *im = mySavedIm.im;
     int w = im->rgb_width;
     int h = im->rgb_height;
 

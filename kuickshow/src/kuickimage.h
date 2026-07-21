@@ -69,8 +69,8 @@ private:
   void fastResize( int newWidth, int newHeight );
   bool smoothResize( int width, int height );
   void saveOrigImage();
-  void restoreOrigImage();
-  void orientOrigImage();
+  void restoreSavedImage();
+  void orientSavedImage();
   void flipRotateImage(ImOrientedImage *image, FlipRotation fr);
 
   TQImage* getNewTQImage() const; // Note: caller must delete returned image
@@ -88,7 +88,7 @@ private:
   bool 		myIsDirty;
 
   ImOrientedImage myIm;
-  ImOrientedImage myOrigIm;
+  ImOrientedImage mySavedIm;
 
 signals:
   void 		startRendering();
