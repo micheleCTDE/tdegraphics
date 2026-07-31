@@ -151,16 +151,17 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
 {
     assert( file->isAvailable() );
 
-    // apply default image modifications
-    mod.brightness = idata->brightness + ImlibOffset;
-    mod.contrast = idata->contrast + ImlibOffset;
-    mod.gamma = idata->gamma + ImlibOffset;
-
-    KuickImage *kuim = imageCache->getKuimage( file, mod );
+    KuickImage *kuim = imageCache->getKuimage( file );
     if ( !kuim ) {// couldn't load file, maybe corrupt or wrong format
 	kdWarning() << "ImlibWidget: can't load image " << file->url().prettyURL() << endl;
 	return 0L;
     }
+
+    // apply default image modifications
+    mod.brightness = idata->brightness + ImlibOffset;
+    mod.contrast = idata->contrast + ImlibOffset;
+    mod.gamma = idata->gamma + ImlibOffset;
+    setImageModifier();
 
     loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
 
@@ -586,8 +587,7 @@ void ImageCache::slotIdle()
 }
 
 
-KuickImage * ImageCache::getKuimage( KuickFile * file,
-				     ImlibColorModifier mod )
+KuickImage * ImageCache::getKuimage( KuickFile * file )
 {
     if ( !file )
 	return 0L;
@@ -638,7 +638,6 @@ KuickImage * ImageCache::getKuimage( KuickFile * file,
 	if ( !im )
 	    return 0L;
 
-	Imlib_set_image_modifier( myId, im, &mod );
 	kuim = new KuickImage( file, im, myId );
 	connect( kuim, TQ_SIGNAL( startRendering() ),   TQ_SLOT( slotBusy() ));
 	connect( kuim, TQ_SIGNAL( stoppedRendering() ), TQ_SLOT( slotIdle() ));

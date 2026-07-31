@@ -46,7 +46,7 @@ public:
   void 			setMaxImages( int maxImages );
   int 			maxImages() 		const { return myMaxImages; }
 
-  KuickImage *		getKuimage( KuickFile * file, ImlibColorModifier  );
+  KuickImage *		getKuimage( KuickFile * file );
 
 private:
   ImlibImage *		loadImageWithTQt( const TQString& filename ) const;
