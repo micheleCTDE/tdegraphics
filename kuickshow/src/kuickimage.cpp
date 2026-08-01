@@ -182,6 +182,9 @@ void KuickImage::fastResize( int width, int height )
 
 bool KuickImage::smoothResize( int newWidth, int newHeight )
 {
+    // Save the current color modifier, this will need to be reapplied to the new image copy
+    ImlibColorModifier savedMod = myIm.im->mod;
+
     // Save original image to enhance quality of multiple smooth resizing
     saveOrigImage();
     // Orient original image to match current image state
@@ -205,6 +208,7 @@ bool KuickImage::smoothResize( int newWidth, int newHeight )
 	myIm.im = newIm;
 	myWidth = newWidth;
 	myHeight = newHeight;
+	Imlib_set_image_modifier( myId, myIm.im, &savedMod );
 	myIsDirty = true;
 	return true;
     }
