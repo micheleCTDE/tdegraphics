@@ -195,6 +195,13 @@ bool KuickImage::smoothResize( int newWidth, int newHeight )
     ImlibImage *newIm = toImage(myId, scaledImage);
     if (newIm)
     {
+	if ( myIm.im )
+	{
+	    // Make sure to correctly deallocate previous copies of the image in
+	    // case of repeated scaling operations. There is no point in keeping
+	    // 'myIm.im' in the imlib cache, so use 'Imlib_kill_image' for it
+	    Imlib_kill_image( myId, myIm.im );
+	}
 	myIm.im = newIm;
 	myWidth = newWidth;
 	myHeight = newHeight;
