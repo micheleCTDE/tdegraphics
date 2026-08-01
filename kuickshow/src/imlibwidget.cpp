@@ -161,7 +161,7 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
     mod.brightness = idata->brightness + ImlibOffset;
     mod.contrast = idata->contrast + ImlibOffset;
     mod.gamma = idata->gamma + ImlibOffset;
-    setImageModifier();
+    applyImageModifier( kuim );
 
     loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
 
@@ -235,7 +235,7 @@ void ImlibWidget::showImage()
 void ImlibWidget::setBrightness( int factor )
 {
     mod.brightness = factor + ImlibOffset;
-    setImageModifier();
+    applyImageModifier( m_kuim );
 
     autoUpdate();
 }
@@ -245,7 +245,7 @@ void ImlibWidget::setBrightness( int factor )
 void ImlibWidget::setContrast( int factor )
 {
     mod.contrast = factor + ImlibOffset;
-    setImageModifier();
+    applyImageModifier( m_kuim );
 
     autoUpdate();
 }
@@ -255,7 +255,7 @@ void ImlibWidget::setContrast( int factor )
 void ImlibWidget::setGamma( int factor )
 {
     mod.gamma = factor + ImlibOffset;
-    setImageModifier();
+    applyImageModifier( m_kuim );
 
     autoUpdate();
 }
@@ -472,13 +472,13 @@ const TQColor& ImlibWidget::backgroundColor() const
     return myBackgroundColor;
 }
 
-void ImlibWidget::setImageModifier()
+void ImlibWidget::applyImageModifier( KuickImage *kuim )
 {
-    if ( !m_kuim )
+    if ( !kuim )
 	return;
 
-    Imlib_set_image_modifier( id, m_kuim->imlibImage(), &mod );
-    m_kuim->setDirty( true );
+    Imlib_set_image_modifier( id, kuim->imlibImage(), &mod );
+    kuim->setDirty( true );
 }
 
 void ImlibWidget::resetImageModifier()
@@ -486,7 +486,7 @@ void ImlibWidget::resetImageModifier()
     mod.brightness = ImlibOffset;
     mod.contrast = ImlibOffset;
     mod.gamma = ImlibOffset;
-    setImageModifier();
+    applyImageModifier( m_kuim );
 }
 
 int ImlibWidget::imageWidth() const

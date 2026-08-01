@@ -134,7 +134,7 @@ public slots:
 protected:
   KuickImage *	loadImageInternal( KuickFile * file );
   void 		showImage();
-  void 		setImageModifier();
+  void 		applyImageModifier( KuickImage *kuim );
   void 		resetImageModifier();
   void 		rotate( int );
   void 		updateWidget( bool geometryUpdate=true );
