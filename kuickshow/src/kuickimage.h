@@ -58,6 +58,9 @@ public:
   Rotation	absRotation()   const { return myIm.orient.rot; }
   bool		flipMode()      const { return myIm.orient.flip; }
 
+  TQImage* toTQImage() const; // Note: caller must delete returned image
+  static ImlibImage* fromTQImage(ImlibData *id, TQImage &image);
+
 private:
   // Image with its attached dihedral state, to track rotation and flipping
   struct ImOrientedImage
@@ -72,9 +75,6 @@ private:
   void restoreSavedImage();
   void orientSavedImage();
   void flipRotateImage(ImOrientedImage *image, FlipRotation fr);
-
-  TQImage* getNewTQImage() const; // Note: caller must delete returned image
-  static ImlibImage* toImage(ImlibData *id, TQImage &image);
 
   const KuickFile * myFile;
 

@@ -617,22 +617,13 @@ KuickImage * ImageCache::getKuimage( KuickFile * file )
     if ( !kuim ) {
 	slotBusy();
 
-// #ifndef NDEBUG
-//         struct timeval tms1, tms2;
-//         gettimeofday( &tms1, NULL );
-// #endif
-
-        ImlibImage *im = Imlib_load_image( myId,
-                                           TQFile::encodeName( file->localFile() ).data() );
-
-// #ifndef NDEBUG
-//         gettimeofday( &tms2, NULL );
-//         tqDebug("*** LOADING image: %s, took %ld ms", file.latin1(),
-//                (tms2.tv_usec - tms1.tv_usec)/1000);
-// #endif	
-
-	if ( !im ) {
-	    im = loadImageWithTQt( file->localFile() );
+	ImlibImage *im = Imlib_load_image( myId, TQFile::encodeName( file->localFile() ).data() );
+	if ( !im )
+	{
+	    // Try loading using TQImage
+	    KImageIO::registerFormats();
+	    TQImage image(TQFile::encodeName(file->localFile()).data());
+	    im = KuickImage::fromTQImage(myId, image);
 	}
 	slotIdle();
 	if ( !im )
@@ -653,53 +644,6 @@ KuickImage * ImageCache::getKuimage( KuickFile * file )
     }
 
     return kuim;
-}
-
-
-// Note: the returned image's filename will not be the real filename (which it usually
-// isn't anyway, according to Imlib's sources).
-ImlibImage * ImageCache::loadImageWithTQt( const TQString& fileName ) const
-{
-    kdDebug() << "Trying to load " << fileName << " with KImageIO..." << endl;
-
-    KImageIO::registerFormats();
-
-    TQImage image( fileName );
-    if ( image.isNull() )
-	return 0L;
-    if ( image.depth() != 32 ) {
-	image.setAlphaBuffer(false);
-	image = image.convertDepth(32);
-
-    if ( image.isNull() )
-	return 0L;
-    }
-
-    // convert to 24 bpp (discard alpha)
-    int numPixels = image.width() * image.height();
-    const int NUM_BYTES_NEW  = 3; // 24 bpp
-    uchar *newImageData = new uchar[numPixels * NUM_BYTES_NEW];
-    uchar *newData = newImageData;
-
-    int w = image.width();
-    int h = image.height();
-
-    for (int y = 0; y < h; y++) {
-	TQRgb *scanLine = reinterpret_cast<TQRgb *>( image.scanLine(y) );
-	for (int x = 0; x < w; x++) {
-	    const TQRgb& pixel = scanLine[x];
-	    *(newData++) = tqRed(pixel);
-	    *(newData++) = tqGreen(pixel);
-	    *(newData++) = tqBlue(pixel);
-	}
-    }
-
-    ImlibImage *im = Imlib_create_image_from_data( myId, newImageData, NULL,
-                                                   image.width(), image.height() );
-		
-    delete[] newImageData;
-
-    return im;
 }
 
 #include "imlibwidget.moc"

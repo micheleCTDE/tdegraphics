@@ -49,8 +49,6 @@ public:
   KuickImage *		getKuimage( KuickFile * file );
 
 private:
-  ImlibImage *		loadImageWithTQt( const TQString& filename ) const;
-
   int 			myMaxImages;
   TQValueList<KuickFile*>fileList;
   TQPtrList<KuickImage>	kuickList;

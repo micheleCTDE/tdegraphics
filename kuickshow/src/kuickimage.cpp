@@ -190,12 +190,12 @@ bool KuickImage::smoothResize( int newWidth, int newHeight )
     // Orient original image to match current image state
     orientSavedImage();
 
-    TQImage *image = getNewTQImage();
+    TQImage *image = toTQImage();
     // Note: TQImage::ScaleMin seems to have a bug (off-by-one, sometimes results in width being 1 pixel too small)
     TQImage scaledImage = image->smoothScale(newWidth, newHeight, TQImage::ScaleFree);
     delete image;
 
-    ImlibImage *newIm = toImage(myId, scaledImage);
+    ImlibImage *newIm = fromTQImage(myId, scaledImage);
     if (newIm)
     {
 	if ( myIm.im )
@@ -255,7 +255,7 @@ void KuickImage::orientSavedImage()
     flipRotateImage(&mySavedIm, mySavedIm.orient.transitionTo(myIm.orient));
 }
 
-TQImage* KuickImage::getNewTQImage() const
+TQImage* KuickImage::toTQImage() const
 {
     ImlibImage *im = mySavedIm.im;
     int w = im->rgb_width;
@@ -285,7 +285,7 @@ TQImage* KuickImage::getNewTQImage() const
     return image;
 }
 
-ImlibImage * KuickImage::toImage( ImlibData *id, TQImage& image )
+ImlibImage * KuickImage::fromTQImage( ImlibData *id, TQImage& image )
 {
     if ( image.isNull() )
 	return 0L;
