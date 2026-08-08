@@ -240,20 +240,6 @@ types it is capable of.</para>
 </varlistentry>
 
 <varlistentry>
-<term><guilabel>Use own color palette</guilabel></term>
-<listitem><para><!-- and this one -->
-</para>
-</listitem>
-</varlistentry>
-
-<varlistentry>
-<term><guilabel>Fast palette remapping</guilabel></term>
-<listitem>
-<para><!-- and this one -->
-</para></listitem>
-</varlistentry>
-
-<varlistentry>
 <term><guilabel>Maximum cache size (MB):</guilabel></term>
 <listitem>
 <para><!-- and another -->

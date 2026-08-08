@@ -37,13 +37,9 @@ public:
 
   // -----------------------
 
-  bool 		ownPalette		:1;
-  bool 		fastRemap		:1;
-  bool 		fastRender		:1;
   bool		dither16bit		:1;
   bool 		dither8bit		:1;
   bool		smoothScale		:1;
-  
 
   uint          gammaFactor;
   uint          brightnessFactor;

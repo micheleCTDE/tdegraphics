@@ -25,9 +25,6 @@
 
 ImData::ImData()
 {
-  ownPalette     = true;
-  fastRemap      = true;
-  fastRender  	 = true;
   dither16bit    = false;
   dither8bit     = true;
   smoothScale    = false;
@@ -49,9 +46,6 @@ void ImData::load( TDEConfig *kc )
 
   kc->setGroup( "ImlibConfiguration" );
 
-  ownPalette  = kc->readBoolEntry( "UseOwnPalette", def.ownPalette );
-  fastRemap   = kc->readBoolEntry( "FastRemapping", def.fastRemap );
-  fastRender  = kc->readBoolEntry( "FastRendering", def.fastRender );
   dither16bit = kc->readBoolEntry( "Dither16Bit", def.dither16bit );
   dither8bit  = kc->readBoolEntry( "Dither8Bit", def.dither8bit );
   smoothScale = kc->readBoolEntry( "SmoothScaling", def.smoothScale );
@@ -72,9 +66,6 @@ void ImData::save( TDEConfig *kc )
 {
   kc->setGroup( "ImlibConfiguration" );
 
-  kc->writeEntry( "UseOwnPalette", ownPalette );
-  kc->writeEntry( "FastRemapping", fastRemap );
-  kc->writeEntry( "FastRendering", fastRender );
   kc->writeEntry( "Dither16Bit", dither16bit );
   kc->writeEntry( "Dither8Bit", dither8bit );
   kc->writeEntry( "MaxCacheSize", maxCache );

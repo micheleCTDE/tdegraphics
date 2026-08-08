@@ -1,5 +1,4 @@
 /****************************************************************************
-** $Id: .emacs,v 1.3 2002/02/20 15:06:53 gis Exp $
 **
 ** Created : 2002
 **
@@ -10,20 +9,18 @@
 #ifndef KUICKIMAGE_H
 #define KUICKIMAGE_H
 
-#include <tqimage.h>
-#include <tqobject.h>
+#include <tqdatetime.h>
 
 #include <kurl.h>
 
 #include "kuickdata.h"
 #include "kuickfile.h"
 
-// #include those AFTER TQt-includes!
-#include <Imlib.h>
+#include <Imlib2.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
-// #include <X11/extensions/shape.h>
 
+class KuickFile;
 
 class KuickImage : public TQObject
 {
@@ -33,7 +30,7 @@ class KuickImage : public TQObject
 public:
   enum ResizeMode { FAST, SMOOTH };
 
-  KuickImage( const KuickFile * file, ImlibImage *im, ImlibData *id );
+  KuickImage( const KuickFile * file, Imlib_Image im, Imlib_Context context );
   ~KuickImage();
 
   int 		width() 	const { return myWidth;   }
@@ -47,7 +44,8 @@ public:
   void 		flip( FlipMode flipMode ) { flipRotate( FlipRotation::fromFlipMode(flipMode) ); }
   void 		flipRotate( FlipRotation fr );
   bool 		flipRotateAbs( FlipRotation fr );
-  ImlibImage *	imlibImage()	const { return myIm.im; }
+  Imlib_Image	imlibImage()	const { return myIm.im; }
+  Imlib_Image	originalImage();
   Pixmap& 	pixmap();
   void 		renderPixmap();
   const KuickFile& file()       const { return *myFile; }
@@ -55,17 +53,15 @@ public:
 
   void		setDirty( bool d )    { myIsDirty = d;    }
   bool		isDirty()       const { return myIsDirty; }
+  bool		fileChangedOnDisk() const;
   Rotation	absRotation()   const { return myIm.orient.rot; }
   bool		flipMode()      const { return myIm.orient.flip; }
-
-  TQImage* toTQImage() const; // Note: caller must delete returned image
-  static ImlibImage* fromTQImage(ImlibData *id, TQImage &image);
 
 private:
   // Image with its attached dihedral state, to track rotation and flipping
   struct ImOrientedImage
   {
-    ImlibImage *im;
+    Imlib_Image  im;
     FlipRotation orient;
   };
 
@@ -83,9 +79,14 @@ private:
   int 		myOrigWidth;
   int 		myOrigHeight;
 
-  ImlibData  * 	myId;
+  Imlib_Context myContext;
   Pixmap 	myPixmap;
   bool 		myIsDirty;
+
+  // On-disk fingerprint of the file at the time this image was loaded,
+  // used to detect stale cache entries when a file is replaced
+  TQDateTime	myFileDateTime;
+  uint		myFileSize;
 
   ImOrientedImage myIm;
   ImOrientedImage mySavedIm;
