@@ -41,82 +41,53 @@
 #include "kuickimage.h"
 #include "imlibwidget.h"
 
-const int ImlibWidget::ImlibOffset = 256;
-
 ImlibWidget::ImlibWidget( ImData *_idata, TQWidget *parent, const char *name ) :
   TQWidget( parent, name, WDestructiveClose )
 {
-    idata 		= _idata;
-    deleteImData 	= false;
-    deleteImlibData 	= true;
-
-    if ( !idata ) { // if no imlib configuration was given, create one ourself
-	idata = new ImData;
-	deleteImData = true;
-    }
-
-    ImlibInitParams par;
-
-    // PARAMS_PALETTEOVERRIDE taken out because of segfault in imlib :o(
-    par.flags = ( PARAMS_REMAP | PARAMS_VISUALID |
-		  PARAMS_FASTRENDER | PARAMS_HIQUALITY | PARAMS_DITHER |
-		  PARAMS_IMAGECACHESIZE | PARAMS_PIXMAPCACHESIZE );
-
-    Visual* defaultvis = DefaultVisual(x11Display(), x11Screen());
-
-    par.paletteoverride = idata->ownPalette ? 1 : 0;
-    par.remap           = idata->fastRemap ? 1 : 0;
-    par.fastrender      = idata->fastRender ? 1 : 0;
-    par.hiquality       = idata->dither16bit ? 1 : 0;
-    par.dither          = idata->dither8bit ? 1 : 0;
-    par.visualid        = defaultvis->visualid;
-    uint maxcache       = idata->maxCache;
-
-    // 0 == no cache
-    par.imagecachesize  = maxcache * 1024;
-    par.pixmapcachesize = maxcache * 1024;
-
-    id = Imlib_init_with_params( x11Display(), &par );
-
-    init();
-}
-
-
-ImlibWidget::ImlibWidget( ImData *_idata, ImlibData *_id, TQWidget *parent,
-			  const char *name )
-    : TQWidget( parent, name, WDestructiveClose )
-{
-    id              = _id;
-    idata           = _idata;
-    deleteImData    = false;
-    deleteImlibData = false;
-
+    idata = _idata;
+    deleteImData = false;
     if ( !idata ) {
+	// if no imlib configuration was given, create one ourself
 	idata = new ImData;
 	deleteImData = true;
     }
 
+    // Initialize Imlib2 context
+    context = imlib_context_new();
+    imlib_context_push(context);
+
+    // Set display, visual and drawable
+    Display *dpy = x11Display();
+    imlib_context_set_display(dpy);
+    imlib_context_set_visual(DefaultVisual(dpy, x11Screen()));
+    imlib_context_set_drawable(DefaultRootWindow(dpy));
+
+    // Set rendering quality
+    int depth = DefaultDepth(dpy, x11Screen());
+    imlib_context_set_dither( depth <= 8 ? idata->dither8bit :
+                             (depth <= 16 ? idata->dither16bit : false));
+    imlib_context_set_anti_alias(1);
+
+    imlibColMod = imlib_create_color_modifier();
+    imlib_context_pop();
+
     init();
 }
-
 
 void ImlibWidget::init()
 {
     int w = 1; // > 0 for XCreateWindow
     int h = 1;
     myBackgroundColor = TQt::black;
-    m_kuim              = 0L;
+    m_kuim      = 0L;
     m_kuickFile = 0L;
-
-    if ( !id )
-	tqFatal("ImlibWidget: Imlib not initialized, aborting.");
 
     setAutoRender( true );
 
     setPalette( TQPalette( myBackgroundColor ));
     setBackgroundMode( PaletteBackground );
 
-    imageCache = new ImageCache( id, 4 ); // cache 4 images (FIXME?)
+    imageCache = new ImageCache( context, 4 ); // cache 4 images (FIXME?)
     connect( imageCache, TQ_SIGNAL( sigBusy() ), TQ_SLOT( setBusyCursor() ));
     connect( imageCache, TQ_SIGNAL( sigIdle() ), TQ_SLOT( restoreCursor() ));
 
@@ -126,7 +97,13 @@ void ImlibWidget::init()
 ImlibWidget::~ImlibWidget()
 {
     delete imageCache;
-    if ( deleteImlibData && id ) free ( id );
+
+    imlib_context_push(context);
+    imlib_context_set_color_modifier(imlibColMod);
+    imlib_free_color_modifier();
+    imlib_context_pop();
+    imlib_context_free(context);
+
     if ( win ) XDestroyWindow( x11Display(), win );
     if ( deleteImData ) delete idata;
 }
@@ -158,19 +135,14 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
     }
 
     // apply default image modifications
-    mod.brightness = idata->brightness + ImlibOffset;
-    mod.contrast = idata->contrast + ImlibOffset;
-    mod.gamma = idata->gamma + ImlibOffset;
+    colMod.brightness = idata->brightness;
+    colMod.contrast = idata->contrast;
+    colMod.gamma = idata->gamma;
     applyImageModifier( kuim );
 
     loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
 
     return kuim;
-}
-
-// overridden in subclass
-void ImlibWidget::loaded( KuickImage * )
-{
 }
 
 bool ImlibWidget::loadImage( const KURL& url )
@@ -234,7 +206,7 @@ void ImlibWidget::showImage()
 // -256..256
 void ImlibWidget::setBrightness( int factor )
 {
-    mod.brightness = factor + ImlibOffset;
+    colMod.brightness = factor;
     applyImageModifier( m_kuim );
 
     autoUpdate();
@@ -244,7 +216,7 @@ void ImlibWidget::setBrightness( int factor )
 // -256..256
 void ImlibWidget::setContrast( int factor )
 {
-    mod.contrast = factor + ImlibOffset;
+    colMod.contrast = factor;
     applyImageModifier( m_kuim );
 
     autoUpdate();
@@ -254,7 +226,7 @@ void ImlibWidget::setContrast( int factor )
 // -256..256
 void ImlibWidget::setGamma( int factor )
 {
-    mod.gamma = factor + ImlibOffset;
+    colMod.gamma = factor;
     applyImageModifier( m_kuim );
 
     autoUpdate();
@@ -430,9 +402,6 @@ void ImlibWidget::updateWidget( bool geometryUpdate )
     if ( !m_kuim )
 	return;
 
-//     if ( geometryUpdate )
-//         XUnmapWindow( x11Display(), win );// remove the old image -> no flicker
-
     XSetWindowBackgroundPixmap( x11Display(), win, m_kuim->pixmap() );
 
     if ( geometryUpdate )
@@ -477,15 +446,47 @@ void ImlibWidget::applyImageModifier( KuickImage *kuim )
     if ( !kuim )
 	return;
 
-    Imlib_set_image_modifier( id, kuim->imlibImage(), &mod );
+    imlib_context_push(context);
+    imlib_context_set_color_modifier(imlibColMod);
+    imlib_reset_color_modifier();
+
+    // The brightness/contrast/gamma modifiers affects the alpha table as well,
+    // so save the current alpha lookup table first and restore it afterwards.
+    // This to prevent RGB settings from changing the transparency of the image.
+    uint8_t alphaLUT[256];
+    imlib_get_color_modifier_tables(NULL, NULL, NULL, alphaLUT);
+
+    // brightness: -256..256 -> -1.0..1.0 (0.0 = identity)
+    double bval = colMod.brightness / 256.0;
+    if (bval != 0.0)
+    {
+	imlib_modify_color_modifier_brightness(bval);
+    }
+    // contrast: -256..256 -> 0.0..2.0 (1.0 = identity)
+    double cval = 1.0 + (colMod.contrast / 256.0);
+    if (cval != 1.0)
+    {
+	imlib_modify_color_modifier_contrast(cval);
+    }
+    // gamma: -256..256 -> 0.0..2.0 (1.0 = identity)
+    double gval = 1.0 + (colMod.gamma / 256.0);
+    if (gval != 1.0)
+    {
+	imlib_modify_color_modifier_gamma(gval);
+    }
+
+    // Restore the original alpha table
+    imlib_set_color_modifier_tables(NULL, NULL, NULL, alphaLUT);
+
+    imlib_context_pop();
     kuim->setDirty( true );
 }
 
 void ImlibWidget::resetImageModifier()
 {
-    mod.brightness = ImlibOffset;
-    mod.contrast = ImlibOffset;
-    mod.gamma = ImlibOffset;
+    colMod.brightness = 0;
+    colMod.contrast = 0;
+    colMod.gamma = 0;
     applyImageModifier( m_kuim );
 }
 
@@ -533,17 +534,14 @@ void ImlibWidget::reparent( TQWidget* parent, WFlags f, const TQPoint& p, bool s
         XMapWindow( x11Display(), win );
 }
 
-void ImlibWidget::rotated( KuickImage *, int )
-{
-}
 
 //----------
 
 
 // uhh ugly, we have two lists to map from filename to KuickImage :-/
-ImageCache::ImageCache( ImlibData *id, int maxImages )
+ImageCache::ImageCache( Imlib_Context ctx, int maxImages )
 {
-    myId        = id;
+    context     = ctx;
     idleCount   = 0;
     myMaxImages = maxImages;
     kuickList.setAutoDelete( true );
@@ -583,7 +581,53 @@ void ImageCache::slotIdle()
     idleCount--;
 
     if ( idleCount == 0 )
-	emit sigIdle();
+        emit sigIdle();
+}
+
+
+Imlib_Image ImageCache::fromTQImage( const TQString& fileName ) const
+{
+    KImageIO::registerFormats();
+    TQImage image( TQFile::encodeName( fileName ).data() );
+    if ( image.isNull() )
+        return 0L;
+
+    bool hasAlpha = image.hasAlphaBuffer();
+    if ( image.depth() != 32 )
+    {
+        image = image.convertDepth( 32 );
+        if ( image.isNull() )
+            return 0L;
+    }
+
+    int w = image.width();
+    int h = image.height();
+    int numPixels = w * h;
+    uint32_t *newImageData = new uint32_t[numPixels];
+    uint32_t *newData = newImageData;
+
+    for ( int y = 0; y < h; y++ )
+    {
+        TQRgb *scanLine = reinterpret_cast<TQRgb *>( image.scanLine( y ) );
+        for ( int x = 0; x < w; x++ )
+        {
+            const TQRgb& pixel = scanLine[x];
+            uint32_t alpha = hasAlpha ? tqAlpha( pixel ) : 0xFF;
+            *(newData++) = ( alpha << 24 ) | ( tqRed( pixel ) << 16 ) |
+                ( tqGreen( pixel ) << 8 ) | tqBlue( pixel );
+        }
+    }
+
+    Imlib_Image im = imlib_create_image_using_copied_data( w, h, newImageData );
+    delete [] newImageData;
+    if ( im && hasAlpha )
+    {
+        imlib_context_push( context );
+        imlib_context_set_image( im );
+        imlib_image_set_has_alpha( 1 );
+        imlib_context_pop();
+    }
+    return im;
 }
 
 
@@ -596,40 +640,48 @@ KuickImage * ImageCache::getKuimage( KuickFile * file )
     if ( file->waitForDownload( 0L ) != KuickFile::OK ) // and for users
     	return 0L;
 
-    KuickImage *kuim = 0L;
+    KuickImage *kuim = nullptr;
     int index = fileList.findIndex( file );
     if ( index != -1 ) {
-        if ( index == 0 )
-            kuim = kuickList.at( 0 );
+        kuim = kuickList.at( index );
 
+        // Drop the cached image if the file was modified on the disk
+        if ( kuim && kuim->fileChangedOnDisk() ) {
+            kuickList.remove( index );
+            fileList.remove( file );
+            kuim = nullptr;
+        }
         // need to reorder the lists, otherwise we might delete the current
         // image when a new one is cached and the current one is the last!
-        else {
+        else if ( index != 0 ) {
             kuim = kuickList.take( index );
             kuickList.insert( 0, kuim );
             fileList.remove( file );
             fileList.prepend( file );
         }
 
-        return kuim;
+        if ( kuim ) {
+            return kuim;
+        }
     }
 
     if ( !kuim ) {
 	slotBusy();
 
-	ImlibImage *im = Imlib_load_image( myId, TQFile::encodeName( file->localFile() ).data() );
+	imlib_context_push(context);
+	Imlib_Image im = imlib_load_image( TQFile::encodeName( file->localFile() ).data() );
+	imlib_context_pop();
+
 	if ( !im )
 	{
 	    // Try loading using TQImage
-	    KImageIO::registerFormats();
-	    TQImage image(TQFile::encodeName(file->localFile()).data());
-	    im = KuickImage::fromTQImage(myId, image);
+	    im = fromTQImage( file->localFile() );
 	}
 	slotIdle();
 	if ( !im )
 	    return 0L;
 
-	kuim = new KuickImage( file, im, myId );
+	kuim = new KuickImage( file, im, context );
 	connect( kuim, TQ_SIGNAL( startRendering() ),   TQ_SLOT( slotBusy() ));
 	connect( kuim, TQ_SIGNAL( stoppedRendering() ), TQ_SLOT( slotIdle() ));
 

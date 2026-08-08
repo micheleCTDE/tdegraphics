@@ -1,5 +1,4 @@
 /****************************************************************************
-** $Id$
 **
 ** ImlibWidget: maps an Xlib window with Imlib's contents on a TQWidget
 **
@@ -22,65 +21,57 @@
 
 #include <kurl.h>
 
-// #include those AFTER TQt-includes!
-#include <Imlib.h>
+#include <Imlib2.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
-// #include <X11/extensions/shape.h>
 
 #include "imdata.h"
 #include "kuickdata.h"
 
 class KuickFile;
 class KuickImage;
+class TQColor;
 
 class ImageCache : public TQObject
 {
   TQ_OBJECT
   
-
 public:
-  ImageCache( ImlibData *id, int maxImages=1 );
+  ImageCache( Imlib_Context ctx, int maxImages=1 );
   ~ImageCache();
 
-  void 			setMaxImages( int maxImages );
-  int 			maxImages() 		const { return myMaxImages; }
+  void setMaxImages( int maxImages );
+  int  maxImages() const { return myMaxImages; }
 
-  KuickImage *		getKuimage( KuickFile * file );
+  KuickImage* getKuimage( KuickFile * file );
 
 private:
-  int 			myMaxImages;
-  TQValueList<KuickFile*>fileList;
-  TQPtrList<KuickImage>	kuickList;
-  //  TQPtrList<ImlibImage>	imList;
-  ImlibData * 		myId;
-  int 			idleCount;
+  Imlib_Image fromTQImage( const TQString& fileName ) const;
+
+  int myMaxImages;
+  TQValueList<KuickFile*> fileList;
+  TQPtrList<KuickImage> kuickList;
+  Imlib_Context context;
+  int idleCount;
 
 private slots:
-  void 			slotBusy();
-  void 			slotIdle();
+  void slotBusy();
+  void slotIdle();
 
 signals:
-  void			sigBusy();
-  void 			sigIdle();
-
+  void sigBusy();
+  void sigIdle();
 };
 
-
 // ------------------------------------------
-
-class TQColor;
 
 class ImlibWidget : public TQWidget
 {
   TQ_OBJECT
   
-
 public:
 
   ImlibWidget( ImData *_idata=0, TQWidget *parent=0, const char *name=0 );
-  ImlibWidget( ImData *_idata, ImlibData *id, TQWidget *parent=0,
-	       const char *name=0 );
   virtual ~ImlibWidget();
 
   KURL          url()                   const;
@@ -95,17 +86,11 @@ public:
   void 		setRotation( Rotation );
   void 		setFlipMode( int mode );
 
-  int 		brightness() 		 const; // ### no impl!
-  int 		contrast()		 const; // ### no impl!
-  int 		gamma() 		 const; // ### no impl!
-
-  int 		imageWidth() 		 const;
-  int 		imageHeight() 		 const;
+  int 		imageWidth()  const;
+  int 		imageHeight() const;
 
   void 		setAutoRender( bool enable )   { isAutoRendering = enable;}
   bool 		isAutoRenderEnabled() 	const  { return isAutoRendering;  }
-  void 		setMaxImageCache( int );
-  int 		maxImageCache() 	const  { return myMaxImageCache;  }
   const TQColor& backgroundColor() 	const;
   void 		setBackgroundColor( const TQColor& );
 
@@ -114,8 +99,6 @@ public:
    * about orientation is available
    */
   virtual bool  autoRotate( KuickImage *kuim );
-
-  ImlibData*	getImlibData() const 	       { return id; 		  }
 
   virtual void  reparent( TQWidget* parent, WFlags f, const TQPoint& p, bool showIt = false );
 
@@ -137,9 +120,9 @@ protected:
   void 		rotate( int );
   void 		updateWidget( bool geometryUpdate=true );
   virtual void 	updateGeometry( int width, int height );
-  virtual void  loaded( KuickImage * );
+  virtual void  loaded( KuickImage * ) {}
   virtual bool  canZoomTo( int newWidth, int newHeight );
-  virtual void  rotated( KuickImage *kuim, int rotation );
+  virtual void  rotated( KuickImage *kuim, int rotation ) {}
 
   void 		closeEvent( TQCloseEvent * );
 
@@ -148,26 +131,32 @@ protected:
       updateWidget( geometryUpdate );
   }
 
-  bool		stillResizing, deleteImData, deleteImlibData;
-  bool          imlibModifierChanged;
+  bool		deleteImData;
 
   KuickImage 	*m_kuim;
   ImageCache 	*imageCache;
-  ImlibData     *id;
   ImData    	*idata;
   Window        win;
-  ImlibColorModifier mod;
+  Imlib_Context  context;
 
   KuickFile *m_kuickFile;
   TQCursor m_oldCursor;
 
-  static const int ImlibOffset;
+  // Small utility class to keep track of the current modifiers
+  struct ColorModifiers {
+    int brightness;
+    int contrast;
+    int gamma;
 
+    ColorModifiers() : brightness(0), contrast(0), gamma(0) {}
+  };
+
+  ColorModifiers colMod;
+  Imlib_Color_Modifier imlibColMod;
 
 private:
   void 		init();
   bool 		isAutoRendering;
-  int 		myMaxImageCache;
   TQColor 	myBackgroundColor;
 
 
@@ -181,6 +170,5 @@ signals:
   void 		sigImageError( const KuickFile * file, const TQString& );
 
 };
-
 
 #endif

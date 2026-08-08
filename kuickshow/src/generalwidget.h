@@ -42,9 +42,8 @@ public:
     void 	applySettings( KuickData& data );
 
 private:
-    TQCheckBox 	*cbFullscreen, *cbActiveWindow, *cbPreload, *cbLastdir;
-    TQCheckBox   *cbSmoothScale, *cbFastRemap, *cbFastRender;
-    TQCheckBox 	*cbDither16bit, *cbDither8bit, *cbOwnPalette;
+    TQCheckBox *cbFullscreen, *cbActiveWindow, *cbPreload, *cbLastdir;
+    TQCheckBox *cbSmoothScale, *cbDither16bit, *cbDither8bit;
 
     KLineEdit   	*editFilter;
     KIntNumInput 	*maxCacheSpinBox;
@@ -55,7 +54,6 @@ private:
     KColorButton        *colorButton;
 
 private slots:
-    void 	useOwnPalette();
     void slotURLClicked( const TQString & );
 
 };

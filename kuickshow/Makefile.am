@@ -1,4 +1,4 @@
-SUBDIRS = src misc pics
+SUBDIRS = src pics
 
 kuickshow-package:
 	@export CVSROOT=`cat CVS/Root`; \

@@ -73,13 +73,6 @@
 
 TQCursor *ImageWindow::s_handCursor = 0L;
 
-ImageWindow::ImageWindow( ImData *_idata, ImlibData *id, TQWidget *parent,
-			  const char *name )
-    : ImlibWidget( _idata, id, parent, name )
-{
-    init();
-}
-
 ImageWindow::ImageWindow( ImData *_idata, TQWidget *parent, const char *name )
     : ImlibWidget( _idata, parent, name )
 {
@@ -459,8 +452,7 @@ void ImageWindow::addBrightness( int factor )
     if ( factor == 0 )
 	return;
 
-    int oldValue = mod.brightness - ImlibOffset;
-    setBrightness( oldValue + (idata->brightnessFactor * (int) factor) );
+    setBrightness( colMod.brightness + (idata->brightnessFactor * (int) factor) );
 }
 
 void ImageWindow::addContrast( int factor )
@@ -468,8 +460,7 @@ void ImageWindow::addContrast( int factor )
     if ( factor == 0 )
 	return;
 
-    int oldValue = mod.contrast - ImlibOffset;
-    setContrast( oldValue + (idata->contrastFactor * (int) factor) );
+    setContrast( colMod.contrast + (idata->contrastFactor * (int) factor) );
 }
 
 void ImageWindow::addGamma( int factor )
@@ -477,8 +468,7 @@ void ImageWindow::addGamma( int factor )
     if ( factor == 0 )
 	return;
 
-    int oldValue = mod.gamma - ImlibOffset;
-    setGamma( oldValue + (idata->gammaFactor * (int) factor) );
+    setGamma( colMod.gamma + (idata->gammaFactor * (int) factor) );
 }
 
 
@@ -948,7 +938,10 @@ void ImageWindow::saveImage()
             {
                 if ( url.equals( m_kuim->url() ))
                 {
-                    Imlib_apply_modifiers_to_rgb( id, m_kuim->imlibImage() );
+                    imlib_context_push( context );
+                    imlib_context_set_image( m_kuim->imlibImage() );
+                    imlib_apply_color_modifier();
+                    imlib_context_pop();
                     resetImageModifier();
                 }
             }
@@ -965,47 +958,52 @@ bool ImageWindow::saveImage( const KURL& dest, bool keepOriginalSize )
     int w = keepOriginalSize ? m_kuim->originalWidth()  : m_kuim->width();
     int h = keepOriginalSize ? m_kuim->originalHeight() : m_kuim->height();
     if ( keepOriginalSize && (m_kuim->absRotation() == ROT_90 || m_kuim->absRotation() == ROT_270 ) )
-        tqSwap( w, h );
+	tqSwap( w, h );
 
-    ImlibImage *saveIm = Imlib_clone_scaled_image( id, m_kuim->imlibImage(), w, h );
-    bool success = false;
-
-	TQString saveFile;
-	if ( dest.isLocalFile() )
-		saveFile = dest.path();
-	else 
-	{
-		TQString extension = TQFileInfo( dest.fileName() ).extension();
-		if ( !extension.isEmpty() )
-			extension.prepend( '.' );
-		
-		KTempFile tmpFile( TQString(), extension );
-		if ( tmpFile.status() != 0 )
-			return false;
-		tmpFile.close();
-		if ( tmpFile.status() != 0 )
-			return false;
-		saveFile = tmpFile.name();		
-	}
-	
-    if ( saveIm ) 
+    TQString saveFile;
+    if ( dest.isLocalFile() )
+	saveFile = dest.path();
+    else
     {
-        Imlib_apply_modifiers_to_rgb( id, saveIm );
-        success = Imlib_save_image( id, saveIm,
-                                    TQFile::encodeName( saveFile ).data(),
-                                    NULL );
-        if ( success && !dest.isLocalFile() ) 
-        {
-        	if ( isFullscreen() )
-        		toggleFullscreen(); // otherwise upload window would block us invisibly
-        	success = TDEIO::NetAccess::upload( saveFile, dest, const_cast<ImageWindow*>( this ) );
-        }
-                                    
-        // 'saveIm' contains a copy made out of 'myIm' in 'm_kuim', there is no point
-        // in keeping 'saveIm' in the imlib cache, so use 'Imlib_kill_image' for it
-        Imlib_kill_image( id, saveIm );
+	TQString extension = TQFileInfo( dest.fileName() ).extension();
+	if ( !extension.isEmpty() )
+	    extension.prepend( '.' );
+
+	KTempFile tmpFile( TQString(), extension );
+	if ( tmpFile.status() != 0 )
+	    return false;
+	tmpFile.close();
+	if ( tmpFile.status() != 0 )
+	    return false;
+	saveFile = tmpFile.name();
     }
 
+    bool success = false;
+    imlib_context_push( context );
+    imlib_context_set_image( m_kuim->originalImage() );
+    int oriW = imlib_image_get_width();
+    int oriH = imlib_image_get_height();
+    Imlib_Image saveIm = imlib_create_cropped_scaled_image( 0, 0, oriW, oriH, w, h );
+    if ( saveIm )
+    {
+	imlib_context_set_image( saveIm );
+	imlib_apply_color_modifier();
+	int err = 0;
+	imlib_save_image_with_errno_return( TQFile::encodeName( saveFile ).data(), &err );
+	success = ( err == 0 );
+	if ( success && !dest.isLocalFile() )
+	{
+	    if ( isFullscreen() )
+		toggleFullscreen(); // otherwise upload window would block us invisibly
+	    success = TDEIO::NetAccess::upload( saveFile, dest, const_cast<ImageWindow*>( this ) );
+	}
+
+	// 'saveIm' contains a copy made out of 'myIm' in 'm_kuim', there is no point
+	// in keeping 'saveIm' in the imlib cache, so use 'imlib_free_image_and_decache'
+	imlib_context_set_image( saveIm );
+	imlib_free_image_and_decache();
+    }
+    imlib_context_pop();
     return success;
 }
 

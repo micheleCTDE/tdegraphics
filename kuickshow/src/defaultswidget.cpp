@@ -98,7 +98,7 @@ DefaultsWidget::DefaultsWidget( TQWidget *parent, const char *name)
   imOrig = new ImlibWidget( 0L, gbPreview, "original image" );
 
   lbImFiltered = new TQLabel( i18n("Modified"), gbPreview );
-  imFiltered = new ImlibWidget( 0L, imOrig->getImlibData(), gbPreview, "" );
+  imFiltered = new ImlibWidget( 0L, gbPreview, "" );
   connect( imFiltered, TQ_SIGNAL( destroyed() ), TQ_SLOT( slotNoImage() ));
 
   ////
@@ -190,8 +190,6 @@ DefaultsWidget::DefaultsWidget( TQWidget *parent, const char *name)
 
 DefaultsWidget::~DefaultsWidget()
 {
-    // those need to be deleted in the right order, as imFiltered
-    // references ImlibData from imOrig
     delete imFiltered;
     delete imOrig;
 }

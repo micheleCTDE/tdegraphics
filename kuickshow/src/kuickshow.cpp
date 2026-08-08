@@ -18,6 +18,7 @@
 
 #include <stdio.h>
 #include <assert.h>
+#include <cstdlib>
 
 #include <tqdir.h>
 #include <tqdesktopwidget.h>
@@ -58,8 +59,9 @@
 #include <kurldrag.h>
 #include <twin.h>
 #include <kstdguiitem.h>
-
 #include <kdebug.h>
+
+#include <Imlib2.h>
 
 #include "aboutwidget.h"
 #include "filewidget.h"
@@ -95,7 +97,6 @@ KuickShow::KuickShow( const char *name )
       m_slideshowCycle( 1 ),
       fileWidget( 0L ),
       dialog( 0L ),
-      id( 0L ),
       m_viewer( 0L ),
       oneWindowAction( 0L ),
       m_accel( 0L ),
@@ -210,7 +211,6 @@ KuickShow::~KuickShow()
         m_viewer->close( true );
 
     FileCache::shutdown();
-    free( id );
     kapp->quit();
 
     delete kdata;
@@ -532,7 +532,7 @@ bool KuickShow::showImage( const KFileItem *fi,
     if ( FileWidget::isImage( fi ) ) {
 
         if ( newWindow ) {
-            m_viewer = new ImageWindow( kdata->idata, id, 0L, "image window" );
+            m_viewer = new ImageWindow( kdata->idata, 0L, "image window" );
             m_viewer->setFullscreen( fullscreen );
             s_viewers.append( m_viewer );
 
@@ -778,7 +778,7 @@ void KuickShow::slotPrint()
     KFileItemListIterator it( *items );
 
     // don't show the image, just print
-    ImageWindow *iw = new ImageWindow( 0, id, this, "printing image" );
+    ImageWindow *iw = new ImageWindow( 0, this, "printing image" );
     KFileItem *item;
     while ( (item = it.current()) ) {
         if (FileWidget::isImage( item ) && iw->loadImage( item->url() ))
@@ -1215,60 +1215,8 @@ void KuickShow::messageCantLoadImage( const KuickFile *, const TQString& message
 
 void KuickShow::initImlib()
 {
-    ImData *idata = kdata->idata;
-    ImlibInitParams par;
-    initImlibParams( idata, &par );
-
-    id = Imlib_init_with_params( x11Display(), &par );
-    if ( !id ) {
-        initImlibParams( idata, &par );
-
-        tqWarning("*** KuickShow: Whoops, can't initialize imlib, trying my own palettefile now.");
-        TQString paletteFile = locate( "data", "kuickshow/im_palette.pal" );
-        // ### - does the tqstrdup() cure the segfault in imlib eventually?
-        char *file = tqstrdup( paletteFile.local8Bit() );
-        par.palettefile = file;
-        par.flags |= PARAMS_PALETTEFILE;
-
-        tqWarning("Palettefile: %s", par.palettefile );
-
-        id = Imlib_init_with_params( x11Display(), &par );
-
-        if ( !id ) {
-            TQString tmp = i18n("Unable to initialize \"Imlib\".\n"
-                               "Start kuickshow from the command line "
-                               "and look for error messages.\n"
-                               "The program will now quit.");
-            KMessageBox::error( this, tmp, i18n("Fatal Imlib Error") );
-
-            FileCache::shutdown();
-            ::exit(1);
-        }
-    }
-}
-
-
-void KuickShow::initImlibParams( ImData *idata, ImlibInitParams *par )
-{
-    par->flags = ( PARAMS_REMAP | PARAMS_VISUALID | PARAMS_SHAREDMEM | PARAMS_SHAREDPIXMAPS |
-                   PARAMS_FASTRENDER | PARAMS_HIQUALITY | PARAMS_DITHER |
-                   PARAMS_IMAGECACHESIZE | PARAMS_PIXMAPCACHESIZE );
-
-    Visual* defaultvis = DefaultVisual(x11Display(), x11Screen());
-
-    par->paletteoverride = idata->ownPalette  ? 1 : 0;
-    par->remap           = idata->fastRemap   ? 1 : 0;
-    par->fastrender      = idata->fastRender  ? 1 : 0;
-    par->hiquality       = idata->dither16bit ? 1 : 0;
-    par->dither          = idata->dither8bit  ? 1 : 0;
-    par->sharedmem       = 1;
-    par->sharedpixmaps   = 1;
-    par->visualid	 = defaultvis->visualid;
-    uint maxcache        = idata->maxCache;
-
-    // 0 == no cache
-    par->imagecachesize  = maxcache * 1024;
-    par->pixmapcachesize = maxcache * 1024;
+    // Global library init
+    imlib_set_cache_size(kdata->idata->maxCache * 1024);
 }
 
 bool KuickShow::haveBrowser() const

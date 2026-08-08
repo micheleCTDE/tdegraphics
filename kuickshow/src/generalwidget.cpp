@@ -83,18 +83,11 @@ GeneralWidget::GeneralWidget( TQWidget *parent, const char *name )
   layout->addStretch();
 
   cbSmoothScale = new TQCheckBox( i18n("Smooth scaling"), gbox2, "smoothscale" );
-  cbFastRender = new TQCheckBox( i18n("Fast rendering"), gbox2, "fastrender" );
   cbDither16bit = new TQCheckBox( i18n("Dither in HiColor (15/16bit) modes"),
 				 gbox2, "dither16bit" );
 
   cbDither8bit = new TQCheckBox( i18n("Dither in LowColor (<=8bit) modes"),
 				gbox2, "dither8bit" );
-
-  cbOwnPalette = new TQCheckBox( i18n("Use own color palette"),
-                                gbox2, "pal");
-  connect( cbOwnPalette, TQ_SIGNAL( clicked() ), this, TQ_SLOT( useOwnPalette() ) );
-
-  cbFastRemap = new TQCheckBox( i18n("Fast palette remapping"), gbox2, "remap");
 
   maxCacheSpinBox = new KIntNumInput( gbox2, "editmaxcache" );
   maxCacheSpinBox->setLabel( i18n("Maximum cache size: "), AlignVCenter );
@@ -124,15 +117,10 @@ void GeneralWidget::loadSettings( const KuickData& data )
     cbFullscreen->setChecked( data.fullScreen );
     cbPreload->setChecked( data.preloadImage );
     cbLastdir->setChecked( data.startInLastDir );
-    cbFastRemap->setChecked( idata->fastRemap );
-    cbOwnPalette->setChecked( idata->ownPalette );
     cbSmoothScale->setChecked( idata->smoothScale );
-    cbFastRender->setChecked( idata->fastRender );
     cbDither16bit->setChecked( idata->dither16bit );
     cbDither8bit->setChecked( idata->dither8bit );
     maxCacheSpinBox->setValue( idata->maxCache / 1024 );
-
-    useOwnPalette(); // enable/disable remap-checkbox
 }
 
 void GeneralWidget::applySettings( KuickData& data)
@@ -146,18 +134,10 @@ void GeneralWidget::applySettings( KuickData& data)
     data.startInLastDir   = cbLastdir->isChecked();
 
     idata->smoothScale    = cbSmoothScale->isChecked();
-    idata->fastRemap 	  = cbFastRemap->isChecked();
-    idata->ownPalette 	  = cbOwnPalette->isChecked();
-    idata->fastRender 	  = cbFastRender->isChecked();
     idata->dither16bit 	  = cbDither16bit->isChecked();
     idata->dither8bit 	  = cbDither8bit->isChecked();
 
     idata->maxCache	  = (uint) maxCacheSpinBox->value() * 1024;
-}
-
-void GeneralWidget::useOwnPalette()
-{
-    cbFastRemap->setEnabled( cbOwnPalette->isChecked() );
 }
 
 #include "generalwidget.moc"

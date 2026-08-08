@@ -28,13 +28,10 @@
 #include <tdemainwindow.h>
 #include <kurl.h>
 
-#include <Imlib.h>
-
 #include "aboutwidget.h"
 
 class FileWidget;
 class ImageWindow;
-class ImData;
 class KuickConfigDialog;
 
 class TDEAccel;
@@ -98,7 +95,6 @@ public:
 
 protected:
     virtual void	readProperties( TDEConfig * );
-    void 		initImlibParams( ImData *, ImlibInitParams * );
     void                tryShowNextImage();
 
 private slots:
@@ -133,7 +129,6 @@ private slots:
     void                slotOpenURL();
     void		slotSetURL( const KURL& );
     void		slotURLComboReturnPressed();
-//     void                invalidateImages( const KFileItemList& items );
     void		slotDeleteCurrentImage(ImageWindow *viewer);
     void		slotTrashCurrentImage(ImageWindow *viewer);
     void                slotDeleteCurrentImage();
@@ -143,7 +138,7 @@ private slots:
 
 private:
     void 		initGUI( const KURL& startDir );
-    bool	       	eventFilter( TQObject *, TQEvent * );
+    bool 		eventFilter( TQObject *, TQEvent * );
     void 		initImlib();
     void 		saveProperties( TDEConfig * );
     void 		saveSettings();
@@ -165,7 +160,6 @@ private:
     FileWidget   	*fileWidget;
     KURLComboBox	*cmbPath;
     KuickConfigDialog 	*dialog;
-    ImlibData           *id;
     ImageWindow 	*m_viewer;
     TDEToggleAction 	*oneWindowAction;
     TDEAccel 		*m_accel;
