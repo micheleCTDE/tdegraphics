@@ -143,7 +143,11 @@ TQString Page::getText(const Rectangle &r) const
   p = data->doc->data->doc.getCatalog()->getPage(data->index + 1);
   if (r.isNull())
   {
+#if (POPPLER_VERSION_C >= 26006000)
+    rect = &p->getCropBox();
+#else
     rect = p->getCropBox();
+#endif
 #if (POPPLER_VERSION_C >= 26001000)
     s = output_dev->getText(PDFRectangle(rect->x1, rect->y1, rect->x2, rect->y2));
 #else

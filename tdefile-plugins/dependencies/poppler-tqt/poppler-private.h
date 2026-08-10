@@ -29,6 +29,7 @@
 #include <Object.h>
 #include <PDFDoc.h>
 #include <FontInfo.h>
+#include <CharTypes.h>
 
 #if defined(HAVE_SPLASH)
 # undef HAVE_SPLASH
