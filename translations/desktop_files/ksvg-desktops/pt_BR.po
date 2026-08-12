@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-08 23:58+0200\n"
-"PO-Revision-Date: 2026-08-07 18:00+0000\n"
+"PO-Revision-Date: 2026-08-13 02:55+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdegraphics/ksvg-desktop-files/pt_BR/>\n"
@@ -20,27 +20,27 @@ msgstr ""
 #. Comment
 #: core/ksvgrenderer.desktop:5
 msgid "KSVG Rendering Backend"
-msgstr "Estrutura de Renderização do KSVG"
+msgstr "Mecanismo de renderização do KSVG"
 
 #. Name
 #: plugin/backends/agg/ksvgaggcanvas.desktop:6
 msgid "KSVG Rendering Backend - Anti Grain Geometry"
-msgstr "Estrutura de Renderização do KSVG - Geometria Anti-Grain"
+msgstr "Mecanismo de renderização do KSVG - Anti-Grain Geometry"
 
 #. Comment
 #: plugin/backends/agg/ksvgaggcanvas.desktop:7
 msgid "New, unstable ksvg rendering backend"
-msgstr "Nova e instável estrutura de renderização do ksvg"
+msgstr "Novo mecanismo de renderização instável do KSVG"
 
 #. Name
 #: plugin/backends/libart/ksvglibartcanvas.desktop:6
 msgid "KSVG Rendering Backend - Libart"
-msgstr "Estrutura de KSVG Rendering Backend - Libart"
+msgstr "Mecanismo de renderização do KSVG - Libart"
 
 #. Comment
 #: plugin/backends/libart/ksvglibartcanvas.desktop:7
 msgid "Mature ksvg rendering backend"
-msgstr "Estrutura de renderização madura do ksvg"
+msgstr "Mecanismo de renderização maduro do KSVG"
 
 #. Name
 #: plugin/ksvgplugin.desktop:2
@@ -50,9 +50,9 @@ msgstr "KSVGPlugin"
 #. Comment
 #: plugin/ksvgplugin.desktop:3
 msgid "Scalable Vector Graphics Viewer"
-msgstr "Visualizador de Vetores Escaláveis"
+msgstr "Visualizador de gráficos vetoriais escaláveis"
 
 #. Name
 #: plugin/svgthumbnail.desktop:3
 msgid "Scalable Vector Graphics"
-msgstr "Vetores Escaláveis"
+msgstr "Gráficos vetoriais escaláveis"
