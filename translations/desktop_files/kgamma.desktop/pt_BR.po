@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-08 23:18+0200\n"
-"PO-Revision-Date: 2026-08-07 18:00+0000\n"
+"PO-Revision-Date: 2026-08-13 02:55+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdegraphics/kgamma-kgammadesktop/pt_BR/>\n"
@@ -25,9 +25,9 @@ msgstr "Gamma"
 #. Comment
 #: kgamma.desktop:15
 msgid "A monitor calibration tool"
-msgstr "Uma ferramenta de calibragem de monitor"
+msgstr "Uma ferramenta de calibração do monitor"
 
 #. Keywords
 #: kgamma.desktop:17
 msgid "KGamma; kgamma; Gamma; gamma;"
-msgstr "KGama; kgama; Gama; gama;"
+msgstr "KGamma;kgamma;Gama;gama;"
