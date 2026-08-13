@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-09 16:47+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-08-13 02:55+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdegraphics/tdefile-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: bmp/tdefile_bmp.desktop:3
@@ -24,7 +25,7 @@ msgstr "Informação sobre BMP"
 #. Name
 #: dds/tdefile_dds.desktop:3
 msgid "DirectDraw Surface Info"
-msgstr "Informações Sobre Superfícies Direct Draw"
+msgstr "Informações de superfície DirectDraw"
 
 #. Name
 #: dvi/tdefile_dvi.desktop:4
@@ -54,7 +55,7 @@ msgstr "Informação sobre JPEG EXIF"
 #. Name
 #: pcx/tdefile_pcx.desktop:3
 msgid "PCX File Meta Info"
-msgstr "Informação sobre Meta Arquivo PCX"
+msgstr "Metainformações do arquivo PCX"
 
 #. Name
 #: pdf/tdefile_pdf.desktop:3
@@ -69,7 +70,7 @@ msgstr "Informação sobre PNG"
 #. Name
 #: pnm/tdefile_pnm.desktop:3
 msgid "PNM Info"
-msgstr "Informação sobre PNG"
+msgstr "Informações sobre PNM"
 
 #. Name
 #: ps/gsthumbnail.desktop:3
@@ -84,7 +85,7 @@ msgstr "Informação sobre PostScript"
 #. Name
 #: raw/tdefile_raw.desktop:3
 msgid "RAW Camera Files"
-msgstr "Arquivos de Câmeras"
+msgstr "Arquivos RAW de câmera"
 
 #. Name
 #: rgb/tdefile_rgb.desktop:3
@@ -99,7 +100,7 @@ msgstr "Informação sobre Truevision Targa"
 #. Name
 #: tiff/tdefile_tiff.desktop:3
 msgid "TIFF File Meta Info"
-msgstr "Informação sobre Meta Arquivo TIFF"
+msgstr "Metainformações do arquivo TIFF"
 
 #. Name
 #: xbm/tdefile_xbm.desktop:3
