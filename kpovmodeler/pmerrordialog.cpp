@@ -89,7 +89,7 @@ PMErrorDialog::PMErrorDialog( const PMMessageList& messages, int errorFlags,
                           "will try to proceed with the current action." ) );
    setButtonCancelText( KStdGuiItem::cancel().text(),
                         i18n( "&Cancel" ),
-                        i18n( "When clicking <b>Cancel<b>, the program\n"
+                        i18n( "When clicking <b>Cancel</b>, the program\n"
                               "will cancel the current action." ) );
       
    if( errorFlags & PMEFatal )
