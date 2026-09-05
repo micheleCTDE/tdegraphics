@@ -84,6 +84,18 @@ class PDFOptionsPage : public KPrintDialogPage
            TQToolTip::add(m_forceRaster, i18n("Rasterize into an image before printing"));
            TQWhatsThis::add(m_forceRaster, i18n("Forces the rasterization of each page into an image before printing it. This usually gives somewhat worse results, but is useful when printing documents that appear to print incorrectly."));
            layout->addWidget(m_forceRaster);
+
+           m_customScale = new TQCheckBox(i18n("Use custom scale"), this);
+           layout->addWidget(m_customScale);
+
+           m_scale = new KIntNumInput(100, this);
+           m_scale->setRange(10, 200, 1, true);
+           m_scale->setLabel(i18n("Scale:"));
+           m_scale->setSuffix(TQString::fromAscii("%"));
+           m_scale->setEnabled(false);
+           connect(m_customScale, TQ_SIGNAL(toggled(bool)), m_scale, TQ_SLOT(setEnabled(bool)));
+           layout->addWidget(m_scale);
+
            layout->addStretch(1);
        }
 
@@ -91,15 +103,23 @@ class PDFOptionsPage : public KPrintDialogPage
        {
            Q_UNUSED(incldef);
            opts[ "kde-kpdf-forceRaster" ] = TQString::number( m_forceRaster->isChecked() );
+           opts[ "kde-kpdf-customScale" ] = TQString::number( m_customScale->isChecked() );
+           opts[ "kde-kpdf-scale" ] = TQString::number( m_scale->value() );
        }
 
        void setOptions( const TQMap<TQString,TQString>& opts )
        {
            m_forceRaster->setChecked( opts[ "kde-kpdf-forceRaster" ].toInt() );
+           m_customScale->setChecked( opts[ "kde-kpdf-customScale" ].toInt() );
+           int scale = opts[ "kde-kpdf-scale" ].toInt();
+           m_scale->setValue( scale > 0 ? scale : 100 );
+           m_scale->setEnabled( m_customScale->isChecked() );
        }
 
     private:
         TQCheckBox *m_forceRaster;
+        TQCheckBox *m_customScale;
+        KIntNumInput *m_scale;
 };
 
 // definition of searchID for this class

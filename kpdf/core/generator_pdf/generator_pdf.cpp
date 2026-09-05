@@ -422,6 +422,9 @@ bool PDFGenerator::print( KPrinter& printer )
     marginRight = (int)printer.option("kde-margin-right").toDouble();
     marginBottom = (int)printer.option("kde-margin-bottom").toDouble();
     bool forceRasterize = printer.option("kde-kpdf-forceRaster").toInt();
+    bool customScale = printer.option("kde-kpdf-customScale").toInt();
+    int scalePercent = printer.option("kde-kpdf-scale").toInt();
+    double printScale = scalePercent > 0 ? (double)scalePercent / 100.0 : 1.0;
 
     if (ps.find(TQRegExp("w\\d+h\\d+")) == 0)
     {
@@ -471,6 +474,7 @@ bool PDFGenerator::print( KPrinter& printer )
         double xScale = ((double)paperWidth - (double)marginLeft - (double)marginRight) / (double)paperWidth;
         double yScale = ((double)paperHeight - (double)marginBottom - (double)marginTop) / (double)paperHeight;
 
+        bool strictMargins = false;
         if ( abs((int)(xScale * 100) - (int)(yScale * 100)) > 5 ) {
             int result = KMessageBox::questionYesNo(m_document->widget(),
                                        i18n("The margins you specified change the page aspect ratio. Do you want to print with the aspect ratio changed or do you want the margins to be adapted so that the aspect ratio is preserved?"),
@@ -478,7 +482,19 @@ bool PDFGenerator::print( KPrinter& printer )
                                        i18n("Print with specified margins"),
                                        i18n("Print adapting margins to keep aspect ratio"),
                                        "kpdfStrictlyObeyMargins");
-            if (result == KMessageBox::Yes) psOut->setScale(xScale, yScale);
+            strictMargins = (result == KMessageBox::Yes);
+        }
+
+        if (customScale)
+        {
+            if (strictMargins)
+                psOut->setScale(xScale * printScale, yScale * printScale);
+            else
+                psOut->setScale(printScale, printScale);
+        }
+        else if (strictMargins)
+        {
+            psOut->setScale(xScale, yScale);
         }
 
         TQValueList<int> pageList;
