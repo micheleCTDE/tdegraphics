@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-08 23:18+0200\n"
-"PO-Revision-Date: 2026-08-13 02:55+0000\n"
+"PO-Revision-Date: 2026-09-08 10:26+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdegraphics/kgamma-kgammadesktop/pt_BR/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #. Name
 #: kgamma.desktop:13
 msgid "Gamma"
-msgstr "Gamma"
+msgstr "Gama"
 
 #. Comment
 #: kgamma.desktop:15
