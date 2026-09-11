@@ -60,6 +60,8 @@ KView::KView()
 	, m_pViewer( 0 )
 	, m_pCanvas( 0 )
 	, m_pWinModule( new TWinModule( this, TWinModule::INFO_DESKTOP ) )
+	, m_bInitialFitPending( false )
+	, m_bInitialFitScheduled( false )
 	, m_bImageSizeChangedBlocked( false )
 	, m_bFullscreen( false )
 {
@@ -102,6 +104,8 @@ KView::KView()
 				this, TQ_SLOT( jobCanceled( const TQString & ) ) );
 		connect( m_pViewer, TQ_SIGNAL( imageOpened( const KURL & ) ),
 				m_paRecent, TQ_SLOT( addURL( const KURL & ) ) );
+		connect( m_pViewer, TQ_SIGNAL( imageOpened( const KURL & ) ),
+				TQ_SLOT( imageOpened( const KURL & ) ) );
 
 		connect( m_pCanvas->widget(), TQ_SIGNAL( cursorPos( const TQPoint & ) ), TQ_SLOT( cursorPos( const TQPoint & ) ) );
 
@@ -245,6 +249,7 @@ void KView::readSettings() // TDEConfig * config )
 	kdDebug( 4600 ) << k_funcinfo << endl;
 	TDEConfigGroup cfgGroup( TDEGlobal::config(), "KView General" );
 	m_nResizeMode = cfgGroup.readNumEntry( "Resize Mode", 2 );
+	m_bInitialFit = cfgGroup.readBoolEntry( "Initial Fit", false );
 	kdDebug( 4600 ) << "m_nResizeMode = " << m_nResizeMode << endl;
 	loadPlugins();
 }
@@ -255,6 +260,11 @@ bool KView::eventFilter( TQObject * obj, TQEvent * ev )
 	{
 		if( m_nResizeMode == ResizeImage )
 			handleResize();
+		else if( m_bInitialFitPending && ! m_bInitialFitScheduled )
+		{
+			m_bInitialFitScheduled = true;
+			TQTimer::singleShot( 0, this, TQ_SLOT( initialFit() ) );
+		}
 	}
 	return KParts::MainWindow::eventFilter( obj, ev );
 }
@@ -264,6 +274,40 @@ void KView::imageSizeChanged( const TQSize & /*size*/ )
 	TQSize size = m_pCanvas->imageSize();
 	statusBar()->changeItem( TQString( "%1 x %2" ).arg( size.width() ).arg( size.height() ), STATUSBAR_SIZE_ID );
 	handleResize();
+}
+
+void KView::imageOpened( const KURL & /*url*/ )
+{
+	if( m_nResizeMode != NoResize || ! m_bInitialFit )
+	{
+		m_bInitialFitPending = false;
+		return;
+	}
+
+	m_bInitialFitPending = true;
+	if( ! m_bInitialFitScheduled )
+	{
+		m_bInitialFitScheduled = true;
+		TQTimer::singleShot( 0, this, TQ_SLOT( initialFit() ) );
+	}
+}
+
+void KView::initialFit()
+{
+	m_bInitialFitScheduled = false;
+	if( ! m_bInitialFitPending || m_nResizeMode != NoResize || ! m_bInitialFit )
+	{
+		m_bInitialFitPending = false;
+		return;
+	}
+
+	TQSize imageSize = m_pCanvas->imageSize();
+	TQSize viewSize = m_pViewer->widget()->size();
+	if( viewSize.isEmpty() )
+		return;
+	m_bInitialFitPending = false;
+	if( imageSize.width() > viewSize.width() || imageSize.height() > viewSize.height() )
+		m_pCanvas->boundImageTo( viewSize );
 }
 
 void KView::selectionChanged( const TQRect & rect )

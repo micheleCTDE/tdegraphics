@@ -22,6 +22,7 @@
 #include <tdecmodule.h>
 
 class TQVButtonGroup;
+class TQCheckBox;
 
 class KViewGeneralConfig : public TDECModule
 {
@@ -37,9 +38,12 @@ class KViewGeneralConfig : public TDECModule
 
 	private slots:
 		void resizeChanged( int );
+		void initialFitChanged( bool );
 
 	private:
 		TQVButtonGroup * m_pResizeGroup;
+		TQCheckBox * m_pInitialFit;
 		int m_savedPosition;
+		bool m_savedInitialFit;
 };
 #endif // KVIEWCONFMODULES_H

@@ -63,6 +63,8 @@ class KView : public KParts::MainWindow
 	protected slots:
 		void readSettings(); //TDEConfig * );
 		void imageSizeChanged( const TQSize & );
+		void imageOpened( const KURL & );
+		void initialFit();
 		void selectionChanged( const TQRect & );
 		void contextPress( const TQPoint & );
 		void slotOpenFile();
@@ -114,6 +116,9 @@ class KView : public KParts::MainWindow
 		TDEToggleAction * m_paShowStatusBar;
 
 		int m_nResizeMode;
+		bool m_bInitialFit;
+		bool m_bInitialFitPending;
+		bool m_bInitialFitScheduled;
 		bool m_bImageSizeChangedBlocked;
 		bool m_bFullscreen;
 

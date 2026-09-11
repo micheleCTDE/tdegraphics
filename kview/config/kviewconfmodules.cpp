@@ -21,6 +21,7 @@
 #include <tqlayout.h>
 #include <tqvbuttongroup.h>
 #include <tqradiobutton.h>
+#include <tqcheckbox.h>
 
 #include <tdelocale.h>
 #include <kdialog.h>
@@ -48,6 +49,10 @@ KViewGeneralConfig::KViewGeneralConfig( TQWidget * parent, const char * /*name*/
 	TQWhatsThis::add( new TQRadioButton( i18n( "Best fit" ), m_pResizeGroup ),
 			i18n( "<p>KView will resize the window to fit the image. The image will never be scaled up but if it is too large for the screen the image will be scaled down.</p>" ) );
 
+	m_pInitialFit = new TQCheckBox( i18n( "Fit oversized images on opening" ), this );
+	connect( m_pInitialFit, TQ_SIGNAL( toggled( bool ) ), this, TQ_SLOT( initialFitChanged( bool ) ) );
+	layout->addWidget( m_pInitialFit );
+
 	load();
 }
 
@@ -60,6 +65,8 @@ void KViewGeneralConfig::save()
 	TDEConfigGroup cfgGroup( TDEGlobal::config(), "KView General" );
 	m_savedPosition = m_pResizeGroup->id( m_pResizeGroup->selected() );
 	cfgGroup.writeEntry( "Resize Mode", m_savedPosition );
+	m_savedInitialFit = m_pInitialFit->isChecked();
+	cfgGroup.writeEntry( "Initial Fit", m_savedInitialFit );
 	emit changed( false );
 	TDEGlobal::config()->sync();
 }
@@ -67,21 +74,33 @@ void KViewGeneralConfig::save()
 void KViewGeneralConfig::load()
 {
 	TDEConfigGroup cfgGroup( TDEGlobal::config(), "KView General" );
-	int m_savedPosition = cfgGroup.readNumEntry( "Resize Mode", 2 );
+	m_savedPosition = cfgGroup.readNumEntry( "Resize Mode", 2 );
 	if( m_savedPosition < 0 || m_savedPosition > 3 )
 		m_savedPosition = 2;
 	m_pResizeGroup->setButton( m_savedPosition );
+	m_savedInitialFit = cfgGroup.readBoolEntry( "Initial Fit", false );
+	m_pInitialFit->setChecked( m_savedInitialFit );
+	m_pInitialFit->setEnabled( m_savedPosition == 2 );
 	emit changed( false );
 }
 
 void KViewGeneralConfig::defaults()
 {
 	m_pResizeGroup->setButton( 2 );
-	emit changed( ( 2 != m_savedPosition ) );
+	m_pInitialFit->setChecked( false );
+	m_pInitialFit->setEnabled( true );
+	emit changed( ( 2 != m_savedPosition ) || m_savedInitialFit );
 }
 
 void KViewGeneralConfig::resizeChanged( int pos )
 {
-	emit changed( ( pos != m_savedPosition ) );
+	m_pInitialFit->setEnabled( pos == 2 );
+	emit changed( ( pos != m_savedPosition ) || ( m_pInitialFit->isChecked() != m_savedInitialFit ) );
+}
+
+void KViewGeneralConfig::initialFitChanged( bool checked )
+{
+	emit changed( ( m_pResizeGroup->id( m_pResizeGroup->selected() ) != m_savedPosition )
+			|| ( checked != m_savedInitialFit ) );
 }
 #include "kviewconfmodules.moc"
