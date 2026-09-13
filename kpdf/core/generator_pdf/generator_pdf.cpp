@@ -415,6 +415,8 @@ bool PDFGenerator::print( KPrinter& printer )
 {
     // PageSize is a CUPS artificially created setting
     TQString ps = printer.option("PageSize");
+    TQString orientation = printer.option("orientation-requested");
+    bool landscape = (orientation == "4" || orientation == "5");
     int paperWidth, paperHeight;
     int marginTop, marginLeft, marginRight, marginBottom;
     marginTop = (int)printer.option("kde-margin-top").toDouble();
@@ -431,6 +433,13 @@ bool PDFGenerator::print( KPrinter& printer )
         int hPos = ps.find("h");
         paperWidth = ps.left(hPos).toInt();
         paperHeight = ps.mid(hPos+1).toInt();
+
+        if (landscape)
+        {
+            int tmp = paperWidth;
+            paperWidth = paperHeight;
+            paperHeight = tmp;
+        }
     }
     else
     {
@@ -443,6 +452,8 @@ bool PDFGenerator::print( KPrinter& printer )
         TQPrinter dummy(TQPrinter::PrinterResolution);
         dummy.setFullPage(true);
         dummy.setPageSize((TQPrinter::PageSize)qtPageSize);
+        dummy.setOrientation(landscape
+            ? TQPrinter::Landscape : TQPrinter::Portrait);
 
         TQPaintDeviceMetrics metrics(&dummy);
         paperWidth = metrics.width();
