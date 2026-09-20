@@ -103,6 +103,7 @@ private:
   void readExtensionSeg(Guint length);
   JBIG2Segment *findSegment(Guint segNum);
   void discardSegment(Guint segNum);
+  Guint discardChars(Guint n);
   void resetGenericStats(Guint templ,
 			 JArithmeticDecoderStats *prevStats);
   void resetRefinementStats(Guint templ,
@@ -124,6 +125,7 @@ private:
   Stream *curStr;
   Guchar *dataPtr;
   Guchar *dataEnd;
+  Guint byteCounter;
 
   JArithmeticDecoder *arithDecoder;
   JArithmeticDecoderStats *genericRegionStats;

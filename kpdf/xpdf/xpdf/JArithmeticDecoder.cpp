@@ -89,6 +89,7 @@ int JArithmeticDecoder::switchTab[47] = {
 
 JArithmeticDecoder::JArithmeticDecoder() {
   str = NULL;
+  nBytesRead = 0;
   dataLen = 0;
   limitStream = gFalse;
 }
@@ -100,6 +101,8 @@ inline Guint JArithmeticDecoder::readByte() {
       return 0xff;
     }
   }
+  // Consumers such as JBIG2 use this to account for consumed bytes.
+  ++nBytesRead;
   return (Guint)str->getChar() & 0xff;
 }
 
