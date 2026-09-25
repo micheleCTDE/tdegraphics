@@ -988,9 +988,15 @@ bool ImageWindow::saveImage( const KURL& dest, bool keepOriginalSize )
     {
 	imlib_context_set_image( saveIm );
 	imlib_apply_color_modifier();
+#if IMLIB2_VERSION >= 11100
 	int err = 0;
 	imlib_save_image_with_errno_return( TQFile::encodeName( saveFile ).data(), &err );
 	success = ( err == 0 );
+#else
+	Imlib_Load_Error err = IMLIB_LOAD_ERROR_NONE;
+	imlib_save_image_with_error_return( TQFile::encodeName( saveFile ).data(), &err );
+	success = ( err == IMLIB_LOAD_ERROR_NONE );
+#endif
 	if ( success && !dest.isLocalFile() )
 	{
 	    if ( isFullscreen() )
