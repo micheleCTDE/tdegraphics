@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:19+0000\n"
-"PO-Revision-Date: 2026-09-08 10:26+0000\n"
+"PO-Revision-Date: 2026-09-26 10:04+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdegraphics/kview-desktop-files/pt_BR/>\n"
@@ -48,7 +48,8 @@ msgstr "Componente incorporável do visualizador de imagens"
 #: kimageviewer/kimageviewercanvas.desktop:4
 msgid "Embeddable Image Viewer Canvas (widget that shows an image)"
 msgstr ""
-"Canvas incorporável do visualizador de imagens (widget que exibe uma imagem)"
+"Área de exibição incorporável do visualizador de imagens (widget que exibe "
+"uma imagem)"
 
 #. GenericName
 #: kview.desktop:8
