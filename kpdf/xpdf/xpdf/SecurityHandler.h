@@ -107,14 +107,14 @@ private:
 
   int permFlags;
   GBool ownerPasswordOk;
-  Guchar fileKey[16];
+  Guchar fileKey[32];
   int fileKeyLength;
   int encVersion;
   int encRevision;
   CryptAlgorithm encAlgorithm;
   GBool encryptMetadata;
 
-  GString *ownerKey, *userKey;
+  GString *ownerKey, *userKey, *ownerEnc, *userEnc, *perms;
   GString *fileID;
   GBool ok;
 };

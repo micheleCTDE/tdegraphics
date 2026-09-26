@@ -119,7 +119,7 @@ private:
   GBool encrypted;		// true if file is encrypted
   int permFlags;		// permission bits
   GBool ownerPasswordOk;	// true if owner password is correct
-  Guchar fileKey[16];		// file decryption key
+  Guchar fileKey[32];		// file decryption key
   int keyLength;		// length of key, in bytes
   int encVersion;		// encryption version
   CryptAlgorithm encAlgorithm;	// encryption algorithm

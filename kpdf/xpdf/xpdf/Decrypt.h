@@ -28,12 +28,13 @@ class Decrypt {
 public:
 
   // Generate a file key.  The <fileKey> buffer must have space for at
-  // least 16 bytes.  Checks <ownerPassword> and then <userPassword>
+  // least 32 bytes.  Checks <ownerPassword> and then <userPassword>
   // and returns true if either is correct.  Sets <ownerPasswordOk> if
   // the owner password was correct.  Either or both of the passwords
   // may be NULL, which is treated as an empty string.
   static GBool makeFileKey(int encVersion, int encRevision, int keyLength,
 			   GString *ownerKey, GString *userKey,
+			   GString *ownerEnc, GString *userEnc, GString *perms,
 			   int permissions, GString *fileID,
 			   GString *ownerPassword, GString *userPassword,
 			   Guchar *fileKey, GBool encryptMetadata,
@@ -66,6 +67,19 @@ struct DecryptAESState {
   int bufIdx;
 };
 
+struct DecryptAES256State {
+  Guint w[60];
+  Guchar state[16];
+  Guchar cbc[16];
+  Guchar buf[16];
+  int bufIdx;
+  GBool valid;
+};
+
+void decryptAES256Init(DecryptAES256State *state, Guchar *key);
+void decryptAES256Block(DecryptAES256State *state, Guchar *input,
+                        GBool last);
+
 class DecryptStream: public FilterStream {
 public:
 
@@ -84,11 +98,12 @@ private:
 
   CryptAlgorithm algo;
   int objKeyLength;
-  Guchar objKey[16 + 9];
+  Guchar objKey[32 + 9];
 
   union {
     DecryptRC4State rc4;
     DecryptAESState aes;
+    DecryptAES256State aes256;
   } state;
 };
 

@@ -6,22 +6,57 @@
 //
 //========================================================================
 
+//========================================================================
+//
+// Modified under the Poppler project - http://poppler.freedesktop.org
+//
+// All changes made under the Poppler project to this file are licensed
+// under GPL version 2 or later
+//
+// Copyright (C) 2008 Julien Rebetez <julien@fhtagn.net>
+// Copyright (C) 2008, 2010, 2016-2021, 2025, 2026 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2009 Matthias Franz <matthias@ktug.or.kr>
+// Copyright (C) 2009 David Benjamin <davidben@mit.edu>
+// Copyright (C) 2012 Fabio D'Urso <fabiodurso@hotmail.it>
+// Copyright (C) 2013, 2017 Adrian Johnson <ajohnson@redneon.com>
+// Copyright (C) 2016 Alok Anand <alok4nand@gmail.com>
+// Copyright (C) 2016 Thomas Freitag <Thomas.Freitag@alfa.de>
+// Copyright (C) 2018 Adam Reichold <adam.reichold@t-online.de>
+// Copyright (C) 2025 Nelson Benítez León <nbenitezl@gmail.com>
+// Copyright (C) 2025, 2026 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
+// Copyright (C) 2025 Arnav V <arnav0872@gmail.com>
+//
+// AES/SHA-2/revision 6 portions were adapted for TDE's embedded Xpdf 3.02
+// from Poppler's poppler/Decrypt.cc at commit
+// d9ffc4c29d1975a5c81d6bac9d8a1b6dc5aa1f50.
+//
+//========================================================================
+
 #include <aconf.h>
 
 #ifdef USE_GCC_PRAGMAS
 #pragma implementation
 #endif
 
-#include <string.h>
+#include <cstdint>
+#include <cstring>
 #include "gmem.h"
 #include "Decrypt.h"
 
 static void rc4InitKey(Guchar *key, int keyLen, Guchar *state);
 static Guchar rc4DecryptByte(Guchar *state, Guchar *x, Guchar *y, Guchar c);
 static void aesKeyExpansion(DecryptAESState *s,
-			    Guchar *objKey, int objKeyLen);
+			    Guchar *objKey, int objKeyLen, GBool decrypt);
 static void aesDecryptBlock(DecryptAESState *s, Guchar *in, GBool last);
 static void md5(Guchar *msg, int msgLen, Guchar *digest);
+
+static GBool makeAES256FileKey(int encRevision, int keyLength,
+                        GString *ownerKey, GString *userKey,
+                        GString *ownerEnc, GString *userEnc,
+                        GString *perms, int permissions,
+                        GString *ownerPassword, GString *userPassword,
+                        Guchar *fileKey, GBool encryptMetadata,
+                        GBool *ownerPasswordOk);
 
 static Guchar passwordPad[32] = {
   0x28, 0xbf, 0x4e, 0x5e, 0x4e, 0x75, 0x8a, 0x41,
@@ -36,6 +71,7 @@ static Guchar passwordPad[32] = {
 
 GBool Decrypt::makeFileKey(int encVersion, int encRevision, int keyLength,
 			   GString *ownerKey, GString *userKey,
+			   GString *ownerEnc, GString *userEnc, GString *perms,
 			   int permissions, GString *fileID,
 			   GString *ownerPassword, GString *userPassword,
 			   Guchar *fileKey, GBool encryptMetadata,
@@ -46,6 +82,20 @@ GBool Decrypt::makeFileKey(int encVersion, int encRevision, int keyLength,
   Guchar tmpKey[16];
   Guchar fx, fy;
   int len, i, j;
+
+  if (encRevision == 5 || encRevision == 6) {
+    return makeAES256FileKey(encRevision, keyLength, ownerKey, userKey,
+				     ownerEnc, userEnc, perms, permissions,
+				     ownerPassword, userPassword, fileKey,
+				     encryptMetadata, ownerPasswordOk);
+  }
+
+  if (keyLength <= 0) {
+    return gFalse;
+  }
+  if (keyLength > 16) {
+    keyLength = 16;
+  }
 
   // try using the supplied owner password to generate the user password
   *ownerPasswordOk = gFalse;
@@ -111,6 +161,13 @@ GBool Decrypt::makeFileKey2(int /*encVersion*/, int encRevision, int keyLength,
   Guchar fx, fy;
   int len, i, j;
   GBool ok;
+
+  if (keyLength <= 0) {
+    return gFalse;
+  }
+  if (keyLength > 16) {
+    keyLength = 16;
+  }
 
   // generate file key
   buf = (Guchar *)gmalloc(72 + fileID->getLength());
@@ -190,6 +247,16 @@ DecryptStream::DecryptStream(Stream *strA, Guchar *fileKey,
 
   algo = algoA;
 
+  if (algo == cryptAES256) {
+    objKeyLength = 0;
+    memset(objKey, 0, sizeof(objKey));
+    if (keyLength == 32) {
+      objKeyLength = 32;
+      memcpy(objKey, fileKey, objKeyLength);
+    }
+    return;
+  }
+
   // construct object key
   for (i = 0; i < keyLength; ++i) {
     objKey[i] = fileKey[i];
@@ -229,11 +296,29 @@ void DecryptStream::reset() {
     state.rc4.buf = EOF;
     break;
   case cryptAES:
-    aesKeyExpansion(&state.aes, objKey, objKeyLength);
+    aesKeyExpansion(&state.aes, objKey, objKeyLength, gTrue);
     for (i = 0; i < 16; ++i) {
       state.aes.cbc[i] = str->getChar();
     }
     state.aes.bufIdx = 16;
+    break;
+  case cryptAES256:
+    state.aes256.valid = objKeyLength == 32;
+    if (!state.aes256.valid) {
+      return;
+    }
+    decryptAES256Init(&state.aes256, objKey);
+    state.aes256.valid = gTrue;
+    for (i = 0; i < 16; ++i) {
+      int c = str->getChar();
+      if (c == EOF) {
+        state.aes256.valid = gFalse;
+        state.aes256.cbc[i] = 0;
+      } else {
+        state.aes256.cbc[i] = (Guchar)c;
+      }
+    }
+    state.aes256.bufIdx = 16;
     break;
   }
 }
@@ -271,6 +356,25 @@ int DecryptStream::getChar() {
       c = state.aes.buf[state.aes.bufIdx++];
     }
     break;
+  case cryptAES256:
+    if (!state.aes256.valid) {
+      return EOF;
+    }
+    if (state.aes256.bufIdx == 16) {
+      for (i = 0; i < 16; ++i) {
+        if ((c = str->getChar()) == EOF) {
+          return EOF;
+        }
+        in[i] = (Guchar)c;
+      }
+      decryptAES256Block(&state.aes256, in, str->lookChar() == EOF);
+    }
+    if (state.aes256.bufIdx == 16) {
+      c = EOF;
+    } else {
+      c = state.aes256.buf[state.aes256.bufIdx++];
+    }
+    break;
   }
   return c;
 }
@@ -305,6 +409,25 @@ int DecryptStream::lookChar() {
       c = EOF;
     } else {
       c = state.aes.buf[state.aes.bufIdx];
+    }
+    break;
+  case cryptAES256:
+    if (!state.aes256.valid) {
+      return EOF;
+    }
+    if (state.aes256.bufIdx == 16) {
+      for (i = 0; i < 16; ++i) {
+        if ((c = str->getChar()) == EOF) {
+          return EOF;
+        }
+        in[i] = (Guchar)c;
+      }
+      decryptAES256Block(&state.aes256, in, str->lookChar() == EOF);
+    }
+    if (state.aes256.bufIdx == 16) {
+      c = EOF;
+    } else {
+      c = state.aes256.buf[state.aes256.bufIdx];
     }
     break;
   }
@@ -529,8 +652,92 @@ static inline void addRoundKey(Guchar *state, Guint *w) {
   }
 }
 
+static inline Guchar mul02(Guchar s) {
+  return (s & 0x80) ? ((s << 1) ^ 0x1b) : (s << 1);
+}
+
+static inline Guchar mul03(Guchar s) {
+  return mul02(s) ^ s;
+}
+
+static inline void subBytes(Guchar *state) {
+  int i;
+  for (i = 0; i < 16; ++i) {
+    state[i] = sbox[state[i]];
+  }
+}
+
+static inline void shiftRows(Guchar *state) {
+  Guchar t;
+
+  t = state[4];
+  state[4] = state[5];
+  state[5] = state[6];
+  state[6] = state[7];
+  state[7] = t;
+
+  t = state[8];
+  state[8] = state[10];
+  state[10] = t;
+  t = state[9];
+  state[9] = state[11];
+  state[11] = t;
+
+  t = state[15];
+  state[15] = state[14];
+  state[14] = state[13];
+  state[13] = state[12];
+  state[12] = t;
+}
+
+static inline void mixColumns(Guchar *state) {
+  int c;
+  Guchar s0, s1, s2, s3;
+
+  for (c = 0; c < 4; ++c) {
+    s0 = state[c];
+    s1 = state[4 + c];
+    s2 = state[8 + c];
+    s3 = state[12 + c];
+    state[c] = mul02(s0) ^ mul03(s1) ^ s2 ^ s3;
+    state[4 + c] = s0 ^ mul02(s1) ^ mul03(s2) ^ s3;
+    state[8 + c] = s0 ^ s1 ^ mul02(s2) ^ mul03(s3);
+    state[12 + c] = mul03(s0) ^ s1 ^ s2 ^ mul02(s3);
+  }
+}
+
+static void aesEncryptBlock(DecryptAESState *s, const Guchar *in) {
+  int c, round;
+
+  for (c = 0; c < 4; ++c) {
+    s->state[c] = in[4 * c] ^ s->buf[4 * c];
+    s->state[4 + c] = in[4 * c + 1] ^ s->buf[4 * c + 1];
+    s->state[8 + c] = in[4 * c + 2] ^ s->buf[4 * c + 2];
+    s->state[12 + c] = in[4 * c + 3] ^ s->buf[4 * c + 3];
+  }
+
+  addRoundKey(s->state, &s->w[0]);
+  for (round = 1; round <= 9; ++round) {
+    subBytes(s->state);
+    shiftRows(s->state);
+    mixColumns(s->state);
+    addRoundKey(s->state, &s->w[round * 4]);
+  }
+  subBytes(s->state);
+  shiftRows(s->state);
+  addRoundKey(s->state, &s->w[10 * 4]);
+
+  for (c = 0; c < 4; ++c) {
+    s->buf[4 * c] = s->state[c];
+    s->buf[4 * c + 1] = s->state[4 + c];
+    s->buf[4 * c + 2] = s->state[8 + c];
+    s->buf[4 * c + 3] = s->state[12 + c];
+  }
+  s->bufIdx = 0;
+}
+
 static void aesKeyExpansion(DecryptAESState *s,
-			    Guchar *objKey, int /*objKeyLen*/) {
+			    Guchar *objKey, int /*objKeyLen*/, GBool decrypt) {
   Guint temp;
   int i, round;
 
@@ -547,8 +754,10 @@ static void aesKeyExpansion(DecryptAESState *s,
     }
     s->w[i] = s->w[i-4] ^ temp;
   }
-  for (round = 1; round <= 9; ++round) {
-    invMixColumnsW(&s->w[round * 4]);
+  if (decrypt) {
+    for (round = 1; round <= 9; ++round) {
+      invMixColumnsW(&s->w[round * 4]);
+    }
   }
 }
 
@@ -600,6 +809,702 @@ static void aesDecryptBlock(DecryptAESState *s, Guchar *in, GBool last) {
       s->buf[i] = s->buf[i-n];
     }
     s->bufIdx = n;
+  }
+}
+
+//------------------------------------------------------------------------
+// AES-256 decryption
+//------------------------------------------------------------------------
+
+static void aes256KeyExpansion(DecryptAES256State *s, const unsigned char *objKey, GBool decrypt)
+{
+    Guint temp;
+    int i, round;
+
+    //~ this assumes objKeyLen == 32
+
+    for (i = 0; i < 8; ++i) {
+        s->w[i] = (objKey[4 * i] << 24) + (objKey[4 * i + 1] << 16) + (objKey[4 * i + 2] << 8) + objKey[4 * i + 3];
+    }
+    for (i = 8; i < 60; ++i) {
+        temp = s->w[i - 1];
+        if ((i & 7) == 0) {
+            temp = subWord(rotWord(temp)) ^ rcon[i / 8];
+        } else if ((i & 7) == 4) {
+            temp = subWord(temp);
+        }
+        s->w[i] = s->w[i - 8] ^ temp;
+    }
+
+    /* In case of decryption, adjust the key schedule for the equivalent inverse cipher */
+    if (decrypt) {
+        for (round = 1; round <= 13; ++round) {
+            invMixColumnsW(&s->w[round * 4]);
+        }
+    }
+}
+
+static GBool aes256DecryptBlock(DecryptAES256State *s, const unsigned char *in, GBool last)
+{
+    int c, round, n, i;
+
+    // initial state
+    for (c = 0; c < 4; ++c) {
+        s->state[c] = in[4 * c];
+        s->state[4 + c] = in[4 * c + 1];
+        s->state[8 + c] = in[4 * c + 2];
+        s->state[12 + c] = in[4 * c + 3];
+    }
+
+    // round 0
+    addRoundKey(s->state, &s->w[14 * 4]);
+
+    // rounds 13-1
+    for (round = 13; round >= 1; --round) {
+        invSubBytes(s->state);
+        invShiftRows(s->state);
+        invMixColumns(s->state);
+        addRoundKey(s->state, &s->w[round * 4]);
+    }
+
+    // round 14
+    invSubBytes(s->state);
+    invShiftRows(s->state);
+    addRoundKey(s->state, &s->w[0]);
+
+    // CBC
+    for (c = 0; c < 4; ++c) {
+        s->buf[4 * c] = s->state[c] ^ s->cbc[4 * c];
+        s->buf[4 * c + 1] = s->state[4 + c] ^ s->cbc[4 * c + 1];
+        s->buf[4 * c + 2] = s->state[8 + c] ^ s->cbc[4 * c + 2];
+        s->buf[4 * c + 3] = s->state[12 + c] ^ s->cbc[4 * c + 3];
+    }
+
+    // save the input block for the next CBC
+    for (i = 0; i < 16; ++i) {
+        s->cbc[i] = in[i];
+    }
+
+    // remove padding
+    s->bufIdx = 0;
+    if (last) {
+        n = s->buf[15];
+        if (n < 1 || n > 16) {
+            s->bufIdx = 16;
+            return gFalse;
+        }
+        for (i = 0; i < n; ++i) {
+            if (s->buf[15 - i] != n) {
+                s->bufIdx = 16;
+                return gFalse;
+            }
+        }
+        for (i = 15; i >= n; --i) {
+            s->buf[i] = s->buf[i - n];
+        }
+        s->bufIdx = n;
+    }
+    return gTrue;
+}
+
+//------------------------------------------------------------------------
+// SHA-256 hash (see FIPS 180-4)
+//------------------------------------------------------------------------
+
+static const Guint sha256K[64] = { 0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+                                          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+                                          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+                                          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2 };
+
+static inline Guint rotr(Guint x, Guint n)
+{
+    return (x >> n) | (x << (32 - n));
+}
+
+static inline Guint sha256Ch(Guint x, Guint y, Guint z)
+{
+    return (x & y) ^ (~x & z);
+}
+
+static inline Guint sha256Maj(Guint x, Guint y, Guint z)
+{
+    return (x & y) ^ (x & z) ^ (y & z);
+}
+
+static inline Guint sha256Sigma0(Guint x)
+{
+    return rotr(x, 2) ^ rotr(x, 13) ^ rotr(x, 22);
+}
+
+static inline Guint sha256Sigma1(Guint x)
+{
+    return rotr(x, 6) ^ rotr(x, 11) ^ rotr(x, 25);
+}
+
+static inline Guint sha256sigma0(Guint x)
+{
+    return rotr(x, 7) ^ rotr(x, 18) ^ (x >> 3);
+}
+
+static inline Guint sha256sigma1(Guint x)
+{
+    return rotr(x, 17) ^ rotr(x, 19) ^ (x >> 10);
+}
+
+static void sha256HashBlock(const unsigned char *blk, Guint *H)
+{
+    Guint W[64];
+    Guint a, b, c, d, e, f, g, h;
+    Guint T1, T2;
+    Guint t;
+
+    // 1. prepare the message schedule
+    for (t = 0; t < 16; ++t) {
+        W[t] = (blk[t * 4] << 24) | (blk[t * 4 + 1] << 16) | (blk[t * 4 + 2] << 8) | blk[t * 4 + 3];
+    }
+    for (t = 16; t < 64; ++t) {
+        W[t] = sha256sigma1(W[t - 2]) + W[t - 7] + sha256sigma0(W[t - 15]) + W[t - 16];
+    }
+
+    // 2. initialize the eight working variables
+    a = H[0];
+    b = H[1];
+    c = H[2];
+    d = H[3];
+    e = H[4];
+    f = H[5];
+    g = H[6];
+    h = H[7];
+
+    // 3.
+    for (t = 0; t < 64; ++t) {
+        T1 = h + sha256Sigma1(e) + sha256Ch(e, f, g) + sha256K[t] + W[t];
+        T2 = sha256Sigma0(a) + sha256Maj(a, b, c);
+        h = g;
+        g = f;
+        f = e;
+        e = d + T1;
+        d = c;
+        c = b;
+        b = a;
+        a = T1 + T2;
+    }
+
+    // 4. compute the intermediate hash value
+    H[0] += a;
+    H[1] += b;
+    H[2] += c;
+    H[3] += d;
+    H[4] += e;
+    H[5] += f;
+    H[6] += g;
+    H[7] += h;
+}
+
+static void sha256(unsigned char *msg, int msgLen, unsigned char *hash)
+{
+    unsigned char blk[64];
+    Guint H[8];
+    int blkLen, i;
+
+    H[0] = 0x6a09e667;
+    H[1] = 0xbb67ae85;
+    H[2] = 0x3c6ef372;
+    H[3] = 0xa54ff53a;
+    H[4] = 0x510e527f;
+    H[5] = 0x9b05688c;
+    H[6] = 0x1f83d9ab;
+    H[7] = 0x5be0cd19;
+
+    blkLen = 0;
+    for (i = 0; i + 64 <= msgLen; i += 64) {
+        sha256HashBlock(msg + i, H);
+    }
+    blkLen = msgLen - i;
+    if (blkLen > 0) {
+        memcpy(blk, msg + i, blkLen);
+    }
+
+    // pad the message
+    blk[blkLen++] = 0x80;
+    if (blkLen > 56) {
+        while (blkLen < 64) {
+            blk[blkLen++] = 0;
+        }
+        sha256HashBlock(blk, H);
+        blkLen = 0;
+    }
+    while (blkLen < 56) {
+        blk[blkLen++] = 0;
+    }
+    blk[56] = 0;
+    blk[57] = 0;
+    blk[58] = 0;
+    blk[59] = 0;
+    blk[60] = static_cast<unsigned char>(msgLen >> 21);
+    blk[61] = static_cast<unsigned char>(msgLen >> 13);
+    blk[62] = static_cast<unsigned char>(msgLen >> 5);
+    blk[63] = static_cast<unsigned char>(msgLen << 3);
+    sha256HashBlock(blk, H);
+
+    // copy the output into the buffer (convert words to bytes)
+    for (i = 0; i < 8; ++i) {
+        hash[i * 4] = static_cast<unsigned char>(H[i] >> 24);
+        hash[i * 4 + 1] = static_cast<unsigned char>(H[i] >> 16);
+        hash[i * 4 + 2] = static_cast<unsigned char>(H[i] >> 8);
+        hash[i * 4 + 3] = static_cast<unsigned char>(H[i]);
+    }
+}
+//------------------------------------------------------------------------
+// SHA-512 hash (see FIPS 180-4)
+//------------------------------------------------------------------------
+// SHA 384 and SHA 512 use the same sequence of eighty constant 64 bit words.
+static const uint64_t shaK[80] = { 0x428a2f98d728ae22ULL, 0x7137449123ef65cdULL, 0xb5c0fbcfec4d3b2fULL, 0xe9b5dba58189dbbcULL, 0x3956c25bf348b538ULL, 0x59f111f1b605d019ULL, 0x923f82a4af194f9bULL, 0xab1c5ed5da6d8118ULL,
+                                   0xd807aa98a3030242ULL, 0x12835b0145706fbeULL, 0x243185be4ee4b28cULL, 0x550c7dc3d5ffb4e2ULL, 0x72be5d74f27b896fULL, 0x80deb1fe3b1696b1ULL, 0x9bdc06a725c71235ULL, 0xc19bf174cf692694ULL,
+                                   0xe49b69c19ef14ad2ULL, 0xefbe4786384f25e3ULL, 0x0fc19dc68b8cd5b5ULL, 0x240ca1cc77ac9c65ULL, 0x2de92c6f592b0275ULL, 0x4a7484aa6ea6e483ULL, 0x5cb0a9dcbd41fbd4ULL, 0x76f988da831153b5ULL,
+                                   0x983e5152ee66dfabULL, 0xa831c66d2db43210ULL, 0xb00327c898fb213fULL, 0xbf597fc7beef0ee4ULL, 0xc6e00bf33da88fc2ULL, 0xd5a79147930aa725ULL, 0x06ca6351e003826fULL, 0x142929670a0e6e70ULL,
+                                   0x27b70a8546d22ffcULL, 0x2e1b21385c26c926ULL, 0x4d2c6dfc5ac42aedULL, 0x53380d139d95b3dfULL, 0x650a73548baf63deULL, 0x766a0abb3c77b2a8ULL, 0x81c2c92e47edaee6ULL, 0x92722c851482353bULL,
+                                   0xa2bfe8a14cf10364ULL, 0xa81a664bbc423001ULL, 0xc24b8b70d0f89791ULL, 0xc76c51a30654be30ULL, 0xd192e819d6ef5218ULL, 0xd69906245565a910ULL, 0xf40e35855771202aULL, 0x106aa07032bbd1b8ULL,
+                                   0x19a4c116b8d2d0c8ULL, 0x1e376c085141ab53ULL, 0x2748774cdf8eeb99ULL, 0x34b0bcb5e19b48a8ULL, 0x391c0cb3c5c95a63ULL, 0x4ed8aa4ae3418acbULL, 0x5b9cca4f7763e373ULL, 0x682e6ff3d6b2b8a3ULL,
+                                   0x748f82ee5defb2fcULL, 0x78a5636f43172f60ULL, 0x84c87814a1f0ab72ULL, 0x8cc702081a6439ecULL, 0x90befffa23631e28ULL, 0xa4506cebde82bde9ULL, 0xbef9a3f7b2c67915ULL, 0xc67178f2e372532bULL,
+                                   0xca273eceea26619cULL, 0xd186b8c721c0c207ULL, 0xeada7dd6cde0eb1eULL, 0xf57d4f7fee6ed178ULL, 0x06f067aa72176fbaULL, 0x0a637dc5a2c898a6ULL, 0x113f9804bef90daeULL, 0x1b710b35131c471bULL,
+                                   0x28db77f523047d84ULL, 0x32caab7b40c72493ULL, 0x3c9ebe0a15c9bebcULL, 0x431d67c49c100d4cULL, 0x4cc5d4becb3e42b6ULL, 0x597f299cfc657e2aULL, 0x5fcb6fab3ad6faecULL, 0x6c44198c4a475817ULL };
+
+static inline uint64_t rotr(uint64_t x, uint64_t n)
+{
+    return (x >> n) | (x << (64 - n));
+}
+static inline uint64_t sha512Ch(uint64_t x, uint64_t y, uint64_t z)
+{
+    return (x & y) ^ (~x & z);
+}
+static inline uint64_t sha512Maj(uint64_t x, uint64_t y, uint64_t z)
+{
+    return (x & y) ^ (x & z) ^ (y & z);
+}
+static inline uint64_t sha512Sigma0(uint64_t x)
+{
+    return rotr(x, 28) ^ rotr(x, 34) ^ rotr(x, 39);
+}
+static inline uint64_t sha512Sigma1(uint64_t x)
+{
+    return rotr(x, 14) ^ rotr(x, 18) ^ rotr(x, 41);
+}
+static inline uint64_t sha512sigma0(uint64_t x)
+{
+    return rotr(x, 1) ^ rotr(x, 8) ^ (x >> 7);
+}
+static inline uint64_t sha512sigma1(uint64_t x)
+{
+    return rotr(x, 19) ^ rotr(x, 61) ^ (x >> 6);
+}
+
+static void sha512HashBlock(const unsigned char *blk, uint64_t *H)
+{
+    uint64_t W[80];
+    uint64_t a, b, c, d, e, f, g, h;
+    uint64_t T1, T2;
+    Guint t;
+
+    // 1. prepare the message schedule
+    for (t = 0; t < 16; ++t) {
+        W[t] = ((static_cast<uint64_t>(blk[t * 8]) << 56) | (static_cast<uint64_t>(blk[t * 8 + 1]) << 48) | (static_cast<uint64_t>(blk[t * 8 + 2]) << 40) | (static_cast<uint64_t>(blk[t * 8 + 3]) << 32)
+                | (static_cast<uint64_t>(blk[t * 8 + 4]) << 24) | (static_cast<uint64_t>(blk[t * 8 + 5]) << 16) | (static_cast<uint64_t>(blk[t * 8 + 6]) << 8) | (static_cast<uint64_t>(blk[t * 8 + 7])));
+    }
+    for (t = 16; t < 80; ++t) {
+        W[t] = sha512sigma1(W[t - 2]) + W[t - 7] + sha512sigma0(W[t - 15]) + W[t - 16];
+    }
+
+    // 2. initialize the eight working variables
+    a = H[0];
+    b = H[1];
+    c = H[2];
+    d = H[3];
+    e = H[4];
+    f = H[5];
+    g = H[6];
+    h = H[7];
+
+    // 3.
+    for (t = 0; t < 80; ++t) {
+        T1 = h + sha512Sigma1(e) + sha512Ch(e, f, g) + shaK[t] + W[t];
+        T2 = sha512Sigma0(a) + sha512Maj(a, b, c);
+        h = g;
+        g = f;
+        f = e;
+        e = d + T1;
+        d = c;
+        c = b;
+        b = a;
+        a = T1 + T2;
+    }
+
+    // 4. compute the intermediate hash value
+    H[0] += a;
+    H[1] += b;
+    H[2] += c;
+    H[3] += d;
+    H[4] += e;
+    H[5] += f;
+    H[6] += g;
+    H[7] += h;
+}
+
+static void sha512(unsigned char *msg, int msgLen, unsigned char *hash)
+{
+    unsigned char blk[128];
+    uint64_t H[8];
+    int blkLen = 0, i;
+    // setting the initial hash value.
+    H[0] = 0x6a09e667f3bcc908ULL;
+    H[1] = 0xbb67ae8584caa73bULL;
+    H[2] = 0x3c6ef372fe94f82bULL;
+    H[3] = 0xa54ff53a5f1d36f1ULL;
+    H[4] = 0x510e527fade682d1ULL;
+    H[5] = 0x9b05688c2b3e6c1fULL;
+    H[6] = 0x1f83d9abfb41bd6bULL;
+    H[7] = 0x5be0cd19137e2179ULL;
+
+    for (i = 0; i + 128 <= msgLen; i += 128) {
+        sha512HashBlock(msg + i, H);
+    }
+    blkLen = msgLen - i;
+    if (blkLen > 0) {
+        memcpy(blk, msg + i, blkLen);
+    }
+
+    // pad the message
+    blk[blkLen++] = 0x80;
+    if (blkLen > 112) {
+        while (blkLen < 128) {
+            blk[blkLen++] = 0;
+        }
+        sha512HashBlock(blk, H);
+        blkLen = 0;
+    }
+    while (blkLen < 112) {
+        blk[blkLen++] = 0;
+    }
+    blk[112] = 0;
+    blk[113] = 0;
+    blk[114] = 0;
+    blk[115] = 0;
+    blk[116] = 0;
+    blk[117] = 0;
+    blk[118] = 0;
+    blk[119] = 0;
+    blk[120] = 0;
+    blk[121] = 0;
+    blk[122] = 0;
+    blk[123] = 0;
+    blk[124] = static_cast<unsigned char>(msgLen >> 21);
+    blk[125] = static_cast<unsigned char>(msgLen >> 13);
+    blk[126] = static_cast<unsigned char>(msgLen >> 5);
+    blk[127] = static_cast<unsigned char>(msgLen << 3);
+
+    sha512HashBlock(blk, H);
+
+    // copy the output into the buffer (convert words to bytes)
+    for (i = 0; i < 8; ++i) {
+        hash[i * 8] = static_cast<unsigned char>(H[i] >> 56);
+        hash[i * 8 + 1] = static_cast<unsigned char>(H[i] >> 48);
+        hash[i * 8 + 2] = static_cast<unsigned char>(H[i] >> 40);
+        hash[i * 8 + 3] = static_cast<unsigned char>(H[i] >> 32);
+        hash[i * 8 + 4] = static_cast<unsigned char>(H[i] >> 24);
+        hash[i * 8 + 5] = static_cast<unsigned char>(H[i] >> 16);
+        hash[i * 8 + 6] = static_cast<unsigned char>(H[i] >> 8);
+        hash[i * 8 + 7] = static_cast<unsigned char>(H[i]);
+    }
+}
+
+//------------------------------------------------------------------------
+// SHA-384 (see FIPS 180-4)
+//------------------------------------------------------------------------
+// The algorithm is defined in the exact same manner as SHA 512 with 2 exceptions
+// 1.Initial hash value is different.
+// 2.A 384 bit message digest is obtained by truncating the final hash value.
+static void sha384(unsigned char *msg, int msgLen, unsigned char *hash)
+{
+    unsigned char blk[128];
+    uint64_t H[8];
+    int blkLen, i;
+    // setting initial hash values
+    H[0] = 0xcbbb9d5dc1059ed8ULL;
+    H[1] = 0x629a292a367cd507ULL;
+    H[2] = 0x9159015a3070dd17ULL;
+    H[3] = 0x152fecd8f70e5939ULL;
+    H[4] = 0x67332667ffc00b31ULL;
+    H[5] = 0x8eb44a8768581511ULL;
+    H[6] = 0xdb0c2e0d64f98fa7ULL;
+    H[7] = 0x47b5481dbefa4fa4ULL;
+    // SHA 384 will use the same sha512HashBlock function.
+    blkLen = 0;
+    for (i = 0; i + 128 <= msgLen; i += 128) {
+        sha512HashBlock(msg + i, H);
+    }
+    blkLen = msgLen - i;
+    if (blkLen > 0) {
+        memcpy(blk, msg + i, blkLen);
+    }
+
+    // pad the message
+    blk[blkLen++] = 0x80;
+    if (blkLen > 112) {
+        while (blkLen < 128) {
+            blk[blkLen++] = 0;
+        }
+        sha512HashBlock(blk, H);
+        blkLen = 0;
+    }
+    while (blkLen < 112) {
+        blk[blkLen++] = 0;
+    }
+    blk[112] = 0;
+    blk[113] = 0;
+    blk[114] = 0;
+    blk[115] = 0;
+    blk[116] = 0;
+    blk[117] = 0;
+    blk[118] = 0;
+    blk[119] = 0;
+    blk[120] = 0;
+    blk[121] = 0;
+    blk[122] = 0;
+    blk[123] = 0;
+    blk[124] = static_cast<unsigned char>(msgLen >> 21);
+    blk[125] = static_cast<unsigned char>(msgLen >> 13);
+    blk[126] = static_cast<unsigned char>(msgLen >> 5);
+    blk[127] = static_cast<unsigned char>(msgLen << 3);
+
+    sha512HashBlock(blk, H);
+
+    // copy the output into the buffer (convert words to bytes)
+    // hash is truncated to 384 bits.
+    for (i = 0; i < 6; ++i) {
+        hash[i * 8] = static_cast<unsigned char>(H[i] >> 56);
+        hash[i * 8 + 1] = static_cast<unsigned char>(H[i] >> 48);
+        hash[i * 8 + 2] = static_cast<unsigned char>(H[i] >> 40);
+        hash[i * 8 + 3] = static_cast<unsigned char>(H[i] >> 32);
+        hash[i * 8 + 4] = static_cast<unsigned char>(H[i] >> 24);
+        hash[i * 8 + 5] = static_cast<unsigned char>(H[i] >> 16);
+        hash[i * 8 + 6] = static_cast<unsigned char>(H[i] >> 8);
+        hash[i * 8 + 7] = static_cast<unsigned char>(H[i]);
+    }
+}
+
+//------------------------------------------------------------------------
+// Section 7.6.3.3 (Encryption Key algorithm) of ISO/DIS 32000-2
+// Algorithm 2.B:Computing a hash (for revision 6).
+//------------------------------------------------------------------------
+static void revision6Hash(GString *inputPassword, unsigned char *K, const char *userKey)
+{
+    unsigned char K1[64 * (127 + 64 + 48)];
+    unsigned char E[64 * (127 + 64 + 48)];
+    DecryptAESState state;
+    unsigned char aesKey[16];
+    unsigned char BE16byteNumber[16];
+
+    int inputPasswordLength = inputPassword->getLength();
+    // ISO 32000-2 limits revision 6 passwords to the first 127 UTF-8 bytes.
+    if (inputPasswordLength > 127) {
+        inputPasswordLength = 127;
+    }
+    int KLength = 32;
+    const int userKeyLength = userKey ? 48 : 0;
+    int sequenceLength;
+    int totalLength = 0;
+    int rounds = 0;
+
+    while (rounds < 64 || rounds < E[totalLength - 1] + 32) {
+        sequenceLength = inputPasswordLength + KLength + userKeyLength;
+        totalLength = 64 * sequenceLength;
+        // a.make the string K1
+        memcpy(K1, inputPassword->getCString(), inputPasswordLength);
+        memcpy(K1 + inputPasswordLength, K, KLength);
+        if (userKey) {
+            memcpy(K1 + inputPasswordLength + KLength, userKey, userKeyLength);
+        }
+        for (int i = 1; i < 64; ++i) {
+            memcpy(K1 + (i * sequenceLength), K1, sequenceLength);
+        }
+        // b.Encrypt K1
+        memcpy(aesKey, K, 16);
+        memcpy(state.cbc, K + 16, 16);
+        memcpy(state.buf, state.cbc, 16); // Copy CBC IV to buf
+        state.bufIdx = 0;
+        aesKeyExpansion(&state, aesKey, 16, gFalse);
+
+        for (int i = 0; i < (4 * sequenceLength); i++) {
+            aesEncryptBlock(&state, K1 + (16 * i));
+            memcpy(E + (16 * i), state.buf, 16);
+        }
+        memcpy(BE16byteNumber, E, 16);
+        // c.Taking the first 16 Bytes of E as unsigned big-endian integer,
+        // compute the remainder,modulo 3.
+        uint64_t N1 = 0, N2 = 0, N3 = 0;
+        // N1 contains first 8 bytes of BE16byteNumber
+        N1 = (static_cast<uint64_t>(BE16byteNumber[0]) << 56 | static_cast<uint64_t>(BE16byteNumber[1]) << 48 | static_cast<uint64_t>(BE16byteNumber[2]) << 40 | static_cast<uint64_t>(BE16byteNumber[3]) << 32
+              | static_cast<uint64_t>(BE16byteNumber[4]) << 24 | static_cast<uint64_t>(BE16byteNumber[5]) << 16 | static_cast<uint64_t>(BE16byteNumber[6]) << 8 | static_cast<uint64_t>(BE16byteNumber[7]));
+        uint64_t rem = N1 % 3;
+        // N2 contains 0s in higher 4 bytes and 9th to 12 th bytes of BE16byteNumber in lower 4 bytes.
+        N2 = (static_cast<uint64_t>(BE16byteNumber[8]) << 24 | static_cast<uint64_t>(BE16byteNumber[9]) << 16 | static_cast<uint64_t>(BE16byteNumber[10]) << 8 | static_cast<uint64_t>(BE16byteNumber[11]));
+        rem = ((rem << 32) | N2) % 3;
+        // N3 contains 0s in higher 4 bytes and 13th to 16th bytes of BE16byteNumber in lower 4 bytes.
+        N3 = (static_cast<uint64_t>(BE16byteNumber[12]) << 24 | static_cast<uint64_t>(BE16byteNumber[13]) << 16 | static_cast<uint64_t>(BE16byteNumber[14]) << 8 | static_cast<uint64_t>(BE16byteNumber[15]));
+        rem = ((rem << 32) | N3) % 3;
+
+        // d.If remainder is 0 perform SHA-256
+        if (rem == 0) {
+            KLength = 32;
+            sha256(E, totalLength, K);
+        }
+        // remainder is 1 perform SHA-384
+        else if (rem == 1) {
+            KLength = 48;
+            sha384(E, totalLength, K);
+        }
+        // remainder is 2 perform SHA-512
+        else if (rem == 2) {
+            KLength = 64;
+            sha512(E, totalLength, K);
+        }
+        rounds++;
+    }
+    // the first 32 bytes of the final K are the output of the function.
+}
+
+static void aes256DecryptNoPadding(const unsigned char *key, const unsigned char *input,
+                                   unsigned char *output, int length) {
+  DecryptAES256State state;
+  int i;
+  aes256KeyExpansion(&state, key, true);
+  for (i = 0; i < 16; ++i) {
+    state.cbc[i] = 0;
+  }
+  for (i = 0; i < length; i += 16) {
+    aes256DecryptBlock(&state, input + i, false);
+    memcpy(output + i, state.buf, 16);
+  }
+}
+
+static GBool aes256ValidatePerms(const unsigned char *perms, int permissions,
+                                 GBool encryptMetadata,
+                                 const unsigned char *fileKey) {
+  unsigned char plain[16];
+  int i;
+  aes256DecryptNoPadding(fileKey, perms, plain, 16);
+  if (plain[0] != (permissions & 0xff) ||
+      plain[1] != ((permissions >> 8) & 0xff) ||
+      plain[2] != ((permissions >> 16) & 0xff) ||
+      plain[3] != ((permissions >> 24) & 0xff)) {
+    return gFalse;
+  }
+  for (i = 4; i < 8; ++i) {
+    if (plain[i] != 0xff) {
+      return gFalse;
+    }
+  }
+  if (plain[8] != (encryptMetadata ? 'T' : 'F') ||
+      plain[9] != 'a' || plain[10] != 'd' || plain[11] != 'b') {
+    return gFalse;
+  }
+  return gTrue;
+}
+
+static GBool makeAES256FileKey(int encRevision, int keyLength,
+                        GString *ownerKey, GString *userKey,
+                        GString *ownerEnc, GString *userEnc,
+                        GString *perms, int permissions,
+                        GString *ownerPassword, GString *userPassword,
+                        Guchar *fileKey, GBool encryptMetadata,
+                        GBool *ownerPasswordOk) {
+  DecryptAES256State state;
+  Guchar test[127 + 56];
+  int len;
+
+  if ((encRevision != 5 && encRevision != 6) || keyLength != 32 ||
+      !ownerKey || !userKey || !ownerEnc || !userEnc || !perms ||
+      ownerKey->getLength() < 48 || userKey->getLength() < 48 ||
+      ownerEnc->getLength() != 32 || userEnc->getLength() != 32 ||
+      perms->getLength() != 16) {
+    return gFalse;
+  }
+
+  *ownerPasswordOk = gFalse;
+
+  if (ownerPassword) {
+    len = ownerPassword->getLength();
+    if (len > 127) len = 127;
+    memcpy(test, ownerPassword->getCString(), len);
+    memcpy(test + len, ownerKey->getCString() + 32, 8);
+    memcpy(test + len + 8, userKey->getCString(), 48);
+    sha256(test, len + 56, test);
+    if (encRevision == 6) {
+      revision6Hash(ownerPassword, test, userKey->getCString());
+    }
+    if (!memcmp(test, ownerKey->getCString(), 32)) {
+      memcpy(test, ownerPassword->getCString(), len);
+      memcpy(test + len, ownerKey->getCString() + 40, 8);
+      memcpy(test + len + 8, userKey->getCString(), 48);
+      sha256(test, len + 56, test);
+      if (encRevision == 6) {
+        revision6Hash(ownerPassword, test, userKey->getCString());
+      }
+      aes256KeyExpansion(&state, test, gTrue);
+      memset(state.cbc, 0, sizeof(state.cbc));
+      aes256DecryptBlock(&state, (const unsigned char *)ownerEnc->getCString(), gFalse);
+      memcpy(fileKey, state.buf, 16);
+      aes256DecryptBlock(&state, (const unsigned char *)ownerEnc->getCString() + 16, gFalse);
+      memcpy(fileKey + 16, state.buf, 16);
+      if (aes256ValidatePerms((const unsigned char *)perms->getCString(),
+                              permissions, encryptMetadata,
+                              (const unsigned char *)fileKey)) {
+        *ownerPasswordOk = gTrue;
+        return gTrue;
+      }
+    }
+  }
+
+  if (userPassword) {
+    len = userPassword->getLength();
+    if (len > 127) len = 127;
+    memcpy(test, userPassword->getCString(), len);
+    memcpy(test + len, userKey->getCString() + 32, 8);
+    sha256(test, len + 8, test);
+    if (encRevision == 6) {
+      revision6Hash(userPassword, test, NULL);
+    }
+    if (!memcmp(test, userKey->getCString(), 32)) {
+      memcpy(test, userPassword->getCString(), len);
+      memcpy(test + len, userKey->getCString() + 40, 8);
+      sha256(test, len + 8, test);
+      if (encRevision == 6) {
+        revision6Hash(userPassword, test, NULL);
+      }
+      aes256KeyExpansion(&state, test, gTrue);
+      memset(state.cbc, 0, sizeof(state.cbc));
+      aes256DecryptBlock(&state, (const unsigned char *)userEnc->getCString(), gFalse);
+      memcpy(fileKey, state.buf, 16);
+      aes256DecryptBlock(&state, (const unsigned char *)userEnc->getCString() + 16, gFalse);
+      memcpy(fileKey + 16, state.buf, 16);
+      if (aes256ValidatePerms((const unsigned char *)perms->getCString(),
+                              permissions, encryptMetadata,
+                              (const unsigned char *)fileKey)) {
+        return gTrue;
+      }
+    }
+  }
+  return gFalse;
+}
+
+void decryptAES256Init(DecryptAES256State *state, Guchar *key) {
+  aes256KeyExpansion(state, key, true);
+}
+
+void decryptAES256Block(DecryptAES256State *state, Guchar *input,
+                        GBool last) {
+  if (!aes256DecryptBlock(state, input, last)) {
+    state->valid = gFalse;
   }
 }
 
