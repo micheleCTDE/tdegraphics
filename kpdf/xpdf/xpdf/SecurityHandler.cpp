@@ -12,6 +12,7 @@
 #pragma implementation
 #endif
 
+#include <string.h>
 #include "GString.h"
 #include "PDFDoc.h"
 #include "Decrypt.h"
@@ -83,6 +84,15 @@ GBool SecurityHandler::checkEncryption(GString *ownerPassword,
   if (authData) {
     freeAuthData(authData);
   }
+  if (!ok && !ownerPassword && !userPassword) {
+    char emptyPassword[1] = { 0 };
+    GString empty(emptyPassword, 0);
+    authData = makeAuthData(&empty, &empty);
+    ok = authorize(authData);
+    if (authData) {
+      freeAuthData(authData);
+    }
+  }
   for (i = 0; !ok && i < 3; ++i) {
     if (!(authData = getAuthData())) {
       break;
@@ -129,27 +139,50 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
 {
   Object versionObj, revisionObj, lengthObj;
   Object ownerKeyObj, userKeyObj, permObj, fileIDObj;
+  Object ownerEncObj, userEncObj, permsObj;
   Object fileIDObj1;
   Object cryptFiltersObj, streamFilterObj, stringFilterObj;
   Object cryptFilterObj, cfmObj, cfLengthObj;
   Object encryptMetadataObj;
 
   ok = gFalse;
+  permFlags = 0;
+  ownerPasswordOk = gFalse;
+  fileKeyLength = 0;
+  encVersion = 0;
+  encRevision = 0;
+  encAlgorithm = cryptRC4;
+  encryptMetadata = gTrue;
+  memset(fileKey, 0, sizeof(fileKey));
   fileID = NULL;
   ownerKey = NULL;
   userKey = NULL;
+  ownerEnc = NULL;
+  userEnc = NULL;
+  perms = NULL;
 
   encryptDictA->dictLookup("V", &versionObj);
   encryptDictA->dictLookup("R", &revisionObj);
   encryptDictA->dictLookup("Length", &lengthObj);
   encryptDictA->dictLookup("O", &ownerKeyObj);
   encryptDictA->dictLookup("U", &userKeyObj);
+  encryptDictA->dictLookup("OE", &ownerEncObj);
+  encryptDictA->dictLookup("UE", &userEncObj);
+  encryptDictA->dictLookup("Perms", &permsObj);
   encryptDictA->dictLookup("P", &permObj);
   doc->getXRef()->getTrailerDict()->dictLookup("ID", &fileIDObj);
   if (versionObj.isInt() &&
       revisionObj.isInt() &&
-      ownerKeyObj.isString() && ownerKeyObj.getString()->getLength() == 32 &&
-      userKeyObj.isString() && userKeyObj.getString()->getLength() == 32 &&
+      ownerKeyObj.isString() &&
+      (((revisionObj.getInt() >= 2 && revisionObj.getInt() <= 4) &&
+        ownerKeyObj.getString()->getLength() == 32) ||
+       ((revisionObj.getInt() == 5 || revisionObj.getInt() == 6) &&
+        ownerKeyObj.getString()->getLength() >= 48)) &&
+      userKeyObj.isString() &&
+      (((revisionObj.getInt() >= 2 && revisionObj.getInt() <= 4) &&
+        userKeyObj.getString()->getLength() == 32) ||
+       ((revisionObj.getInt() == 5 || revisionObj.getInt() == 6) &&
+        userKeyObj.getString()->getLength() >= 48)) &&
       permObj.isInt()) {
     encVersion = versionObj.getInt();
     encRevision = revisionObj.getInt();
@@ -163,7 +196,8 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
     }
     encryptMetadata = gTrue;
     //~ this currently only handles a subset of crypt filter functionality
-    if (encVersion == 4 && encRevision == 4) {
+    if ((encVersion == 4 && encRevision == 4) ||
+	(encVersion == 5 && (encRevision == 5 || encRevision == 6))) {
       encryptDictA->dictLookup("CF", &cryptFiltersObj);
       encryptDictA->dictLookup("StmF", &streamFilterObj);
       encryptDictA->dictLookup("StrF", &stringFilterObj);
@@ -191,6 +225,10 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
 	      fileKeyLength = cfLengthObj.getInt();
 	    }
 	    cfLengthObj.free();
+	  } else if (cfmObj.isName("AESV3")) {
+	    encVersion = 5;
+	    encAlgorithm = cryptAES256;
+	    fileKeyLength = 32;
 	  }
 	  cfmObj.free();
 	}
@@ -208,7 +246,19 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
     permFlags = permObj.getInt();
     ownerKey = ownerKeyObj.getString()->copy();
     userKey = userKeyObj.getString()->copy();
-    if (encVersion >= 1 && encVersion <= 2 &&
+	if (encVersion == 5 && (encRevision == 5 || encRevision == 6) &&
+	    encAlgorithm == cryptAES256 &&
+	    ownerKeyObj.getString()->getLength() >= 48 &&
+	    userKeyObj.getString()->getLength() >= 48 &&
+	    ownerEncObj.isString() && ownerEncObj.getString()->getLength() == 32 &&
+	    userEncObj.isString() && userEncObj.getString()->getLength() == 32 &&
+	    permsObj.isString() && permsObj.getString()->getLength() == 16) {
+	  fileID = new GString();
+	  ownerEnc = ownerEncObj.getString()->copy();
+	  userEnc = userEncObj.getString()->copy();
+	  perms = permsObj.getString()->copy();
+	  ok = gTrue;
+	} else if (encVersion >= 1 && encVersion <= 2 &&
 	encRevision >= 2 && encRevision <= 3) {
       if (fileIDObj.isArray()) {
 	if (fileIDObj.arrayGet(0, &fileIDObj1)->isString()) {
@@ -228,7 +278,12 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
   } else {
     error(-1, "Weird encryption info");
   }
-  if (fileKeyLength > 16) {
+  if (encAlgorithm == cryptAES256) {
+    fileKeyLength = 32;
+  } else if (fileKeyLength <= 0) {
+    // A zero-length legacy key cannot authorize; keep the handler unusable.
+    ok = gFalse;
+  } else if (fileKeyLength > 16) {
     fileKeyLength = 16;
   }
   fileIDObj.free();
@@ -238,6 +293,9 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
   lengthObj.free();
   revisionObj.free();
   versionObj.free();
+  permsObj.free();
+  userEncObj.free();
+  ownerEncObj.free();
 }
 
 StandardSecurityHandler::~StandardSecurityHandler() {
@@ -249,6 +307,15 @@ StandardSecurityHandler::~StandardSecurityHandler() {
   }
   if (userKey) {
     delete userKey;
+  }
+  if (ownerEnc) {
+    delete ownerEnc;
+  }
+  if (userEnc) {
+    delete userEnc;
+  }
+  if (perms) {
+    delete perms;
   }
 }
 
@@ -302,7 +369,7 @@ GBool StandardSecurityHandler::authorize(void *authData) {
     userPassword = NULL;
   }
   if (!Decrypt::makeFileKey(encVersion, encRevision, fileKeyLength,
-			    ownerKey, userKey, permFlags, fileID,
+			    ownerKey, userKey, ownerEnc, userEnc, perms, permFlags, fileID,
 			    ownerPassword, userPassword, fileKey,
 			    encryptMetadata, &ownerPasswordOk)) {
     return gFalse;
