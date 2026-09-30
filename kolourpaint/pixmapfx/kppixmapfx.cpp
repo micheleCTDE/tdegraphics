@@ -868,7 +868,8 @@ enum CoveragePrimitive
 {
     CoverageLine,
     CoveragePolyline,
-    CoveragePolygonOutline
+    CoveragePolygonOutline,
+    CoverageCubicBezier
 };
 
 static TQBitmap createCoverageMask (const TQPixmap &referencePixmap,
@@ -878,6 +879,7 @@ static TQBitmap createCoverageMask (const TQPixmap &referencePixmap,
 {
     if (referencePixmap.isNull () || points.count () == 0 ||
         (primitive == CoverageLine && points.count () < 2) ||
+        (primitive == CoverageCubicBezier && points.count () != 4) ||
         referencePixmap.depth () != TQPixmap::defaultDepth ())
     {
         kdError () << "kpPixmapFX::createCoverageMask() - unsupported pixmap or points" << endl;
@@ -915,6 +917,8 @@ static TQBitmap createCoverageMask (const TQPixmap &referencePixmap,
         painter.drawLine (points [0], points [1]);
     else if (primitive == CoveragePolygonOutline)
         painter.drawPolygon (points);
+    else
+        painter.drawCubicBezier (points);
     painter.end ();
 
     TQImage image = scratch.convertToImage ();
@@ -961,6 +965,14 @@ TQBitmap kpPixmapFX::createPolygonOutlineCoverageMask (const TQPixmap &reference
                                                        const TQPen &pen)
 {
     return createCoverageMask (referencePixmap, points, pen, CoveragePolygonOutline);
+}
+
+// public static
+TQBitmap kpPixmapFX::createCubicBezierCoverageMask (const TQPixmap &referencePixmap,
+                                                    const TQPointArray &points,
+                                                    const TQPen &pen)
+{
+    return createCoverageMask (referencePixmap, points, pen, CoverageCubicBezier);
 }
 
 // public static

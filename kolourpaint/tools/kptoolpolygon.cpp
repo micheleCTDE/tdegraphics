@@ -320,7 +320,24 @@ static TQPixmap pixmap (const TQPixmap &oldPixmap,
                 pa [2] = pointsInRect [3];
             }
 
-            PAINTER_CALL (drawCubicBezier (pa));
+            if (painter.isActive ())
+                painter.drawCubicBezier (pa);
+
+            if (maskPainter.isActive ())
+            {
+                TQBitmap coverage = kpPixmapFX::createCubicBezierCoverageMask
+                    (pixmap, pa, maskPen);
+
+                if (!coverage.isNull ())
+                {
+                    maskPainter.setRasterOp
+                        (foregroundColor.isTransparent () ? TQt::NotAndROP : TQt::OrROP);
+                    maskPainter.drawPixmap (0, 0, coverage);
+                    maskPainter.setRasterOp (TQt::CopyROP);
+                }
+                else
+                    maskPainter.drawCubicBezier (pa);
+            }
         }
     }
 #undef PAINTER_CALL

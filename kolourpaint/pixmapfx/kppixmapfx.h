@@ -320,6 +320,11 @@ public:
                                                       const TQPointArray &points,
                                                       const TQPen &pen);
 
+    // Returns the normal-depth rasterized coverage for a cubic Bezier curve.
+    static TQBitmap createCubicBezierCoverageMask (const TQPixmap &referencePixmap,
+                                                   const TQPointArray &points,
+                                                   const TQPen &pen);
+
     //
     // Ensures that <*destPixmapPtr> is transparent at <rect>.
     //
