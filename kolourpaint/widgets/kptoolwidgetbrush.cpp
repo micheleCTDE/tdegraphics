@@ -98,7 +98,7 @@ kpToolWidgetBrush::kpToolWidgetBrush (TQWidget *parent, const char *name)
                 painter.drawEllipse (rect);
                 break;
             case 1:
-                painter.drawRect (rect);
+                painter.fillRect (rect, TQt::black);
                 break;
             case 2:
                 painter.drawLine (rect.topRight (), rect.bottomLeft ());
