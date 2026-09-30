@@ -636,7 +636,25 @@ void kpToolPen::draw (const TQPoint &thisPoint, const TQPoint &lastPoint, const 
                 painter.drawLine (sp, ep);
 
             if (maskPainter.isActive ())
-                maskPainter.drawLine (sp, ep);
+            {
+                TQPointArray points (2);
+                points [0] = sp;
+                points [1] = ep;
+
+                TQPen coveragePen = maskPainter.pen ();
+                coveragePen.setColor (TQt::black);
+                TQBitmap coverage = kpPixmapFX::createLineCoverageMask
+                    (pixmap, points, coveragePen, false/*line*/);
+
+                if (!coverage.isNull ())
+                {
+                    maskPainter.setRasterOp (transparent ? TQt::NotAndROP : TQt::OrROP);
+                    maskPainter.drawPixmap (0, 0, coverage);
+                    maskPainter.setRasterOp (TQt::CopyROP);
+                }
+                else
+                    maskPainter.drawLine (sp, ep);
+            }
 
             didSomething = true;
         }

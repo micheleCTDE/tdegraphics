@@ -37,6 +37,7 @@ class TQBitmap;
 class TQColor;
 class TQImage;
 class TQPointArray;
+class TQPen;
 class TQPixmap;
 class TQPoint;
 class TQRect;
@@ -305,6 +306,14 @@ public:
     // if <pm> does not have a mask.
     //
     static TQBitmap getNonNullMask (const TQPixmap &pm);
+
+    // Returns the pixels covered by drawing <points> with <pen> onto a
+    // normal-depth pixmap matching <referencePixmap>.  If <polyline> is
+    // false, the first two points are drawn as a line.
+    static TQBitmap createLineCoverageMask (const TQPixmap &referencePixmap,
+                                           const TQPointArray &points,
+                                           const TQPen &pen,
+                                           bool polyline);
 
     //
     // Ensures that <*destPixmapPtr> is transparent at <rect>.

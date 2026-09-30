@@ -219,7 +219,24 @@ static TQPixmap pixmap (const TQPixmap &oldPixmap,
         {
         case kpToolPolygon::Line:
         case kpToolPolygon::Polyline:
-            PAINTER_CALL (drawPolyline (pointsInRect));
+            if (painter.isActive ())
+                painter.drawPolyline (pointsInRect);
+
+            if (maskPainter.isActive ())
+            {
+                TQBitmap coverage = kpPixmapFX::createLineCoverageMask
+                    (pixmap, pointsInRect, maskPen, true/*polyline*/);
+
+                if (!coverage.isNull ())
+                {
+                    maskPainter.setRasterOp
+                        (foregroundColor.isTransparent () ? TQt::NotAndROP : TQt::OrROP);
+                    maskPainter.drawPixmap (0, 0, coverage);
+                    maskPainter.setRasterOp (TQt::CopyROP);
+                }
+                else
+                    maskPainter.drawPolyline (pointsInRect);
+            }
             break;
         case kpToolPolygon::Polygon:
             // TODO: why aren't the ends rounded?

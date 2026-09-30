@@ -38,6 +38,7 @@
 #include <tqdatetime.h>
 #include <tqimage.h>
 #include <tqpainter.h>
+#include <tqpen.h>
 #include <tqpixmap.h>
 #include <tqpoint.h>
 #include <tqpointarray.h>
@@ -861,6 +862,79 @@ TQBitmap kpPixmapFX::getNonNullMask (const TQPixmap &pm)
 
         return maskBitmap;
     }
+}
+
+// public static
+TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
+                                             const TQPointArray &points,
+                                             const TQPen &pen,
+                                             bool polyline)
+{
+    if (referencePixmap.isNull () || points.count () == 0 ||
+        (!polyline && points.count () < 2) ||
+        referencePixmap.depth () != TQPixmap::defaultDepth ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - unsupported pixmap or points" << endl;
+        return TQBitmap ();
+    }
+
+    TQPixmap scratch (referencePixmap.width (), referencePixmap.height (),
+                      referencePixmap.depth ());
+    if (scratch.isNull ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - could not create scratch pixmap" << endl;
+        return TQBitmap ();
+    }
+    if (scratch.depth () != referencePixmap.depth ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - scratch pixmap depth mismatch" << endl;
+        return TQBitmap ();
+    }
+
+    scratch.fill (TQt::white);
+    TQPainter painter (&scratch);
+    if (!painter.isActive ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - could not paint scratch pixmap" << endl;
+        return TQBitmap ();
+    }
+
+    TQPen markerPen (pen);
+    markerPen.setColor (TQt::black);
+    painter.setPen (markerPen);
+    painter.setBrush (TQt::NoBrush);
+    if (polyline)
+        painter.drawPolyline (points);
+    else
+        painter.drawLine (points [0], points [1]);
+    painter.end ();
+
+    TQImage image = scratch.convertToImage ();
+    if (image.isNull ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - could not read scratch pixmap" << endl;
+        return TQBitmap ();
+    }
+
+    TQImage monoImage = image.convertDepth (1,
+        TQt::MonoOnly | TQt::ThresholdDither | TQt::AvoidDither);
+    if (monoImage.isNull ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - could not convert scratch image" << endl;
+        return TQBitmap ();
+    }
+
+    TQBitmap coverage;
+    if (!coverage.convertFromImage (monoImage, TQPixmap::Mono) ||
+        coverage.isNull () ||
+        coverage.width () != referencePixmap.width () ||
+        coverage.height () != referencePixmap.height ())
+    {
+        kdError () << "kpPixmapFX::createLineCoverageMask() - could not create coverage bitmap" << endl;
+        return TQBitmap ();
+    }
+
+    return coverage;
 }
 
 
