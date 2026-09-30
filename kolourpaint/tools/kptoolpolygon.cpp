@@ -240,7 +240,30 @@ static TQPixmap pixmap (const TQPixmap &oldPixmap,
             break;
         case kpToolPolygon::Polygon:
             // TODO: why aren't the ends rounded?
-            PAINTER_CALL (drawPolygon (pointsInRect));
+            if (painter.isActive ())
+                painter.drawPolygon (pointsInRect);
+
+            if (maskPainter.isActive ())
+            {
+                TQBitmap coverage = kpPixmapFX::createPolygonOutlineCoverageMask
+                    (pixmap, pointsInRect, maskPen);
+
+                if (!coverage.isNull ())
+                {
+                    // Keep the fill operation ahead of the outline, as in
+                    // TQPainter::drawPolygon().
+                    maskPainter.setPen (TQt::NoPen);
+                    maskPainter.drawPolygon (pointsInRect);
+                    maskPainter.setPen (maskPen);
+
+                    maskPainter.setRasterOp
+                        (foregroundColor.isTransparent () ? TQt::NotAndROP : TQt::OrROP);
+                    maskPainter.drawPixmap (0, 0, coverage);
+                    maskPainter.setRasterOp (TQt::CopyROP);
+                }
+                else
+                    maskPainter.drawPolygon (pointsInRect);
+            }
 
             if (!final && 0/*HACK for TODO*/)
             {

@@ -864,17 +864,23 @@ TQBitmap kpPixmapFX::getNonNullMask (const TQPixmap &pm)
     }
 }
 
-// public static
-TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
-                                             const TQPointArray &points,
-                                             const TQPen &pen,
-                                             bool polyline)
+enum CoveragePrimitive
+{
+    CoverageLine,
+    CoveragePolyline,
+    CoveragePolygonOutline
+};
+
+static TQBitmap createCoverageMask (const TQPixmap &referencePixmap,
+                                   const TQPointArray &points,
+                                   const TQPen &pen,
+                                   CoveragePrimitive primitive)
 {
     if (referencePixmap.isNull () || points.count () == 0 ||
-        (!polyline && points.count () < 2) ||
+        (primitive == CoverageLine && points.count () < 2) ||
         referencePixmap.depth () != TQPixmap::defaultDepth ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - unsupported pixmap or points" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - unsupported pixmap or points" << endl;
         return TQBitmap ();
     }
 
@@ -882,12 +888,12 @@ TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
                       referencePixmap.depth ());
     if (scratch.isNull ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - could not create scratch pixmap" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - could not create scratch pixmap" << endl;
         return TQBitmap ();
     }
     if (scratch.depth () != referencePixmap.depth ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - scratch pixmap depth mismatch" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - scratch pixmap depth mismatch" << endl;
         return TQBitmap ();
     }
 
@@ -895,7 +901,7 @@ TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
     TQPainter painter (&scratch);
     if (!painter.isActive ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - could not paint scratch pixmap" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - could not paint scratch pixmap" << endl;
         return TQBitmap ();
     }
 
@@ -903,16 +909,18 @@ TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
     markerPen.setColor (TQt::black);
     painter.setPen (markerPen);
     painter.setBrush (TQt::NoBrush);
-    if (polyline)
+    if (primitive == CoveragePolyline)
         painter.drawPolyline (points);
-    else
+    else if (primitive == CoverageLine)
         painter.drawLine (points [0], points [1]);
+    else if (primitive == CoveragePolygonOutline)
+        painter.drawPolygon (points);
     painter.end ();
 
     TQImage image = scratch.convertToImage ();
     if (image.isNull ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - could not read scratch pixmap" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - could not read scratch pixmap" << endl;
         return TQBitmap ();
     }
 
@@ -920,7 +928,7 @@ TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
         TQt::MonoOnly | TQt::ThresholdDither | TQt::AvoidDither);
     if (monoImage.isNull ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - could not convert scratch image" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - could not convert scratch image" << endl;
         return TQBitmap ();
     }
 
@@ -930,13 +938,30 @@ TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
         coverage.width () != referencePixmap.width () ||
         coverage.height () != referencePixmap.height ())
     {
-        kdError () << "kpPixmapFX::createLineCoverageMask() - could not create coverage bitmap" << endl;
+        kdError () << "kpPixmapFX::createCoverageMask() - could not create coverage bitmap" << endl;
         return TQBitmap ();
     }
 
     return coverage;
 }
 
+// public static
+TQBitmap kpPixmapFX::createLineCoverageMask (const TQPixmap &referencePixmap,
+                                             const TQPointArray &points,
+                                             const TQPen &pen,
+                                             bool polyline)
+{
+    return createCoverageMask (referencePixmap, points, pen,
+                               polyline ? CoveragePolyline : CoverageLine);
+}
+
+// public static
+TQBitmap kpPixmapFX::createPolygonOutlineCoverageMask (const TQPixmap &referencePixmap,
+                                                       const TQPointArray &points,
+                                                       const TQPen &pen)
+{
+    return createCoverageMask (referencePixmap, points, pen, CoveragePolygonOutline);
+}
 
 // public static
 void kpPixmapFX::ensureTransparentAt (TQPixmap *destPixmapPtr, const TQRect &destRect)

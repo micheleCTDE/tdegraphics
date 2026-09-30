@@ -315,6 +315,11 @@ public:
                                            const TQPen &pen,
                                            bool polyline);
 
+    // Returns the normal-depth rasterized outline coverage for a polygon.
+    static TQBitmap createPolygonOutlineCoverageMask (const TQPixmap &referencePixmap,
+                                                      const TQPointArray &points,
+                                                      const TQPen &pen);
+
     //
     // Ensures that <*destPixmapPtr> is transparent at <rect>.
     //
