@@ -6,25 +6,28 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-08 23:41+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-10-02 12:22+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdegraphics/kruler-events/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Comment
 #: eventsrc:3
 msgid "Screen Ruler"
-msgstr ""
+msgstr "Regula de schermo"
 
 #. Name
 #: eventsrc:6
 msgid "Moved by Cursor Keys"
-msgstr ""
+msgstr "Movite per le claves de cursor"
 
 #. Comment
 #: eventsrc:7
 msgid "The ruler has moved pixelwise using the cursor keys"
-msgstr ""
+msgstr "Le regula esseva displaciate pixel per pixel con le claves de cursor"
