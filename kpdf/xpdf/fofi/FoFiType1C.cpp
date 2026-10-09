@@ -444,26 +444,46 @@ void FoFiType1C::convertToCIDType0(char *psName,
   int gid, offset, n, i, j, k;
 
   // compute the CID count and build the CID-to-GID mapping
-  nCIDs = 0;
-  for (i = 0; i < nGlyphs; ++i) {
-    if (charset[i] >= nCIDs) {
-      nCIDs = charset[i] + 1;
+  if (topDict.firstOp == 0x0c1e) {
+    // In a CID-keyed CFF font, charset[] maps GIDs to CIDs.
+    nCIDs = 0;
+    for (i = 0; i < nGlyphs; ++i) {
+      if (charset[i] >= nCIDs) {
+        nCIDs = charset[i] + 1;
+      }
     }
+  } else {
+    // A name-keyed CFF embedded in a PDF CIDFontType0 has no CID charset.
+    // Its glyphs are addressed by GID, so use an identity CID-to-GID map.
+    nCIDs = nGlyphs;
   }
   cidMap = (int *)gmallocn(nCIDs, sizeof(int));
   for (i = 0; i < nCIDs; ++i) {
     cidMap[i] = -1;
   }
-  for (i = 0; i < nGlyphs; ++i) {
-    cidMap[charset[i]] = i;
+  if (topDict.firstOp == 0x0c1e) {
+    for (i = 0; i < nGlyphs; ++i) {
+      cidMap[charset[i]] = i;
+    }
+  } else {
+    for (i = 0; i < nCIDs; ++i) {
+      cidMap[i] = i;
+    }
   }
 
   // build the charstrings
+  if (!fdSelect) {
+    readFDSelect();
+  }
   charStrings = new GString();
   charStringOffsets = (int *)gmallocn(nCIDs + 1, sizeof(int));
   for (i = 0; i < nCIDs; ++i) {
     charStringOffsets[i] = charStrings->getLength();
     if ((gid = cidMap[i]) >= 0) {
+      if (fdSelect[gid] >= nFDs) {
+        cidMap[i] = -1;
+        continue;
+      }
       ok = gTrue;
       getIndexVal(&charStringsIdx, gid, &val, &ok);
       if (ok) {
@@ -768,18 +788,31 @@ void FoFiType1C::convertToType0(char *psName,
   int fd, i, j, k;
 
   // compute the CID count and build the CID-to-GID mapping
-  nCIDs = 0;
-  for (i = 0; i < nGlyphs; ++i) {
-    if (charset[i] >= nCIDs) {
-      nCIDs = charset[i] + 1;
+  if (topDict.firstOp == 0x0c1e) {
+    // In a CID-keyed CFF font, charset[] maps GIDs to CIDs.
+    nCIDs = 0;
+    for (i = 0; i < nGlyphs; ++i) {
+      if (charset[i] >= nCIDs) {
+        nCIDs = charset[i] + 1;
+      }
     }
+  } else {
+    // A name-keyed CFF embedded in a PDF CIDFontType0 has no CID charset.
+    // Its glyphs are addressed by GID, so use an identity CID-to-GID map.
+    nCIDs = nGlyphs;
   }
   cidMap = (int *)gmallocn(nCIDs, sizeof(int));
   for (i = 0; i < nCIDs; ++i) {
     cidMap[i] = -1;
   }
-  for (i = 0; i < nGlyphs; ++i) {
-    cidMap[charset[i]] = i;
+  if (topDict.firstOp == 0x0c1e) {
+    for (i = 0; i < nGlyphs; ++i) {
+      cidMap[charset[i]] = i;
+    }
+  } else {
+    for (i = 0; i < nCIDs; ++i) {
+      cidMap[i] = i;
+    }
   }
 
   // write the descendant Type 1 fonts
