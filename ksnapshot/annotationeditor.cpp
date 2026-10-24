@@ -24,10 +24,12 @@
 #include <tqevent.h>
 #include <tqfontmetrics.h>
 #include <tqhbox.h>
+#include <tqcombobox.h>
 #include <tqlabel.h>
 #include <tqlayout.h>
 #include <tqpainter.h>
 #include <tqpushbutton.h>
+#include <tqscrollview.h>
 #include <tqspinbox.h>
 #include <tqstringlist.h>
 #include <tqtextedit.h>
@@ -41,7 +43,10 @@
 namespace
 {
 enum Tool { SelectTool, ArrowTool, RectangleTool, TextTool };
+enum ZoomAction { ZoomInAction = 5, ZoomOutAction, ZoomActualSizeAction, ZoomFitAction };
 const unsigned int MaximumHistoryStates = 100;
+const int MaximumCanvasDimension = 32767;
+const int AnnotationZoomLevels[] = { 0, 25, 50, 100, 200, 400, 800 };
 
 struct Annotation
 {
@@ -175,10 +180,10 @@ public:
         : TQWidget(parent), m_image(image), m_editor(editor), m_tool(SelectTool),
           m_selected(-1), m_drawing(false), m_dragging(false),
           m_changedDuringDrag(false), m_historyPosition(0), m_scale(1.0),
-          m_offset(0, 0)
+          m_zoom(1.0), m_fitMode(true), m_viewportSize(500, 300),
+          m_scaledImageSize(0, 0), m_offset(0, 0)
     {
         setName("annotation_canvas");
-        setMinimumSize(500, 300);
         setMouseTracking(true);
         setFocusPolicy(TQWidget::StrongFocus);
         TQFont annotationFont(font());
@@ -186,6 +191,36 @@ public:
         setFont(annotationFont);
         m_textFont = annotationFont;
         m_history.push_back(m_annotations);
+        updateTransform();
+    }
+
+    void setViewportSize(const TQSize &size)
+    {
+        m_viewportSize = size;
+        updateTransform();
+        update();
+    }
+
+    void setZoomPercent(int percent)
+    {
+        m_fitMode = false;
+        const double requested = percent / 100.0;
+        const double maximum = maximumZoom();
+        m_zoom = std::max(0.10, std::min(requested, maximum));
+        updateTransform();
+        update();
+    }
+
+    int zoomPercent() const
+    {
+        return static_cast<int>(m_scale * 100.0 + 0.5);
+    }
+
+    void fitToWindow()
+    {
+        m_fitMode = true;
+        updateTransform();
+        update();
     }
 
     void setTool(int tool)
@@ -242,10 +277,7 @@ protected:
         if (m_image.isNull())
             return;
 
-        updateTransform();
-        const int w = static_cast<int>(m_image.width() * m_scale);
-        const int h = static_cast<int>(m_image.height() * m_scale);
-        painter.fillRect(TQRect(m_offset, TQSize(w, h)), TQt::black);
+        painter.fillRect(TQRect(m_offset, m_scaledImageSize), TQt::black);
         painter.save();
         painter.translate(m_offset.x(), m_offset.y());
         painter.scale(m_scale, m_scale);
@@ -267,11 +299,9 @@ protected:
     {
         if (event->button() != TQt::LeftButton || m_image.isNull())
             return;
-        const TQSize imageSize(static_cast<int>(m_image.width() * m_scale),
-                              static_cast<int>(m_image.height() * m_scale));
         if (event->pos().x() < m_offset.x() || event->pos().y() < m_offset.y() ||
-            event->pos().x() >= m_offset.x() + imageSize.width() ||
-            event->pos().y() >= m_offset.y() + imageSize.height())
+            event->pos().x() >= m_offset.x() + m_scaledImageSize.width() ||
+            event->pos().y() >= m_offset.y() + m_scaledImageSize.height())
             return;
         const TQPoint point = imagePoint(event->pos());
         setFocus();
@@ -374,19 +404,55 @@ private:
 
     void updateTransform()
     {
-        const double sx = static_cast<double>(width()) / m_image.width();
-        const double sy = static_cast<double>(height()) / m_image.height();
-        m_scale = std::min(sx, sy);
-        if (m_scale <= 0.0)
-            m_scale = 1.0;
-        m_offset.setX((width() - static_cast<int>(m_image.width() * m_scale)) / 2);
-        m_offset.setY((height() - static_cast<int>(m_image.height() * m_scale)) / 2);
+        if (m_image.isNull()) {
+            m_scaledImageSize = TQSize(0, 0);
+            return;
+        }
+
+        const int viewportWidth = std::max(1, m_viewportSize.width());
+        const int viewportHeight = std::max(1, m_viewportSize.height());
+        if (m_fitMode) {
+            const double sx = static_cast<double>(viewportWidth) / m_image.width();
+            const double sy = static_cast<double>(viewportHeight) / m_image.height();
+            m_scale = std::min(sx, sy);
+            if (m_scale <= 0.0)
+                m_scale = 1.0 / std::max(m_image.width(), m_image.height());
+        } else {
+            m_scale = std::max(0.10, std::min(m_zoom, maximumZoom()));
+        }
+
+        const int imageWidth = scaledDimension(m_image.width(), m_scale);
+        const int imageHeight = scaledDimension(m_image.height(), m_scale);
+        const int contentWidth = std::max(viewportWidth, imageWidth);
+        const int contentHeight = std::max(viewportHeight, imageHeight);
+        m_scaledImageSize = TQSize(imageWidth, imageHeight);
+        m_offset.setX((contentWidth - imageWidth) / 2);
+        m_offset.setY((contentHeight - imageHeight) / 2);
+        if (size() != TQSize(contentWidth, contentHeight))
+            resize(contentWidth, contentHeight);
+    }
+
+    int scaledDimension(int dimension, double scale) const
+    {
+        const double scaled = std::ceil(dimension * scale);
+        return std::max(1, std::min(MaximumCanvasDimension,
+                                    static_cast<int>(std::min<double>(scaled,
+                                        MaximumCanvasDimension))));
+    }
+
+    double maximumZoom() const
+    {
+        if (m_image.isNull())
+            return 8.0;
+        return std::max(0.10, std::min(8.0,
+            std::min(static_cast<double>(MaximumCanvasDimension) / m_image.width(),
+                     static_cast<double>(MaximumCanvasDimension) / m_image.height())));
     }
 
     TQPoint imagePoint(const TQPoint &point) const
     {
-        const int x = static_cast<int>((point.x() - m_offset.x()) / m_scale);
-        const int y = static_cast<int>((point.y() - m_offset.y()) / m_scale);
+        const int x = static_cast<int>(std::floor((point.x() - m_offset.x()) / m_scale));
+        const int y = static_cast<int>(std::floor((point.y() - m_offset.y()) / m_scale));
         return TQPoint(std::max(0, std::min(x, m_image.width() - 1)),
                        std::max(0, std::min(y, m_image.height() - 1)));
     }
@@ -395,7 +461,8 @@ private:
     {
         for (int i = static_cast<int>(m_annotations.size()) - 1; i >= 0; --i) {
             TQRect bounds = annotationBounds(m_annotations[i]);
-            bounds.addCoords(-6, -6, 6, 6);
+            const int tolerance = std::max(1, static_cast<int>(std::ceil(6.0 / m_scale)));
+            bounds.addCoords(-tolerance, -tolerance, tolerance, tolerance);
             if (bounds.contains(point))
                 return i;
         }
@@ -461,18 +528,63 @@ private:
     TQPoint m_dragStart;
     unsigned int m_historyPosition;
     double m_scale;
+    double m_zoom;
+    bool m_fitMode;
+    TQSize m_viewportSize;
+    TQSize m_scaledImageSize;
     TQPoint m_offset;
     TQColor m_color;
     TQFont m_textFont;
     int m_width;
 };
 
+class AnnotationScrollView : public TQScrollView
+{
+public:
+    explicit AnnotationScrollView(TQWidget *parent)
+        : TQScrollView(parent), m_canvas(0)
+    {
+        setName("annotation_scroll_view");
+        setResizePolicy(TQScrollView::Manual);
+        setHScrollBarMode(TQScrollView::Auto);
+        setVScrollBarMode(TQScrollView::Auto);
+        setMinimumSize(500, 300);
+    }
+
+    void setCanvas(AnnotationCanvas *canvas)
+    {
+        m_canvas = canvas;
+        addChild(canvas);
+        syncCanvasGeometry();
+    }
+
+    void syncCanvasGeometry()
+    {
+        if (!m_canvas)
+            return;
+        m_canvas->setViewportSize(viewport()->size());
+        resizeContents(m_canvas->width(), m_canvas->height());
+        updateScrollBars();
+    }
+
+protected:
+    void viewportResizeEvent(TQResizeEvent *event)
+    {
+        TQScrollView::viewportResizeEvent(event);
+        syncCanvasGeometry();
+    }
+
+private:
+    AnnotationCanvas *m_canvas;
+};
+
 KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
                                                        TQWidget *parent)
     : KDialogBase(parent, "ksnapshot_annotation_editor", true,
                   i18n("Annotate Snapshot"), Ok | Cancel, Ok, true),
-      m_canvas(0), m_toolBar(0), m_colorButton(0), m_colorSwatch(0),
-      m_fontButton(0), m_textSize(0), m_undoButton(0), m_redoButton(0),
+      m_canvas(0), m_scrollView(0), m_toolBar(0), m_colorButton(0), m_colorSwatch(0),
+      m_fontButton(0), m_textSize(0), m_zoomCombo(0),
+      m_undoButton(0), m_redoButton(0),
       m_color(TQt::red), m_width(3)
 {
     TQVBox *vbox = makeVBoxMainWidget();
@@ -515,6 +627,29 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
         TQWhatsThis::add(button, whatsThis[i]);
     }
     m_toolBar->setButton(SelectTool + 1, true);
+
+    m_toolBar->insertSeparator();
+    const TQString zoomTips[] = {
+        i18n("Zoom in (Ctrl+=)"), i18n("Zoom out (Ctrl+-)"),
+        i18n("Actual size (100%, Ctrl+0)"), i18n("Fit to window (Ctrl+F)")
+    };
+    const TQPixmap zoomIcons[] = {
+        annotationToolIcon("zoom-in", "viewmag+"),
+        annotationToolIcon("zoom-out", "viewmag-"),
+        annotationToolIcon("zoom-original", "viewmag1"),
+        annotationToolIcon("zoom-fit-best", "view_fit_window")
+    };
+    for (int i = 0; i < 4; ++i) {
+        const int id = ZoomInAction + i;
+        m_toolBar->insertButton(zoomIcons[i], id, TQ_SIGNAL(clicked(int)), this,
+                                TQ_SLOT(slotZoomAction(int)), true, zoomTips[i]);
+        TDEToolBarButton *button = m_toolBar->getButton(id);
+        button->setName(i == 0 ? "annotation_zoom_in"
+                        : i == 1 ? "annotation_zoom_out"
+                        : i == 2 ? "annotation_zoom_actual"
+                                 : "annotation_zoom_fit");
+        TQWhatsThis::add(button, zoomTips[i]);
+    }
 
     TQHBox *controls = new TQHBox(vbox);
     controls->setSpacing(4);
@@ -576,7 +711,28 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
     connect(m_undoButton, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotUndo()));
     connect(m_redoButton, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotRedo()));
 
-    m_canvas = new AnnotationCanvas(image, this, vbox);
+    TQLabel *zoomLabel = new TQLabel(i18n("Zoom:"), controls);
+    m_zoomCombo = new TQComboBox(false, controls);
+    m_zoomCombo->setName("annotation_zoom_level");
+    m_zoomCombo->insertItem(i18n("Fit to Window"));
+    m_zoomCombo->insertItem(i18n("25%"));
+    m_zoomCombo->insertItem(i18n("50%"));
+    m_zoomCombo->insertItem(i18n("100%"));
+    m_zoomCombo->insertItem(i18n("200%"));
+    m_zoomCombo->insertItem(i18n("400%"));
+    m_zoomCombo->insertItem(i18n("800%"));
+    m_zoomCombo->setCurrentItem(0);
+    m_zoomCombo->setMaximumWidth(112);
+    zoomLabel->setBuddy(m_zoomCombo);
+    TQToolTip::add(m_zoomCombo, i18n("Set the image zoom level."));
+    TQWhatsThis::add(m_zoomCombo,
+                    i18n("Choose a zoom level or fit the snapshot to the window."));
+    connect(m_zoomCombo, TQ_SIGNAL(activated(int)),
+            this, TQ_SLOT(slotZoomSelected(int)));
+
+    m_scrollView = new AnnotationScrollView(vbox);
+    m_canvas = new AnnotationCanvas(image, this, 0);
+    m_scrollView->setCanvas(m_canvas);
     m_canvas->setColor(m_color);
     m_canvas->setWidth(m_width);
     m_textFont = m_canvas->font();
@@ -601,6 +757,14 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
                               this, TQ_SLOT(slotChooseColor()));
     accelerators->connectItem(accelerators->insertItem(CTRL + SHIFT + Key_F),
                               this, TQ_SLOT(slotChooseFont()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_Equal),
+                              this, TQ_SLOT(slotZoomIn()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_Minus),
+                              this, TQ_SLOT(slotZoomOut()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_0),
+                              this, TQ_SLOT(slotZoomActualSize()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_F),
+                              this, TQ_SLOT(slotZoomFit()));
     resize(850, 650);
 }
 
@@ -695,6 +859,78 @@ void KSnapshotAnnotationEditor::slotHistoryChanged(bool canUndo, bool canRedo)
 {
     m_undoButton->setEnabled(canUndo);
     m_redoButton->setEnabled(canRedo);
+}
+
+void KSnapshotAnnotationEditor::slotZoomAction(int action)
+{
+    switch (action) {
+    case ZoomInAction: slotZoomIn(); break;
+    case ZoomOutAction: slotZoomOut(); break;
+    case ZoomActualSizeAction: slotZoomActualSize(); break;
+    case ZoomFitAction: slotZoomFit(); break;
+    default: break;
+    }
+}
+
+void KSnapshotAnnotationEditor::slotZoomSelected(int index)
+{
+    if (index < 0 || index >= static_cast<int>(sizeof(AnnotationZoomLevels) /
+                                                sizeof(AnnotationZoomLevels[0])))
+        return;
+    if (index == 0)
+        m_canvas->fitToWindow();
+    else
+        m_canvas->setZoomPercent(AnnotationZoomLevels[index]);
+    m_scrollView->syncCanvasGeometry();
+    if (index > 0) {
+        const int actualZoom = m_canvas->zoomPercent();
+        int nearest = 1;
+        int nearestDistance = std::abs(actualZoom - AnnotationZoomLevels[nearest]);
+        for (int i = 2; i < static_cast<int>(sizeof(AnnotationZoomLevels) /
+                                             sizeof(AnnotationZoomLevels[0])); ++i) {
+            const int distance = std::abs(actualZoom - AnnotationZoomLevels[i]);
+            if (distance < nearestDistance) {
+                nearest = i;
+                nearestDistance = distance;
+            }
+        }
+        if (nearest != index)
+            m_zoomCombo->setCurrentItem(nearest);
+    }
+}
+
+void KSnapshotAnnotationEditor::slotZoomIn()
+{
+    int index = m_zoomCombo->currentItem();
+    if (index == 0)
+        index = 3;
+    else
+        index = std::min(index + 1, m_zoomCombo->count() - 1);
+    m_zoomCombo->setCurrentItem(index);
+    slotZoomSelected(index);
+}
+
+void KSnapshotAnnotationEditor::slotZoomOut()
+{
+    int index = m_zoomCombo->currentItem();
+    if (index == 0)
+        index = 2;
+    else
+        index = std::max(1, index - 1);
+    m_zoomCombo->setCurrentItem(index);
+    slotZoomSelected(index);
+}
+
+void KSnapshotAnnotationEditor::slotZoomActualSize()
+{
+    m_zoomCombo->setCurrentItem(3);
+    slotZoomSelected(3);
+}
+
+void KSnapshotAnnotationEditor::slotZoomFit()
+{
+    m_zoomCombo->setCurrentItem(0);
+    slotZoomSelected(0);
 }
 
 #include "annotationeditor.moc"

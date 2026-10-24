@@ -22,9 +22,11 @@
 #include <vector>
 
 class AnnotationCanvas;
+class AnnotationScrollView;
 class TQPushButton;
 class TQLabel;
 class TQSpinBox;
+class TQComboBox;
 class TDEToolBar;
 
 class KSnapshotAnnotationEditor : public KDialogBase
@@ -48,6 +50,12 @@ private slots:
     void slotUndo();
     void slotRedo();
     void slotHistoryChanged(bool canUndo, bool canRedo);
+    void slotZoomAction(int action);
+    void slotZoomSelected(int index);
+    void slotZoomIn();
+    void slotZoomOut();
+    void slotZoomActualSize();
+    void slotZoomFit();
 
 private:
     void updateColorIndicator();
@@ -55,11 +63,13 @@ private:
     friend class AnnotationCanvas;
 
     AnnotationCanvas *m_canvas;
+    AnnotationScrollView *m_scrollView;
     TDEToolBar *m_toolBar;
     TQPushButton *m_colorButton;
     TQLabel *m_colorSwatch;
     TQPushButton *m_fontButton;
     TQSpinBox *m_textSize;
+    TQComboBox *m_zoomCombo;
     TQPushButton *m_undoButton;
     TQPushButton *m_redoButton;
     TQColor m_color;
