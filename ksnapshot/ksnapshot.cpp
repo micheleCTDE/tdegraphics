@@ -60,6 +60,7 @@
 #include "regiongrabber.h"
 #include "windowgrabber.h"
 #include "ksnapshotwidget.h"
+#include "annotationeditor.h"
 
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
@@ -105,6 +106,7 @@ KSnapshot::KSnapshot(TQWidget *parent, const char *name, bool grabCurrent)
     connect(mainWidget, TQ_SIGNAL(startImageDrag()), TQ_SLOT(slotDragSnapshot()));
     connect(mainWidget, TQ_SIGNAL(newClicked()), TQ_SLOT(slotGrab()));
     connect(mainWidget, TQ_SIGNAL(saveClicked()), TQ_SLOT(slotSaveAs()));
+    connect(mainWidget, TQ_SIGNAL(annotateClicked()), TQ_SLOT(slotAnnotate()));
     connect(mainWidget, TQ_SIGNAL(printClicked()), TQ_SLOT(slotPrint()));
     connect(mainWidget, TQ_SIGNAL(copyClicked()), TQ_SLOT(slotCopy()));
     connect(mainWidget, TQ_SIGNAL(openWithKPClicked()), TQ_SLOT(slotOpenWithKP()));
@@ -300,6 +302,21 @@ void KSnapshot::slotCopy()
 {
     TQClipboard *cb = TQApplication::clipboard();
     cb->setPixmap( snapshot );
+}
+
+void KSnapshot::slotAnnotate()
+{
+    if (snapshot.isNull())
+        return;
+
+    KSnapshotAnnotationEditor editor(snapshot, this);
+    if (editor.exec() == TQDialog::Accepted) {
+        snapshot = editor.annotatedPixmap();
+        setLocalFilePath(TQString::null);
+        modified = true;
+        updatePreview();
+        updateCaption();
+    }
 }
 
 void KSnapshot::slotDragSnapshot()

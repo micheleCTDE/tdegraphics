@@ -101,6 +101,12 @@ void KSnapshotWidget::slotSaveClicked()
 }
 
 
+void KSnapshotWidget::slotAnnotateClicked()
+{
+    emit annotateClicked();
+}
+
+
 void KSnapshotWidget::slotPrintClicked()
 {
     emit printClicked();

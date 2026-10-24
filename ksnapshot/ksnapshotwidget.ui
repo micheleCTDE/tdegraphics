@@ -216,6 +216,20 @@ If &lt;i&gt;no delay&lt;/i&gt; is set, the program will wait for a mouse click b
                 </widget>
                 <widget class="KPushButton">
                     <property name="name">
+                        <cstring>btnAnnotate</cstring>
+                    </property>
+                    <property name="text">
+                        <string>&amp;Annotate...</string>
+                    </property>
+                    <property name="iconSet">
+                        <iconset>"edit"</iconset>
+                    </property>
+                    <property name="whatsThis" stdset="0">
+                        <string>Add arrows, rectangles, text, pixelation, solid covers and numbered markers to the current snapshot.</string>
+                    </property>
+                </widget>
+                <widget class="KPushButton">
+                    <property name="name">
                         <cstring>btnCopy</cstring>
                     </property>
                     <property name="text">
@@ -330,6 +344,12 @@ If &lt;i&gt;no delay&lt;/i&gt; is set, the program will wait for a mouse click b
         <slot>slotSaveClicked()</slot>
     </connection>
     <connection>
+        <sender>btnAnnotate</sender>
+        <signal>clicked()</signal>
+        <receiver>KSnapshotWidget</receiver>
+        <slot>slotAnnotateClicked()</slot>
+    </connection>
+    <connection>
         <sender>btnCopy</sender>
         <signal>clicked()</signal>
         <receiver>KSnapshotWidget</receiver>
@@ -360,6 +380,7 @@ If &lt;i&gt;no delay&lt;/i&gt; is set, the program will wait for a mouse click b
 <signals>
     <signal>newClicked()</signal>
     <signal>saveClicked()</signal>
+    <signal>annotateClicked()</signal>
     <signal>copyClicked()</signal>
     <signal>printClicked()</signal>
     <signal>openWithKPClicked()</signal>
@@ -369,6 +390,7 @@ If &lt;i&gt;no delay&lt;/i&gt; is set, the program will wait for a mouse click b
     <slot access="protected" specifier="non virtual">slotModeChanged( int mode )</slot>
     <slot access="protected" specifier="non virtual">slotNewClicked()</slot>
     <slot access="protected" specifier="non virtual">slotSaveClicked()</slot>
+    <slot access="protected" specifier="non virtual">slotAnnotateClicked()</slot>
     <slot access="protected" specifier="non virtual">slotCopyClicked()</slot>
     <slot access="protected" specifier="non virtual">slotPrintClicked()</slot>
     <slot access="protected" specifier="non virtual">slotStartDrag()</slot>

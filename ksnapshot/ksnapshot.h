@@ -111,6 +111,7 @@ protected slots:
   void slotSave();
   void slotSaveAs();
   void slotCopy();
+  void slotAnnotate();
   void slotPrint();
   void slotOpenWith(int id);
   void slotOpenWithKP();
