@@ -28,6 +28,7 @@
 #include <tqlabel.h>
 #include <tqlayout.h>
 #include <tqpainter.h>
+#include <tqimage.h>
 #include <tqpushbutton.h>
 #include <tqscrollview.h>
 #include <tqspinbox.h>
@@ -42,15 +43,16 @@
 
 namespace
 {
-enum Tool { SelectTool, ArrowTool, RectangleTool, TextTool };
-enum ZoomAction { ZoomInAction = 5, ZoomOutAction, ZoomActualSizeAction, ZoomFitAction };
+enum Tool { SelectTool, ArrowTool, RectangleTool, TextTool, PixelateTool, SolidCoverTool,
+            MarkerTool };
+enum ZoomAction { ZoomInAction = 8, ZoomOutAction, ZoomActualSizeAction, ZoomFitAction };
 const unsigned int MaximumHistoryStates = 100;
 const int MaximumCanvasDimension = 32767;
 const int AnnotationZoomLevels[] = { 0, 25, 50, 100, 200, 400, 800 };
 
 struct Annotation
 {
-    enum Type { Arrow, Rectangle, Text };
+    enum Type { Arrow, Rectangle, Text, Pixelate, SolidCover, Marker };
 
     Type type;
     TQPoint start;
@@ -59,6 +61,8 @@ struct Annotation
     TQColor color;
     int width;
     TQFont font;
+    int pixelBlockSize;
+    int markerSize;
 };
 
 typedef std::vector<Annotation> AnnotationList;
@@ -107,7 +111,52 @@ TQRect annotationBounds(const Annotation &annotation)
         return TQRect(annotation.start.x(), annotation.start.y() - metrics.ascent(),
                       lineWidth, metrics.lineSpacing() * lines.count());
     }
+    if (annotation.type == Annotation::Marker) {
+        const int half = annotation.markerSize / 2;
+        return TQRect(annotation.start.x() - half, annotation.start.y() - half,
+                      annotation.markerSize, annotation.markerSize);
+    }
     return normalizedRect(annotation.start, annotation.end);
+}
+
+bool isRedaction(const Annotation &annotation)
+{
+    return annotation.type == Annotation::Pixelate ||
+           annotation.type == Annotation::SolidCover;
+}
+
+void drawMarker(TQPainter &painter, const Annotation &annotation, int number)
+{
+    const TQRect bounds = annotationBounds(annotation);
+    const int brightness = 299 * annotation.color.red() +
+                           587 * annotation.color.green() +
+                           114 * annotation.color.blue();
+    const TQColor contrast = brightness >= 128000 ? TQt::black : TQt::white;
+    const int outlineWidth = std::max(1, annotation.markerSize / 24);
+    painter.setPen(TQPen(contrast, outlineWidth));
+    painter.setBrush(annotation.color);
+    painter.drawEllipse(bounds);
+
+    const TQString label = TQString::number(number);
+    const int available = std::max(1, annotation.markerSize - 4);
+    int fontSize = std::max(1, annotation.markerSize / 2);
+    TQFont markerFont(painter.font());
+    markerFont.setBold(true);
+    markerFont.setPixelSize(fontSize);
+    while (fontSize > 1) {
+        const TQFontMetrics candidateMetrics(markerFont);
+        if (candidateMetrics.width(label) <= available)
+            break;
+        markerFont.setPixelSize(--fontSize);
+    }
+    const TQFontMetrics metrics(markerFont);
+    painter.setFont(markerFont);
+    painter.setPen(contrast);
+    painter.setBrush(TQt::NoBrush);
+    const int baseline = bounds.center().y() +
+                         (metrics.ascent() - metrics.descent()) / 2;
+    painter.drawText(bounds.center().x() - metrics.width(label) / 2,
+                     baseline, label);
 }
 
 class AnnotationTextDialog : public KDialogBase
@@ -179,9 +228,10 @@ public:
                      TQWidget *parent)
         : TQWidget(parent), m_image(image), m_editor(editor), m_tool(SelectTool),
           m_selected(-1), m_drawing(false), m_dragging(false),
-          m_changedDuringDrag(false), m_historyPosition(0), m_scale(1.0),
+          m_resizing(false), m_changedDuringDrag(false), m_historyPosition(0), m_scale(1.0),
           m_zoom(1.0), m_fitMode(true), m_viewportSize(500, 300),
-          m_scaledImageSize(0, 0), m_offset(0, 0)
+          m_scaledImageSize(0, 0), m_offset(0, 0), m_pixelBlockSize(12),
+          m_markerSize(32), m_redactionCacheValid(false)
     {
         setName("annotation_canvas");
         setMouseTracking(true);
@@ -233,6 +283,8 @@ public:
 
     void setColor(const TQColor &color) { m_color = color; }
     void setWidth(int width) { m_width = width; }
+    void setPixelBlockSize(int size) { m_pixelBlockSize = size; }
+    void setMarkerSize(int size) { m_markerSize = size; }
     void setTextFont(const TQFont &font) { m_textFont = font; }
 
     bool canUndo() const { return m_historyPosition > 0; }
@@ -243,6 +295,7 @@ public:
         if (!canUndo())
             return;
         m_annotations = m_history[--m_historyPosition];
+        m_redactionCacheValid = false;
         m_selected = -1;
         update();
         updateHistoryButtons();
@@ -253,14 +306,26 @@ public:
         if (!canRedo())
             return;
         m_annotations = m_history[++m_historyPosition];
+        m_redactionCacheValid = false;
         m_selected = -1;
         update();
         updateHistoryButtons();
     }
 
+    void deleteSelectedMarker()
+    {
+        if (m_tool != SelectTool || m_selected < 0 ||
+            m_annotations[m_selected].type != Annotation::Marker)
+            return;
+        m_annotations.erase(m_annotations.begin() + m_selected);
+        m_selected = -1;
+        recordChange();
+        update();
+    }
+
     TQPixmap renderedPixmap() const
     {
-        TQPixmap result(m_image);
+        TQPixmap result(redactedPixmap(false));
         if (!result.isNull()) {
             TQPainter painter(&result);
             painter.setFont(font());
@@ -281,11 +346,15 @@ protected:
         painter.save();
         painter.translate(m_offset.x(), m_offset.y());
         painter.scale(m_scale, m_scale);
-        painter.drawPixmap(0, 0, m_image);
+        painter.drawPixmap(0, 0, redactedPixmap(m_drawing && isRedaction(m_current)));
         drawAnnotations(painter, true);
         if (m_drawing) {
             painter.setPen(TQPen(m_current.color, m_current.width));
-            if (m_current.type == Annotation::Arrow)
+            if (isRedaction(m_current)) {
+                painter.setPen(TQPen(m_current.color, 1, TQt::DashLine));
+                painter.setBrush(TQt::NoBrush);
+                painter.drawRect(normalizedRect(m_current.start, m_current.end));
+            } else if (m_current.type == Annotation::Arrow)
                 drawArrow(painter, m_current);
             else
                 painter.drawRect(normalizedRect(m_current.start, m_current.end));
@@ -311,6 +380,8 @@ protected:
             m_dragging = m_selected >= 0;
             m_changedDuringDrag = false;
             m_dragStart = point;
+            m_resizing = m_dragging && isRedaction(m_annotations[m_selected]) &&
+                         nearResizeHandle(m_annotations[m_selected], point);
             if (m_dragging)
                 m_dragOriginal = m_annotations[m_selected];
             update();
@@ -335,12 +406,34 @@ protected:
             return;
         }
 
-        m_current.type = m_tool == ArrowTool ? Annotation::Arrow : Annotation::Rectangle;
+        if (m_tool == MarkerTool) {
+            Annotation item;
+            item.type = Annotation::Marker;
+            item.start = point;
+            item.end = point;
+            item.text = TQString::null;
+            item.color = m_color;
+            item.width = m_width;
+            item.markerSize = std::min(m_markerSize,
+                                       std::min(m_image.width(), m_image.height()));
+            clampMarkerCenter(item.start, item.markerSize);
+            item.end = item.start;
+            m_annotations.push_back(item);
+            m_selected = static_cast<int>(m_annotations.size()) - 1;
+            recordChange();
+            update();
+            return;
+        }
+
+        m_current.type = m_tool == ArrowTool ? Annotation::Arrow
+            : m_tool == RectangleTool ? Annotation::Rectangle
+            : m_tool == PixelateTool ? Annotation::Pixelate : Annotation::SolidCover;
         m_current.start = point;
         m_current.end = point;
         m_current.text = TQString::null;
         m_current.color = m_color;
         m_current.width = m_width;
+        m_current.pixelBlockSize = m_pixelBlockSize;
         m_drawing = true;
         update();
     }
@@ -353,6 +446,15 @@ protected:
             update();
         } else if (m_dragging && m_selected >= 0) {
             TQPoint delta = point - m_dragStart;
+            if (m_resizing) {
+                Annotation &item = m_annotations[m_selected];
+                item.end = point;
+                clampAnnotationPoint(item.end);
+                m_changedDuringDrag = m_changedDuringDrag || item.end != m_dragOriginal.end;
+                m_redactionCacheValid = false;
+                update();
+                return;
+            }
             TQRect bounds = annotationBounds(m_dragOriginal);
             const int padding = m_dragOriginal.type == Annotation::Arrow
                 ? 15 + m_dragOriginal.width : m_dragOriginal.width;
@@ -365,6 +467,8 @@ protected:
             item.start = m_dragOriginal.start + delta;
             item.end = m_dragOriginal.end + delta;
             m_changedDuringDrag = m_changedDuringDrag || !delta.isNull();
+            if (isRedaction(item))
+                m_redactionCacheValid = false;
             update();
         }
     }
@@ -388,11 +492,90 @@ protected:
                 (m_annotations[m_selected].start != m_dragOriginal.start ||
                  m_annotations[m_selected].end != m_dragOriginal.end))
                 recordChange();
+            m_resizing = false;
             update();
         }
     }
 
 private:
+    void clampAnnotationPoint(TQPoint &point) const
+    {
+        point.setX(std::max(0, std::min(point.x(), m_image.width() - 1)));
+        point.setY(std::max(0, std::min(point.y(), m_image.height() - 1)));
+    }
+
+    void clampMarkerCenter(TQPoint &point, int size) const
+    {
+        const int leftExtent = size / 2;
+        const int rightExtent = size - 1 - leftExtent;
+        point.setX(std::max(leftExtent,
+                            std::min(point.x(), m_image.width() - 1 - rightExtent)));
+        point.setY(std::max(leftExtent,
+                            std::min(point.y(), m_image.height() - 1 - rightExtent)));
+    }
+
+    bool nearResizeHandle(const Annotation &item, const TQPoint &point) const
+    {
+        const int tolerance = std::max(2, static_cast<int>(std::ceil(7.0 / m_scale)));
+        return std::abs(point.x() - item.end.x()) <= tolerance &&
+               std::abs(point.y() - item.end.y()) <= tolerance;
+    }
+
+    void applyRedaction(TQImage &image, const Annotation &item) const
+    {
+        TQRect area = normalizedRect(item.start, item.end) &
+                      TQRect(0, 0, image.width(), image.height());
+        if (area.isEmpty())
+            return;
+        if (item.type == Annotation::SolidCover) {
+            const TQRgb color = tqRgb(item.color.red(), item.color.green(), item.color.blue());
+            for (int y = area.top(); y <= area.bottom(); ++y)
+                for (int x = area.left(); x <= area.right(); ++x)
+                    image.setPixel(x, y, color);
+            return;
+        }
+
+        const int block = std::max(2, item.pixelBlockSize);
+        for (int top = area.top(); top <= area.bottom(); top += block) {
+            const int bottom = std::min(area.bottom(), top + block - 1);
+            for (int left = area.left(); left <= area.right(); left += block) {
+                const int right = std::min(area.right(), left + block - 1);
+                unsigned long red = 0, green = 0, blue = 0, count = 0;
+                for (int y = top; y <= bottom; ++y)
+                    for (int x = left; x <= right; ++x) {
+                        const TQRgb pixel = image.pixel(x, y);
+                        red += tqRed(pixel);
+                        green += tqGreen(pixel);
+                        blue += tqBlue(pixel);
+                        ++count;
+                    }
+                const TQRgb average = tqRgb(red / count, green / count, blue / count);
+                for (int y = top; y <= bottom; ++y)
+                    for (int x = left; x <= right; ++x) {
+                        const int alpha = tqAlpha(image.pixel(x, y));
+                        image.setPixel(x, y, tqRgba(tqRed(average), tqGreen(average),
+                                                    tqBlue(average), alpha));
+                    }
+            }
+        }
+    }
+
+    TQPixmap redactedPixmap(bool includeCurrent) const
+    {
+        if (!m_redactionCacheValid) {
+            m_redactionCache = m_image.convertToImage();
+            for (AnnotationList::const_iterator it = m_annotations.begin();
+                 it != m_annotations.end(); ++it)
+                if (isRedaction(*it))
+                    applyRedaction(m_redactionCache, *it);
+            m_redactionCacheValid = true;
+        }
+        TQImage result = m_redactionCache;
+        if (includeCurrent)
+            applyRedaction(result, m_current);
+        return TQPixmap(result);
+    }
+
     int clampedDelta(int delta, int first, int last, int extent, int anchor) const
     {
         const int minimum = -first;
@@ -471,8 +654,30 @@ private:
 
     void drawAnnotations(TQPainter &painter, bool selection) const
     {
+        int markerNumber = 0;
         for (unsigned int i = 0; i < m_annotations.size(); ++i) {
             const Annotation &item = m_annotations[i];
+            if (item.type == Annotation::Marker) {
+                drawMarker(painter, item, ++markerNumber);
+                if (selection && static_cast<int>(i) == m_selected) {
+                    painter.setPen(TQPen(colorGroup().foreground(), 1, TQt::DashLine));
+                    painter.setBrush(TQt::NoBrush);
+                    painter.drawRect(annotationBounds(item));
+                }
+                continue;
+            }
+            if (isRedaction(item)) {
+                if (selection && static_cast<int>(i) == m_selected) {
+                    painter.setPen(TQPen(colorGroup().foreground(), 1, TQt::DashLine));
+                    painter.setBrush(TQt::NoBrush);
+                    painter.drawRect(annotationBounds(item));
+                    const int handle = std::max(2, static_cast<int>(std::ceil(5.0 / m_scale)));
+                    painter.fillRect(TQRect(item.end.x() - handle, item.end.y() - handle,
+                                            handle * 2 + 1, handle * 2 + 1),
+                                     colorGroup().foreground());
+                }
+                continue;
+            }
             painter.setPen(TQPen(item.color, item.width));
             painter.setBrush(TQt::NoBrush);
             if (item.type == Annotation::Arrow)
@@ -506,6 +711,7 @@ private:
         if (m_history.size() > MaximumHistoryStates)
             m_history.erase(m_history.begin());
         m_historyPosition = m_history.size() - 1;
+        m_redactionCacheValid = false;
         updateHistoryButtons();
     }
 
@@ -536,6 +742,11 @@ private:
     TQColor m_color;
     TQFont m_textFont;
     int m_width;
+    bool m_resizing;
+    int m_pixelBlockSize;
+    int m_markerSize;
+    mutable bool m_redactionCacheValid;
+    mutable TQImage m_redactionCache;
 };
 
 class AnnotationScrollView : public TQScrollView
@@ -583,7 +794,7 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
     : KDialogBase(parent, "ksnapshot_annotation_editor", true,
                   i18n("Annotate Snapshot"), Ok | Cancel, Ok, true),
       m_canvas(0), m_scrollView(0), m_toolBar(0), m_colorButton(0), m_colorSwatch(0),
-      m_fontButton(0), m_textSize(0), m_zoomCombo(0),
+      m_fontButton(0), m_textSize(0), m_pixelBlockSize(0), m_markerSize(0), m_zoomCombo(0),
       m_undoButton(0), m_redoButton(0),
       m_color(TQt::red), m_width(3)
 {
@@ -597,24 +808,33 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
     m_toolBar->setMaximumHeight(32);
 
     const TQString toolTips[] = {
-        i18n("Select and move annotations (Ctrl+1)"),
+        i18n("Select and move annotations (Ctrl+1, Delete removes a selected marker)"),
         i18n("Draw an arrow (Ctrl+2)"),
         i18n("Draw a rectangle (Ctrl+3)"),
-        i18n("Add text (Ctrl+4)")
+        i18n("Add text (Ctrl+4)"),
+        i18n("Pixelate a selected region (Ctrl+5)"),
+        i18n("Cover a selected region with a solid color (Ctrl+6)"),
+        i18n("Add a numbered marker (Ctrl+7)")
     };
     const TQString whatsThis[] = {
         i18n("Select an annotation to move it."),
         i18n("Draw an arrow on the snapshot."),
         i18n("Draw a rectangle on the snapshot."),
-        i18n("Add a text annotation to the snapshot.")
+        i18n("Add a text annotation to the snapshot."),
+        i18n("Replace the selected region with visible pixel blocks."),
+        i18n("Replace the selected region with an opaque solid color."),
+        i18n("Add numbered markers in click order. Select a marker and press Delete to remove it.")
     };
     const TQPixmap icons[] = {
         annotationToolIcon("move", TQString::null),
         annotationToolIcon("1rightarrow", "arrowforward"),
         annotationToolIcon("rectangle", "view_fit_window"),
-        annotationToolIcon("text", TQString::null)
+        annotationToolIcon("text", TQString::null),
+        annotationToolIcon("colorize", "snap_to_grid"),
+        annotationToolIcon("color_fill", "fill"),
+        annotationToolIcon("bookmark_add", "list-add")
     };
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 7; ++i) {
         const int id = i + 1;
         m_toolBar->insertButton(icons[i], id, TQ_SIGNAL(clicked(int)), this,
                                 TQ_SLOT(slotToolSelected(int)), true, toolTips[i]);
@@ -623,7 +843,10 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
         button->setName(i == SelectTool ? "annotation_select"
                         : i == ArrowTool ? "annotation_arrow"
                         : i == RectangleTool ? "annotation_rectangle"
-                                             : "annotation_text_tool");
+                        : i == TextTool ? "annotation_text_tool"
+                        : i == PixelateTool ? "annotation_pixelate"
+                        : i == SolidCoverTool ? "annotation_solid_cover"
+                                              : "annotation_marker");
         TQWhatsThis::add(button, whatsThis[i]);
     }
     m_toolBar->setButton(SelectTool + 1, true);
@@ -697,6 +920,29 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
     connect(m_textSize, TQ_SIGNAL(valueChanged(int)),
             this, TQ_SLOT(slotTextSizeChanged(int)));
 
+    new TQLabel(i18n("Pixel block:"), controls);
+    m_pixelBlockSize = new TQSpinBox(2, 64, 1, controls);
+    m_pixelBlockSize->setName("annotation_pixel_block_size");
+    m_pixelBlockSize->setMaximumWidth(48);
+    m_pixelBlockSize->setValue(12);
+    TQToolTip::add(m_pixelBlockSize,
+                  i18n("Pixel block size used for new pixelation regions."));
+    TQWhatsThis::add(m_pixelBlockSize,
+                    i18n("Choose the size of the square blocks used to pixelate new regions."));
+    connect(m_pixelBlockSize, TQ_SIGNAL(valueChanged(int)),
+            this, TQ_SLOT(slotPixelBlockSizeChanged(int)));
+
+    new TQLabel(i18n("Marker size:"), controls);
+    m_markerSize = new TQSpinBox(16, 96, 2, controls);
+    m_markerSize->setName("annotation_marker_size");
+    m_markerSize->setMaximumWidth(48);
+    m_markerSize->setValue(32);
+    TQToolTip::add(m_markerSize, i18n("Size of new numbered markers."));
+    TQWhatsThis::add(m_markerSize,
+                    i18n("Choose the diameter of newly inserted numbered markers."));
+    connect(m_markerSize, TQ_SIGNAL(valueChanged(int)),
+            this, TQ_SLOT(slotMarkerSizeChanged(int)));
+
     m_undoButton = new TQPushButton(i18n("Undo"), controls);
     m_redoButton = new TQPushButton(i18n("Redo"), controls);
     m_undoButton->setName("annotation_undo");
@@ -735,6 +981,8 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
     m_scrollView->setCanvas(m_canvas);
     m_canvas->setColor(m_color);
     m_canvas->setWidth(m_width);
+    m_canvas->setPixelBlockSize(m_pixelBlockSize->value());
+    m_canvas->setMarkerSize(m_markerSize->value());
     m_textFont = m_canvas->font();
     m_textSize->setValue(m_textFont.pointSize());
     m_canvas->setTextFont(m_textFont);
@@ -753,6 +1001,14 @@ KSnapshotAnnotationEditor::KSnapshotAnnotationEditor(const TQPixmap &image,
                               this, TQ_SLOT(slotToolRectangle()));
     accelerators->connectItem(accelerators->insertItem(CTRL + Key_4),
                               this, TQ_SLOT(slotToolText()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_5),
+                              this, TQ_SLOT(slotToolPixelate()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_6),
+                              this, TQ_SLOT(slotToolSolidCover()));
+    accelerators->connectItem(accelerators->insertItem(CTRL + Key_7),
+                              this, TQ_SLOT(slotToolMarker()));
+    accelerators->connectItem(accelerators->insertItem(Key_Delete),
+                              this, TQ_SLOT(slotDeleteSelectedMarker()));
     accelerators->connectItem(accelerators->insertItem(CTRL + SHIFT + Key_C),
                               this, TQ_SLOT(slotChooseColor()));
     accelerators->connectItem(accelerators->insertItem(CTRL + SHIFT + Key_F),
@@ -776,9 +1032,9 @@ TQPixmap KSnapshotAnnotationEditor::annotatedPixmap() const
 void KSnapshotAnnotationEditor::slotToolSelected(int tool)
 {
     tool -= 1;
-    if (tool < SelectTool || tool > TextTool)
+    if (tool < SelectTool || tool > MarkerTool)
         return;
-    for (int i = SelectTool; i <= TextTool; ++i)
+    for (int i = SelectTool; i <= MarkerTool; ++i)
         m_toolBar->setButton(i + 1, i == tool);
     m_canvas->setTool(tool);
 }
@@ -803,10 +1059,40 @@ void KSnapshotAnnotationEditor::slotToolText()
     slotToolSelected(TextTool + 1);
 }
 
+void KSnapshotAnnotationEditor::slotToolPixelate()
+{
+    slotToolSelected(PixelateTool + 1);
+}
+
+void KSnapshotAnnotationEditor::slotToolSolidCover()
+{
+    slotToolSelected(SolidCoverTool + 1);
+}
+
+void KSnapshotAnnotationEditor::slotToolMarker()
+{
+    slotToolSelected(MarkerTool + 1);
+}
+
 void KSnapshotAnnotationEditor::slotWidthChanged(int width)
 {
     m_width = width;
     m_canvas->setWidth(width);
+}
+
+void KSnapshotAnnotationEditor::slotPixelBlockSizeChanged(int size)
+{
+    m_canvas->setPixelBlockSize(size);
+}
+
+void KSnapshotAnnotationEditor::slotMarkerSizeChanged(int size)
+{
+    m_canvas->setMarkerSize(size);
+}
+
+void KSnapshotAnnotationEditor::slotDeleteSelectedMarker()
+{
+    m_canvas->deleteSelectedMarker();
 }
 
 void KSnapshotAnnotationEditor::slotChooseColor()

@@ -43,7 +43,13 @@ private slots:
     void slotToolArrow();
     void slotToolRectangle();
     void slotToolText();
+    void slotToolPixelate();
+    void slotToolSolidCover();
+    void slotToolMarker();
     void slotWidthChanged(int width);
+    void slotPixelBlockSizeChanged(int size);
+    void slotMarkerSizeChanged(int size);
+    void slotDeleteSelectedMarker();
     void slotTextSizeChanged(int size);
     void slotChooseColor();
     void slotChooseFont();
@@ -69,6 +75,8 @@ private:
     TQLabel *m_colorSwatch;
     TQPushButton *m_fontButton;
     TQSpinBox *m_textSize;
+    TQSpinBox *m_pixelBlockSize;
+    TQSpinBox *m_markerSize;
     TQComboBox *m_zoomCombo;
     TQPushButton *m_undoButton;
     TQPushButton *m_redoButton;
