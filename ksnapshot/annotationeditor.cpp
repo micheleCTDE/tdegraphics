@@ -234,6 +234,7 @@ public:
           m_markerSize(32), m_redactionCacheValid(false)
     {
         setName("annotation_canvas");
+        setBackgroundMode(TQWidget::NoBackground);
         setMouseTracking(true);
         setFocusPolicy(TQWidget::StrongFocus);
         TQFont annotationFont(font());
@@ -335,31 +336,40 @@ public:
     }
 
 protected:
-    void paintEvent(TQPaintEvent *)
+    void paintEvent(TQPaintEvent *event)
     {
-        TQPainter painter(this);
-        painter.fillRect(rect(), colorGroup().mid());
-        if (m_image.isNull())
-            return;
+        const TQRect dirtyRect = event->rect();
+        if (m_frameBuffer.size() != dirtyRect.size())
+            m_frameBuffer.resize(dirtyRect.size());
 
-        painter.fillRect(TQRect(m_offset, m_scaledImageSize), TQt::black);
-        painter.save();
-        painter.translate(m_offset.x(), m_offset.y());
-        painter.scale(m_scale, m_scale);
-        painter.drawPixmap(0, 0, redactedPixmap(m_drawing && isRedaction(m_current)));
-        drawAnnotations(painter, true);
-        if (m_drawing) {
-            painter.setPen(TQPen(m_current.color, m_current.width));
-            if (isRedaction(m_current)) {
-                painter.setPen(TQPen(m_current.color, 1, TQt::DashLine));
-                painter.setBrush(TQt::NoBrush);
-                painter.drawRect(normalizedRect(m_current.start, m_current.end));
-            } else if (m_current.type == Annotation::Arrow)
-                drawArrow(painter, m_current);
-            else
-                painter.drawRect(normalizedRect(m_current.start, m_current.end));
+        TQPainter framePainter(&m_frameBuffer);
+        framePainter.translate(-dirtyRect.x(), -dirtyRect.y());
+        framePainter.fillRect(rect(), colorGroup().mid());
+        if (!m_image.isNull()) {
+            framePainter.fillRect(TQRect(m_offset, m_scaledImageSize), TQt::black);
+            framePainter.save();
+            framePainter.translate(m_offset.x(), m_offset.y());
+            framePainter.scale(m_scale, m_scale);
+            framePainter.drawPixmap(0, 0,
+                redactedPixmap(m_drawing && isRedaction(m_current)));
+            drawAnnotations(framePainter, true);
+            if (m_drawing) {
+                framePainter.setPen(TQPen(m_current.color, m_current.width));
+                if (isRedaction(m_current)) {
+                    framePainter.setPen(TQPen(m_current.color, 1, TQt::DashLine));
+                    framePainter.setBrush(TQt::NoBrush);
+                    framePainter.drawRect(normalizedRect(m_current.start, m_current.end));
+                } else if (m_current.type == Annotation::Arrow)
+                    drawArrow(framePainter, m_current);
+                else
+                    framePainter.drawRect(normalizedRect(m_current.start, m_current.end));
+            }
+            framePainter.restore();
         }
-        painter.restore();
+        framePainter.end();
+
+        TQPainter painter(this);
+        painter.drawPixmap(dirtyRect.topLeft(), m_frameBuffer);
     }
 
     void resizeEvent(TQResizeEvent *) { update(); }
@@ -747,6 +757,7 @@ private:
     int m_markerSize;
     mutable bool m_redactionCacheValid;
     mutable TQImage m_redactionCache;
+    TQPixmap m_frameBuffer;
 };
 
 class AnnotationScrollView : public TQScrollView
