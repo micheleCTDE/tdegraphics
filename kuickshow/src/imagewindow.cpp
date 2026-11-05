@@ -1095,10 +1095,13 @@ void ImageWindow::autoScale( KuickImage *kuim )
 // only called when kdata->isModsEnabled is true
 bool ImageWindow::autoRotate( KuickImage *kuim )
 {
-    if ( kdata->autoRotation && ImlibWidget::autoRotate( kuim ) )
-        return true;
+    // Apply EXIF first. ImlibWidget::autoRotate() also resets any cached
+    // transform state to the metadata orientation, so the user's defaults
+    // below can be composed on top without preserving later manual edits.
+    bool exifApplied = kdata->autoRotation && ImlibWidget::autoRotate( kuim );
 
-    // rotation by metadata not available or not configured
+    // The initial user preferences are applied after metadata handling;
+    // they do not replace the EXIF transform.
     FlipRotation op;
     if ( kdata->flipVertically )
         op = FlipRotation::vflip();
@@ -1107,7 +1110,14 @@ bool ImageWindow::autoRotate( KuickImage *kuim )
     if ( kdata->rotation != ROT_0 )
         op *= kdata->rotation;
 
-    kuim->flipRotateAbs( op );
+    if ( exifApplied )
+    {
+        FlipRotation target( kuim->absRotation(), kuim->flipMode() );
+        target *= op;
+        kuim->flipRotateAbs( target );
+    }
+    else
+        kuim->flipRotateAbs( op );
 
     return true;
 }
