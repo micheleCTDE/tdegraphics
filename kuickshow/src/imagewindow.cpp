@@ -1112,9 +1112,7 @@ bool ImageWindow::autoRotate( KuickImage *kuim )
 
     if ( exifApplied )
     {
-        FlipRotation target( kuim->absRotation(), kuim->flipMode() );
-        target *= op;
-        kuim->flipRotateAbs( target );
+        kuim->flipRotate( op );
     }
     else
         kuim->flipRotateAbs( op );
