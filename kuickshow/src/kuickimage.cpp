@@ -46,11 +46,11 @@ KuickImage::~KuickImage()
 	// 'myIm.im' in the imlib cache, so use 'imlib_free_image_and_decache' for it
 	imlib_context_set_image(mySavedIm.im);
 	imlib_free_image();
-		if (myIm.im)
-		{
-		    imlib_context_set_image(myIm.im);
-		    imlib_free_image_and_decache();
-		}
+	if (myIm.im)
+	{
+	    imlib_context_set_image(myIm.im);
+	    imlib_free_image_and_decache();
+	}
     }
     else if (myIm.im)
     {

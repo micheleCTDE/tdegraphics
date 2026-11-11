@@ -78,6 +78,78 @@
 
 #include "kuickconfigdlg.h"
 #include "kuickdata.h"
+
+namespace
+{
+struct ImageSettings
+{
+    bool autoRotation;
+    bool modifications;
+    bool flipHorizontal;
+    bool flipVertical;
+    bool downScale;
+    bool upScale;
+    bool dither8bit;
+    bool dither16bit;
+    bool smoothScale;
+    int rotation;
+    int maxUpScale;
+    int brightness;
+    int contrast;
+    int gamma;
+
+    explicit ImageSettings( const KuickData& data )
+        : autoRotation( data.autoRotation ), modifications( data.isModsEnabled ),
+          flipHorizontal( data.flipHorizontally ), flipVertical( data.flipVertically ),
+          downScale( data.downScale ), upScale( data.upScale ),
+          dither8bit( data.idata->dither8bit ), dither16bit( data.idata->dither16bit ),
+          smoothScale( data.idata->smoothScale ), rotation( data.rotation ),
+          maxUpScale( data.maxUpScale ), brightness( data.idata->brightness ),
+          contrast( data.idata->contrast ), gamma( data.idata->gamma )
+    {}
+};
+
+bool imageSettingsChanged( const ImageSettings& oldSettings,
+                           const ImageSettings& newSettings, int screenDepth )
+{
+    const bool ditherChanged = screenDepth <= 8 ?
+        oldSettings.dither8bit != newSettings.dither8bit :
+        (screenDepth <= 16 &&
+         oldSettings.dither16bit != newSettings.dither16bit);
+
+    if ( oldSettings.modifications != newSettings.modifications ||
+         ditherChanged ||
+         oldSettings.brightness != newSettings.brightness ||
+         oldSettings.contrast != newSettings.contrast ||
+         oldSettings.gamma != newSettings.gamma )
+        return true;
+
+    // These defaults only affect pixels when the corresponding processing is
+    // enabled. Avoid throwing away cached manual transforms for dormant options.
+    if ( oldSettings.modifications || newSettings.modifications )
+    {
+        if ( oldSettings.autoRotation != newSettings.autoRotation ||
+             oldSettings.flipHorizontal != newSettings.flipHorizontal ||
+             oldSettings.flipVertical != newSettings.flipVertical ||
+             oldSettings.rotation != newSettings.rotation ||
+             oldSettings.downScale != newSettings.downScale ||
+             oldSettings.upScale != newSettings.upScale )
+            return true;
+
+        if ( (oldSettings.upScale || newSettings.upScale) &&
+             oldSettings.maxUpScale != newSettings.maxUpScale )
+            return true;
+
+        if ( (oldSettings.downScale || oldSettings.upScale ||
+              newSettings.downScale || newSettings.upScale) &&
+             oldSettings.smoothScale != newSettings.smoothScale )
+            return true;
+    }
+
+    return false;
+}
+}
+
 #include "kuickshow.h"
 #include "version.h"
 
@@ -1094,7 +1166,19 @@ void KuickShow::configuration()
 
 void KuickShow::slotConfigApplied()
 {
+    const ImageSettings oldImageSettings( *kdata );
+    const TQColor oldBackgroundColor = kdata->backgroundColor;
+    const uint oldMaxCachedImages = kdata->maxCachedImages;
+
     dialog->applyConfig();
+
+    const ImageSettings newImageSettings( *kdata );
+    const int screenDepth = DefaultDepth( x11Display(), x11Screen() );
+    const bool reloadImages = imageSettingsChanged( oldImageSettings,
+                                                     newImageSettings,
+                                                     screenDepth );
+    const bool backgroundChanged = oldBackgroundColor != kdata->backgroundColor;
+    const bool cacheLimitChanged = oldMaxCachedImages != kdata->maxCachedImages;
 
     initImlib();
     kdata->save();
@@ -1103,6 +1187,14 @@ void KuickShow::slotConfigApplied()
     TQValueListIterator<ImageWindow*> it = s_viewers.begin();
     while ( it != s_viewers.end() ) {
         viewer = *it;
+        if ( cacheLimitChanged )
+            viewer->setMaxCachedImages( kdata->maxCachedImages );
+        if ( backgroundChanged )
+            viewer->setBackgroundColor( kdata->backgroundColor );
+        if ( reloadImages ) {
+            viewer->applyRenderSettings();
+            viewer->reloadCurrentImage();
+        }
         viewer->updateActions();
         ++it;
     }

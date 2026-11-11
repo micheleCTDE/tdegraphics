@@ -1056,10 +1056,8 @@ static bool readExifOrientation( KuickImage *kuim, FlipRotation &orientation )
     return true;
 }
 
-void ImageWindow::loaded( KuickImage *kuim, bool decoded )
+void ImageWindow::loaded( KuickImage *kuim )
 {
-	if ( decoded )
-	    kuim->setFirstLoad( true );
     if ( !kuim->isFirstLoad() ) {
 	return;
     }
