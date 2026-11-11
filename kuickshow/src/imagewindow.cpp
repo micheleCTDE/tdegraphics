@@ -135,6 +135,18 @@ void ImageWindow::updateActions()
     m_actions->readShortcutSettings();
 }
 
+void ImageWindow::imageCleared()
+{
+    // Detach the old pixmap before ImageCache destroys its KuickImage.
+    XSetWindowBackgroundPixmap( x11Display(), win, None );
+    XResizeWindow( x11Display(), win, 1, 1 );
+    XClearWindow( x11Display(), win );
+    xpos = 0;
+    ypos = 0;
+    resizeOptimal( 1, 1 );
+    setCaption( tdeApp->makeStdCaption( i18n("KuickShow") ) );
+}
+
 void ImageWindow::setupActions()
 {
     new TDEAction( i18n("Show Next Image"), TDEStdAccel::next(),
@@ -1044,8 +1056,10 @@ static bool readExifOrientation( KuickImage *kuim, FlipRotation &orientation )
     return true;
 }
 
-void ImageWindow::loaded( KuickImage *kuim )
+void ImageWindow::loaded( KuickImage *kuim, bool decoded )
 {
+	if ( decoded )
+	    kuim->setFirstLoad( true );
     if ( !kuim->isFirstLoad() ) {
 	return;
     }

@@ -140,6 +140,37 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file, bool forceReload 
     return kuim;
 }
 
+void ImlibWidget::reloadCurrentImage()
+{
+    const KURL imageUrl = m_kuickFile ? m_kuickFile->url() : KURL();
+    m_kuim = nullptr;
+    m_kuickFile = nullptr;
+    imageCleared();
+    imageCache->clear();
+
+    // Imlib2 may retain transformed pixels after KuickShow evicts an image.
+    // Flush those unreferenced entries before applying the new preferences.
+    imlib_context_push(context);
+    int cacheSize = imlib_get_cache_size();
+    imlib_set_cache_size(0);
+    imlib_set_cache_size(cacheSize);
+    imlib_context_pop();
+
+    if (!imageUrl.isEmpty() && !loadImage(imageUrl))
+        kdWarning() << "ImlibWidget: unable to reload image "
+                    << imageUrl.prettyURL() << endl;
+}
+
+void ImlibWidget::applyRenderSettings()
+{
+    imlib_context_push(context);
+    int depth = DefaultDepth(x11Display(), x11Screen());
+    imlib_context_set_dither(depth <= 8 ? idata->dither8bit :
+                             (depth <= 16 ? idata->dither16bit : false));
+    imlib_context_set_anti_alias(1);
+    imlib_context_pop();
+}
+
 bool ImlibWidget::loadImage( const KURL& url, bool forceReload )
 {
     return loadImage( FileCache::self()->getFile( url ), forceReload );
@@ -573,6 +604,18 @@ static bool imlibAutoOrientsExif( const TQString &format )
     return format == "jpg" || format == "jpeg";
 #endif
     return false;
+}
+
+void ImageCache::clear()
+{
+    while (kuickList.count())
+    {
+        KuickImage *kuim = kuickList.first();
+        if (kuim)
+            kuim->discardFromImlibCache();
+        kuickList.remove(0U);
+    }
+    fileList.clear();
 }
 
 KuickImage * ImageCache::getKuimage( KuickFile * file, bool forceReload )

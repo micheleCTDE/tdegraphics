@@ -46,15 +46,36 @@ KuickImage::~KuickImage()
 	// 'myIm.im' in the imlib cache, so use 'imlib_free_image_and_decache' for it
 	imlib_context_set_image(mySavedIm.im);
 	imlib_free_image();
-	imlib_context_set_image(myIm.im);
-	imlib_free_image_and_decache();
+		if (myIm.im)
+		{
+		    imlib_context_set_image(myIm.im);
+		    imlib_free_image_and_decache();
+		}
     }
-    else
+    else if (myIm.im)
     {
 	// In this case, the original image loaded from file is in 'myIm.im'.
 	// Keep in the internal 'imlib' cache in case we need to reload it.
 	imlib_context_set_image(myIm.im);
 	imlib_free_image();
+    }
+    imlib_context_pop();
+}
+
+void KuickImage::discardFromImlibCache()
+{
+    imlib_context_push(myContext);
+    if (mySavedIm.im)
+    {
+	imlib_context_set_image(mySavedIm.im);
+	imlib_free_image_and_decache();
+	mySavedIm.im = nullptr;
+    }
+    if (myIm.im)
+    {
+	imlib_context_set_image(myIm.im);
+	imlib_free_image_and_decache();
+	myIm.im = nullptr;
     }
     imlib_context_pop();
 }

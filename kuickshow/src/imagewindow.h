@@ -54,6 +54,7 @@ public:
   void 		addGamma( int );
 
   void 		updateActions();
+  virtual void  imageCleared();
 
   TDEActionCollection * actionCollection() const { return m_actions; }
 
@@ -99,7 +100,7 @@ protected:
   void 		centerImage();
   void          addAlternativeShortcut( TDEAction *action, int key );
   virtual void	updateGeometry( int imWidth, int imHeight );
-  virtual void  loaded( KuickImage * );
+  virtual void  loaded( KuickImage *, bool decoded );
   virtual bool  canZoomTo( int newWidth, int newHeight );
   virtual void  rotated( KuickImage *kuim, int rotation );
 

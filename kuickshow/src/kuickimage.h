@@ -46,6 +46,7 @@ public:
   bool 		flipRotateAbs( FlipRotation fr );
   Imlib_Image	imlibImage()	const { return myIm.im; }
   Imlib_Image	originalImage();
+  void		discardFromImlibCache();
   Pixmap& 	pixmap();
   void 		renderPixmap();
   const KuickFile& file()       const { return *myFile; }

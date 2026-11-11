@@ -44,6 +44,7 @@ public:
   int  maxImages() const { return myMaxImages; }
 
   KuickImage* getKuimage( KuickFile * file, bool forceReload = false );
+  void clear();
 
 private:
   Imlib_Image fromTQImage( const TQString& fileName ) const;
@@ -78,6 +79,9 @@ public:
   KuickFile *   currentFile()           const;
   bool		loadImage( KuickFile * file, bool forceReload = false );
   bool		loadImage( const KURL& url, bool forceReload = false );
+  void		reloadCurrentImage();
+  void		setMaxCachedImages( int maxImages ) { imageCache->setMaxImages( maxImages ); }
+  void		applyRenderSettings();
   bool 		cacheImage(const KURL& url );
   void   	zoomImage( float );
   void 		setBrightness( int );
@@ -114,6 +118,7 @@ protected:
   void 		updateWidget( bool geometryUpdate=true );
   virtual void 	updateGeometry( int width, int height );
   virtual void  loaded( KuickImage * ) {}
+  virtual void  imageCleared() {}
   virtual bool  canZoomTo( int newWidth, int newHeight );
   virtual void  rotated( KuickImage *kuim, int rotation ) {}
 
