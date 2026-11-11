@@ -129,7 +129,8 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
 {
     assert( file->isAvailable() );
 
-    KuickImage *kuim = imageCache->getKuimage( file );
+    bool decoded = false;
+    KuickImage *kuim = imageCache->getKuimage( file, decoded );
     if ( !kuim ) {// couldn't load file, maybe corrupt or wrong format
 	kdWarning() << "ImlibWidget: can't load image " << file->url().prettyURL() << endl;
 	return 0L;
@@ -141,7 +142,7 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
     colMod.gamma = idata->gamma;
     applyImageModifier( kuim );
 
-    loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
+    loaded( kuim, decoded ); // maybe upscale/downscale/rotate in subclasses
 
     return kuim;
 }
@@ -269,7 +270,23 @@ void ImlibWidget::showImageOriginalSize()
     showImage();
 }
 
-bool ImlibWidget::autoRotate( KuickImage *kuim )
+static FlipRotation exifOrientation( int orientation )
+{
+    switch ( orientation )
+    {
+        case 2: return FlipRotation::hflip();
+        case 3: return FlipRotation( ROT_180 );
+        case 4: return FlipRotation::vflip();
+        case 5: return FlipRotation( ROT_90 ) * FlipRotation::hflip();
+        case 6: return FlipRotation( ROT_90 );
+        case 7: return FlipRotation( ROT_270 ) * FlipRotation::hflip();
+        case 8: return FlipRotation( ROT_270 );
+        case 1:
+        default: return FlipRotation( ROT_0 );
+    }
+}
+
+static bool readExifOrientation( KuickImage *kuim, FlipRotation& orientation )
 {
     KFileMetaInfo metadatas( kuim->file().localFile() );
     if ( !metadatas.isValid() )
@@ -282,46 +299,59 @@ bool ImlibWidget::autoRotate( KuickImage *kuim )
         return false;
 
 
-    switch ( metaitem.value().toInt() )
-    {
-        //  Orientation:
-        //  1:      normal
-        //  2:      flipped horizontally
-        //  3:      ROT 180
-        //  4:      flipped vertically
-        //  5:      ROT 90 -> flip horizontally
-        //  6:      ROT 90
-        //  7:      ROT 270 -> flip horizontally
-        //  8:      ROT 270
+    orientation = exifOrientation( metaitem.value().toInt() );
+    return true;
+}
 
-        case 1:
-        default:
-            kuim->flipRotateAbs( FlipRotation( ROT_0 ) );
-            break;
-        case 2:
-            kuim->flipRotateAbs( FlipRotation::hflip() );
-            break;
-        case 3:
-            kuim->flipRotateAbs( FlipRotation( ROT_180 ) );
-            break;
-        case 4:
-            kuim->flipRotateAbs( FlipRotation::vflip() );
-            break;
-        case 5:
-            kuim->flipRotateAbs( FlipRotation( ROT_90 ) * FlipRotation::hflip() );
-            break;
-        case 6:
-            kuim->flipRotateAbs( FlipRotation( ROT_90 ) );
-            break;
-        case 7:
-            kuim->flipRotateAbs( FlipRotation( ROT_270 ) * FlipRotation::hflip() );
-            break;
-        case 8:
-            kuim->flipRotateAbs( FlipRotation( ROT_270 ) );
-            break;
+static bool imlibAutoOrientsExif( KuickImage *kuim, Imlib_Context context )
+{
+#if defined(IMLIB2_VERSION) && IMLIB2_VERSION >= 10705
+    imlib_context_push( context );
+    // Smooth resizing creates an image without a format; the retained
+    // original still identifies which loader handled the image.
+    imlib_context_set_image( kuim->originalImage() );
+    TQString format = imlib_image_format();
+    imlib_context_pop();
+
+    // Imlib2 1.7.5 added automatic EXIF orientation to its JPEG loader.
+    return format == "jpg" || format == "jpeg";
+#else
+    (void) kuim;
+    (void) context;
+    return false;
+#endif
+}
+
+bool ImlibWidget::autoRotate( KuickImage *kuim )
+{
+    FlipRotation orientation;
+    if ( !readExifOrientation( kuim, orientation ) )
+        return false;
+
+    if ( imlibAutoOrientsExif( kuim, context ) )
+    {
+        kuim->flipRotateAbs( FlipRotation( ROT_0 ) );
+        return true;
     }
 
+    kuim->flipRotateAbs( orientation );
     return true;
+}
+
+bool ImlibWidget::undoAutoRotate( KuickImage *kuim )
+{
+#if defined(IMLIB2_VERSION) && IMLIB2_VERSION >= 10705
+    FlipRotation orientation;
+    if ( readExifOrientation( kuim, orientation ) &&
+         imlibAutoOrientsExif( kuim, context ) )
+    {
+        kuim->flipRotateAbs( orientation.inverse() );
+        return true;
+    }
+#else
+    (void) kuim;
+#endif
+    return false;
 }
 
 
@@ -632,8 +662,9 @@ Imlib_Image ImageCache::fromTQImage( const TQString& fileName ) const
 }
 
 
-KuickImage * ImageCache::getKuimage( KuickFile * file )
+KuickImage * ImageCache::getKuimage( KuickFile * file, bool &decoded )
 {
+    decoded = false;
     if ( !file )
 	return 0L;
 
@@ -688,6 +719,7 @@ KuickImage * ImageCache::getKuimage( KuickFile * file )
 
 	kuickList.insert( 0, kuim );
 	fileList.prepend( file );
+	decoded = true;
     }
 
     if ( kuickList.count() > (uint) myMaxImages ) {
