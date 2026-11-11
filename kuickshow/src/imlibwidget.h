@@ -43,7 +43,7 @@ public:
   void setMaxImages( int maxImages );
   int  maxImages() const { return myMaxImages; }
 
-  KuickImage* getKuimage( KuickFile * file );
+  KuickImage* getKuimage( KuickFile * file, bool &decoded );
 
 private:
   Imlib_Image fromTQImage( const TQString& fileName ) const;
@@ -114,13 +114,14 @@ public slots:
 
 protected:
   KuickImage *	loadImageInternal( KuickFile * file );
+	bool		undoAutoRotate( KuickImage *kuim );
   void 		showImage();
   void 		applyImageModifier( KuickImage *kuim );
   void 		resetImageModifier();
   void 		rotate( int );
   void 		updateWidget( bool geometryUpdate=true );
   virtual void 	updateGeometry( int width, int height );
-  virtual void  loaded( KuickImage * ) {}
+  virtual void  loaded( KuickImage *, bool decoded ) {}
   virtual bool  canZoomTo( int newWidth, int newHeight );
   virtual void  rotated( KuickImage *kuim, int rotation ) {}
 

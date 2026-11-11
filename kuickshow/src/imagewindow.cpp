@@ -1019,10 +1019,12 @@ void ImageWindow::toggleFullscreen()
     showWindow();
 }
 
-void ImageWindow::loaded( KuickImage *kuim )
+void ImageWindow::loaded( KuickImage *kuim, bool decoded )
 {
 	if ( !kdata->isModsEnabled ) {
 		// ### BUG: should be "restorePreviousSize"
+		if ( decoded )
+			undoAutoRotate( kuim );
 		kuim->restoreOriginalSize();
 	}
 	else
@@ -1095,9 +1097,6 @@ void ImageWindow::autoScale( KuickImage *kuim )
 // only called when kdata->isModsEnabled is true
 bool ImageWindow::autoRotate( KuickImage *kuim )
 {
-    // Apply EXIF first. ImlibWidget::autoRotate() also resets any cached
-    // transform state to the metadata orientation, so the user's defaults
-    // below can be composed on top without preserving later manual edits.
     bool exifApplied = kdata->autoRotation && ImlibWidget::autoRotate( kuim );
 
     // The initial user preferences are applied after metadata handling;
@@ -1110,7 +1109,8 @@ bool ImageWindow::autoRotate( KuickImage *kuim )
     if ( kdata->rotation != ROT_0 )
         op *= kdata->rotation;
 
-    if ( exifApplied )
+    bool loaderOrientationUndone = !kdata->autoRotation && undoAutoRotate( kuim );
+    if ( exifApplied || loaderOrientationUndone )
     {
         kuim->flipRotate( op );
     }
