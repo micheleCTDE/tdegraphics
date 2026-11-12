@@ -36,7 +36,7 @@ class KLineal : public TDEMainWindow {
 public:
   enum { North=0, West=1, South=2, East=3 };
   /** constructor */
-  KLineal(TQWidget*parent=0,const char* name=0);
+  KLineal(TQWidget*parent=nullptr,const char* name=nullptr);
   /** destructor */
   ~KLineal();
   void move(int x, int y);
