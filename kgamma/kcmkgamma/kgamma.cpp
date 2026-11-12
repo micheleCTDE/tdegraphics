@@ -50,7 +50,7 @@ extern "C"
 	bool test_kgamma()
 	{
 		bool retval;
-		(void) new XVidExtWrap(&retval, NULL);
+		(void) new XVidExtWrap(&retval, nullptr);
 		return retval;
 	}
 }
@@ -60,7 +60,7 @@ KGamma::KGamma(TQWidget *parent, const char *name, const TQStringList&)
 {
   bool ok;
   GammaCorrection = true;
-  xv = new XVidExtWrap(&ok, NULL);
+  xv = new XVidExtWrap(&ok, nullptr);
   if (ok) { /* KDE 4: Uneccessary test, when all KCM wrappers do conditional loading */
     xv->getGamma(XVidExtWrap::Red, &ok);
     if (ok) {
