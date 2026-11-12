@@ -70,9 +70,9 @@ void RepaintCommand::execute()
 KGridView::KGridView(TQImage *image, KCommandHistory* history, TQWidget *parent, const char *name)
 : TQFrame(parent, name)
 {
-  _corner = 0L;
-  _hruler = _vruler = 0L;
-  _grid = 0L;
+  _corner = nullptr;
+  _hruler = _vruler = nullptr;
+  _grid = nullptr;
 
   acceptdrop = false;
 
@@ -296,7 +296,7 @@ TDEIconEditGrid::TDEIconEditGrid(TQImage *image, KCommandHistory* h, TQWidget *p
     img = image;
     history = h;
     selected = 0;
-    m_command = 0;
+    m_command = nullptr;
 
     // the 42 normal kde colors - there can be an additional
     // 18 custom colors in the custom colors palette
@@ -601,7 +601,7 @@ void TDEIconEditGrid::paintEvent(TQPaintEvent *e)
       delete [] color2ScanLine;
     }
 
-    TQImage image((uchar *)(imageBuffer), paintCellsRect.width(), paintCellsRect.height(), 32, 0, 0,
+    TQImage image((uchar *)(imageBuffer), paintCellsRect.width(), paintCellsRect.height(), 32, nullptr, 0,
 #if X_BYTE_ORDER == X_LITTLE_ENDIAN
       TQImage::LittleEndian);
 #else
@@ -924,7 +924,7 @@ void TDEIconEditGrid::mouseReleaseEvent( TQMouseEvent *e )
       
         if( m_command ) {
             history->addCommand( m_command, false );
-            m_command = 0;
+            m_command = nullptr;
         }
         
       break;
@@ -1015,7 +1015,7 @@ void TDEIconEditGrid::load( TQImage *image)
 
     setUpdatesEnabled(false);
 
-    if(image == 0L)
+    if(image == nullptr)
     {
         TQString msg = i18n("There was an error loading a blank image.\n");
         KMessageBox::error(this, msg);
@@ -1400,7 +1400,7 @@ void TDEIconEditGrid::editPasteAsNew()
 void TDEIconEditGrid::editResize()
 {
     kdDebug(4640) << "TDEIconGrid::editResize" << endl;
-    KResizeDialog *rs = new KResizeDialog(this, 0, TQSize(numCols(), numRows()));
+    KResizeDialog *rs = new KResizeDialog(this, nullptr, TQSize(numCols(), numRows()));
     if(rs->exec())
     {
         const TQSize s = rs->getSize();
@@ -1891,7 +1891,7 @@ void TDEIconEditGrid::drawPointArray(TQPointArray a, DrawAction action)
     TQRect area( a.boundingRect().x()*cellSize()-1, a.boundingRect().y()*cellSize()-1,
                 a.boundingRect().width()*cellSize()+1, a.boundingRect().height()*cellSize()+1 );
     
-    KMacroCommand* macro = 0;
+    KMacroCommand* macro = nullptr;
     bool doupdate = false;
 
     if( a.size() > 0 && action == Draw ) {

@@ -92,7 +92,7 @@ class KGridView : public TQFrame
     TQ_OBJECT
   
 public:
-  KGridView( TQImage *image, KCommandHistory* history, TQWidget * parent = 0, const char *name = 0);
+  KGridView( TQImage *image, KCommandHistory* history, TQWidget * parent = nullptr, const char *name = nullptr);
 
   KRuler *hruler() { return _hruler;}
   KRuler *vruler() { return _vruler;}
@@ -134,7 +134,7 @@ class TDEIconEditGrid : public KColorGrid
     TQ_OBJECT
   
 public:
-  TDEIconEditGrid( TQImage *image, KCommandHistory* h, TQWidget * parent = 0, const char *name = 0);
+  TDEIconEditGrid( TQImage *image, KCommandHistory* h, TQWidget * parent = nullptr, const char *name = nullptr);
   virtual ~TDEIconEditGrid();
 
   enum DrawTool { Line, Freehand, FloodFill, Spray, Rect, FilledRect, Circle,

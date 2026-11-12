@@ -26,11 +26,11 @@
 #include "utils.h"
 #include "config.h"
 
-imageFormats *formats = 0L;
+imageFormats *formats = nullptr;
 
 void setupImageHandlers()
 {
-  if(formats != 0L)
+  if(formats != nullptr)
     return;
 
   KImageIO::registerFormats();

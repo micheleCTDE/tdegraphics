@@ -35,7 +35,7 @@
 TDEIconEditIcon::TDEIconEditIcon(TQObject *parent, const TQImage *img, KURL url) 
    : TQObject(parent)
 {
-    f = 0;
+    f = nullptr;
     _lastdir = "/";
     //checkUnNamedBackup(img);
 

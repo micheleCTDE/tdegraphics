@@ -43,7 +43,7 @@ private:
     TQ_OBJECT
   
 public:
-  KColorGrid( TQWidget * parent = 0, const char *name = 0, int spacing = 0);
+  KColorGrid( TQWidget * parent = nullptr, const char *name = nullptr, int spacing = 0);
   virtual ~KColorGrid() {};
 
   enum GridState { Plain, Shaded };

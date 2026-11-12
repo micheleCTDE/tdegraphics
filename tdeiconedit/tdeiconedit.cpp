@@ -34,7 +34,7 @@
 WindowList TDEIconEdit::windowList;
 
 TDEIconEdit::TDEIconEdit(const TQImage image, const char *name)
- : TDEMainWindow(0, name)
+ : TDEMainWindow(nullptr, name)
 {
     init();
     img = image;
@@ -44,7 +44,7 @@ TDEIconEdit::TDEIconEdit(const TQImage image, const char *name)
 }
 
 TDEIconEdit::TDEIconEdit(KURL url, const char *name)
- : TDEMainWindow(0, name)
+ : TDEMainWindow(nullptr, name)
 {
     init();
     icon->open(&img, url);
@@ -57,8 +57,8 @@ void TDEIconEdit::init()
   windowList.append(this);
   setCaption(kapp->caption());
 
-  m_paletteToolBar = 0L;
-  statusbar = 0L;
+  m_paletteToolBar = nullptr;
+  statusbar = nullptr;
 
   history = new KCommandHistory( actionCollection(), true );
 
@@ -135,7 +135,7 @@ void TDEIconEdit::init()
 
   slotUpdateCopy(false);
 
-  uint *c = 0, n = 0;
+  uint *c = nullptr, n = 0;
   n = grid->getColors(c);
   slotUpdateStatusColors(n, c);
 

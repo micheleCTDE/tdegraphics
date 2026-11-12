@@ -116,7 +116,7 @@ KTemplateConfig::KTemplateConfig(TQWidget *parent) : TQWidget(parent)
 {
   kdDebug(4640) << "KTemplateConfig constructor" << endl;
 
-  btadd = btremove = btedit = 0L;
+  btadd = btremove = btedit = nullptr;
 
   TQGroupBox* grp = new TQGroupBox( i18n( "Templates" ), this );
   grp->setColumnLayout( 0, TQt::Horizontal );
@@ -229,7 +229,7 @@ KBackgroundConfig::KBackgroundConfig( TQWidget* parent )
 {
   kdDebug(4640) << "KBackgroundConfig - constructor" << endl;
 
-  lb_ex = 0L;
+  lb_ex = nullptr;
 
   TDEIconEditProperties *props = TDEIconEditProperties::self();
 
@@ -360,7 +360,7 @@ void KBackgroundConfig::selectPixmap()
 
   if( !url.isLocalFile() )
   {
-    KMessageBox::sorry( 0L, i18n( "Only local files are supported yet." ) );
+    KMessageBox::sorry( nullptr, i18n( "Only local files are supported yet." ) );
     return;
   }
 

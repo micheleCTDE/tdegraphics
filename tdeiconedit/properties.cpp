@@ -24,7 +24,7 @@
 
 #include "properties.h"
 
-TDEIconEditProperties* TDEIconEditProperties::m_self = 0;
+TDEIconEditProperties* TDEIconEditProperties::m_self = nullptr;
 
 TDEIconEditProperties* TDEIconEditProperties::self()
 {
@@ -87,7 +87,7 @@ TDEIconEditProperties::TDEIconEditProperties() : TQObject()
 TDEIconEditProperties::~TDEIconEditProperties()
 {
   kdDebug(4640) << "TDEIconEditProperties: Deleting properties" << endl;
-  m_self = 0;
+  m_self = nullptr;
 }
 
 void TDEIconEditProperties::save()

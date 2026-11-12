@@ -77,7 +77,7 @@ public slots:
   void updateProperties();
 
 protected slots:
-  void slotNewWin(const TQString & url = 0);
+  void slotNewWin(const TQString & url = nullptr);
   void slotNew();
   void slotOpen();
   void slotClose();
