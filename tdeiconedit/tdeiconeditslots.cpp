@@ -323,7 +323,7 @@ void TDEIconEdit::slotConfigureKeys()
 {
     KKeyDialog::configure(actionCollection());
 
-    TDEIconEdit *ki = 0L;
+    TDEIconEdit *ki = nullptr;
     for (ki = windowList.first(); ki; ki = windowList.next())
     {
         if (ki != this)

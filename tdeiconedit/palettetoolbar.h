@@ -35,7 +35,7 @@ class PaletteToolBar : public TDEToolBar
   
 
   public:
-    PaletteToolBar( TQWidget *parent, const char *name = 0L );
+    PaletteToolBar( TQWidget *parent, const char *name = nullptr );
 
   signals:
     void newColor( uint c );

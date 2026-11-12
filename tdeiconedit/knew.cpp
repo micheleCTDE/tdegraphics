@@ -33,7 +33,7 @@
 
 #include "knew.h"
 
-TDEIconTemplateContainer* TDEIconTemplateContainer::instance = 0;
+TDEIconTemplateContainer* TDEIconTemplateContainer::instance = nullptr;
 
 void createStandardTemplates(TDEIconTemplateContainer *list)
 {
@@ -224,7 +224,7 @@ void NewFromTemplate::checkSelection( int )
 }
 
 KNewIcon::KNewIcon( TQWidget* parent )
-  : KWizard( parent, 0, true )
+  : KWizard( parent, nullptr, true )
 {
   //kdDebug(4640) << "KNewIcon" << endl;
   setCaption( i18n( "Create New Icon" ) );
@@ -239,7 +239,7 @@ KNewIcon::KNewIcon( TQWidget* parent )
   select = new NewSelect( this );
   connect( select, TQ_SIGNAL( iconopenstyle( int ) ), TQ_SLOT( iconOpenStyle( int ) ) );
 
-  scratch = new KResizeWidget( this, 0, TQSize( 32, 32 ) );
+  scratch = new KResizeWidget( this, nullptr, TQSize( 32, 32 ) );
   // this doesn't accept default valid size, besides spin buttons won't allow 
   // an invalid size to be set by the user - forces user to change valid default 
   // size to create the new icon object -

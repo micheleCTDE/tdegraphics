@@ -36,7 +36,7 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-  { "+[file(s)]" , I18N_NOOP("Icon file(s) to open"), 0 },
+  { "+[file(s)]" , I18N_NOOP("Icon file(s) to open"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -46,10 +46,10 @@ int main(int argc, char **argv)
     VERSION, description, TDEAboutData::License_GPL,
     "(c) 1998, Thomas Tanghus");
 
-  aboutData.addAuthor("Thomas Tanghus",0, "tanghus@kde.org");
-  aboutData.addAuthor("John Califf",0, "jcaliff@compuzone.net");
-  aboutData.addAuthor("Laurent Montel",0, "lmontel@mandrakesoft.com");
-  aboutData.addAuthor("Aaron J. Seigo",0, "aseigo@olympusproject.org");
+  aboutData.addAuthor("Thomas Tanghus",nullptr, "tanghus@kde.org");
+  aboutData.addAuthor("John Califf",nullptr, "jcaliff@compuzone.net");
+  aboutData.addAuthor("Laurent Montel",nullptr, "lmontel@mandrakesoft.com");
+  aboutData.addAuthor("Aaron J. Seigo",nullptr, "aseigo@olympusproject.org");
   aboutData.addCredit( "Nadeem Hasan", "Rewrote UI to use XMLGUI\n"
       "Lots of fixes and cleanup", "nhasan@nadmm.com" );
   aboutData.addCredit( "Adrian Page", I18N_NOOP("Bug fixes and GUI tidy up"),
