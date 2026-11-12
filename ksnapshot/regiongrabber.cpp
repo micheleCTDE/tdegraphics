@@ -68,8 +68,8 @@ void SizeTip::positionTip( const TQRect &rect )
 }
 
 RegionGrabber::RegionGrabber()
-  : TQWidget( 0, 0, WStyle_Customize | WX11BypassWM ),
-    mouseDown( false ), sizeTip( 0L )
+  : TQWidget( nullptr, nullptr, WStyle_Customize | WX11BypassWM ),
+    mouseDown( false ), sizeTip( nullptr )
 {
   sizeTip = new SizeTip( ( TQWidget * )0L );
 
