@@ -28,7 +28,7 @@ class TQTimer;
 class SizeTip : public TQLabel
 {
   public:
-    SizeTip( TQWidget *parent, const char *name=0 );
+    SizeTip( TQWidget *parent, const char *name=nullptr );
     ~SizeTip() {}
 
   void setTip( const TQRect &rect );

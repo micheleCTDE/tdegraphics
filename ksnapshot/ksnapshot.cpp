@@ -95,7 +95,7 @@ KSnapshot::KSnapshot(TQWidget *parent, const char *name, bool grabCurrent)
     KDialogBase(parent, name, true, TQString(), Help|User1, User1,
     true, KStdGuiItem::quit() )
 {
-    grabber = new TQWidget( 0, 0, WStyle_Customize | WX11BypassWM );
+    grabber = new TQWidget( nullptr, nullptr, WStyle_Customize | WX11BypassWM );
     grabber->move( -1000, -1000 );
     grabber->installEventFilter( this );
 
@@ -718,7 +718,7 @@ const char * SnapshotDrag::format(int i) const
     if( i < (int) formats.count() ) {
         return formats[i];
     } else {
-        return 0;
+        return nullptr;
     }
 }
 

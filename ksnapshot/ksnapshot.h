@@ -28,7 +28,7 @@ class KSnapshotPreview : public TQLabel
     TQ_OBJECT
 
     public:
-        KSnapshotPreview(TQWidget *parent, const char *name = 0)
+        KSnapshotPreview(TQWidget *parent, const char *name = nullptr)
             : TQLabel(parent, name)
         {
             setAlignment(AlignHCenter | AlignVCenter);
@@ -96,7 +96,7 @@ class KSnapshot : public KDialogBase, virtual public KSnapshotIface
   TQ_OBJECT
 
 public:
-  KSnapshot(TQWidget *parent= 0, const char *name= 0, bool grabCurrent=false);
+  KSnapshot(TQWidget *parent= nullptr, const char *name= nullptr, bool grabCurrent=false);
   ~KSnapshot();
 
   enum CaptureMode { FullScreen=0, WindowUnderCursor=1, Region=2, ChildWindow=3 };
@@ -173,7 +173,7 @@ class SnapshotDrag : public TQImageDrag {
     KSnapshot *ksnap;
     TQValueList<TQCString> formats;
 public:
-    SnapshotDrag( TQImage image, KSnapshot * dragSource, const char * name = 0 );
+    SnapshotDrag( TQImage image, KSnapshot * dragSource, const char * name = nullptr );
     const char * format(int i) const;
     TQByteArray encodedData(const char* format) const;
 };

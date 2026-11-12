@@ -35,9 +35,9 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-    { "c", 0, 0 },
-    { "current", I18N_NOOP("Captures the window under the mouse on startup (instead of the desktop)"), 0 },
-    { 0, 0, 0 }
+    { "c", nullptr, nullptr },
+    { "current", I18N_NOOP("Captures the window under the mouse on startup (instead of the desktop)"), nullptr },
+    { nullptr, nullptr, nullptr }
 };
 
 int main(int argc, char **argv)
@@ -45,9 +45,9 @@ int main(int argc, char **argv)
   TDEAboutData aboutData( "ksnapshot", I18N_NOOP("KSnapshot"),
     KSNAPVERSION, description, TDEAboutData::License_GPL,
     "(c) 1997-2004, Richard J. Moore,\n(c) 2000, Matthias Ettrich,\n(c) 2002-2003 Aaron J. Seigo");
-  aboutData.addAuthor("Richard J. Moore",0, "rich@kde.org");
-  aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
-  aboutData.addAuthor("Aaron J. Seigo", 0, "aseigo@kde.org");
+  aboutData.addAuthor("Richard J. Moore",nullptr, "rich@kde.org");
+  aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
+  aboutData.addAuthor("Aaron J. Seigo", nullptr, "aseigo@kde.org");
   aboutData.addCredit( "Nadeem Hasan", I18N_NOOP("Region Grabbing\nReworked GUI"),
       "nhasan@kde.org" );
 
@@ -63,7 +63,7 @@ int main(int argc, char **argv)
   KSnapshot *toplevel;
 
   if ( args->isSet( "current" ) )
-     toplevel = new KSnapshot( 0, 0, true );
+     toplevel = new KSnapshot( nullptr, nullptr, true );
   else
      toplevel = new KSnapshot();
 
