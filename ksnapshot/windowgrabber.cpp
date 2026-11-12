@@ -69,7 +69,7 @@ void getWindowsRecursive( std::vector<TQRect>& windows, Window w,
             for( unsigned int i = 0; i < nchildren; ++i ) {
                 getWindowsRecursive( windows, children[ i ], x, y, depth + 1 );
 	    }
-            if( children != NULL )
+            if( children )
 		XFree( children );
 	}
     }
@@ -89,7 +89,7 @@ Window findRealWindow( Window w, int depth = 0 )
     unsigned char* prop;
     if( XGetWindowProperty( tqt_xdisplay(), w, wm_state, 0, 0, False, AnyPropertyType,
 	&type, &format, &nitems, &after, &prop ) == Success ) {
-	if( prop != NULL )
+	if( prop )
 	    XFree( prop );
 	if( type != None )
 	    return w;
@@ -103,7 +103,7 @@ Window findRealWindow( Window w, int depth = 0 )
 	     i < nchildren && ret == None;
 	     ++i )
 	    ret = findRealWindow( children[ i ], depth + 1 );
-	if( children != NULL )
+	if( children )
 	    XFree( children );
     }
     return ret;
@@ -223,7 +223,7 @@ TQPixmap WindowGrabber::grabCurrent( bool includeDecorations )
     unsigned int nchildren;
     if( XQueryTree( tqt_xdisplay(), child, &root, &parent,
                     &children, &nchildren ) != 0 ) {
-	if( children != NULL )
+	if( children )
 	    XFree( children );
 	int newx, newy;
 	Window dummy;
