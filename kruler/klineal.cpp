@@ -71,7 +71,7 @@ KLineal::KLineal(TQWidget*parent,const char* name):TDEMainWindow(parent,name){
 	if (!name) {
 		name = "klineal";
 	}
-  mLenMenu=0;
+  mLenMenu=nullptr;
   KWin::setType(winId(), NET::Override);   // or NET::Normal
   KWin::setState(winId(), NET::StaysOnTop);
   setPaletteBackgroundColor(black);
