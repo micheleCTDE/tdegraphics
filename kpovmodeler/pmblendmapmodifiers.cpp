@@ -29,7 +29,7 @@ PMDefineEnumPropertyClass( PMBlendMapModifiers,
                            PMBlendMapModifiers::PMWaveFormType,
                            PMWaveFormProperty );
 
-PMMetaObject* PMBlendMapModifiers::s_pMetaObject = 0;
+PMMetaObject* PMBlendMapModifiers::s_pMetaObject = nullptr;
 PMObject* createBlendMapModifiers( PMPart* part )
 {
    return new PMBlendMapModifiers( part );
@@ -101,7 +101,7 @@ void PMBlendMapModifiers::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

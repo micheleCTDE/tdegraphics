@@ -29,7 +29,7 @@ const PMVector moveDefault = PMVector( 0.0, 0.0, 0.0 );
 
 PMDefinePropertyClass( PMTranslate, PMTranslateProperty );
 
-PMMetaObject* PMTranslate::s_pMetaObject = 0;
+PMMetaObject* PMTranslate::s_pMetaObject = nullptr;
 PMObject* createNewTranslate( PMPart* part )
 {
    return new PMTranslate( part );
@@ -82,7 +82,7 @@ void PMTranslate::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

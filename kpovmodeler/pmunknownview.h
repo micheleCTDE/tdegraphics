@@ -35,7 +35,7 @@ public:
     * Default constructor
     */
    PMUnknownView( const TQString& viewType, TQWidget* parent,
-                  const char* name = 0 );
+                  const char* name = nullptr );
    /** */
    virtual TQString viewType( ) const { return m_viewType; }
    /** */

@@ -59,7 +59,7 @@ const int maxSubdivisions = 32;
 const double subdivisionDistance = 0.05;
 
 
-PMRenderManager* PMRenderManager::s_pManager = 0;
+PMRenderManager* PMRenderManager::s_pManager = nullptr;
 KStaticDeleter<PMRenderManager> PMRenderManager::s_staticDeleter;
 
 bool PMRenderManager::s_hasOpenGL = true;
@@ -114,7 +114,7 @@ PMRenderManager::PMRenderManager( )
 
 PMRenderManager::~PMRenderManager( )
 {
-   s_pManager = 0;
+   s_pManager = nullptr;
 }
 
 void PMRenderManager::addView( PMGLView* view, PMObject* active, PMObject* top,
@@ -123,7 +123,7 @@ void PMRenderManager::addView( PMGLView* view, PMObject* active, PMObject* top,
                                bool graphicalChange )
 {
    PMRenderTaskListIterator it( m_renderTasks );
-   PMRenderTask* task = 0;
+   PMRenderTask* task = nullptr;
    bool restart = false;
    bool first = true;
 
@@ -175,7 +175,7 @@ void PMRenderManager::addView( PMGLView* view, PMObject* active, PMObject* top,
 void PMRenderManager::removeView( PMGLView* view )
 {
    PMRenderTaskListIterator it( m_renderTasks );
-   PMRenderTask* task = 0;
+   PMRenderTask* task = nullptr;
    bool restart = false;
 
    for( ; it.current( ) && !task; ++it )
@@ -301,7 +301,7 @@ void PMRenderManager::renderTask( )
 
          m_renderedLines = 0;
          m_selected = false;
-         m_pDeselectObject = 0;
+         m_pDeselectObject = nullptr;
          m_matrixStack.clear( );
          m_quickColorObjects.clear( );
          m_quickColors.clear( );
@@ -390,7 +390,7 @@ void PMRenderManager::renderTask( )
 void PMRenderManager::renderObject( PMObject* objectToRender )
 {
    bool children = false;
-   PMGraphicalObject* go = 0;
+   PMGraphicalObject* go = nullptr;
 
    m_objectToRenderStack.append( objectToRender );
 
@@ -419,7 +419,7 @@ void PMRenderManager::renderObject( PMObject* objectToRender )
    if( ( m_pCurrentGlView->type( ) != PMGLView::PMViewCamera )
        || ( objectToRender != ( PMObject* ) ( m_pCurrentGlView->camera( ) ) ) )
    {
-      PMObject* obj = 0;
+      PMObject* obj = nullptr;
 
       children = objectToRender->lastChild( ) || objectToRender->linkedObject( );
       if( children )
@@ -544,7 +544,7 @@ void PMRenderManager::renderObject( PMObject* objectToRender )
             else
                glLoadMatrixd( matrix->data( ) );
             delete matrix;
-            matrix = 0;
+            matrix = nullptr;
          }
       }
       if( m_selected )
@@ -552,7 +552,7 @@ void PMRenderManager::renderObject( PMObject* objectToRender )
          if( m_pDeselectObject == objectToRender )
          {
             m_selected = false;
-            m_pDeselectObject = 0;
+            m_pDeselectObject = nullptr;
          }
       }
       if( m_quickColorObjects.top( ) == objectToRender )
@@ -563,7 +563,7 @@ void PMRenderManager::renderObject( PMObject* objectToRender )
          {
             m_currentColor = *col;
             delete col;
-            col = 0;
+            col = nullptr;
          }
       }
    }
@@ -886,7 +886,7 @@ void PMRenderManager::renderControlPoints( )
       PMControlPointListIterator it( *cplist );
       PMControlPoint* cp;
       PMPoint v;
-      const GLubyte* bitmap = 0;
+      const GLubyte* bitmap = nullptr;
 
       // draw extra control point lines
       setGLColor( m_graphicalObjectColor[1] );
@@ -1626,7 +1626,7 @@ bool PMRenderManager::hasOpenGL( )
 {
    if( !s_hasOpenGLChecked )
    {
-      s_hasOpenGL = ( glXQueryExtension( tqt_xdisplay( ), 0, 0 ) != 0 );
+      s_hasOpenGL = ( glXQueryExtension( tqt_xdisplay( ), nullptr, nullptr ) != 0 );
       s_hasOpenGLChecked = true;
    }
 

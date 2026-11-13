@@ -43,7 +43,7 @@ public:
    /**
     * Constructor for the main view
     */
-   PMView( PMPart* part, TQWidget* parent = 0, const char* name = 0 );
+   PMView( PMPart* part, TQWidget* parent = nullptr, const char* name = nullptr );
    /**
     * Destructor for the main view
     */

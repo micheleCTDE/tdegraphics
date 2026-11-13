@@ -29,7 +29,7 @@
 #include <tdelocale.h>
 
 const PMBumpMap::PMBitmapType bitmapTypeDefault = PMBumpMap::BitmapSys;
-const char *const bitmapFileDefault = 0;
+const char *const bitmapFileDefault = nullptr;
 const bool enableFilterAllDefault = false;
 const bool enableTransmitAllDefault = false;
 const double filterAllDefault = 0.0;
@@ -48,7 +48,7 @@ PMDefineEnumPropertyClass( PMBumpMap, PMBumpMap::PMInterpolateType,
 PMDefineEnumPropertyClass( PMBumpMap, PMBumpMap::PMMapType,
                            PMMapTypeProperty );
 
-PMMetaObject* PMBumpMap::s_pMetaObject = 0;
+PMMetaObject* PMBumpMap::s_pMetaObject = nullptr;
 PMObject* createNewBumpMap( PMPart* part )
 {
    return new PMBumpMap( part );
@@ -255,7 +255,7 @@ void PMBumpMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

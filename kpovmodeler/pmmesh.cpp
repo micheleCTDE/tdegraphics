@@ -58,7 +58,7 @@ public:
       {
          TQPtrListIterator<PMMemento> Itr( list );
          PMMemento* m;
-         while( ( m = Itr.current( ) ) != 0 )
+         while( ( m = Itr.current( ) ) != nullptr )
          {
             m_triangleMementos.append( m );
             ++Itr;
@@ -86,7 +86,7 @@ private:
    bool m_bTriangleMementosSaved;
 };
 
-PMMetaObject* PMMesh::s_pMetaObject = 0;
+PMMetaObject* PMMesh::s_pMetaObject = nullptr;
 PMObject* createNewMesh( PMPart* part )
 {
    return new PMMesh( part );
@@ -154,7 +154,7 @@ void PMMesh::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -235,7 +235,7 @@ void PMMesh::restoreMemento( PMMemento* s )
       PMMemento* tm;
       TQPtrList<PMMemento> list = m->triangleMementos( );
       TQPtrListIterator<PMMemento> Itr( list );
-      for ( int i = 0; i < numChildren && ( tm = Itr.current( ) ) != 0; ++i, ++Itr )
+      for ( int i = 0; i < numChildren && ( tm = Itr.current( ) ) != nullptr; ++i, ++Itr )
          childAt( i )->restoreMemento( tm );
    }
 
@@ -365,8 +365,8 @@ void PMMesh::controlPointsChangedList( PMControlPointList& list, PMObjectList& o
          else
             numCP = 3;
 
-         cp0 = cp1 = cp2 = 0;
-         cn0 = cn1 = cn2 = 0;
+         cp0 = cp1 = cp2 = nullptr;
+         cn0 = cn1 = cn2 = nullptr;
 
          bp0 = bp1 = bp2 = bn0 = bn1 = bn2 = false;
 

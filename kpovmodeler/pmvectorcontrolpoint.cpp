@@ -39,7 +39,7 @@ PMVectorControlPoint::PMVectorControlPoint( const PMVector& base,
 {
    m_vector = v;
    m_constBasePoint = base;
-   m_pBasePoint = 0;
+   m_pBasePoint = nullptr;
    m_extraLine = extraLine;
    m_normalize = normalize;
 }

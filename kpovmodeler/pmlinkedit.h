@@ -41,17 +41,17 @@ public:
     *
     * Allows the selection of declares of type declareType.
     */
-   PMLinkEdit( const TQString& declareType, TQWidget* parent, const char* name = 0 );
+   PMLinkEdit( const TQString& declareType, TQWidget* parent, const char* name = nullptr );
    /**
     * Creates a link edit widget with parent and name.
     *
     * Allows the selection of declares of type declares.
     */
-   PMLinkEdit( const TQStringList& declares, TQWidget* parent, const char* name = 0 );
+   PMLinkEdit( const TQStringList& declares, TQWidget* parent, const char* name = nullptr );
    /**
     * Creates a link edit widget with parent and name.
     */
-   PMLinkEdit( TQWidget* parent, const char* name = 0 );
+   PMLinkEdit( TQWidget* parent, const char* name = nullptr );
 
    /**
     * Sets the displayed object and displays the link

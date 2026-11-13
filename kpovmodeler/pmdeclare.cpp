@@ -36,14 +36,14 @@ PMObject* createNewDeclare( PMPart* part )
 PMDeclare::PMDeclare( PMPart* part )
       : Base( part )
 {
-   m_pDeclareType = 0;
+   m_pDeclareType = nullptr;
 }
 
 PMDeclare::PMDeclare( const PMDeclare& d )
       : Base( d )
 {
    m_id = d.m_id; // CAUTION! Duplication of the id which has to be unique
-   m_pDeclareType = 0; // will be set automatically in the
+   m_pDeclareType = nullptr; // will be set automatically in the
    // base constuctor when the children are copied
 }
 
@@ -64,7 +64,7 @@ void PMDeclare::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -174,7 +174,7 @@ void PMDeclare::updateDeclareType( )
    if( !pPart )
       return;
 
-   PMMetaObject* type = 0;
+   PMMetaObject* type = nullptr;
    PMObject* o = firstChild( );
    PMPrototypeManager* m = pPart->prototypeManager( );
    if( o )
@@ -232,7 +232,7 @@ void PMDeclare::childAdded( PMObject* o )
 void PMDeclare::childRemoved( PMObject* o )
 {
    if( !firstChild( ) )
-      setDeclareType( 0 );
+      setDeclareType( nullptr );
 
    Base::childRemoved( o );
 }

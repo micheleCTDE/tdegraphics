@@ -39,7 +39,7 @@ public:
    /**
     * Creates a PMCylinderEdit with parent and name
     */
-   PMCylinderEdit( TQWidget* parent, const char* name = 0 );
+   PMCylinderEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

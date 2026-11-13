@@ -45,7 +45,7 @@ public:
    /**
     * Creates a PMSlopeEdit with parent and name
     */
-   PMSlopeEdit( TQWidget* parent, const char* name = 0 );
+   PMSlopeEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

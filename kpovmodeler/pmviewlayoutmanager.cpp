@@ -39,7 +39,7 @@
 #include "pmdebug.h"
 #include "pmviewfactory.h"
 
-PMViewLayoutManager* PMViewLayoutManager::s_pInstance = 0;
+PMViewLayoutManager* PMViewLayoutManager::s_pInstance = nullptr;
 KStaticDeleter<PMViewLayoutManager> PMViewLayoutManager::s_staticDeleter;
 
 
@@ -55,7 +55,7 @@ PMViewLayoutEntry::PMViewLayoutEntry( )
    m_floatingHeight = 400;
    m_floatingPositionX = 200;
    m_floatingPositionY = 200;
-   m_pCustomOptions = 0;
+   m_pCustomOptions = nullptr;
 }
 
 PMViewLayoutEntry::PMViewLayoutEntry( const PMViewLayoutEntry& e )
@@ -71,7 +71,7 @@ PMViewLayoutEntry::PMViewLayoutEntry( const PMViewLayoutEntry& e )
    if( e.m_pCustomOptions )
       m_pCustomOptions = e.m_pCustomOptions->copy( );
    else
-      m_pCustomOptions = 0;
+      m_pCustomOptions = nullptr;
 }
 
 PMViewLayoutEntry::~PMViewLayoutEntry( )
@@ -310,7 +310,7 @@ void PMViewLayout::removeEntry( int index )
 
 void PMViewLayout::displayLayout( PMShell* shell )
 {
-   PMDockWidget* lastWidget = 0;
+   PMDockWidget* lastWidget = nullptr;
    TQValueList< PMViewLayoutEntry>::const_iterator it;
    bool isViewSet = false;
    int lastWidth = 0, width = 100;
@@ -325,7 +325,7 @@ void PMViewLayout::displayLayout( PMShell* shell )
       if( ( *it ).dockPosition( ) == PMDockWidget::DockNone )
       {
          // the specified target is the desktop
-         dock->manualDock( 0, PMDockWidget::DockDesktop, 50,
+         dock->manualDock( nullptr, PMDockWidget::DockDesktop, 50,
                            TQPoint( ( *it ).floatingPositionX( ),
                                    ( *it ).floatingPositionY( ) ) );
          dock->resize( ( *it ).floatingWidth( ), ( *it ).floatingHeight( ) );
@@ -365,7 +365,7 @@ void PMViewLayout::displayLayout( PMShell* shell )
                   dock->manualDock( lastWidget, ( *it ).dockPosition( ), 100 );
                   break;
                default:
-                  dock->manualDock( 0, PMDockWidget::DockDesktop, 100 );
+                  dock->manualDock( nullptr, PMDockWidget::DockDesktop, 100 );
                   break;
             }
          }
@@ -828,7 +828,7 @@ PMViewLayout* PMViewLayoutManager::findLayout( const TQString& name )
         ( *it ).name( ) != name; ++it );
 
    if( it == m_layouts.end( ) )
-      return 0;
+      return nullptr;
    return &( *it );
 }
 

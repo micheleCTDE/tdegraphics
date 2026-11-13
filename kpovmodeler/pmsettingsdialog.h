@@ -56,7 +56,7 @@ public:
    /**
     * Constructor
     */
-   PMSettingsDialogPage( TQWidget* parent, const char* name = 0 );
+   PMSettingsDialogPage( TQWidget* parent, const char* name = nullptr );
    /**
     * Display the settings here.
     *
@@ -104,8 +104,8 @@ class PMRegisteredSettingsPage
 public:
    PMRegisteredSettingsPage( )
    {
-      topPage = 0;
-      page = 0;
+      topPage = nullptr;
+      page = nullptr;
       index = 0;
    }
    PMRegisteredSettingsPage( TQWidget* top, PMSettingsDialogPage* p,
@@ -131,7 +131,7 @@ public:
    /**
     * Standard constructor
     */
-   PMSettingsDialog( PMPart* part, TQWidget* parent = 0, const char* name = 0 );
+   PMSettingsDialog( PMPart* part, TQWidget* parent = nullptr, const char* name = nullptr );
    /**
     * Registers a new settings page.
     *

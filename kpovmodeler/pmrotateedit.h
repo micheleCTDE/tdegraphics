@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMRotateEdit with parent and name
     */
-   PMRotateEdit( TQWidget* parent, const char* name = 0 );
+   PMRotateEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

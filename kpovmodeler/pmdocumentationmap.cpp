@@ -25,7 +25,7 @@
 
 #include "pmdebug.h"
 
-PMDocumentationMap* PMDocumentationMap::s_pInstance = 0;
+PMDocumentationMap* PMDocumentationMap::s_pInstance = nullptr;
 KStaticDeleter<PMDocumentationMap> PMDocumentationMap::s_staticDeleter;
 
 TQString PMDocumentationVersion::documentation( const TQString& className ) const
@@ -60,7 +60,7 @@ void PMDocumentationVersion::loadData( TQDomElement& e )
 
 PMDocumentationMap::PMDocumentationMap( )
 {
-   m_pCurrentVersion = 0;
+   m_pCurrentVersion = nullptr;
    m_mapLoaded = false;
 }
 
@@ -173,7 +173,7 @@ void PMDocumentationMap::findVersion( )
    TQPtrListIterator< PMDocumentationVersion > it( m_maps );
    bool found = false;
 
-   m_pCurrentVersion = 0;
+   m_pCurrentVersion = nullptr;
 
    for( ; it.current( ) && !found; ++it )
    {

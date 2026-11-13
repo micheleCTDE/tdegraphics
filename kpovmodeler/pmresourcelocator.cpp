@@ -22,7 +22,7 @@
 #include <tqfileinfo.h>
 #include <tqdir.h>
 
-PMResourceLocator* PMResourceLocator::s_pInstance = 0;
+PMResourceLocator* PMResourceLocator::s_pInstance = nullptr;
 KStaticDeleter<PMResourceLocator> PMResourceLocator::s_staticDeleter;
 
 PMResourceLocator::PMResourceLocator( )

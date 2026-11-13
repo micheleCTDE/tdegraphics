@@ -23,7 +23,7 @@
 #include "pmdocumentformat.h"
 
 const int c_defaultVisibilityLevel = 10;
-PMMetaObject* PMScene::s_pMetaObject = 0;
+PMMetaObject* PMScene::s_pMetaObject = nullptr;
 PMObject* createNewScene( PMPart* part )
 {
    return new PMScene( part );
@@ -67,7 +67,7 @@ void PMScene::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -29,7 +29,7 @@
 #include <tdelocale.h>
 
 const PMImageMap::PMBitmapType bitmapTypeDefault = PMImageMap::BitmapSys;
-const char *const bitmapFileDefault = 0;
+const char *const bitmapFileDefault = nullptr;
 const bool enableFilterAllDefault = false;
 const bool enableTransmitAllDefault = false;
 const double filterAllDefault = 0.0;
@@ -46,7 +46,7 @@ PMDefineEnumPropertyClass( PMImageMap, PMImageMap::PMInterpolateType,
 PMDefineEnumPropertyClass( PMImageMap, PMImageMap::PMMapType,
                            PMMapTypeProperty );
 
-PMMetaObject* PMImageMap::s_pMetaObject = 0;
+PMMetaObject* PMImageMap::s_pMetaObject = nullptr;
 PMObject* createNewImageMap( PMPart* part )
 {
    return new PMImageMap( part );
@@ -339,7 +339,7 @@ void PMImageMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

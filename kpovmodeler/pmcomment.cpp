@@ -27,7 +27,7 @@
 
 PMDefinePropertyClass( PMComment, PMCommentProperty );
 
-PMMetaObject* PMComment::s_pMetaObject = 0;
+PMMetaObject* PMComment::s_pMetaObject = nullptr;
 PMObject* createNewComment( PMPart* part )
 {
    return new PMComment( part );
@@ -125,7 +125,7 @@ void PMComment::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

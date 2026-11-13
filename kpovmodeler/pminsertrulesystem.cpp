@@ -37,10 +37,10 @@ PMRuleCategory* newCategory( TQDomElement& e,
       return new PMRuleClass( e );
    if( e.tagName( ) == "group" )
       return new PMRuleGroup( e, globalGroups, localGroups );
-   return 0;
+   return nullptr;
 }
 
-PMPrototypeManager* PMRuleClass::s_pPrototypeManager = 0;
+PMPrototypeManager* PMRuleClass::s_pPrototypeManager = nullptr;
 
 PMRuleClass::PMRuleClass( TQDomElement& e )
       : PMRuleCategory( )
@@ -64,7 +64,7 @@ PMRuleGroup::PMRuleGroup( TQDomElement& e,
                           TQPtrList<PMRuleDefineGroup>& localGroups )
       : PMRuleCategory( )
 {
-   m_pGroup = 0;
+   m_pGroup = nullptr;
    TQString groupName = e.attribute( "name" );
    if( groupName.isEmpty( ) )
       kdError( PMArea ) << "RuleSystem: Invalid group name" << endl;
@@ -151,7 +151,7 @@ PMRuleValue* newValue( TQDomElement& e,
       return new PMRuleConstant( e );
    if( e.tagName( ) == "count" )
       return new PMRuleCount( e, globalGroups, localGroups );
-   return 0;
+   return nullptr;
 }
 
 PMRuleCondition* newCondition( TQDomElement& e,
@@ -176,7 +176,7 @@ PMRuleCondition* newCondition( TQDomElement& e,
       return new PMRuleLess( e, globalGroups, localGroups );
    if( e.tagName( ) == "equal" )
       return new PMRuleEqual( e, globalGroups, localGroups );
-   return 0;
+   return nullptr;
 }
 
 PMRuleBase::~PMRuleBase( )
@@ -292,7 +292,7 @@ PMRuleNot::PMRuleNot( TQDomElement& e,
                       TQPtrList<PMRuleDefineGroup>& localGroups )
       : PMRuleCondition( )
 {
-   m_pChild = 0;
+   m_pChild = nullptr;
    TQDomNode m = e.firstChild( );
    while( !m.isNull( ) && !m_pChild )
    {
@@ -520,8 +520,8 @@ PMRuleCompare::PMRuleCompare( TQDomElement& e,
                               TQPtrList<PMRuleDefineGroup>& localGroups )
       : PMRuleCondition( )
 {
-   m_pValue[0] = 0;
-   m_pValue[1] = 0;
+   m_pValue[0] = nullptr;
+   m_pValue[1] = nullptr;
 
    int i = 0;
    TQDomNode m = e.firstChild( );
@@ -732,7 +732,7 @@ PMRule::PMRule( TQDomElement& e,
                 TQPtrList<PMRuleDefineGroup>& localGroups )
       : PMRuleBase( )
 {
-   m_pCondition = 0;
+   m_pCondition = nullptr;
 
    TQDomNode m = e.firstChild( );
    while( !m.isNull( ) && !m_pCondition )
@@ -874,7 +874,7 @@ void PMInsertRuleSystem::loadRules( const TQString& fileName )
             {
                TQString className = ce.attribute( "name" );
                // find a target class with the same name
-               PMRuleTargetClass* target = 0;
+               PMRuleTargetClass* target = nullptr;
 
                if( !m_rulesDict.isEmpty( ) )
                   target = m_rulesDict.find( className );
@@ -894,7 +894,7 @@ void PMInsertRuleSystem::loadRules( const TQString& fileName )
    }
    file.close( );
 
-   PMRuleClass::s_pPrototypeManager = 0;
+   PMRuleClass::s_pPrototypeManager = nullptr;
 }
 
 bool PMInsertRuleSystem::canInsert( const PMObject* parentObject,

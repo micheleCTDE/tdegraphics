@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMClippedByEdit with parent and name
     */
-   PMClippedByEdit( TQWidget* parent, const char* name = 0 );
+   PMClippedByEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

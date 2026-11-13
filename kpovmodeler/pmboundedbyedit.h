@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMBoundedByEdit with parent and name
     */
-   PMBoundedByEdit( TQWidget* parent, const char* name = 0 );
+   PMBoundedByEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -28,7 +28,7 @@ const PMColor colorDefault = PMColor( 0.0, 0.0, 0.0, 0.0, 0.0 );
 
 PMDefinePropertyClass( PMSolidColor, PMSolidColorProperty );
 
-PMMetaObject* PMSolidColor::s_pMetaObject = 0;
+PMMetaObject* PMSolidColor::s_pMetaObject = nullptr;
 PMObject* createNewSolidColor( PMPart* part )
 {
    return new PMSolidColor( part );
@@ -82,7 +82,7 @@ void PMSolidColor::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -49,7 +49,7 @@ public:
                   bool canInsertAllAsFirstChildren = true,
                   bool canInsertAllAsLastChildren = true,
                   bool canInsertAllAsSiblings = true,
-                  const char* name = 0 );
+                  const char* name = nullptr );
    /**
     * Deletes the popup menu
     */

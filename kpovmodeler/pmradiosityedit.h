@@ -42,7 +42,7 @@ public:
    /**
     * Creates a PMRadiosityEdit with parent and name
     */
-   PMRadiosityEdit( TQWidget* parent, const char* name = 0 );
+   PMRadiosityEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

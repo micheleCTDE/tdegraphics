@@ -50,7 +50,7 @@ public:
    /**
     * Creates a PMPatternEdit with parent and name
     */
-   PMPatternEdit( TQWidget* parent, const char* name = 0 );
+   PMPatternEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

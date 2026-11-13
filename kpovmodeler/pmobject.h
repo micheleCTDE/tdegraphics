@@ -136,7 +136,7 @@ public:
     * have to be treated as if they are inserted after the object after.
     */
    bool canInsert( const TQString& className, const PMObject* after,
-                   const PMObjectList* objectsBetween = 0 ) const;
+                   const PMObjectList* objectsBetween = nullptr ) const;
    /**
     * Returns true if the object o can be inserted as child after the object
     * after.
@@ -145,7 +145,7 @@ public:
     * have to be treated as if they are inserted after the object after.
     */
    bool canInsert( const PMObject* o, const PMObject* after,
-                   const PMObjectList* objectsBetween = 0 ) const;
+                   const PMObjectList* objectsBetween = nullptr ) const;
    /**
     * Returns the number of objects that can be inserted at that position
     */
@@ -164,16 +164,16 @@ public:
    /**
     * Returns a pointer to the first child. Null for this class
     */
-   virtual PMObject* firstChild( ) const { return 0; }
+   virtual PMObject* firstChild( ) const { return nullptr; }
    /**
     * Returns a pointer to the last child. Null for this class
     */
-   virtual PMObject* lastChild( ) const { return 0; }
+   virtual PMObject* lastChild( ) const { return nullptr; }
    /**
     * Returns a pointer to the child object at position index,
     * or null if the index is out of range.
     */
-   virtual PMObject* childAt( uint ) const { return 0; }
+   virtual PMObject* childAt( uint ) const { return nullptr; }
    /**
     * Returns the next sibling of that item
     */
@@ -277,7 +277,7 @@ public:
     *
     * The view structure will be created or updated if necessary.
     */
-   virtual PMViewStructure* viewStructure( ) { return 0; }
+   virtual PMViewStructure* viewStructure( ) { return nullptr; }
 
    /**
     * Creates the control points and appends them to the list.
@@ -422,7 +422,7 @@ public:
     * Returns a pointer to the @ref PMDeclare object, that is linked to
     * that object, or 0, if this object contains no link
     */
-   virtual PMDeclare* linkedObject( ) const { return 0; }
+   virtual PMDeclare* linkedObject( ) const { return nullptr; }
 
    /**
     * Tells the object to create a memento object.
@@ -446,7 +446,7 @@ public:
    /**
     * Returns true if a memento was created
     */
-   bool mementoCreated( ) const { return m_pMemento != 0; }
+   bool mementoCreated( ) const { return m_pMemento != nullptr; }
    /**
     * Takes the memento. The caller is responsible to delete the memento
     */

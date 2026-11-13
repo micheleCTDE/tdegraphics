@@ -51,8 +51,8 @@ PMLinkEdit::PMLinkEdit( TQWidget* parent, const char* name )
 
 void PMLinkEdit::init( )
 {
-   m_pDeclare = 0;
-   m_pDisplayedObject = 0;
+   m_pDeclare = nullptr;
+   m_pDisplayedObject = nullptr;
    m_bReadOnly = false;
 
    TQGridLayout* grid = new TQGridLayout( this, 2, 2, 0, KDialog::spacingHint( ) );
@@ -116,7 +116,7 @@ void PMLinkEdit::slotSelectClicked( )
 {
    if( m_pDisplayedObject )
    {
-      PMObject* obj = 0;
+      PMObject* obj = nullptr;
       int result;
 
       if( m_declareTypes.count( ) == 1 )
@@ -138,7 +138,7 @@ void PMLinkEdit::slotSelectClicked( )
 
 void PMLinkEdit::slotClearClicked( )
 {
-   m_pDeclare = 0;
+   m_pDeclare = nullptr;
    m_pIDEdit->clear( );
    emit dataChanged( );
 }

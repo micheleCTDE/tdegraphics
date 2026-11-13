@@ -110,18 +110,18 @@ PMPart::PMPart( TQWidget* parentWidget, const char* widgetName,
    setInstance( PMFactory::instance( ), false );
    m_pExtension = new PMBrowserExtension( this );
 
-   m_pActiveObject = 0;
+   m_pActiveObject = nullptr;
    m_canDecode = false;
-   m_pScene = 0;
-   m_pNewSelection = 0;
+   m_pScene = nullptr;
+   m_pNewSelection = nullptr;
    m_sortedListUpToDate = false;
    m_numAddedObjects = 0;
    m_numInsertErrors = 0;
-   m_pSymbolTable = 0;
+   m_pSymbolTable = nullptr;
    m_bCameraListUpToDate = true;
    m_updateNewObjectActions = false;
-   m_pPovrayWidget = 0;
-   m_pView = 0;
+   m_pPovrayWidget = nullptr;
+   m_pView = nullptr;
    m_pShell = shell;
    m_controlPoints.setAutoDelete( true );
    m_onlyCopyPaste = true;
@@ -171,17 +171,17 @@ PMPart::PMPart( TQWidget* /*parentWidget*/, const char* /*widgetName*/,
    setPluginLoadingMode( LoadPlugins );
    setInstance( PMFactory::instance( ), false );
 
-   m_pActiveObject = 0;
+   m_pActiveObject = nullptr;
    m_canDecode = false;
-   m_pNewSelection = 0;
+   m_pNewSelection = nullptr;
    m_sortedListUpToDate = false;
    m_numAddedObjects = 0;
    m_numInsertErrors = 0;
-   m_pSymbolTable = 0;
+   m_pSymbolTable = nullptr;
    m_bCameraListUpToDate = true;
    m_updateNewObjectActions = false;
-   m_pPovrayWidget = 0;
-   m_pView = 0;
+   m_pPovrayWidget = nullptr;
+   m_pView = nullptr;
    m_pShell = shell;
    m_pScene = new PMScene( this );
    m_onlyCopyPaste = true;
@@ -552,102 +552,102 @@ void PMPart::initActions( )
    }
    else
    {
-      m_pNewGlobalSettingsAction = 0;
-      m_pNewSkySphereAction = 0;
-      m_pNewRainbowAction = 0;
-      m_pNewFogAction = 0;
+      m_pNewGlobalSettingsAction = nullptr;
+      m_pNewSkySphereAction = nullptr;
+      m_pNewRainbowAction = nullptr;
+      m_pNewFogAction = nullptr;
 
-      m_pNewInteriorAction = 0;
-      m_pNewMediaAction = 0;
-      m_pNewDensityAction = 0;
-      m_pNewMaterialAction = 0;
-      m_pNewBoxAction = 0;
-      m_pNewSphereAction = 0;
-      m_pNewCylinderAction = 0;
-      m_pNewConeAction = 0;
-      m_pNewTorusAction = 0;
-      m_pNewLatheAction = 0;
-      m_pNewPrismAction = 0;
-      m_pNewSurfaceOfRevolutionAction = 0;
-      m_pNewSuperquadricEllipsoidAction = 0;
-      m_pNewJuliaFractalAction = 0;
-      m_pNewHeightFieldAction = 0;
-      m_pNewTextAction = 0;
+      m_pNewInteriorAction = nullptr;
+      m_pNewMediaAction = nullptr;
+      m_pNewDensityAction = nullptr;
+      m_pNewMaterialAction = nullptr;
+      m_pNewBoxAction = nullptr;
+      m_pNewSphereAction = nullptr;
+      m_pNewCylinderAction = nullptr;
+      m_pNewConeAction = nullptr;
+      m_pNewTorusAction = nullptr;
+      m_pNewLatheAction = nullptr;
+      m_pNewPrismAction = nullptr;
+      m_pNewSurfaceOfRevolutionAction = nullptr;
+      m_pNewSuperquadricEllipsoidAction = nullptr;
+      m_pNewJuliaFractalAction = nullptr;
+      m_pNewHeightFieldAction = nullptr;
+      m_pNewTextAction = nullptr;
 
-      m_pNewBlobAction = 0;
-      m_pNewBlobSphereAction = 0;
-      m_pNewBlobCylinderAction = 0;
+      m_pNewBlobAction = nullptr;
+      m_pNewBlobSphereAction = nullptr;
+      m_pNewBlobCylinderAction = nullptr;
 
-      m_pNewPlaneAction = 0;
-      m_pNewPolynomAction = 0;
+      m_pNewPlaneAction = nullptr;
+      m_pNewPolynomAction = nullptr;
 
-      m_pNewDeclareAction = 0;
-      m_pNewObjectLinkAction = 0;
+      m_pNewDeclareAction = nullptr;
+      m_pNewObjectLinkAction = nullptr;
 
-      m_pNewDiscAction = 0;
-      m_pNewBicubicPatchAction = 0;
-      m_pNewTriangleAction = 0;
+      m_pNewDiscAction = nullptr;
+      m_pNewBicubicPatchAction = nullptr;
+      m_pNewTriangleAction = nullptr;
 
-      m_pNewUnionAction = 0;
-      m_pNewDifferenceAction = 0;
-      m_pNewIntersectionAction = 0;
-      m_pNewMergeAction = 0;
+      m_pNewUnionAction = nullptr;
+      m_pNewDifferenceAction = nullptr;
+      m_pNewIntersectionAction = nullptr;
+      m_pNewMergeAction = nullptr;
 
-      m_pNewBoundedByAction = 0;
-      m_pNewClippedByAction = 0;
+      m_pNewBoundedByAction = nullptr;
+      m_pNewClippedByAction = nullptr;
 
-      m_pNewLightAction = 0;
-      m_pNewLooksLikeAction = 0;
-      m_pNewProjectedThroughAction = 0;
+      m_pNewLightAction = nullptr;
+      m_pNewLooksLikeAction = nullptr;
+      m_pNewProjectedThroughAction = nullptr;
 
-      m_pNewCameraAction = 0;
+      m_pNewCameraAction = nullptr;
 
-      m_pNewTextureAction = 0;
-      m_pNewPigmentAction = 0;
-      m_pNewNormalAction = 0;
-      m_pNewSolidColorAction = 0;
-      m_pNewFinishAction = 0;
-      m_pNewTextureListAction = 0;
-      m_pNewColorListAction = 0;
-      m_pNewPigmentListAction = 0;
-      m_pNewNormalListAction = 0;
-      m_pNewDensityListAction = 0;
+      m_pNewTextureAction = nullptr;
+      m_pNewPigmentAction = nullptr;
+      m_pNewNormalAction = nullptr;
+      m_pNewSolidColorAction = nullptr;
+      m_pNewFinishAction = nullptr;
+      m_pNewTextureListAction = nullptr;
+      m_pNewColorListAction = nullptr;
+      m_pNewPigmentListAction = nullptr;
+      m_pNewNormalListAction = nullptr;
+      m_pNewDensityListAction = nullptr;
 
-      m_pNewPatternAction = 0;
-      m_pNewBlendMapModifiersAction = 0;
-      m_pNewTextureMapAction = 0;
-      m_pNewMaterialMapAction = 0;
-      m_pNewPigmentMapAction = 0;
-      m_pNewColorMapAction = 0;
-      m_pNewNormalMapAction = 0;
-      m_pNewBumpMapAction = 0;
-      m_pNewSlopeMapAction = 0;
-      m_pNewDensityMapAction = 0;
+      m_pNewPatternAction = nullptr;
+      m_pNewBlendMapModifiersAction = nullptr;
+      m_pNewTextureMapAction = nullptr;
+      m_pNewMaterialMapAction = nullptr;
+      m_pNewPigmentMapAction = nullptr;
+      m_pNewColorMapAction = nullptr;
+      m_pNewNormalMapAction = nullptr;
+      m_pNewBumpMapAction = nullptr;
+      m_pNewSlopeMapAction = nullptr;
+      m_pNewDensityMapAction = nullptr;
 
-      m_pNewWarpAction = 0;
-      m_pNewImageMapAction = 0;
-      m_pNewSlopeAction = 0;
+      m_pNewWarpAction = nullptr;
+      m_pNewImageMapAction = nullptr;
+      m_pNewSlopeAction = nullptr;
 
-      m_pNewTranslateAction = 0;
-      m_pNewScaleAction = 0;
-      m_pNewRotateAction = 0;
-      m_pNewMatrixAction = 0;
-      m_pNewCommentAction = 0;
-      m_pNewRawAction = 0;
+      m_pNewTranslateAction = nullptr;
+      m_pNewScaleAction = nullptr;
+      m_pNewRotateAction = nullptr;
+      m_pNewMatrixAction = nullptr;
+      m_pNewCommentAction = nullptr;
+      m_pNewRawAction = nullptr;
 
-      m_pNewIsoSurfaceAction = 0;
-      m_pNewRadiosityAction = 0;
-      m_pNewGlobalPhotonsAction = 0;
-      m_pNewPhotonsAction = 0;
-      m_pNewLightGroupAction = 0;
-      m_pNewInteriorTextureAction = 0;
-      m_pNewSphereSweepAction = 0;
-      m_pNewMeshAction = 0;
+      m_pNewIsoSurfaceAction = nullptr;
+      m_pNewRadiosityAction = nullptr;
+      m_pNewGlobalPhotonsAction = nullptr;
+      m_pNewPhotonsAction = nullptr;
+      m_pNewLightGroupAction = nullptr;
+      m_pNewInteriorTextureAction = nullptr;
+      m_pNewSphereSweepAction = nullptr;
+      m_pNewMeshAction = nullptr;
 
       // POV-Ray
 
-      m_pUndoAction = 0;
-      m_pRedoAction = 0;
+      m_pUndoAction = nullptr;
+      m_pRedoAction = nullptr;
    }
 }
 
@@ -679,7 +679,7 @@ void PMPart::updateNewObjectActions( )
             if( m_pActiveObject )
             {
                TQString insertName = it.current( )->className( );
-               enable = m_pActiveObject->canInsert( insertName, 0 );
+               enable = m_pActiveObject->canInsert( insertName, nullptr );
                if( !enable )
                   if( m_pActiveObject->lastChild( ) )
                      enable = m_pActiveObject->canInsert( insertName, m_pActiveObject->lastChild( ) );
@@ -695,7 +695,7 @@ void PMPart::updateNewObjectActions( )
       // special treatment for csg actions
       if( m_pActiveObject )
       {
-         enable = m_pActiveObject->canInsert( TQString( "CSG" ), 0 );
+         enable = m_pActiveObject->canInsert( TQString( "CSG" ), nullptr );
          if( !enable )
             if( m_pActiveObject->lastChild( ) )
                enable = m_pActiveObject->canInsert( TQString( "CSG" ), m_pActiveObject->lastChild( ) );
@@ -850,7 +850,7 @@ bool PMPart::openFile( )
    {
       PMXMLParser parser( this, dev );
 
-      parser.parse( &list, 0, 0 );
+      parser.parse( &list, nullptr, nullptr );
 
       if( parser.errors( ) || parser.warnings( ) )
       {
@@ -923,8 +923,8 @@ bool PMPart::saveFile( )
 
 bool PMPart::exportPovray( const KURL& url )
 {
-   KTempFile* tempFile = 0;
-   TQFile* file = 0;
+   KTempFile* tempFile = nullptr;
+   TQFile* file = nullptr;
    bool ok = true;
 
    if( !url.isValid( ) )
@@ -960,7 +960,7 @@ bool PMPart::exportPovray( const KURL& url )
          tempFile->close( );
          ok = TDEIO::NetAccess::upload( tempFile->name( ), url, (TQWidget*) 0 );
          tempFile->unlink( );
-         file = 0;
+         file = nullptr;
       }
       else
          file->close( );
@@ -1223,7 +1223,7 @@ int PMPart::whereToInsert( PMObject* obj, const PMObjectList& list )
 
    if( !obj->isReadOnly( ) )
    {
-      canInsertAsFirstChild = obj->canInsert( list, 0 );
+      canInsertAsFirstChild = obj->canInsert( list, nullptr );
       if( obj->lastChild( ) )
          canInsertAsLastChild = obj->canInsert( list, obj->lastChild( ) );
 
@@ -1284,7 +1284,7 @@ int PMPart::whereToInsert( PMObject* obj, const TQStringList& list )
 
    if( !obj->isReadOnly( ) )
    {
-      canInsertAsFirstChild = obj->canInsert( list, 0 );
+      canInsertAsFirstChild = obj->canInsert( list, nullptr );
       if( obj->lastChild( ) )
          canInsertAsLastChild = obj->canInsert( list, obj->lastChild( ) );
 
@@ -1360,9 +1360,9 @@ int PMPart::whereToInsert( PMObject* obj )
 void PMPart::slotFileImport( )
 {
    TQString fileName;
-   PMIOFormat* selectedFormat = 0;
+   PMIOFormat* selectedFormat = nullptr;
 
-   fileName = PMFileDialog::getImportFileName( 0, this, selectedFormat );
+   fileName = PMFileDialog::getImportFileName( nullptr, this, selectedFormat );
 
    if( !fileName.isEmpty( ) && selectedFormat )
    {
@@ -1383,7 +1383,7 @@ void PMPart::slotFileImport( )
       }
       else
       {
-         KMessageBox::error( 0, tr( "Couldn't open the selected file\n"
+         KMessageBox::error( nullptr, tr( "Couldn't open the selected file\n"
                                     "Permission denied!" ) );
       }
    }
@@ -1394,9 +1394,9 @@ void PMPart::slotFileExport( )
 	emit aboutToSave( );
 
    TQString fileName, filter;
-   PMIOFormat* selectedFormat = 0;
+   PMIOFormat* selectedFormat = nullptr;
 
-   fileName = PMFileDialog::getExportFileName( 0, this, selectedFormat, filter );
+   fileName = PMFileDialog::getExportFileName( nullptr, this, selectedFormat, filter );
 
    if( !fileName.isEmpty( ) && selectedFormat )
    {
@@ -1432,7 +1432,7 @@ void PMPart::slotFileExport( )
             }
             else
             {
-               KMessageBox::error( 0, tr( "Couldn't export to the selected file\n"
+               KMessageBox::error( nullptr, tr( "Couldn't export to the selected file\n"
                                           "Permission denied!" ) );
             }
          }
@@ -1479,14 +1479,14 @@ void PMPart::slotEditCopy( )
 
 bool PMPart::dragMoveSelectionTo( PMObject* obj )
 {
-   if( obj == 0 )
+   if( !obj )
    {
       return removeSelection( i18n( "Drag" ) );
    }
    else
    {
       const PMObjectList& sortedList = selectedObjects( );
-      PMMoveCommand* command = 0;
+      PMMoveCommand* command = nullptr;
       int insertAs = whereToInsert( obj, sortedList );
 
       if( insertAs > 0 )
@@ -1497,7 +1497,7 @@ bool PMPart::dragMoveSelectionTo( PMObject* obj )
          switch( insertAs )
          {
             case PMInsertPopup::PMIFirstChild:
-               command = new PMMoveCommand( sortedList, obj, 0 );
+               command = new PMMoveCommand( sortedList, obj, nullptr );
                break;
             case PMInsertPopup::PMILastChild:
                hlp = obj->lastChild( );
@@ -1528,7 +1528,7 @@ bool PMPart::dragMoveSelectionTo( PMObject* obj )
 
 bool PMPart::removeSelection( const TQString& type )
 {
-   PMDeleteCommand* cmd = 0;
+   PMDeleteCommand* cmd = nullptr;
    const PMObjectList& sortedList = selectedObjects( );
 
    if( sortedList.count( ) > 0 )
@@ -1575,7 +1575,7 @@ bool PMPart::insertFromParser( const TQString& type, PMParser* parser,
    PMObjectList list;
    bool success = true;
    int insertAs = 0;
-   PMAddCommand* command = 0;
+   PMAddCommand* command = nullptr;
 
    // try to parse
    if( parser->canQuickParse( ) )
@@ -1600,14 +1600,14 @@ bool PMPart::insertFromParser( const TQString& type, PMParser* parser,
 
    if( success && insertAs )
    {
-      PMObject* parent = 0;
-      PMObject* after = 0;
+      PMObject* parent = nullptr;
+      PMObject* after = nullptr;
 
       switch( insertAs )
       {
          case PMInsertPopup::PMIFirstChild:
             parent = obj;
-            after = 0;
+            after = nullptr;
             break;
          case PMInsertPopup::PMILastChild:
             parent = obj;
@@ -1619,7 +1619,7 @@ bool PMPart::insertFromParser( const TQString& type, PMParser* parser,
             break;
          default:
             parent = obj;
-            after = 0;
+            after = nullptr;
             break;
       }
 
@@ -1649,7 +1649,7 @@ bool PMPart::insertFromParser( const TQString& type, PMParser* parser,
             // parsed objects will not be inserted
             // remove all links
             PMObjectListIterator it( list );
-            PMDeclare* decl = 0;
+            PMDeclare* decl = nullptr;
 
             for( ; it.current( ); ++it )
             {
@@ -1677,7 +1677,7 @@ bool PMPart::insertFromParser( const TQString& type, PMParser* parser,
 void PMPart::slotEditUndo( )
 {
    emit setStatusBarText( i18n( "Undo last change..." ) );
-   m_pNewSelection = 0;
+   m_pNewSelection = nullptr;
    m_updateNewObjectActions = false;
 
    m_commandManager.undo( );
@@ -1695,7 +1695,7 @@ void PMPart::slotEditUndo( )
 void PMPart::slotEditRedo( )
 {
    emit setStatusBarText( i18n( "Redo last change..." ) );
-   m_pNewSelection = 0;
+   m_pNewSelection = nullptr;
    m_updateNewObjectActions = false;
 
    m_commandManager.redo( );
@@ -1711,7 +1711,7 @@ void PMPart::slotEditRedo( )
 
 bool PMPart::executeCommand( PMCommand* cmd )
 {
-   m_pNewSelection = 0;
+   m_pNewSelection = nullptr;
    m_numAddedObjects = 0;
    m_numInsertErrors = 0;
    m_insertErrorDetails.clear( );
@@ -1768,7 +1768,7 @@ void PMPart::slotObjectChanged( PMObject* obj, const int m,
       {
          clearSelection( );
          selectionChanged = true;
-         m_pActiveObject = 0;
+         m_pActiveObject = nullptr;
       }
       else
       {
@@ -1829,7 +1829,7 @@ void PMPart::slotObjectChanged( PMObject* obj, const int m,
          selectionChanged = true;
          m_sortedListUpToDate = false;
          m_sortedSelectedObjects.clear( );
-         m_pActiveObject = 0;
+         m_pActiveObject = nullptr;
       }
       else
       {
@@ -1845,7 +1845,7 @@ void PMPart::slotObjectChanged( PMObject* obj, const int m,
       m_sortedListUpToDate = false;
       m_sortedSelectedObjects.clear( );
       selectionChanged = true;
-      m_pActiveObject = 0;
+      m_pActiveObject = nullptr;
    }
 
    if( mode & PMCRemove )
@@ -1862,7 +1862,7 @@ void PMPart::slotObjectChanged( PMObject* obj, const int m,
          else if( obj->parent( ) )
             m_pNewSelection = obj->parent( );
          else
-            m_pNewSelection = 0;
+            m_pNewSelection = nullptr;
       }
       if( m_selectedObjects.containsRef( obj ) )
       {
@@ -1876,14 +1876,14 @@ void PMPart::slotObjectChanged( PMObject* obj, const int m,
             else if( obj->parent( ) )
                m_pNewSelection = obj->parent( );
             else
-               m_pNewSelection = 0;
+               m_pNewSelection = nullptr;
          }
          m_sortedListUpToDate = false;
          m_sortedSelectedObjects.clear( );
          selectionChanged = true;
       }
       if( m_pActiveObject == obj )
-         m_pActiveObject = 0;
+         m_pActiveObject = nullptr;
 
       if( obj->isA( "Declare" ) )
       {
@@ -2006,7 +2006,7 @@ void PMPart::slotNewObject( PMObject* newObject, int insertAs )
 {
    PMObjectList list;
    list.append( newObject );
-   PMCommand* command = 0;
+   PMCommand* command = nullptr;
 
    if( m_pActiveObject )
    {
@@ -2020,7 +2020,7 @@ void PMPart::slotNewObject( PMObject* newObject, int insertAs )
          switch( insertAs )
          {
             case PMInsertPopup::PMIFirstChild:
-               command = new PMAddCommand( list, m_pActiveObject, 0 );
+               command = new PMAddCommand( list, m_pActiveObject, nullptr );
                break;
             case PMInsertPopup::PMILastChild:
                command = new PMAddCommand( list, m_pActiveObject,
@@ -2032,7 +2032,7 @@ void PMPart::slotNewObject( PMObject* newObject, int insertAs )
                                            m_pActiveObject );
                break;
             default:
-               command = new PMAddCommand( list, m_pActiveObject, 0 );
+               command = new PMAddCommand( list, m_pActiveObject, nullptr );
                break;
          }
          executeCommand( command );
@@ -2609,13 +2609,13 @@ void PMPart::deleteContents( )
    m_selectedObjects.clear( );
    m_sortedSelectedObjects.clear( );
    m_sortedListUpToDate = true;
-   m_pActiveObject = 0;
-   m_pNewSelection = 0;
+   m_pActiveObject = nullptr;
+   m_pNewSelection = nullptr;
 
    if( m_pScene )
    {
       delete m_pScene;
-      m_pScene = 0;
+      m_pScene = nullptr;
    }
    if( m_pSymbolTable )
       delete m_pSymbolTable;

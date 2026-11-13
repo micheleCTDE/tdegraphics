@@ -45,7 +45,7 @@ const bool defaultOpen = false;
 int PMSurfaceOfRevolution::s_rSteps = c_defaultSurfaceOfRevolutionRSteps;
 int PMSurfaceOfRevolution::s_sSteps = c_defaultSurfaceOfRevolutionSSteps;
 int PMSurfaceOfRevolution::s_parameterKey = 0;
-PMMetaObject* PMSurfaceOfRevolution::s_pMetaObject = 0;
+PMMetaObject* PMSurfaceOfRevolution::s_pMetaObject = nullptr;
 PMObject* createNewSurfaceOfRevolution( PMPart* part )
 {
    return new PMSurfaceOfRevolution( part );
@@ -216,7 +216,7 @@ void PMSurfaceOfRevolution::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -412,10 +412,10 @@ void PMSurfaceOfRevolution::controlPoints( PMControlPointList& list )
    TQPtrList<PMSorControlPoint> tmp1, tmp2;
    int i;
 
-   PMSorControlPoint* cp = 0;
+   PMSorControlPoint* cp = nullptr;
 
-   PMSorControlPoint* lastPoint = 0;
-   cp = 0;
+   PMSorControlPoint* lastPoint = nullptr;
+   cp = nullptr;
 
    for( it = m_points.begin( ), i = 0; it != m_points.end( ); ++it, ++i )
    {
@@ -425,8 +425,8 @@ void PMSurfaceOfRevolution::controlPoints( PMControlPointList& list )
       tmp1.append( cp );
    }
 
-   lastPoint = 0;
-   cp = 0;
+   lastPoint = nullptr;
+   cp = nullptr;
 
    for( it = m_points.begin( ), i = 0; it != m_points.end( ); ++it, ++i )
    {

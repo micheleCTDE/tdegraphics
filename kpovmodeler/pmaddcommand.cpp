@@ -35,7 +35,7 @@ PMAddCommand::PMAddCommand( PMObject* obj, PMObject* parent, PMObject* after )
    m_executed = false;
    m_firstExecution = true;
    m_linksCreated = false;
-   m_pParentChangeMemento = 0;
+   m_pParentChangeMemento = nullptr;
 }
 
 PMAddCommand::PMAddCommand( const PMObjectList& list, PMObject* parent,
@@ -48,7 +48,7 @@ PMAddCommand::PMAddCommand( const PMObjectList& list, PMObject* parent,
    m_executed = false;
    m_firstExecution = true;
    m_linksCreated = false;
-   m_pParentChangeMemento = 0;
+   m_pParentChangeMemento = nullptr;
 }
 
 PMAddCommand::~PMAddCommand( )
@@ -82,7 +82,7 @@ void PMAddCommand::execute( PMCommandManager* theManager )
          current = it.current( );
          if( !prev )
          {
-            if( m_pParent->canInsert( current, 0 ) )
+            if( m_pParent->canInsert( current, nullptr ) )
             {
                m_pParent->insertChild( current, 0 );
                prev = current;

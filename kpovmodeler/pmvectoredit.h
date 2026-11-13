@@ -43,7 +43,7 @@ public:
     */
    PMVectorEdit( const TQString& descriptionX,
                  const TQString& descriptionY,
-                 TQWidget* parent, const char* name = 0 );
+                 TQWidget* parent, const char* name = nullptr );
    /**
     * Creates an edit widget for 3D vectors.
     *
@@ -51,7 +51,7 @@ public:
     */
    PMVectorEdit( const TQString& descriptionX,
                  const TQString& descriptionY, const TQString& descriptionZ,
-                 TQWidget* parent, const char* name = 0 );
+                 TQWidget* parent, const char* name = nullptr );
    /**
     * Creates an edit widget for 4D vectors.
     *
@@ -60,7 +60,7 @@ public:
     */
    PMVectorEdit( const TQString& descriptionA, const TQString& descriptionB,
                  const TQString& descriptionC, const TQString& descriptionD,
-                 TQWidget* parent, const char* name = 0 );
+                 TQWidget* parent, const char* name = nullptr );
 
    /**
     * Sets the displayed vector

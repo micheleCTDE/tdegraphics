@@ -32,8 +32,8 @@ const PMVector corner2Default = PMVector( defaultBoxSize, defaultBoxSize, defaul
 
 PMDefinePropertyClass( PMBox, PMBoxProperty );
 
-PMViewStructure* PMBox::s_pDefaultViewStructure = 0;
-PMMetaObject* PMBox::s_pMetaObject = 0;
+PMViewStructure* PMBox::s_pDefaultViewStructure = nullptr;
+PMMetaObject* PMBox::s_pMetaObject = nullptr;
 PMObject* createNewBox( PMPart* part )
 {
    return new PMBox( part );
@@ -266,11 +266,11 @@ void PMBox::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

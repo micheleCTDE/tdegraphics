@@ -50,7 +50,7 @@ public:
    /**
     * Creates a PMImageMapEdit with parent and name
     */
-   PMImageMapEdit( TQWidget* parent, const char* name = 0 );
+   PMImageMapEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

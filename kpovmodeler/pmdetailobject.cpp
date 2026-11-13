@@ -27,7 +27,7 @@ const int c_defaultLocalDetailLevel = 1;
 int PMDetailObject::s_globalDetailLevel = c_defaultDetailObjectGlobalDetailLevel;
 int PMDetailObject::s_globalDetailKey = 0;
 
-PMMetaObject* PMDetailObject::s_pMetaObject = 0;
+PMMetaObject* PMDetailObject::s_pMetaObject = nullptr;
 
 PMDefinePropertyClass( PMDetailObject, PMDetailObjectProperty );
 
@@ -65,7 +65,7 @@ void PMDetailObject::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

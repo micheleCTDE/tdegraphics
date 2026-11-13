@@ -44,8 +44,8 @@ const bool c_defaultAllIntersections = false;
 
 PMDefinePropertyClass( PMIsoSurface, PMIsoSurfaceProperty );
 
-PMViewStructure* PMIsoSurface::s_pDefaultViewStructure = 0;
-PMMetaObject* PMIsoSurface::s_pMetaObject = 0;
+PMViewStructure* PMIsoSurface::s_pDefaultViewStructure = nullptr;
+PMMetaObject* PMIsoSurface::s_pMetaObject = nullptr;
 PMObject* createNewIsoSurface( PMPart* part )
 {
    return new PMIsoSurface( part );
@@ -413,7 +413,7 @@ void PMIsoSurface::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

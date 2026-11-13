@@ -42,7 +42,7 @@ public:
     */
    PMInsertErrorDialog( int NumberOfObjects, int NumberOfInsertErrors,
                        const TQStringList& details,
-                       TQWidget* parent = 0, const char* name = 0 );
+                       TQWidget* parent = nullptr, const char* name = nullptr );
 protected slots:
    void slotUser1( );
  

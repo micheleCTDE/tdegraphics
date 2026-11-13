@@ -41,7 +41,7 @@ public:
    /**
     * Creates a PMNormalEdit with parent and name
     */
-   PMNormalEdit( TQWidget* parent, const char* name = 0 );
+   PMNormalEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

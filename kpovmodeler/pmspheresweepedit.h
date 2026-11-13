@@ -49,7 +49,7 @@ public:
    /**
     * Creates a PMSphereSweepEdit with parent and name
     */
-   PMSphereSweepEdit( TQWidget* parent, const char* name = 0 );
+   PMSphereSweepEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

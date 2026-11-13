@@ -37,7 +37,7 @@ class PMPaletteValueEdit: public TQWidget
   
 public:
    /** */
-   PMPaletteValueEdit( TQWidget* parent, const char* name = 0 );
+   PMPaletteValueEdit( TQWidget* parent, const char* name = nullptr );
    /** */
    void setIndex( int idx );
    /** */

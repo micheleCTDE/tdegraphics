@@ -30,7 +30,7 @@ const bool c_defaultExport = true;
 
 PMDefinePropertyClass( PMGraphicalObject, PMGraphicalObjectProperty );
 
-PMMetaObject* PMGraphicalObject::s_pMetaObject = 0;
+PMMetaObject* PMGraphicalObject::s_pMetaObject = nullptr;
 
 PMGraphicalObject::PMGraphicalObject( PMPart* part )
       : Base( part )
@@ -95,7 +95,7 @@ void PMGraphicalObject::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

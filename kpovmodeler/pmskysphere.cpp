@@ -24,7 +24,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMSkySphere::s_pMetaObject = 0;
+PMMetaObject* PMSkySphere::s_pMetaObject = nullptr;
 PMObject* createNewSkySphere( PMPart* part )
 {
    return new PMSkySphere( part );
@@ -59,7 +59,7 @@ void PMSkySphere::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

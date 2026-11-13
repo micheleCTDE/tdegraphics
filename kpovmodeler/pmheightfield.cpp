@@ -43,8 +43,8 @@ PMDefineEnumPropertyClass( PMHeightField, PMHeightField::HeightFieldType,
 int PMHeightField::s_variance = c_defaultHeightFieldVariance;
 int PMHeightField::s_parameterKey = 0;
 
-PMViewStructure* PMHeightField::s_pDefaultViewStructure = 0;
-PMMetaObject* PMHeightField::s_pMetaObject = 0;
+PMViewStructure* PMHeightField::s_pDefaultViewStructure = nullptr;
+PMMetaObject* PMHeightField::s_pMetaObject = nullptr;
 
 PMObject* createNewHeightField( PMPart* part )
 {
@@ -61,7 +61,7 @@ PMHeightField::PMHeightField( PMPart* part )
    m_waterLevel = c_defaultWaterLevel;
 
    m_modMap = true;
-   m_pROAM = 0;
+   m_pROAM = nullptr;
 }
 
 PMHeightField::PMHeightField( const PMHeightField& f )
@@ -74,7 +74,7 @@ PMHeightField::PMHeightField( const PMHeightField& f )
    m_waterLevel = f.m_waterLevel;
 
    m_modMap = true;
-   m_pROAM = 0;
+   m_pROAM = nullptr;
 }
 
 PMHeightField::~PMHeightField( )
@@ -257,7 +257,7 @@ void PMHeightField::createViewStructure( )
       if ( m_pROAM )
       {
          delete m_pROAM;
-         m_pROAM = 0;
+         m_pROAM = nullptr;
       }
 
       if ( !m_fileName.isEmpty( ) )
@@ -267,7 +267,7 @@ void PMHeightField::createViewStructure( )
          if ( m_pROAM->isFailed( ) )
          {
             delete m_pROAM;
-            m_pROAM = 0;
+            m_pROAM = nullptr;
          }
       }
    }
@@ -459,11 +459,11 @@ void PMHeightField::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

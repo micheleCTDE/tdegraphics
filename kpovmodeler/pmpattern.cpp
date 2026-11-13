@@ -70,7 +70,7 @@ PMDefineEnumPropertyClass( PMPattern, PMPattern::PMPatternType,
 PMDefineEnumPropertyClass( PMPattern, PMPattern::PMNoiseType,
                            PMNoiseProperty );
 
-PMMetaObject* PMPattern::s_pMetaObject = 0;
+PMMetaObject* PMPattern::s_pMetaObject = nullptr;
 PMObject* createNewPattern( PMPart* part )
 {
    return new PMPattern( part );
@@ -544,7 +544,7 @@ void PMPattern::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

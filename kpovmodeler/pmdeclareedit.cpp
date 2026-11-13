@@ -36,8 +36,8 @@
 PMDeclareEdit::PMDeclareEdit( TQWidget* parent, const char* name )
       : Base( parent, name )
 {
-   m_pDisplayedObject = 0;
-   m_pSelectedObject = 0;
+   m_pDisplayedObject = nullptr;
+   m_pSelectedObject = nullptr;
 }
 
 void PMDeclareEdit::createTopWidgets( )
@@ -95,7 +95,7 @@ void PMDeclareEdit::displayObject( PMObject* o )
             new PMListBoxObject( it.current( ) ) );
 
       m_pSelectButton->setEnabled( false );
-      m_pSelectedObject = 0;
+      m_pSelectedObject = nullptr;
 
       Base::displayObject( o );
    }

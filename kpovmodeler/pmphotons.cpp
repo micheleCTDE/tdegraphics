@@ -27,7 +27,7 @@ const double spacingMultiDefault = 1.0;
 
 PMDefinePropertyClass( PMPhotons, PMPhotonsProperty );
 
-PMMetaObject* PMPhotons::s_pMetaObject = 0;
+PMMetaObject* PMPhotons::s_pMetaObject = nullptr;
 PMObject* createNewPhotons( PMPart* part )
 {
    return new PMPhotons( part );
@@ -90,7 +90,7 @@ void PMPhotons::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

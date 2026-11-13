@@ -65,7 +65,7 @@ PMErrorDialog::PMErrorDialog( const PMMessageList& messages, int errorFlags,
             if( obj->type( ) != "scene" )
             {
                kdError( PMArea ) << "A message contains an object that is not inserted in the scene" << endl;
-               pit.current( )->setLinkedObject( 0 );
+               pit.current( )->setLinkedObject( nullptr );
             }
          }
       }

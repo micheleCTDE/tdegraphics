@@ -28,7 +28,7 @@
 
 PMDefinePropertyClass( PMBlobSphere, PMBlobSphereProperty );
 
-PMMetaObject* PMBlobSphere::s_pMetaObject = 0;
+PMMetaObject* PMBlobSphere::s_pMetaObject = nullptr;
 PMObject* createNewBlobSphere( PMPart* part )
 {
    return new PMBlobSphere( part );
@@ -40,7 +40,7 @@ const PMVector c_defaultCentre = PMVector( 0, 0, 0 );
 const double c_defaultStrength = 1.0;
 
 /** default sphere structure */
-PMViewStructure* PMBlobSphere::s_pDefaultViewStructure = 0;
+PMViewStructure* PMBlobSphere::s_pDefaultViewStructure = nullptr;
 
 int PMBlobSphere::s_vStep = c_defaultBlobSphereVSteps;
 int PMBlobSphere::s_uStep = c_defaultBlobSphereUSteps;
@@ -228,7 +228,7 @@ PMViewStructure* PMBlobSphere::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int uStep = (int)( ( (float)s_uStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
       int vStep = (int)( ( (float)s_vStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
 
@@ -353,7 +353,7 @@ void PMBlobSphere::setUSteps( int u )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -369,7 +369,7 @@ void PMBlobSphere::setVSteps( int v )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -381,11 +381,11 @@ void PMBlobSphere::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -37,7 +37,7 @@ const PMVector upDefault = PMVector( 0.0, 1.0, 0.0 );
 
 PMDefinePropertyClass( PMFog, PMFogProperty );
 
-PMMetaObject* PMFog::s_pMetaObject = 0;
+PMMetaObject* PMFog::s_pMetaObject = nullptr;
 PMObject* createNewFog( PMPart* part )
 {
    return new PMFog( part );
@@ -120,7 +120,7 @@ void PMFog::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

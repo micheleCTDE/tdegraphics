@@ -27,7 +27,7 @@ inline const char* dcopTypeName( const PMVariant& ) { return "PMVariant"; }
 PMVariant::PMVariant( )
 {
    m_dataType = PMVariant::None;
-   m_pData = 0;
+   m_pData = nullptr;
 }
 
 PMVariant::PMVariant( int data )
@@ -88,7 +88,7 @@ PMVariant::PMVariant( PMObject* obj )
 
 PMVariant::PMVariant( const PMVariant& v )
 {
-   m_pData = 0;
+   m_pData = nullptr;
    m_dataType = PMVariant::None;
 
    switch( v.m_dataType )
@@ -204,7 +204,7 @@ void PMVariant::clear( )
    }
 
    m_dataType = PMVariant::None;
-   m_pData = 0;
+   m_pData = nullptr;
 }
 
 void PMVariant::setInt( const int data )
@@ -384,7 +384,7 @@ PMObject* PMVariant::objectData( ) const
    if( m_dataType == PMVariant::ObjectPointer )
       return ( PMObject* ) m_pData;
    kdError( PMArea ) << "Wrong type in PMVariant get function\n";
-   return 0;
+   return nullptr;
 }
 
 bool PMVariant::convertTo( PMVariant::PMVariantDataType t )

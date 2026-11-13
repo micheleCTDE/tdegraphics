@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMPolynomEdit with parent and name
     */
-   PMPolynomEdit( TQWidget* parent, const char* name = 0 );
+   PMPolynomEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

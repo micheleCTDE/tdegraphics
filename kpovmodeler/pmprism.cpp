@@ -52,7 +52,7 @@ const double defaultHeight2 = 1.0;
 
 int PMPrism::s_sSteps = c_defaultPrismSSteps;
 int PMPrism::s_parameterKey = 0;
-PMMetaObject* PMPrism::s_pMetaObject = 0;
+PMMetaObject* PMPrism::s_pMetaObject = nullptr;
 PMObject* createNewPrism( PMPart* part )
 {
    return new PMPrism( part );
@@ -311,7 +311,7 @@ void PMPrism::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -639,8 +639,8 @@ void PMPrism::controlPoints( PMControlPointList& list )
          if( m_splineType == CubicSpline )
             --refb;
          it2 = ( *it1 ).begin( );
-         PM2DControlPoint* firstPoint = 0;
-         PM2DControlPoint* secondPoint = 0;
+         PM2DControlPoint* firstPoint = nullptr;
+         PM2DControlPoint* secondPoint = nullptr;
 
          for( i2 = 0; it2 != ( *it1 ).end( ); ++it2, ++i2 )
          {
@@ -670,9 +670,9 @@ void PMPrism::controlPoints( PMControlPointList& list )
       else
       {
          it2 = ( *it1 ).begin( );
-         PM2DControlPoint* firstPoint = 0;
-         PM2DControlPoint* lastPoint = 0;
-         PM2DControlPoint* startPoint = 0;
+         PM2DControlPoint* firstPoint = nullptr;
+         PM2DControlPoint* lastPoint = nullptr;
+         PM2DControlPoint* startPoint = nullptr;
 
          for( i2 = 0; it2 != ( *it1 ).end( ); ++it2, ++i2 )
          {

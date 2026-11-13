@@ -171,7 +171,7 @@ PMLayoutSettings::PMLayoutSettings( TQWidget* parent, const char* name )
    grid->addWidget( m_pFloatingPosY, 6, 3 );
 
    // create a holder widget for custom options widgets
-   m_pCustomOptionsWidget = 0;
+   m_pCustomOptionsWidget = nullptr;
    m_pCustomOptionsHolder = new TQWidget( gbe );
 
    TQVBoxLayout* covl = new TQVBoxLayout( ghl );
@@ -327,7 +327,7 @@ void PMLayoutSettings::slotLayoutSelected( int index )
         m_pViewEntries->setSelected( previous, true );
   }
   if( i == 0 )
-     slotViewEntrySelected( 0 );
+     slotViewEntrySelected( nullptr );
 }
 
 void PMLayoutSettings::slotLayoutNameChanged( const TQString& text )
@@ -698,7 +698,7 @@ void PMLayoutSettings::slotRemoveViewEntryClicked( )
          temp = temp->nextSibling( );
       }
       else
-         slotViewEntrySelected( 0 );
+         slotViewEntrySelected( nullptr );
       while( temp )
       {
          str.setNum( n_item );
@@ -725,7 +725,7 @@ void PMLayoutSettings::displayCustomOptions( )
    if( m_pCustomOptionsWidget )
    {
       delete m_pCustomOptionsWidget;
-      m_pCustomOptionsWidget = 0;
+      m_pCustomOptionsWidget = nullptr;
    }
    
    if( m_currentViewLayout != m_viewLayouts.end( ) &&

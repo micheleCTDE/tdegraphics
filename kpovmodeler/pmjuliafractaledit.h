@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMJuliaFractalEdit with parent and name
     */
-   PMJuliaFractalEdit( TQWidget* parent, const char* name = 0 );
+   PMJuliaFractalEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

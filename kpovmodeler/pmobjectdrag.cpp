@@ -190,7 +190,7 @@ const char* PMObjectDrag::format( int i /*=0*/ ) const
 {
    if( i >= 0 && i < ( signed ) m_mimeTypes.size( ) )
       return ( *m_mimeTypes.at( i ) ).latin1( );
-   return 0;
+   return nullptr;
 }
 
 bool PMObjectDrag::canDecode( const TQMimeSource* e, PMPart* part )
@@ -224,7 +224,7 @@ PMParser* PMObjectDrag::newParser( const TQMimeSource* e, PMPart* part )
          return f->newParser( part, e->encodedData( lat ) );
    }
 
-   return 0;
+   return nullptr;
 }
 
 

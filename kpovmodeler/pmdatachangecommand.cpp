@@ -34,7 +34,7 @@ PMDataChangeCommand::PMDataChangeCommand( PMMemento* memento )
    m_executed = true;
    m_unexecuted = false;
    m_pOldState = memento;
-   m_pNewState = 0;
+   m_pNewState = nullptr;
 }
 
 PMDataChangeCommand::~PMDataChangeCommand( )

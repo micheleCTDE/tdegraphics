@@ -74,7 +74,7 @@ private:
    int m_index;
 };
 
-PMMetaObject* PMPolynom::s_pMetaObject = 0;
+PMMetaObject* PMPolynom::s_pMetaObject = nullptr;
 PMObject* createNewPolynom( PMPart* part )
 {
    return new PMPolynom( part );
@@ -153,7 +153,7 @@ void PMPolynom::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -39,7 +39,7 @@ public:
    /**
     * Default constructor
     */
-   PMGridSettings( TQWidget* parent, const char* name = 0 );
+   PMGridSettings( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displaySettings( );
    /** */

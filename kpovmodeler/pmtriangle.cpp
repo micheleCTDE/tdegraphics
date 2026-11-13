@@ -148,12 +148,12 @@ private:
    int m_index;
 };
 
-PMMetaObject* PMTriangle::s_pMetaObject = 0;
+PMMetaObject* PMTriangle::s_pMetaObject = nullptr;
 PMObject* createNewTriangle( PMPart* part )
 {
    return new PMTriangle( part );
 }
-PMViewStructure* PMTriangle::s_pDefaultViewStructure = 0;
+PMViewStructure* PMTriangle::s_pDefaultViewStructure = nullptr;
 
 PMTriangle::PMTriangle( PMPart* part )
       : Base( part )
@@ -611,11 +611,11 @@ void PMTriangle::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMSolidObjectEdit with parent and name
     */
-   PMSolidObjectEdit( TQWidget* parent, const char* name = 0 );
+   PMSolidObjectEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

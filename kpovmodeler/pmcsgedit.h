@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMCSGEdit with parent and name
     */
-   PMCSGEdit( TQWidget* parent, const char* name = 0 );
+   PMCSGEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

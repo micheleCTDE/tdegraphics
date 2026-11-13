@@ -38,13 +38,13 @@ const PMVector defaultDiscCenter = PMVector ( 0.0, 0.0, 0.0 );
 const PMVector defaultDiscNormal = PMVector ( 0.0, 1.0, 0.0 );
 
 /** default disc structure */
-PMViewStructure* PMDisc::s_pDefaultViewStructure = 0;
+PMViewStructure* PMDisc::s_pDefaultViewStructure = nullptr;
 int PMDisc::s_numSteps = c_defaultDiscSteps;
 int PMDisc::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMDisc, PMDiscProperty );
 
-PMMetaObject* PMDisc::s_pMetaObject = 0;
+PMMetaObject* PMDisc::s_pMetaObject = nullptr;
 PMObject* createNewDisc( PMPart* part )
 {
    return new PMDisc( part );
@@ -249,7 +249,7 @@ PMViewStructure* PMDisc::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int steps = (int)( ( (float)s_numSteps / 2 ) * ( globalDetailLevel( ) + 1 ) );
       s_pDefaultViewStructure = new PMViewStructure( steps * 2 , steps * 2 );
 
@@ -418,7 +418,7 @@ void PMDisc::setSteps( int s )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -430,11 +430,11 @@ void PMDisc::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

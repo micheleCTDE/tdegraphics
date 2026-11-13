@@ -30,7 +30,7 @@ const double accuracyDefault = 0.02;
 
 PMDefinePropertyClass( PMNormal, PMNormProperty );
 
-PMMetaObject* PMNormal::s_pMetaObject = 0;
+PMMetaObject* PMNormal::s_pMetaObject = nullptr;
 PMObject* createNewNormal( PMPart* part )
 {
    return new PMNormal( part );
@@ -81,7 +81,7 @@ void PMNormal::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -111,9 +111,9 @@ class PMDockMainWindowPrivate
 public:
   PMDockMainWindowPrivate()
   {
-    m_activePart = 0;
+    m_activePart = nullptr;
     m_bShellGUIActivated = false;
-    m_helpMenu = 0;
+    m_helpMenu = nullptr;
   }
   ~PMDockMainWindowPrivate()
   {
@@ -139,7 +139,7 @@ PMDockMainWindow::PMDockMainWindow( TQWidget* parent, const char *name, WFlags f
 {
   TQString new_name = TQString(name) + TQString("_DockManager");
   dockManager = new PMDockManager( this, new_name.latin1() );
-  mainDockWidget = 0L;
+  mainDockWidget = nullptr;
 
   d = new PMDockMainWindowPrivate( );
   PartBase::setPartObject( this );
@@ -273,13 +273,13 @@ PMDockWidget* PMDockMainWindow::createDockWidget( const TQString& name, const TQ
 
 void PMDockMainWindow::makeDockVisible( PMDockWidget* dock )
 {
-  if ( dock != 0L)
+  if ( dock)
     dock->makeDockVisible();
 }
 
 void PMDockMainWindow::makeDockInvisible( PMDockWidget* dock )
 {
-  if ( dock != 0L)
+  if ( dock)
     dock->undock();
 }
 
@@ -471,7 +471,7 @@ void PMDockWidgetHeader::loadConfig( TDEConfig* c )
 /*************************************************************************/
 PMDockWidget::PMDockWidget( PMDockManager* dockManager, const char* name, const TQPixmap &pixmap, TQWidget* parent, const TQString& strCaption, const TQString& strTabPageLabel, WFlags f)
 : TQWidget( parent, name, f )
-  ,formerBrotherDockWidget(0L)
+  ,formerBrotherDockWidget(nullptr)
   ,currentDockPos(DockNone)
   ,formerDockPos(DockNone)
   ,pix(new TQPixmap(pixmap))
@@ -488,9 +488,9 @@ PMDockWidget::PMDockWidget( PMDockManager* dockManager, const char* name, const 
   manager->childDock->append( this );
   installEventFilter( manager );
 
-  header = 0L;
+  header = nullptr;
   setHeader( new PMDockWidgetHeader( this, "AutoCreatedDockHeader" ) );
-  if( strCaption == 0L)
+  if( strCaption.isNull() )
     setCaption( name );
   else
     setCaption( strCaption);
@@ -507,7 +507,7 @@ PMDockWidget::PMDockWidget( PMDockManager* dockManager, const char* name, const 
   isTabGroup = false;
 
   setIcon( pixmap);
-  widget = 0L;
+  widget = nullptr;
 
   TQObject::connect(this, TQ_SIGNAL(hasUndocked()), manager->main, TQ_SLOT(slotDockWidgetUndocked()) );
   applyToWidget( parent, TQPoint(0,0) );
@@ -652,7 +652,7 @@ bool PMDockWidget::event( TQEvent* pevent )
       d->pendingFocusInEvent = false;
       break;
     case TQEvent::ChildRemoved:
-      if ( widget == ((TQChildEvent*)pevent)->child() ) widget = 0L;
+      if ( widget == ((TQChildEvent*)pevent)->child() ) widget = nullptr;
       break;
     case TQEvent::Show:
       if ( widget ) widget->show();
@@ -697,13 +697,13 @@ bool PMDockWidget::event( TQEvent* pevent )
 PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockPos, int spliPos, TQPoint pos, bool check, int tabIndex )
 {
   if (this == target)
-    return 0L;  // docking to itself not possible
+    return nullptr;  // docking to itself not possible
 
   bool succes = true; // tested flag
 
   // do not dock into a floating widget
   if( target && !target->parent( ) )
-     target = 0;
+     target = nullptr;
 
   // check allowed this dock submit this operations
   if ( !(eDocking & (int)dockPos) ){
@@ -732,7 +732,7 @@ PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockP
 
   if ( !succes ){
     // try to make another manualDock
-    PMDockWidget* dock_result = 0L;
+    PMDockWidget* dock_result = nullptr;
     if ( target && !check ){
       PMDockWidget::DockPosition another__dockPos = PMDockWidget::DockNone;
       switch ( dockPos ){
@@ -834,9 +834,9 @@ PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockP
   }
 
   // redirect the dockback button to the new dockwidget
-  if( target->formerBrotherDockWidget != 0L) {
+  if( target->formerBrotherDockWidget) {
     newDock->formerBrotherDockWidget = target->formerBrotherDockWidget;
-    if( formerBrotherDockWidget != 0L)
+    if( formerBrotherDockWidget)
       TQObject::connect( newDock->formerBrotherDockWidget, TQ_SIGNAL(iMBeingClosed()),
                         newDock, TQ_SLOT(loseFormerBrotherDockWidget()) );
       target->loseFormerBrotherDockWidget();
@@ -873,7 +873,7 @@ PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockP
   else {
     // if to dock not to the center of the target dockwidget,
     // dock to newDock
-    PMDockSplitter* panner = 0L;
+    PMDockSplitter* panner = nullptr;
     if ( dockPos == PMDockWidget::DockTop  || dockPos == PMDockWidget::DockBottom ) panner = new PMDockSplitter( newDock, "_dock_split_",TQt::Horizontal, spliPos, manager->splitterHighResolution() );
     if ( dockPos == PMDockWidget::DockLeft || dockPos == PMDockWidget::DockRight  ) panner = new PMDockSplitter( newDock, "_dock_split_",TQt::Vertical , spliPos, manager->splitterHighResolution() );
     newDock->setWidget( panner );
@@ -914,9 +914,9 @@ PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockP
       PMDockSplitter* sp = (PMDockSplitter*)parentDock;
       sp->deactivate();
       if ( sp->getFirst() == target )
-        sp->activate( newDock, 0L );
+        sp->activate( newDock, nullptr );
       else
-        sp->activate( 0L, newDock );
+        sp->activate( nullptr, newDock );
     }
   }
 
@@ -930,10 +930,10 @@ PMDockWidget* PMDockWidget::manualDock( PMDockWidget* target, DockPosition dockP
 
 PMDockTabGroup* PMDockWidget::parentDockTabGroup() const
 {
-  if ( !parent() ) return 0L;
+  if ( !parent() ) return nullptr;
   TQWidget* candidate = parentWidget()->parentWidget();
   if ( candidate && candidate->inherits("PMDockTabGroup") ) return (PMDockTabGroup*)candidate;
-  return 0L;
+  return nullptr;
 }
 
 void PMDockWidget::toDesktop()
@@ -943,7 +943,7 @@ void PMDockWidget::toDesktop()
       p.setX( 0 );
    if( p.y( ) < 0 )
       p.setY( 0 );
-   manualDock( 0, DockDesktop, 50, p );
+   manualDock( nullptr, DockDesktop, 50, p );
 }
 
 void PMDockWidget::undock()
@@ -971,13 +971,13 @@ void PMDockWidget::undock()
     formerBrotherDockWidget = (PMDockWidget*)parentTab->page(0);
     TQObject::connect( formerBrotherDockWidget, TQ_SIGNAL(iMBeingClosed()),
                       this, TQ_SLOT(loseFormerBrotherDockWidget()) );
-    applyToWidget( 0L );
+    applyToWidget( nullptr );
     if ( parentTab->count() == 1 ){
 
       // last subdock widget in the tab control
       PMDockWidget* lastTab = (PMDockWidget*)parentTab->page(0);
       parentTab->removePage( lastTab );
-      lastTab->applyToWidget( 0L );
+      lastTab->applyToWidget( nullptr );
       lastTab->move( parentTab->mapToGlobal(parentTab->frameGeometry().topLeft()) );
 
       // PMDockTabGroup always have a parent that is a PMDockWidget
@@ -985,7 +985,7 @@ void PMDockWidget::undock()
       delete parentTab; // PMDockTabGroup
 
       TQWidget* parentOfDockWidget = parentOfTab->parentWidget();
-      if ( parentOfDockWidget == 0L ){
+      if ( !parentOfDockWidget ){
           if ( isV ) lastTab->show();
       } else {
         if ( parentOfDockWidget->inherits("PMDockSplitter") ){
@@ -999,7 +999,7 @@ void PMDockWidget::undock()
             else
               emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockTop );
           } else {
-            split->activate( 0L, lastTab );
+            split->activate( nullptr, lastTab );
             if ( ((PMDockWidget*)split->parent())->splitterOrientation ==TQt::Vertical )
               emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockRight );
             else
@@ -1030,15 +1030,15 @@ void PMDockWidget::undock()
       PMDockWidget* secondWidget = (PMDockWidget*)parentSplitterOfDockWidget->getAnother( this );
       PMDockWidget* group        = (PMDockWidget*)parentSplitterOfDockWidget->parentWidget();
       formerBrotherDockWidget = secondWidget;
-      applyToWidget( 0L );
+      applyToWidget( nullptr );
       group->hide();
 
-      if( formerBrotherDockWidget != 0L)
+      if( formerBrotherDockWidget)
         TQObject::connect( formerBrotherDockWidget, TQ_SIGNAL(iMBeingClosed()),
                           this, TQ_SLOT(loseFormerBrotherDockWidget()) );
 
       if ( !group->parentWidget() ){
-        secondWidget->applyToWidget( 0L, group->frameGeometry().topLeft() );
+        secondWidget->applyToWidget( nullptr, group->frameGeometry().topLeft() );
         secondWidget->resize( group->width(), group->height() );
       } else {
         TQWidget* obj = group->parentWidget();
@@ -1050,7 +1050,7 @@ void PMDockWidget::undock()
           if ( parentOfGroup->getFirst() == group )
             parentOfGroup->activate( secondWidget );
           else
-            parentOfGroup->activate( 0L, secondWidget );
+            parentOfGroup->activate( nullptr, secondWidget );
         }
       }
       secondWidget->currentDockPos = group->currentDockPos;
@@ -1064,7 +1064,7 @@ void PMDockWidget::undock()
 
       if ( isV ) secondWidget->show();
     } else {
-      applyToWidget( 0L );
+      applyToWidget( nullptr );
     }
 /*********************************************************************************************/
   }
@@ -1157,17 +1157,17 @@ void PMDockWidget::makeDockVisible()
       p->show();
     p = p->parentWidget();
   }
-  if( parent() == 0L) // is undocked
+  if( !parent()) // is undocked
     dockBack();
   show();
 }
 
 void PMDockWidget::loseFormerBrotherDockWidget()
 {
-  if( formerBrotherDockWidget != 0L)
+  if( formerBrotherDockWidget)
     TQObject::disconnect( formerBrotherDockWidget, TQ_SIGNAL(iMBeingClosed()),
                          this, TQ_SLOT(loseFormerBrotherDockWidget()) );
-  formerBrotherDockWidget = 0L;
+  formerBrotherDockWidget = nullptr;
   repaint();
 }
 
@@ -1179,7 +1179,7 @@ void PMDockWidget::dockBack()
     TQObjectList* cl = queryList("PMDockWidget");
     TQObjectListIt it( *cl );
     TQObject * obj;
-    while ( !found && (obj=it.current()) != 0 ) {
+    while ( !found && (obj=it.current()) != nullptr ) {
       ++it;
       TQWidget* widg = (TQWidget*)obj;
       if( widg == formerBrotherDockWidget)
@@ -1190,7 +1190,7 @@ void PMDockWidget::dockBack()
     if( !found) {
       // can dock back to the former brother dockwidget
       manualDock( formerBrotherDockWidget, formerDockPos, d->splitPosInPercent, TQPoint(0,0), false, d->index);
-      formerBrotherDockWidget = 0L;
+      formerBrotherDockWidget = nullptr;
       makeDockVisible();
       return;
     }
@@ -1198,14 +1198,14 @@ void PMDockWidget::dockBack()
 
   // else dockback to the dockmainwindow (default behaviour)
   manualDock( ((PMDockMainWindow*)manager->main)->getMainDockWidget(), formerDockPos, d->splitPosInPercent, TQPoint(0,0), false, d->index);
-  formerBrotherDockWidget = 0L;
+  formerBrotherDockWidget = nullptr;
   if (parent())
     makeDockVisible();
 }
 
 bool PMDockWidget::isDockBackPossible() const
 {
-  if( (formerBrotherDockWidget == 0L) || !(formerBrotherDockWidget->dockSite() & formerDockPos))
+  if( !formerBrotherDockWidget || !(formerBrotherDockWidget->dockSite() & formerDockPos))
     return false;
   else
     return true;
@@ -1247,10 +1247,10 @@ public:
 PMDockManager::PMDockManager( TQWidget* mainWindow , const char* name )
 :TQObject( mainWindow, name )
   ,main(mainWindow)
-  ,currentDragWidget(0L)
-  ,currentMoveWidget(0L)
-  ,childDockWidgetList(0L)
-  ,autoCreateDock(0L)
+  ,currentDragWidget(nullptr)
+  ,currentMoveWidget(nullptr)
+  ,childDockWidgetList(nullptr)
+  ,autoCreateDock(nullptr)
   ,storeW(0)
   ,storeH(0)
   ,draging(false)
@@ -1335,7 +1335,7 @@ bool PMDockManager::eventFilter( TQObject *obj, TQEvent *event )
 */
 
   if ( obj->inherits("PMDockWidgetAbstractHeaderDrag") ){
-    PMDockWidget* pDockWdgAtCursor = 0L;
+    PMDockWidget* pDockWdgAtCursor = nullptr;
     PMDockWidget* curdw = ((PMDockWidgetAbstractHeaderDrag*)obj)->dockWidget();
     switch ( event->type() ){
       case TQEvent::MouseButtonDblClick:
@@ -1350,7 +1350,7 @@ bool PMDockManager::eventFilter( TQObject *obj, TQEvent *event )
             tqApp->processOneEvent();
 
             currentDragWidget = curdw;
-            currentMoveWidget = 0L;
+            currentMoveWidget = nullptr;
             childDockWidgetList = new TQWidgetList();
             childDockWidgetList->append( curdw );
             findChildDockWidget( curdw, *childDockWidgetList );
@@ -1381,9 +1381,9 @@ bool PMDockManager::eventFilter( TQObject *obj, TQEvent *event )
               TQPoint p = curdw->mapToGlobal(TQPoint(0,0));
               d->dragRect.moveTopLeft(p);
               drawDragRectangle();
-              currentDragWidget = 0L;
+              currentDragWidget = nullptr;
               delete childDockWidgetList;
-              childDockWidgetList = 0L;
+              childDockWidgetList = nullptr;
           }
           draging = false;
           dropCancel = true;
@@ -1444,34 +1444,34 @@ PMDockWidget* PMDockManager::findDockWidgetAt( const TQPoint& pos )
   dropCancel = true;
 
   if (!currentDragWidget)
-    return 0L; // pointer access safety
+    return nullptr; // pointer access safety
 
-  if (currentDragWidget->eDocking == (int)PMDockWidget::DockNone ) return 0L;
+  if (currentDragWidget->eDocking == (int)PMDockWidget::DockNone ) return nullptr;
 
   TQWidget* p = TQApplication::widgetAt( pos );
   if ( !p ) {
     dropCancel = false;
-    return 0L;
+    return nullptr;
   }
 #if defined(_OS_WIN32_) || defined(Q_OS_WIN32)
   p = p->topLevelWidget();
 #endif
-  TQWidget* w = 0L;
+  TQWidget* w = nullptr;
   findChildDockWidget( w, p, p->mapFromGlobal(pos) );
   if ( !w ){
     if ( !p->inherits("PMDockWidget") ) {
-      return 0L;
+      return nullptr;
     }
     w = p;
   }
-  if ( tqt_find_obj_child( w, "PMDockSplitter", "_dock_split_" ) ) return 0L;
-  if ( tqt_find_obj_child( w, "PMDockTabGroup", "_dock_tab" ) ) return 0L;
-  if (!childDockWidgetList) return 0L;
-  if ( childDockWidgetList->find(w) != -1 ) return 0L;
-  if ( currentDragWidget->isGroup && ((PMDockWidget*)w)->parentDockTabGroup() ) return 0L;
+  if ( tqt_find_obj_child( w, "PMDockSplitter", "_dock_split_" ) ) return nullptr;
+  if ( tqt_find_obj_child( w, "PMDockTabGroup", "_dock_tab" ) ) return nullptr;
+  if (!childDockWidgetList) return nullptr;
+  if ( childDockWidgetList->find(w) != -1 ) return nullptr;
+  if ( currentDragWidget->isGroup && ((PMDockWidget*)w)->parentDockTabGroup() ) return nullptr;
 
   PMDockWidget* www = (PMDockWidget*)w;
-  if ( www->dockSite( ) == (int)PMDockWidget::DockNone ) return 0L;
+  if ( www->dockSite( ) == (int)PMDockWidget::DockNone ) return nullptr;
 
   PMDockWidget::DockPosition curPos = PMDockWidget::DockDesktop;
   TQPoint cpos  = www->mapFromGlobal( pos );
@@ -1493,9 +1493,9 @@ PMDockWidget* PMDockManager::findDockWidgetAt( const TQPoint& pos )
         } else
             curPos = PMDockWidget::DockCenter;
 
-  if ( !(www->dockSite( ) & (int)curPos) ) return 0L;
-  if ( !(currentDragWidget->eDocking & (int)curPos) ) return 0L;
-  if ( www->manager != this ) return 0L;
+  if ( !(www->dockSite( ) & (int)curPos) ) return nullptr;
+  if ( !(currentDragWidget->eDocking & (int)curPos) ) return nullptr;
+  if ( www->manager != this ) return nullptr;
 
   dropCancel = false;
   return www;
@@ -1637,7 +1637,7 @@ void PMDockManager::cancelDrop()
   TQApplication::restoreOverrideCursor();
 
   delete childDockWidgetList;
-  childDockWidgetList = 0L;
+  childDockWidgetList = nullptr;
 
   d->dragRect = TQRect();  // cancel drawing
   drawDragRectangle();    // only the old rect will be deleted
@@ -1652,7 +1652,7 @@ void PMDockManager::drop()
   TQApplication::restoreOverrideCursor();
 
   delete childDockWidgetList;
-  childDockWidgetList = 0L;
+  childDockWidgetList = nullptr;
 
   if ( dropCancel ) return;
   if ( !currentMoveWidget && ((currentDragWidget->eDocking & (int)PMDockWidget::DockDesktop) == 0) ) {
@@ -1901,7 +1901,7 @@ void PMDockManager::readConfig(TQDomElement &base)
 
     TQDomElement childEl = base.firstChild().toElement();
     while (!childEl.isNull() ) {
-        PMDockWidget *obj = 0;
+        PMDockWidget *obj = nullptr;
 
         if (childEl.tagName() == "splitGroup") {
             // Read a group
@@ -1951,7 +1951,7 @@ void PMDockManager::readConfig(TQDomElement &base)
         if (!boolEntry(childEl, "hasParent")) {
             TQRect r = rectEntry(childEl, "geometry");
             obj = getDockWidgetFromName(stringEntry(childEl, "name"));
-            obj->applyToWidget(0);
+            obj->applyToWidget(nullptr);
             obj->setGeometry(r);
             if (boolEntry(childEl, "visible"))
                 obj->TQWidget::show();
@@ -1995,7 +1995,7 @@ void PMDockManager::readConfig(TQDomElement &base)
         main->show();
 
     delete autoCreateDock;
-    autoCreateDock = 0;
+    autoCreateDock = nullptr;
 }
 
 
@@ -2158,7 +2158,7 @@ void PMDockManager::readConfig( TDEConfig* c, TQString group )
     TQString oname = nameList.current();
     c->setGroup( group );
     TQString type = c->readEntry( oname + ":type" );
-    obj = 0L;
+    obj = nullptr;
 
     if ( type == "GROUP" ){
       PMDockWidget* first = getDockWidgetFromName( c->readEntry( oname + ":first_name" ) );
@@ -2176,7 +2176,7 @@ void PMDockManager::readConfig( TDEConfig* c, TQString group )
 
     if ( type == "TAB_GROUP" ){
       TQStrList list;
-      PMDockWidget* tabDockGroup = 0L;
+      PMDockWidget* tabDockGroup = nullptr;
       c->readListEntry( oname+":tabNames", list );
       PMDockWidget* d1 = getDockWidgetFromName( list.first() );
       list.next();
@@ -2202,7 +2202,7 @@ void PMDockManager::readConfig( TDEConfig* c, TQString group )
     if ( type == "NULL_DOCK" || c->readEntry( oname + ":parent") == "___null___" ){
       TQRect r = c->readRectEntry( oname + ":geometry" );
       obj = getDockWidgetFromName( oname );
-      obj->applyToWidget( 0L );
+      obj->applyToWidget( nullptr );
       obj->setGeometry(r);
 
       c->setGroup( group );
@@ -2250,7 +2250,7 @@ void PMDockManager::readConfig( TDEConfig* c, TQString group )
   }
   // delete all autocreate dock
   delete autoCreateDock;
-  autoCreateDock = 0L;
+  autoCreateDock = nullptr;
 
   c->setGroup( group );
   TQRect mr = c->readRectEntry("Main:Geometry");
@@ -2268,7 +2268,7 @@ PMDockWidget* PMDockManager::getDockWidgetFromName( const TQString& dockName )
     if ( TQString(obj->name()) == dockName ) return obj;
   }
 
-  PMDockWidget* autoCreate = 0L;
+  PMDockWidget* autoCreate = nullptr;
   if ( autoCreateDock ){
     autoCreate = new PMDockWidget( this, dockName.latin1(), TQPixmap(TQString("")) );
     autoCreateDock->append( autoCreate );
@@ -2339,7 +2339,7 @@ PMDockWidget* PMDockManager::findWidgetParentDock( TQWidget* w ) const
 {
   TQObjectListIt it( *childDock );
   PMDockWidget * dock;
-  PMDockWidget * found = 0L;
+  PMDockWidget * found = nullptr;
 
   while ( (dock=(PMDockWidget*)it.current()) ) {
     ++it;
@@ -2369,8 +2369,8 @@ void PMDockManager::drawDragRectangle()
 
     bool isOverMainWdg = false;
     bool unclipped;
-    PMDockMainWindow* pMain = 0L;
-    PMDockWidget* pTLDockWdg = 0L;
+    PMDockMainWindow* pMain = nullptr;
+    PMDockWidget* pTLDockWdg = nullptr;
     TQWidget* topWdg;
     if (pDockWdgAtRect->topLevelWidget() == main) {
       isOverMainWdg = true;
@@ -2413,7 +2413,7 @@ PMDockArea::PMDockArea( TQWidget* parent, const char *name)
 {
   TQString new_name = TQString(name) + TQString("_DockManager");
   dockManager = new PMDockManager( this, new_name.latin1() );
-  mainDockWidget = 0L;
+  mainDockWidget = nullptr;
 }
 
 PMDockArea::~PMDockArea()
@@ -2428,13 +2428,13 @@ PMDockWidget* PMDockArea::createDockWidget( const TQString& name, const TQPixmap
 
 void PMDockArea::makeDockVisible( PMDockWidget* dock )
 {
-  if ( dock != 0L)
+  if ( dock)
     dock->makeDockVisible();
 }
 
 void PMDockArea::makeDockInvisible( PMDockWidget* dock )
 {
-  if ( dock != 0L)
+  if ( dock)
     dock->undock();
 }
 
@@ -2468,12 +2468,12 @@ void PMDockArea::resizeEvent(TQResizeEvent *rsize)
 #ifndef NO_KDE2
     kdDebug()<<"PMDockArea::resize"<<endl;
 #endif
-    TQObjectList *list=queryList("TQWidget",0,false);
+    TQObjectList *list=queryList("TQWidget",nullptr,false);
 
     TQObjectListIt it( *list ); // iterate over the buttons
     TQObject *obj;
 
-    while ( (obj = it.current()) != 0 ) {
+    while ( (obj = it.current()) != nullptr ) {
         // for each found object...
         ((TQWidget*)obj)->setGeometry(TQRect(TQPoint(0,0),size()));
 	break;

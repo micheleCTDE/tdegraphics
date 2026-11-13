@@ -25,7 +25,7 @@
 
 PMDefinePropertyClass( PMPigment, PMPigmentProperty );
 
-PMMetaObject* PMPigment::s_pMetaObject = 0;
+PMMetaObject* PMPigment::s_pMetaObject = nullptr;
 PMObject* createNewPigment( PMPart* part )
 {
    return new PMPigment( part );
@@ -62,7 +62,7 @@ void PMPigment::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

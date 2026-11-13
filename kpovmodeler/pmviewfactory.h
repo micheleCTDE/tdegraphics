@@ -77,13 +77,13 @@ public:
     * Creates a config object for the view type.
     * If the view doesn't have special attributes, the function returns 0;
     */
-   virtual PMViewOptions* newOptionsInstance( ) const { return 0; }
+   virtual PMViewOptions* newOptionsInstance( ) const { return nullptr; }
    /**
     * Creates a widget to configure the custom options
     */
    virtual PMViewOptionsWidget* newOptionsWidget( TQWidget*, PMViewOptions* )
    {
-      return 0;
+      return nullptr;
    }
 };
 

@@ -25,9 +25,9 @@
 PMDockSplitter::PMDockSplitter(TQWidget *parent, const char *name, TQt::Orientation orient, int pos, bool highResolution)
 : TQWidget(parent, name)
 {
-  divider = 0L;
-  child0 = 0L;
-  child1 = 0L;
+  divider = nullptr;
+  child0 = nullptr;
+  child1 = nullptr;
   orientation = orient;
   mOpaqueResize = false;
   mKeepSize = false;
@@ -61,7 +61,7 @@ void PMDockSplitter::activate(TQWidget *c0, TQWidget *c1)
   updateName();
 
   divider->show();
-  resizeEvent(0);
+  resizeEvent(nullptr);
 }
 
 void PMDockSplitter::setupMinMaxSize()
@@ -96,7 +96,7 @@ void PMDockSplitter::setupMinMaxSize()
 void PMDockSplitter::deactivate()
 {
   if (divider) delete divider;
-  divider = 0L;
+  divider = nullptr;
   initialised= false;
 }
 
@@ -104,7 +104,7 @@ void PMDockSplitter::setSeparatorPos(int pos, bool do_resize)
 {
   xpos = pos;
   if (do_resize)
-    resizeEvent(0);
+    resizeEvent(nullptr);
 }
 
 int PMDockSplitter::separatorPos() const
@@ -182,7 +182,7 @@ bool PMDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           divider->move( 0, position );
         } else {
           xpos = factor * checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
-          resizeEvent(0);
+          resizeEvent(nullptr);
           divider->repaint(true);
         }
       } else {
@@ -191,7 +191,7 @@ bool PMDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           divider->move( position, 0 );
         } else {
           xpos = factor * checkValue( mapFromGlobal( mev->globalPos()).x() ) / width();
-          resizeEvent(0);
+          resizeEvent(nullptr);
           divider->repaint(true);
         }
       }
@@ -203,11 +203,11 @@ bool PMDockSplitter::eventFilter(TQObject *o, TQEvent *e)
       mev= (TQMouseEvent*)e;
       if (orientation ==TQt::Horizontal){
         xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
-        resizeEvent(0);
+        resizeEvent(nullptr);
         divider->repaint(true);
       } else {
         xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).x() ) / width();
-        resizeEvent(0);
+        resizeEvent(nullptr);
         divider->repaint(true);
       }
       handled= true;
@@ -247,7 +247,7 @@ void PMDockSplitter::updateName()
   ((PMDockWidget*)parentWidget())->splitterOrientation = orientation;
 
   TQWidget* p = parentWidget()->parentWidget();
-  if ( p != 0L && p->inherits("PMDockSplitter" ) )
+  if ( p && p->inherits("PMDockSplitter" ) )
     ((PMDockSplitter*)p)->updateName();
 }
 
@@ -349,7 +349,7 @@ PMDockWidgetPrivate::PMDockWidgetPrivate()
   windowType = NET::Normal;
 #endif
 
-  _parent = 0L;
+  _parent = nullptr;
   transient = false;
 }
 

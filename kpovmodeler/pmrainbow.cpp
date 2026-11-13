@@ -24,7 +24,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMRainbow::s_pMetaObject = 0;
+PMMetaObject* PMRainbow::s_pMetaObject = nullptr;
 PMObject* createNewRainbow( PMPart* part )
 {
    return new PMRainbow( part );
@@ -134,7 +134,7 @@ void PMRainbow::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

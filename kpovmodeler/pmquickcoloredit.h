@@ -42,7 +42,7 @@ public:
    /**
     * Creates a PMQuickColorEdit with parent and name
     */
-   PMQuickColorEdit( TQWidget* parent, const char* name = 0 );
+   PMQuickColorEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -25,7 +25,7 @@
 
 PMDefinePropertyClass( PMBoundedBy, PMBoundedByProperty );
 
-PMMetaObject* PMBoundedBy::s_pMetaObject = 0;
+PMMetaObject* PMBoundedBy::s_pMetaObject = nullptr;
 PMObject* createNewBoundedBy( PMPart* part )
 {
    return new PMBoundedBy( part );
@@ -47,7 +47,7 @@ PMMetaObject* PMBoundedBy::metaObject( ) const
       s_pMetaObject = new PMMetaObject( "BoundedBy", Base::metaObject( ),
                                         createNewBoundedBy );
       s_pMetaObject->addProperty(
-         new PMBoundedByProperty( "clippedBy", 0, &PMBoundedBy::clippedBy ) );
+         new PMBoundedByProperty( "clippedBy", nullptr, &PMBoundedBy::clippedBy ) );
    }
    return s_pMetaObject;
 }
@@ -57,7 +57,7 @@ void PMBoundedBy::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

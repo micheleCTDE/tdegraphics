@@ -30,7 +30,7 @@
 
 PMDefinePropertyClass( PMBlobCylinder, PMBlobCylinderProperty );
 
-PMMetaObject* PMBlobCylinder::s_pMetaObject = 0;
+PMMetaObject* PMBlobCylinder::s_pMetaObject = nullptr;
 PMObject* createNewBlobCylinder( PMPart* part )
 {
    return new PMBlobCylinder( part );
@@ -42,7 +42,7 @@ const PMVector c_defaultEnd2 = PMVector ( 0, -0.5, 0 );
 const double c_defaultStrength = 1.0;
 
 /** default cylinder structure */
-PMViewStructure* PMBlobCylinder::s_pDefaultViewStructure = 0;
+PMViewStructure* PMBlobCylinder::s_pDefaultViewStructure = nullptr;
 int PMBlobCylinder::s_vStep = c_defaultBlobCylinderVSteps;
 int PMBlobCylinder::s_uStep = c_defaultBlobCylinderUSteps;
 int PMBlobCylinder::s_parameterKey = 0;
@@ -238,7 +238,7 @@ PMViewStructure* PMBlobCylinder::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int uStep = (int)( ( (float)s_uStep / 2 ) * ( displayDetail( ) + 1 ) );
       int vStep = (int)( ( (float)s_vStep / 2 ) * ( displayDetail( ) + 1 ) );
 
@@ -430,7 +430,7 @@ void PMBlobCylinder::setUSteps( int u )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -446,7 +446,7 @@ void PMBlobCylinder::setVSteps( int v )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -458,11 +458,11 @@ void PMBlobCylinder::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

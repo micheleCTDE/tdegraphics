@@ -40,7 +40,7 @@ public:
    /**
     * Default constructor
     */
-   PMObjectLibrarySettings( TQWidget* parent, const char* name = 0 );
+   PMObjectLibrarySettings( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displaySettings( );
    /** */

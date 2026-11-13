@@ -48,7 +48,7 @@ public:
    /**
     * Creates a PMLatheEdit with parent and name
     */
-   PMLatheEdit( TQWidget* parent, const char* name = 0 );
+   PMLatheEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

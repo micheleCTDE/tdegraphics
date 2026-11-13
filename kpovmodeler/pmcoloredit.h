@@ -41,7 +41,7 @@ public:
    /**
     * Creates an edit widget for rgbft colors.
     */
-   PMColorEdit( bool filterAndTransmit, TQWidget* parent, const char* name = 0 );
+   PMColorEdit( bool filterAndTransmit, TQWidget* parent, const char* name = nullptr );
    
    /**
     * Sets the displayed color

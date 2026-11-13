@@ -88,7 +88,7 @@ public:
    /**
     * Creates a selection widget with parent and name
     */
-   PMObjectSelect( TQWidget* parent = 0, const char* name = 0,
+   PMObjectSelect( TQWidget* parent = nullptr, const char* name = nullptr,
                    bool modal = true );
    /**
     * Deletes the dialog
@@ -112,13 +112,13 @@ public:
     * Only objects above the object link  are listed.
     */
    static int selectObject( PMObject* link, const TQString& t, PMObject* & obj,
-                            TQWidget* parent = 0 );
+                            TQWidget* parent = nullptr );
    static int selectObject( PMObject* link, const TQStringList& t,
-                            PMObject* & obj, TQWidget* parent = 0 );
+                            PMObject* & obj, TQWidget* parent = nullptr );
    static int selectDeclare( PMObject* link, const TQString& declareType,
-                             PMObject* & obj, TQWidget* parent = 0 );
+                             PMObject* & obj, TQWidget* parent = nullptr );
    static int selectDeclare( PMObject* link, const TQStringList& dt,
-                             PMObject* & obj, TQWidget* parent = 0 );
+                             PMObject* & obj, TQWidget* parent = nullptr );
    
 protected slots:
    void slotHighlighted( TQListBoxItem* lbi );

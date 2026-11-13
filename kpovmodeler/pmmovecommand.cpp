@@ -96,7 +96,7 @@ void PMMoveCommand::execute( PMCommandManager* theManager )
       PMObject* prev = m_pAfter;
       PMObject* obj;
       bool error = false;
-      PMDeleteInfo* info = 0;
+      PMDeleteInfo* info = nullptr;
       PMObject* parent;
    
       for( it.toLast( ); it.current( ); --it )
@@ -126,7 +126,7 @@ void PMMoveCommand::execute( PMCommandManager* theManager )
 
             if( !prev )
             {
-               if( m_pParent->canInsert( obj, 0 ) )
+               if( m_pParent->canInsert( obj, nullptr ) )
                {
                   m_pParent->insertChild( obj, 0 );
                   prev = obj;
@@ -229,7 +229,7 @@ void PMMoveCommand::undo( PMCommandManager* theManager )
 int PMMoveCommand::errorFlags( PMPart* )
 {
    PMDeleteInfo* info;
-   PMDeclare* decl = 0;
+   PMDeclare* decl = nullptr;
    PMObject* obj;
    bool insideSelection;
    bool ok = true;
@@ -411,7 +411,7 @@ int PMMoveCommand::errorFlags( PMPart* )
    {
       ok = true;
       PMRecursiveObjectIterator it( info->deletedObject( ) );
-      PMObject* linked = 0;
+      PMObject* linked = nullptr;
       
       while( it.current( ) && ok )
       {

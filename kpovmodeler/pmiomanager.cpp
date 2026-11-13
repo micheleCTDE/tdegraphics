@@ -80,7 +80,7 @@ PMIOFormat* PMIOManager::formatForMimeType( const TQString& mime ) const
 {
    TQPtrListIterator<PMIOFormat> it( m_formats );
    bool found = false;
-   PMIOFormat* pFormat = 0;
+   PMIOFormat* pFormat = nullptr;
 
    while( it.current( ) && !found )
    {
@@ -92,5 +92,5 @@ PMIOFormat* PMIOManager::formatForMimeType( const TQString& mime ) const
    }
    if( found )
       return pFormat;
-   return 0;
+   return nullptr;
 }

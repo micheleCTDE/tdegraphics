@@ -38,7 +38,7 @@ public:
    /**
     * Simple constructor
     */
-   PMFloatEdit( TQWidget* parent, const char* name = 0 );
+   PMFloatEdit( TQWidget* parent, const char* name = nullptr );
    /**
     * Sets the validation for the lineedit.
     *
@@ -95,7 +95,7 @@ public:
    /**
     * Simple constructor
     */
-   PMIntEdit( TQWidget* parent, const char* name = 0 );
+   PMIntEdit( TQWidget* parent, const char* name = nullptr );
    /**
     * Sets the validation for the lineedit.
     *

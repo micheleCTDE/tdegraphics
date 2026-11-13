@@ -40,7 +40,7 @@ public:
    /**
     * Default constructor
     */
-   PMPreviewSettings( TQWidget* parent, const char* name = 0 );
+   PMPreviewSettings( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displaySettings( );
    /** */

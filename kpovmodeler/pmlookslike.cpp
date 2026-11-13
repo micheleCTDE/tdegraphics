@@ -23,7 +23,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMLooksLike::s_pMetaObject = 0;
+PMMetaObject* PMLooksLike::s_pMetaObject = nullptr;
 PMObject* createNewLooksLike( PMPart* part )
 {
    return new PMLooksLike( part );
@@ -65,7 +65,7 @@ void PMLooksLike::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

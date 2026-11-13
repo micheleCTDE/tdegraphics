@@ -42,7 +42,7 @@ public:
    /**
     * Creates a PMGraphicalObjectEdit with parent and name
     */
-   PMGraphicalObjectEdit( TQWidget* parent, const char* name = 0 );
+   PMGraphicalObjectEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

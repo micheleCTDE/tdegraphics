@@ -26,15 +26,15 @@
 
 PMDefinePropertyClass( PMObject, PMObjectProperty );
 
-PMMetaObject* PMObject::s_pMetaObject = 0;
+PMMetaObject* PMObject::s_pMetaObject = nullptr;
 
 PMObject::PMObject( PMPart* part )
 {
-   m_pParent = 0;
+   m_pParent = nullptr;
    m_selected = false;
-   m_pPrevSibling = 0;
-   m_pNextSibling = 0;
-   m_pMemento = 0;
+   m_pPrevSibling = nullptr;
+   m_pNextSibling = nullptr;
+   m_pMemento = nullptr;
    m_readOnly = false;
    m_pPart = part;
 
@@ -44,11 +44,11 @@ PMObject::PMObject( PMPart* part )
 
 PMObject::PMObject( const PMObject& o )
 {
-   m_pParent = 0;
+   m_pParent = nullptr;
    m_selected = false;
-   m_pPrevSibling = 0;
-   m_pNextSibling = 0;
-   m_pMemento = 0;
+   m_pPrevSibling = nullptr;
+   m_pNextSibling = nullptr;
+   m_pMemento = nullptr;
    m_readOnly = false;
    m_pPart = o.m_pPart;
 }
@@ -61,11 +61,11 @@ PMMetaObject* PMObject::metaObject( ) const
 {
    if( !s_pMetaObject )
    {
-      s_pMetaObject = new PMMetaObject( "Object", 0 );
+      s_pMetaObject = new PMMetaObject( "Object", nullptr );
       s_pMetaObject->addProperty(
          new PMObjectProperty( "readOnly", &PMObject::setReadOnly, &PMObject::isReadOnly ) );
       s_pMetaObject->addProperty(
-         new PMObjectProperty( "numberOfChildren", 0, &PMObject::countChildren ) );
+         new PMObjectProperty( "numberOfChildren", nullptr, &PMObject::countChildren ) );
    }
    return s_pMetaObject;
 }
@@ -158,7 +158,7 @@ void PMObject::createMemento( )
 PMMemento* PMObject::takeMemento( )
 {
    PMMemento* tmp = m_pMemento;
-   m_pMemento = 0;
+   m_pMemento = nullptr;
    return tmp;
 }
 
@@ -209,7 +209,7 @@ void PMObject::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
 }
 

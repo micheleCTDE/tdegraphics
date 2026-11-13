@@ -292,7 +292,7 @@ class PMSaveViewLayoutDialog : public KDialogBase
    TQ_OBJECT
   
 public:
-   PMSaveViewLayoutDialog( PMShell* parent, const char* name = 0 );
+   PMSaveViewLayoutDialog( PMShell* parent, const char* name = nullptr );
    ~PMSaveViewLayoutDialog( );
 protected slots:
    virtual void slotOk( );

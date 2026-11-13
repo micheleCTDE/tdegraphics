@@ -44,7 +44,7 @@ const char* PMLibraryIconDrag::format( int i ) const
          return "text/sublib-list";
          break;
       default:
-         return 0;
+         return nullptr;
          break;
    }
 }
@@ -160,7 +160,7 @@ void PMLibraryIconView::slotDropped( TQDropEvent *e, const TQValueList<TQIconDra
 TQDragObject* PMLibraryIconView::dragObject( )
 {
    if ( !currentItem( ) )
-      return 0;
+      return nullptr;
 
    TQPoint orig = viewportToContents( viewport( )->mapFromGlobal( TQCursor::pos( ) ) );
    PMLibraryIconDrag *drag = new PMLibraryIconDrag( viewport( ) );
@@ -276,7 +276,7 @@ void PMLibraryIconViewItem::dropped( TQDropEvent *e, const TQValueList<TQIconDra
 
             if( !success )
             {
-               KMessageBox::error( 0, i18n( "Error moving \"%1\" to \"%2\"" ).arg( path ).arg( m_path ) );
+               KMessageBox::error( nullptr, i18n( "Error moving \"%1\" to \"%2\"" ).arg( path ).arg( m_path ) );
                e->ignore( );
                return;
             }

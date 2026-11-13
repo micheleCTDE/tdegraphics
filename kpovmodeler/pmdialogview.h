@@ -44,7 +44,7 @@ class PMDialogEditContent : public TQScrollView
    TQ_OBJECT
   
 public:
-   PMDialogEditContent( TQWidget* parent, const char* name = 0 );
+   PMDialogEditContent( TQWidget* parent, const char* name = nullptr );
    void setContents( TQWidget* wid );
    void calculateSize( );
 protected:
@@ -68,7 +68,7 @@ public:
    /**
     * Creates a new PMDialogView widget
     */
-   PMDialogView( PMPart* part, TQWidget* parent, const char* name = 0 );
+   PMDialogView( PMPart* part, TQWidget* parent, const char* name = nullptr );
    /**
     * Deletes the widget
     */

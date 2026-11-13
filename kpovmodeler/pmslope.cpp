@@ -28,7 +28,7 @@ const double slopeDefault = 0;
 
 PMDefinePropertyClass( PMSlope, PMSlopeProperty );
 
-PMMetaObject* PMSlope::s_pMetaObject = 0;
+PMMetaObject* PMSlope::s_pMetaObject = nullptr;
 PMObject* createNewSlope( PMPart* part )
 {
    return new PMSlope( part );
@@ -88,7 +88,7 @@ void PMSlope::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -23,7 +23,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMInteriorTexture::s_pMetaObject = 0;
+PMMetaObject* PMInteriorTexture::s_pMetaObject = nullptr;
 PMObject* createNewInteriorTexture( PMPart* part )
 {
    return new PMInteriorTexture( part );
@@ -58,7 +58,7 @@ void PMInteriorTexture::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

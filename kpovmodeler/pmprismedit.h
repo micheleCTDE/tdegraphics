@@ -50,7 +50,7 @@ public:
    /**
     * Creates a PMPrismEdit with parent and name
     */
-   PMPrismEdit( TQWidget* parent, const char* name = 0 );
+   PMPrismEdit( TQWidget* parent, const char* name = nullptr );
    /**
     * Destructor
     */

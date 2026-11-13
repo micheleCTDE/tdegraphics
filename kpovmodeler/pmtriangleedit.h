@@ -43,7 +43,7 @@ public:
    /**
     * Creates a PMTriangleEdit with parent and name
     */
-   PMTriangleEdit( TQWidget* parent, const char* name = 0 );
+   PMTriangleEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

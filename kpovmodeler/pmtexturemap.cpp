@@ -80,7 +80,7 @@ private:
 };
 
 
-PMMetaObject* PMTextureMapBase::s_pMetaObject = 0;
+PMMetaObject* PMTextureMapBase::s_pMetaObject = nullptr;
 
 PMTextureMapBase::PMTextureMapBase( PMPart* part )
       : Base( part )
@@ -153,7 +153,7 @@ void PMTextureMapBase::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -306,7 +306,7 @@ PMObject* PMTextureMapBase::nextMapEntry( PMObject* o )
 
    do
    {
-      if( result == 0 )
+      if( !result )
          result = firstChild( );
       else
          result = result->nextSibling( );
@@ -322,7 +322,7 @@ PMObject* PMTextureMapBase::nextMapEntry( PMObject* o )
 }
 
 
-PMMetaObject* PMTextureMap::s_pMetaObject = 0;
+PMMetaObject* PMTextureMap::s_pMetaObject = nullptr;
 PMObject* createNewTextureMap( PMPart* part )
 {
    return new PMTextureMap( part );
@@ -357,7 +357,7 @@ void PMTextureMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -368,7 +368,7 @@ TQString PMTextureMap::description( ) const
 }
 
 
-PMMetaObject* PMPigmentMap::s_pMetaObject = 0;
+PMMetaObject* PMPigmentMap::s_pMetaObject = nullptr;
 PMObject* createNewPigmentMap( PMPart* part )
 {
    return new PMPigmentMap( part );
@@ -403,7 +403,7 @@ void PMPigmentMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -414,7 +414,7 @@ TQString PMPigmentMap::description( ) const
 }
 
 
-PMMetaObject* PMColorMap::s_pMetaObject = 0;
+PMMetaObject* PMColorMap::s_pMetaObject = nullptr;
 PMObject* createNewColorMap( PMPart* part )
 {
    return new PMColorMap( part );
@@ -449,7 +449,7 @@ void PMColorMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -460,7 +460,7 @@ TQString PMColorMap::description( ) const
 }
 
 
-PMMetaObject* PMNormalMap::s_pMetaObject = 0;
+PMMetaObject* PMNormalMap::s_pMetaObject = nullptr;
 PMObject* createNewNormalMap( PMPart* part )
 {
    return new PMNormalMap( part );
@@ -495,7 +495,7 @@ void PMNormalMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -506,7 +506,7 @@ TQString PMNormalMap::description( ) const
 }
 
 
-PMMetaObject* PMSlopeMap::s_pMetaObject = 0;
+PMMetaObject* PMSlopeMap::s_pMetaObject = nullptr;
 PMObject* createNewSlopeMap( PMPart* part )
 {
    return new PMSlopeMap( part );
@@ -541,7 +541,7 @@ void PMSlopeMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -552,7 +552,7 @@ TQString PMSlopeMap::description( ) const
 }
 
 
-PMMetaObject* PMDensityMap::s_pMetaObject = 0;
+PMMetaObject* PMDensityMap::s_pMetaObject = nullptr;
 PMObject* createNewDensityMap( PMPart* part )
 {
    return new PMDensityMap( part );
@@ -587,7 +587,7 @@ void PMDensityMap::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

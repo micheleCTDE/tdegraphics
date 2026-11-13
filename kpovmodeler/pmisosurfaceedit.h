@@ -46,7 +46,7 @@ public:
    /**
     * Creates a PMIsoSurfaceEdit with parent and name
     */
-   PMIsoSurfaceEdit( TQWidget* parent, const char* name = 0 );
+   PMIsoSurfaceEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

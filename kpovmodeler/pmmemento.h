@@ -248,7 +248,7 @@ public:
    /**
     * Returns true if the id of a @ref PMDeclare was changed
     */
-   bool idChanged( ) const { return m_pIDData != 0; }
+   bool idChanged( ) const { return m_pIDData != nullptr; }
    /**
     * Returns the old id
     */

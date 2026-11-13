@@ -43,7 +43,7 @@ public:
    /**
     * Creates a dialog for the modes list
     */
-   PMRenderModesDialog( PMRenderModeList* modes, TQWidget* parent = 0, const char* name = 0 );
+   PMRenderModesDialog( PMRenderModeList* modes, TQWidget* parent = nullptr, const char* name = nullptr );
 
    static void saveConfig( TDEConfig* cfg );
    static void restoreConfig( TDEConfig* cfg );
@@ -112,7 +112,7 @@ public:
    /**
     * Creates a dialog for the mode
     */
-   PMRenderModeDialog( PMRenderMode* mode, TQWidget* parent = 0, const char* name = 0 );
+   PMRenderModeDialog( PMRenderMode* mode, TQWidget* parent = nullptr, const char* name = nullptr );
 
    static void saveConfig( TDEConfig* cfg );
    static void restoreConfig( TDEConfig* cfg );

@@ -35,8 +35,8 @@ extern "C"
 
 static const char description[] = I18N_NOOP( "Modeler for POV-Ray Scenes" );
 
-TDEInstance* PMFactory::s_instance = 0L;
-TDEAboutData* PMFactory::s_aboutData = 0L;
+TDEInstance* PMFactory::s_instance = nullptr;
+TDEAboutData* PMFactory::s_aboutData = nullptr;
 
 PMFactory::PMFactory( )
 {
@@ -50,8 +50,8 @@ PMFactory::~PMFactory( )
    if( s_aboutData )
       delete s_aboutData;
 
-   s_instance = 0L;
-   s_aboutData = 0L;
+   s_instance = nullptr;
+   s_aboutData = nullptr;
 }
 
 KParts::Part* PMFactory::createPartObject( TQWidget* parentWidget,
@@ -86,7 +86,7 @@ const TDEAboutData* PMFactory::aboutData( )
          new TDEAboutData( "kpovmodeler", I18N_NOOP( "KPovModeler" ),
                          KPOVMODELER_VERSION, description,
                          TDEAboutData::License_GPL, "(c) 2001-2006, Andreas Zehender" );
-      s_aboutData->addAuthor( "Andreas Zehender", 0,
+      s_aboutData->addAuthor( "Andreas Zehender", nullptr,
                               "zehender@kde.org", "http://www.azweb.de" );
       s_aboutData->addAuthor( "Luis Passos Carvalho", I18N_NOOP( "Textures" ),
                               "lpassos@mail.telepac.pt" );

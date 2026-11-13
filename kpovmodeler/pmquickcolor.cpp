@@ -30,7 +30,7 @@ const PMColor colorDefault = PMColor( 1.0, 1.0, 1.0, 0.0, 0.0 );
 
 PMDefinePropertyClass( PMQuickColor, PMQuickColorProperty );
 
-PMMetaObject* PMQuickColor::s_pMetaObject = 0;
+PMMetaObject* PMQuickColor::s_pMetaObject = nullptr;
 PMObject* createNewQuickColor( PMPart* part )
 {
    return new PMQuickColor( part );
@@ -84,7 +84,7 @@ void PMQuickColor::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

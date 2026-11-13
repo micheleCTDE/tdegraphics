@@ -25,7 +25,7 @@
 #ifdef HAVE_FREETYPE
 #define PMFREETYPEDEBUG
 
-PMTrueTypeCache* PMTrueTypeCache::s_pInstance = 0;
+PMTrueTypeCache* PMTrueTypeCache::s_pInstance = nullptr;
 KStaticDeleter<PMTrueTypeCache> PMTrueTypeCache::s_staticDeleter;
 
 PMTrueTypeCache::PMTrueTypeCache( )
@@ -53,9 +53,9 @@ PMTrueTypeCache::~PMTrueTypeCache( )
 PMTrueTypeFont* PMTrueTypeCache::lookUp( const TQString& file )
 {
    if( !m_library )
-      return 0;
+      return nullptr;
    if( file.isEmpty( ) )
-      return 0;
+      return nullptr;
    
    PMTrueTypeFont* f = m_cache.find( file );
    if( !f )
@@ -78,7 +78,7 @@ PMTrueTypeFont* PMTrueTypeCache::lookUp( const TQString& file )
    if( f->isValid( ) )
       return f;
    
-   return 0;
+   return nullptr;
 }
 
 PMTrueTypeFont* PMTrueTypeCache::font( const TQString& file )
@@ -146,7 +146,7 @@ bool PMTrueTypeFont::isValid( )
 
 PMTrueTypeOutline* PMTrueTypeFont::outline( TQChar c )
 {
-   PMTrueTypeOutline* ol = 0;
+   PMTrueTypeOutline* ol = nullptr;
    
    if( isValid( ) )
    {
@@ -157,7 +157,7 @@ PMTrueTypeOutline* PMTrueTypeFont::outline( TQChar c )
          FT_UInt glyphIndex = findGlyphIndex( c );
          
          bool error = !glyphIndex;
-         FT_Glyph glyph = 0;
+         FT_Glyph glyph = nullptr;
          
          if( !error )
             error = FT_Load_Glyph( m_face, glyphIndex,

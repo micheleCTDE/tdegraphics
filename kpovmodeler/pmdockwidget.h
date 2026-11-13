@@ -118,7 +118,7 @@ public:
    * @param parent the parent widget (usually a dockwidget)
    * @param name   the object instance name
    */
-  PMDockWidgetAbstractHeader( PMDockWidget* parent, const char* name = 0L );
+  PMDockWidgetAbstractHeader( PMDockWidget* parent, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -170,7 +170,7 @@ public:
    * @param name   the object instance name
    */
   PMDockWidgetAbstractHeaderDrag( PMDockWidgetAbstractHeader* parent,
-                                 PMDockWidget* dock, const char* name = 0L );
+                                 PMDockWidget* dock, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -216,7 +216,7 @@ public:
    * @param name   the object instance name
    */
   PMDockWidgetHeaderDrag( PMDockWidgetAbstractHeader* parent, PMDockWidget* dock,
-                         const char* name = 0L );
+                         const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -256,7 +256,7 @@ public:
    * @param parent the parent widget (usually a dockwidget)
    * @param name   the object instance name
    */
-  PMDockWidgetHeader( PMDockWidget* parent, const char* name = 0L );
+  PMDockWidgetHeader( PMDockWidget* parent, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -358,7 +358,7 @@ public:
   /**
    * Constructs this. It just calls the method of the base class.
    */
-  PMDockTabGroup( TQWidget *parent = 0, const char *name = 0 )
+  PMDockTabGroup( TQWidget *parent = nullptr, const char *name = nullptr )
   :TQTabWidget( parent, name ){};
 
   /**
@@ -434,7 +434,7 @@ public:
    * @param strTabPageLabel The title of the tab page (shown when in tab page mode), if it is "", only the icon will be shown, if it is 0L, the label is set to strCaption
    */
   PMDockWidget( PMDockManager* dockManager, const char* name,
-               const TQPixmap &pixmap, TQWidget* parent = 0L, const TQString& strCaption = 0L,
+               const TQPixmap &pixmap, TQWidget* parent = nullptr, const TQString& strCaption = nullptr,
                const TQString& strTabPageLabel = " ", WFlags f = 0);
 
   /**
@@ -845,7 +845,7 @@ public:
    * @param mainWindow the main window controlled by this
    * @param name the internal TQOject name
    */
-  PMDockManager( TQWidget* mainWindow, const char* name = 0L );
+  PMDockManager( TQWidget* mainWindow, const char* name = nullptr );
 
   /**
    * Destructs a dockmanager.
@@ -862,7 +862,7 @@ public:
    * @param c the KDE configuration saver
    * @param group the name of the section in TDEConfig
    */
-  void writeConfig( TDEConfig* c = 0L, TQString group = TQString() );
+  void writeConfig( TDEConfig* c = nullptr, TQString group = TQString() );
 
   /**
    * Like writeConfig but reads the whole stuff in.
@@ -880,7 +880,7 @@ public:
    * @param c the KDE configuration saver
    * @param group the name of the section in TDEConfig
    */
-  void readConfig ( TDEConfig* c = 0L, TQString group = TQString() );
+  void readConfig ( TDEConfig* c = nullptr, TQString group = TQString() );
 #endif
 
   /**
@@ -1231,7 +1231,7 @@ public:
    *
    * @param name object name
    */
-  PMDockMainWindow( TQWidget* parent = 0L, const char *name = 0L, WFlags f = WType_TopLevel | WDestructiveClose );
+  PMDockMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = WType_TopLevel | WDestructiveClose );
 
   /**
    * Destructs a dockmainwindow.
@@ -1271,7 +1271,7 @@ public:
    * @param strTabPageLabel title of the tab page (visible when in tab page mode), if it is "", only the icon will be shown; if it is 0L, the label is set to strCaption
    * @return    a pointer to the new created dockwidget
    */
-  PMDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = 0L, const TQString& strCaption = 0L, const TQString& strTabPageLabel = " ");
+  PMDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = nullptr, const TQString& strCaption = nullptr, const TQString& strTabPageLabel = " ");
 
   /**
    * Saves the current dock window layout into a DOM tree below the given element.
@@ -1289,7 +1289,7 @@ public:
    * @param c     KDE class for saving configurations
    * @param group name of section to write to
    */
-  void writeDockConfig( TDEConfig* c = 0L, TQString group = TQString() );
+  void writeDockConfig( TDEConfig* c = nullptr, TQString group = TQString() );
 
   /**
    * It reads the current dock state from the given section of TDEConfig.
@@ -1297,7 +1297,7 @@ public:
    * @param c     KDE class for saving configurations
    * @param group name of section to read from
    */
-  void readDockConfig ( TDEConfig* c = 0L, TQString group = TQString() );
+  void readDockConfig ( TDEConfig* c = nullptr, TQString group = TQString() );
 #endif
 
   /**
@@ -1427,7 +1427,7 @@ friend class PMDockManager;
 public:
 
 
-  PMDockArea( TQWidget* parent = 0L, const char *name = 0L);
+  PMDockArea( TQWidget* parent = nullptr, const char *name = nullptr);
 
   virtual ~PMDockArea();
 
@@ -1437,14 +1437,14 @@ public:
   void setMainDockWidget( PMDockWidget* );
   PMDockWidget* getMainDockWidget(){ return mainDockWidget; }
 
-  PMDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = 0L, const TQString& strCaption = 0L, const TQString& strTabPageLabel = " ");
+  PMDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = nullptr, const TQString& strCaption = nullptr, const TQString& strTabPageLabel = " ");
 
   void writeDockConfig(TQDomElement &base);
   void readDockConfig(TQDomElement &base);
 
 #ifndef NO_KDE2
-  void writeDockConfig( TDEConfig* c = 0L, TQString group = TQString() );
-  void readDockConfig ( TDEConfig* c = 0L, TQString group = TQString() );
+  void writeDockConfig( TDEConfig* c = nullptr, TQString group = TQString() );
+  void readDockConfig ( TDEConfig* c = nullptr, TQString group = TQString() );
 #endif
 
 

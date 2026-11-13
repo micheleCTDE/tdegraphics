@@ -39,13 +39,13 @@ const PMVector defaultEnd2 = PMVector ( 0, -defaultHalfCylSize, 0 );
 const bool defaultOpen = false;
 
 /** default cylinder structure */
-PMViewStructure* PMCylinder::s_pDefaultViewStructure = 0;
+PMViewStructure* PMCylinder::s_pDefaultViewStructure = nullptr;
 int PMCylinder::s_numSteps = c_defaultCylinderSteps;
 int PMCylinder::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMCylinder, PMCylinderProperty );
 
-PMMetaObject* PMCylinder::s_pMetaObject = 0;
+PMMetaObject* PMCylinder::s_pMetaObject = nullptr;
 PMObject* createNewCylinder( PMPart* part )
 {
    return new PMCylinder( part );
@@ -237,7 +237,7 @@ PMViewStructure* PMCylinder::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int steps = (int)( ( (float)s_numSteps / 2 ) * ( globalDetailLevel( ) + 1 ) );
       s_pDefaultViewStructure = new PMViewStructure( steps * 2, steps * 3 );
 
@@ -385,7 +385,7 @@ void PMCylinder::setSteps( int s )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -397,11 +397,11 @@ void PMCylinder::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

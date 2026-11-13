@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMRawEdit with parent and name
     */
-   PMRawEdit( TQWidget* parent, const char* name = 0 );
+   PMRawEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

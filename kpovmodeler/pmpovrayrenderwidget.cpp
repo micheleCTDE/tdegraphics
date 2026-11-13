@@ -43,12 +43,12 @@ TQStringList PMPovrayRenderWidget::s_libraryPaths;
 PMPovrayRenderWidget::PMPovrayRenderWidget( TQWidget* parent, const char* name )
       : PMDragWidget( parent, name )
 {
-   m_pProcess = 0;
+   m_pProcess = nullptr;
    m_bSuspended = false;
    m_rcvHeader = false;
    m_skipBytes = 0;
    m_bPixmapUpToDate = false;
-   m_pTempFile = 0;
+   m_pTempFile = nullptr;
 
    setBackgroundColor( TQColor( 0, 0, 0 ) );
 }
@@ -140,7 +140,7 @@ bool PMPovrayRenderWidget::render( const TQByteArray& scene,
                                       "Please check your installation "
                                       "or set another povray command." ) );
       delete m_pProcess;
-      m_pProcess = 0;
+      m_pProcess = nullptr;
       return false;
    }
 
@@ -382,13 +382,13 @@ void PMPovrayRenderWidget::cleanup( )
 {
    if( m_pProcess )
       delete m_pProcess;
-   m_pProcess = 0;
+   m_pProcess = nullptr;
    if( m_pTempFile )
    {
       m_pTempFile->unlink( );
       delete m_pTempFile;
    }
-   m_pTempFile = 0;
+   m_pTempFile = nullptr;
 }
 
 TQSize PMPovrayRenderWidget::sizeHint( ) const

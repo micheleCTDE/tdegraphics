@@ -27,7 +27,7 @@
 PMBoxEdit::PMBoxEdit( TQWidget* parent, const char* name )
       : Base( parent, name )
 {
-   m_pDisplayedObject = 0;
+   m_pDisplayedObject = nullptr;
 }
 
 void PMBoxEdit::createTopWidgets( )

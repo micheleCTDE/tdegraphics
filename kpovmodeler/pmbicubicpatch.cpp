@@ -113,7 +113,7 @@ private:
    int m_index;
 };
 
-PMMetaObject* PMBicubicPatch::s_pMetaObject = 0;
+PMMetaObject* PMBicubicPatch::s_pMetaObject = nullptr;
 PMObject* createNewBicubicPatch( PMPart* part )
 {
    return new PMBicubicPatch( part );
@@ -241,7 +241,7 @@ void PMBicubicPatch::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -23,26 +23,26 @@
 
 #include <tqdom.h>
 
-PMMetaObject* PMCompositeObject::s_pMetaObject = 0;
+PMMetaObject* PMCompositeObject::s_pMetaObject = nullptr;
 
 PMCompositeObject::PMCompositeObject( PMPart* part )
       : Base( part )
 {
-   m_pFirstChild = 0;
-   m_pLastChild = 0;
+   m_pFirstChild = nullptr;
+   m_pLastChild = nullptr;
    m_selectedChildren = 0;
    m_bViewStructureChanged = true;
-   m_pViewStructure = 0;
+   m_pViewStructure = nullptr;
 }
 
 PMCompositeObject::PMCompositeObject( const PMCompositeObject& c )
       : Base( c )
 {
-   m_pFirstChild = 0;
-   m_pLastChild = 0;
+   m_pFirstChild = nullptr;
+   m_pLastChild = nullptr;
    m_selectedChildren = 0;
    m_bViewStructureChanged = true;
-   m_pViewStructure = 0;
+   m_pViewStructure = nullptr;
 
    PMObject* o = c.m_pFirstChild;
    for( ; o; o = o->nextSibling( ) )
@@ -79,7 +79,7 @@ void PMCompositeObject::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -120,10 +120,10 @@ bool PMCompositeObject::insertChild( PMObject* o, int i )
    {
       if( i == 0 )
       {
-         if( canInsert( o, 0 ) )
+         if( canInsert( o, nullptr ) )
          {
             o->m_pNextSibling = m_pFirstChild;
-            o->m_pPrevSibling = 0;
+            o->m_pPrevSibling = nullptr;
             if( m_pFirstChild )
                m_pFirstChild->m_pPrevSibling = o;
             m_pFirstChild = o;
@@ -169,7 +169,7 @@ bool PMCompositeObject::appendChild( PMObject* o )
    {
       o->m_pParent = this;
       o->m_pPrevSibling = m_pLastChild;
-      o->m_pNextSibling = 0;
+      o->m_pNextSibling = nullptr;
       if( m_pLastChild )
          m_pLastChild->m_pNextSibling = o;
       else
@@ -259,9 +259,9 @@ bool PMCompositeObject::takeChild( PMObject* o )
       else
          m_pLastChild = o->m_pPrevSibling;
 
-      o->m_pParent = 0;
-      o->m_pPrevSibling = 0;
-      o->m_pNextSibling = 0;
+      o->m_pParent = nullptr;
+      o->m_pPrevSibling = nullptr;
+      o->m_pNextSibling = nullptr;
 
       childRemoved( o );
       return true;
@@ -338,7 +338,7 @@ PMViewStructure* PMCompositeObject::viewStructure( )
          // have changed
          m_bViewStructureChanged = true;
          delete m_pViewStructure;
-         m_pViewStructure = 0;
+         m_pViewStructure = nullptr;
       }
    }
 
@@ -375,7 +375,7 @@ PMViewStructure* PMCompositeObject::viewStructure( )
             if( m_pViewStructure && ( *m_pViewStructure == *dvs ) )
             {
                delete m_pViewStructure;
-               m_pViewStructure = 0;
+               m_pViewStructure = nullptr;
             }
          }
          createViewStructure( );

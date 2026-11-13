@@ -47,7 +47,7 @@ public:
    /**
     * Creates a PMMaterialMapEdit with parent and name
     */
-   PMMaterialMapEdit( TQWidget* parent, const char* name = 0 );
+   PMMaterialMapEdit( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displayObject( PMObject* o );
    /** */

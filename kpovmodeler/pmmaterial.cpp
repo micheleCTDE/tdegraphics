@@ -23,7 +23,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMMaterial::s_pMetaObject = 0;
+PMMetaObject* PMMaterial::s_pMetaObject = nullptr;
 PMObject* createNewMaterial( PMPart* part )
 {
    return new PMMaterial( part );
@@ -58,7 +58,7 @@ void PMMaterial::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

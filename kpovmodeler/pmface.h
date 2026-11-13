@@ -39,7 +39,7 @@ public:
     */
    PMFace( )
    {
-      m_points = 0;
+      m_points = nullptr;
       m_size = 0;
    }
    /**
