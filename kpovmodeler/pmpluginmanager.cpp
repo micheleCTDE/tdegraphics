@@ -28,7 +28,7 @@
 #include <kxmlguifactory.h>
 #include <tdeconfig.h>
 
-PMPluginManager* PMPluginManager::s_pInstance = 0;
+PMPluginManager* PMPluginManager::s_pInstance = nullptr;
 KStaticDeleter<PMPluginManager> PMPluginManager::s_staticDeleter;
 
 using namespace KParts;
@@ -37,7 +37,7 @@ using namespace KParts;
 class PMPluginWorkaround : public Plugin
 {
 public:
-   PMPluginWorkaround( ) : Plugin( 0, 0 ) { };
+   PMPluginWorkaround( ) : Plugin( nullptr, nullptr ) { };
    static TQValueList<Plugin::PluginInfo> installedPlugins( const TDEInstance* instance )
    {
       return pluginInfos( instance );

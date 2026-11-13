@@ -41,7 +41,7 @@ PMXMLParser::PMXMLParser( PMPart* part, const TQByteArray& array )
 
 void PMXMLParser::init( )
 {
-   m_pDoc = 0;
+   m_pDoc = nullptr;
    m_majorDocumentFormat = 1;
    m_minorDocumentFormat = 0;
 }
@@ -98,12 +98,12 @@ void PMXMLParser::topParse( )
 
       if( e.tagName( ) == "objects" )
       {
-         parseChildObjects( e, 0 );
+         parseChildObjects( e, nullptr );
       }
       else if( e.tagName( ) == "scene" )
       {
          PMScene* scene = new PMScene( m_pPart );
-         insertChild( scene, 0 );
+         insertChild( scene, nullptr );
          PMXMLHelper hlp( e, m_pPart, this,
                           m_majorDocumentFormat, m_minorDocumentFormat );
          scene->readAttributes( hlp );

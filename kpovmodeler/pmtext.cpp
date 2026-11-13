@@ -38,7 +38,7 @@ int PMText::s_steps = c_defaultTextSteps;
 
 PMDefinePropertyClass( PMText, PMTextProperty );
 
-PMMetaObject* PMText::s_pMetaObject = 0;
+PMMetaObject* PMText::s_pMetaObject = nullptr;
 PMObject* createNewText( PMPart* part )
 {
    return new PMText( part );
@@ -112,7 +112,7 @@ void PMText::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

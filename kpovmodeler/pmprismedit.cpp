@@ -37,7 +37,7 @@
 PMPrismEdit::PMPrismEdit( TQWidget* parent, const char* name )
       : Base( parent, name )
 {
-   m_pDisplayedObject = 0;
+   m_pDisplayedObject = nullptr;
    m_lastSplineType = 0;
 }
 
@@ -195,10 +195,10 @@ void PMPrismEdit::createEdits( const TQValueList< TQValueList<PMVector> >& sp )
       TQPixmap addPrismPixmap = SmallIcon( "pmaddsubprism" );
       TQVBoxLayout* tvl = new TQVBoxLayout( m_pEditWidget,
                                           0, KDialog::spacingHint( ) );
-      TQHBoxLayout* hl = 0;
+      TQHBoxLayout* hl = nullptr;
       TQVBoxLayout* vl;
-      TQLabel* label = 0;
-      TQPushButton* button = 0;
+      TQLabel* label = nullptr;
+      TQPushButton* button = nullptr;
       PMVectorListEdit* vle;
       int spnr = 0;
       
@@ -285,7 +285,7 @@ void PMPrismEdit::createEdits( const TQValueList< TQValueList<PMVector> >& sp )
 
    TQPtrListIterator< PMVectorListEdit > vlit( m_points );
    TQValueList< TQValueList< PMVector > >::ConstIterator spit;
-   PMVectorListEdit* vle = 0;
+   PMVectorListEdit* vle = nullptr;
    bool newSize = false;
    
    for( spit = sp.begin( ); spit != sp.end( ); ++spit, ++vlit )

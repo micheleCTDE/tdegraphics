@@ -31,7 +31,7 @@ PMObject* PMRecursiveObjectIterator::operator++( )
       if( m_pCurrent->firstChild( ) )
          m_pCurrent = m_pCurrent->firstChild( );
       else if( m_pCurrent == m_pObject )
-         m_pCurrent = 0;
+         m_pCurrent = nullptr;
       else if( m_pCurrent->nextSibling( ) )
          m_pCurrent = m_pCurrent->nextSibling( );
       else
@@ -46,7 +46,7 @@ PMObject* PMRecursiveObjectIterator::operator++( )
             {
                // finished
                stop = true;
-               m_pCurrent = 0;
+               m_pCurrent = nullptr;
             }
             else if( m_pCurrent->nextSibling( ) )
             {

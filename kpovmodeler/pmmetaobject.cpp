@@ -23,7 +23,7 @@ PMPropertyBase::PMPropertyBase( const TQString& name,
 {
    m_name = name;
    m_type = t;
-   m_pEnumList = 0;
+   m_pEnumList = nullptr;
    m_readOnly = readOnly;
    m_writeOnly = writeOnly;
 }
@@ -38,7 +38,7 @@ PMPropertyBase::PMPropertyBase( const PMPropertyBase& p )
    if( p.m_pEnumList )
       m_pEnumList = new TQStringList( *( p.m_pEnumList ) );
    else
-      m_pEnumList = 0;
+      m_pEnumList = nullptr;
 }
 
 PMPropertyBase::~PMPropertyBase( )
@@ -91,5 +91,5 @@ PMObject* PMMetaObject::newObject( PMPart* part ) const
 {
    if( m_factory )
       return m_factory( part );
-   return 0;
+   return nullptr;
 }

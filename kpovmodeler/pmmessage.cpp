@@ -19,7 +19,7 @@
 
 PMMessage::PMMessage( )
 {
-   m_pObject = 0;
+   m_pObject = nullptr;
 }
 
 PMMessage::PMMessage( const TQString& text, PMObject* object )

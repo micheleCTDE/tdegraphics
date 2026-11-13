@@ -45,7 +45,7 @@ PMDefineEnumPropertyClass( PMJuliaFractal, PMJuliaFractal::AlgebraType,
 PMDefineEnumPropertyClass( PMJuliaFractal, PMJuliaFractal::FunctionType,
                            PMFunctionTypeProperty );
 
-PMMetaObject* PMJuliaFractal::s_pMetaObject = 0;
+PMMetaObject* PMJuliaFractal::s_pMetaObject = nullptr;
 PMObject* createNewJuliaFractal( PMPart* part )
 {
    return new PMJuliaFractal( part );
@@ -173,7 +173,7 @@ void PMJuliaFractal::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

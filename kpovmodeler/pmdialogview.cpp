@@ -42,7 +42,7 @@
 PMDialogEditContent::PMDialogEditContent( TQWidget* parent, const char* name )
       : TQScrollView( parent, name )
 {
-   m_pContents = 0;
+   m_pContents = nullptr;
    setVScrollBarMode( AlwaysOff );
    setHScrollBarMode( AlwaysOff );
    setFrameStyle( Panel | Sunken );
@@ -114,7 +114,7 @@ void PMDialogEditContent::resizeEvent( TQResizeEvent* /* ev */ )
 PMDialogView::PMDialogView( PMPart* part, TQWidget* parent, const char* name )
       : PMViewBase( parent, name )
 {
-   m_pDisplayedWidget = 0;
+   m_pDisplayedWidget = nullptr;
    m_unsavedData = false;
    m_pHelper = new PMDialogEditContent( this );
    m_pHelper->show( );
@@ -194,7 +194,7 @@ void PMDialogView::slotObjectChanged( PMObject* obj, const int mode, TQObject* s
                if( shouldSaveData( ) )
                   slotApply( );
 
-      displayObject( 0 );
+      displayObject( nullptr );
    }
    if( mode & PMCRemove )
    {
@@ -202,7 +202,7 @@ void PMDialogView::slotObjectChanged( PMObject* obj, const int mode, TQObject* s
       {
          if( m_pDisplayedWidget->displayedObject( ) == obj )
          {
-            displayObject( 0 );
+            displayObject( nullptr );
          }
       }
    }
@@ -244,7 +244,7 @@ void PMDialogView::slotRefresh( )
 
 void PMDialogView::slotClear( )
 {
-   displayObject( 0 );
+   displayObject( nullptr );
 }
 
 void PMDialogView::slotApply( )
@@ -330,7 +330,7 @@ void PMDialogView::slotControlPointSelectionChanged( )
 
 void PMDialogView::displayObject( PMObject* obj, bool updateDescription )
 {
-   PMDialogEditBase* old = 0;
+   PMDialogEditBase* old = nullptr;
 
    if( !obj )
    {

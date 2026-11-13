@@ -35,7 +35,7 @@ class PMLibraryIconDrag : public TQIconDrag
   
 public:
    /** Constructor */
-   PMLibraryIconDrag( TQWidget * dragSource, const char* name = 0 ) : TQIconDrag( dragSource, name ) {}
+   PMLibraryIconDrag( TQWidget * dragSource, const char* name = nullptr ) : TQIconDrag( dragSource, name ) {}
 
    /** @return The ith format, or NULL. */
    const char* format( int i ) const;

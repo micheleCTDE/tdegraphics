@@ -34,7 +34,7 @@
 class PMComboBox : public TQComboBox
 {
 public:
-   PMComboBox( TQWidget* parent, const char* name = 0 )
+   PMComboBox( TQWidget* parent, const char* name = nullptr )
          : TQComboBox( parent, name )
    {
    }
@@ -111,7 +111,7 @@ void PMComboAction::unplug( TQWidget *w )
    toolBar->removeItem( itemId( idx ) );
 
    removeContainer( idx );
-   m_combo = 0L;
+   m_combo = nullptr;
 }
 
 
@@ -120,7 +120,7 @@ void PMComboAction::unplug( TQWidget *w )
 class PMToolBarLabel : public TQToolButton
 {
 public:
-   PMToolBarLabel( const TQString& text, TQWidget* parent = 0, const char* name = 0 )
+   PMToolBarLabel( const TQString& text, TQWidget* parent = nullptr, const char* name = nullptr )
          : TQToolButton( parent, name )
    {
       setText( text );
@@ -146,7 +146,7 @@ protected:
 PMLabelAction::PMLabelAction( const TQString &text, TQObject *parent, const char *name )
     : TDEAction( text, 0, parent, name )
 {
-   m_button = 0;
+   m_button = nullptr;
 }
 
 int PMLabelAction::plug( TQWidget *widget, int index )
@@ -186,7 +186,7 @@ void PMLabelAction::unplug( TQWidget *widget )
          removeContainer( idx );
       }
       
-      m_button = 0;
+      m_button = nullptr;
       return;
    }
 }
@@ -244,7 +244,7 @@ void PMSpinBoxAction::unplug( TQWidget *w )
    toolBar->removeItem( itemId( idx ) );
 
    removeContainer( idx );
-   m_spinBox = 0L;
+   m_spinBox = nullptr;
 }
 
 #include "pmactions.moc"

@@ -166,63 +166,63 @@ public: \
    \
    PropertyClass( const TQString& name, SetIntPtr setFktn, GetIntPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Integer, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setInt = setFktn; \
       m_getFunction.getInt = getFktn; \
    } \
    PropertyClass( const TQString& name, SetUnsignedPtr setFktn, GetUnsignedPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Unsigned, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setUnsigned = setFktn; \
       m_getFunction.getUnsigned = getFktn; \
    } \
    PropertyClass( const TQString& name, SetDoublePtr setFktn, GetDoublePtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Double, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setDouble = setFktn; \
       m_getFunction.getDouble = getFktn; \
    } \
    PropertyClass( const TQString& name, SetBoolPtr setFktn, GetBoolPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Bool, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setBool = setFktn; \
       m_getFunction.getBool = getFktn; \
    } \
    PropertyClass( const TQString& name, SetThreeStatePtr setFktn, GetThreeStatePtr getFktn ) \
          : PMPropertyBase( name, PMVariant::ThreeState, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setThreeState = setFktn; \
       m_getFunction.getThreeState = getFktn; \
    } \
    PropertyClass( const TQString& name, SetStringPtr setFktn, GetStringPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::String, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setString = setFktn; \
       m_getFunction.getString = getFktn; \
    } \
    PropertyClass( const TQString& name, SetVectorPtr setFktn, GetVectorPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Vector, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setVector = setFktn; \
       m_getFunction.getVector = getFktn; \
    } \
    PropertyClass( const TQString& name, SetColorPtr setFktn, GetColorPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::Color, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setColor = setFktn; \
       m_getFunction.getColor = getFktn; \
    } \
    PropertyClass( const TQString& name, SetObjectPtr setFktn, GetObjectPtr getFktn ) \
          : PMPropertyBase( name, PMVariant::ObjectPointer, \
-                           setFktn == 0, getFktn == 0 ) \
+                           setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunction.setObject = setFktn; \
       m_getFunction.getObject = getFktn; \
@@ -357,8 +357,8 @@ public:
     * a new object of that type. factoryMethod may be 0 for
     * abstract classes.
     */
-   PMMetaObject( const TQString& className, PMMetaObject* superClass = 0,
-                 PMObjectFactoryMethod factoryMethod = 0 );
+   PMMetaObject( const TQString& className, PMMetaObject* superClass = nullptr,
+                 PMObjectFactoryMethod factoryMethod = nullptr );
    /**
     * Destructor
     */
@@ -380,7 +380,7 @@ public:
     * Returns true if the class is an abstract class
     * (if no factory method was set in the constructor)
     */
-   bool isAbstract( ) const { return m_factory == 0; }
+   bool isAbstract( ) const { return m_factory == nullptr; }
 
    /**
     * Adds a property.

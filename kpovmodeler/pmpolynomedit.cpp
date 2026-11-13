@@ -32,7 +32,7 @@
 PMPolynomEdit::PMPolynomEdit( TQWidget* parent, const char* name )
       : Base( parent, name )
 {
-   m_pDisplayedObject = 0;
+   m_pDisplayedObject = nullptr;
    m_currentOrder = 0;
    m_readOnly = false;
 }
@@ -112,7 +112,7 @@ void PMPolynomEdit::displayCoefficients( const PMVector& co, int cOrder,
       int i;
       
       TQGridLayout* gl = new TQGridLayout( m_pPolyWidget, nr * 2 - 1, 9, 0 );
-      TQLabel* l = 0;
+      TQLabel* l = nullptr;
       PMFloatEdit* edit;
       PMFormulaLabel* fl;
       

@@ -147,7 +147,7 @@ protected:
     * The default view structure has to be created when this function
     * is called first.
     */
-   virtual PMViewStructure* defaultViewStructure( ) const { return 0; }
+   virtual PMViewStructure* defaultViewStructure( ) const { return nullptr; }
    /**
     * Returns a key that represents the view structure parameter.
     *

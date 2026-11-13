@@ -32,8 +32,8 @@ PMDefinePropertyClass( PMCamera, PMCameraProperty );
 PMDefineEnumPropertyClass( PMCamera, PMCamera::CameraType,
                            PMCameraTypeProperty );
 
-PMViewStructure* PMCamera::s_pDefaultViewStructure = 0;
-PMMetaObject* PMCamera::s_pMetaObject = 0;
+PMViewStructure* PMCamera::s_pDefaultViewStructure = nullptr;
+PMMetaObject* PMCamera::s_pMetaObject = nullptr;
 PMObject* createNewCamera( PMPart* part )
 {
    return new PMCamera( part );
@@ -190,7 +190,7 @@ PMMetaObject* PMCamera::metaObject( ) const
          new PMCameraProperty( "sky", &PMCamera::setSky,
                          &PMCamera::sky ) );
       s_pMetaObject->addProperty(
-         new PMCameraProperty( "aspect", 0, &PMCamera::aspect ) );
+         new PMCameraProperty( "aspect", nullptr, &PMCamera::aspect ) );
 
       s_pMetaObject->addProperty(
          new PMCameraProperty( "angleEnabled", &PMCamera::enableAngle,
@@ -757,12 +757,12 @@ void PMCamera::cleanUp( ) const
    if( s_pDefaultViewStructure )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
    }
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
 
    Base::cleanUp( );

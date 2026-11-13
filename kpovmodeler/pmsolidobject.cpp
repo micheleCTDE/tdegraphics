@@ -23,7 +23,7 @@
 
 PMDefinePropertyClass( PMSolidObject, PMSolidObjectProperty );
 
-PMMetaObject* PMSolidObject::s_pMetaObject = 0;
+PMMetaObject* PMSolidObject::s_pMetaObject = nullptr;
 
 PMSolidObject::PMSolidObject( PMPart* part )
       : Base( part )
@@ -61,7 +61,7 @@ void PMSolidObject::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

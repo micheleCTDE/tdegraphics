@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMFinishEdit with parent and name
     */
-   PMFinishEdit( TQWidget* parent, const char* name = 0 );
+   PMFinishEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -50,7 +50,7 @@ const PMSphereSweep::SplineType defaultSplineType = PMSphereSweep::LinearSpline;
 PMDefinePropertyClass( PMSphereSweep, PMSphereSweepProperty );
 PMDefineEnumPropertyClass( PMSphereSweep, PMSphereSweep::SplineType, PMSplineTypeProperty );
 
-PMMetaObject* PMSphereSweep::s_pMetaObject = 0;
+PMMetaObject* PMSphereSweep::s_pMetaObject = nullptr;
 PMObject* createNewSphereSweep( PMPart* part )
 {
    return new PMSphereSweep( part );
@@ -240,7 +240,7 @@ void PMSphereSweep::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

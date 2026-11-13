@@ -48,7 +48,7 @@ public:
    /**
     * Creates a PMBlendMapModifiersEdit with parent and name
     */
-   PMBlendMapModifiersEdit( TQWidget* parent, const char* name = 0 );
+   PMBlendMapModifiersEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

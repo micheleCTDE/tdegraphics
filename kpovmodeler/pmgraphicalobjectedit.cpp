@@ -31,7 +31,7 @@ const int c_maxValue = 1000;
 PMGraphicalObjectEdit::PMGraphicalObjectEdit( TQWidget* parent, const char* name )
       : Base( parent, name )
 {
-   m_pDisplayedObject = 0;
+   m_pDisplayedObject = nullptr;
 }
 
 void PMGraphicalObjectEdit::createBottomWidgets( )
@@ -144,7 +144,7 @@ void PMGraphicalObjectEdit::slotLevelChanged( int )
 void PMGraphicalObjectEdit::recalculateResultingVisibility( )
 {
    PMObject* o = m_pDisplayedObject->parent( );
-   PMGraphicalObject* go = 0;
+   PMGraphicalObject* go = nullptr;
    int level = 0;
    bool absoluteFound = false;
 

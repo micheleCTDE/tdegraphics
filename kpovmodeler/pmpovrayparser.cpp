@@ -143,7 +143,7 @@ void PMPovrayParser::topParse( )
 
    do
    {
-      if( !parseChildObjects( 0 ) )
+      if( !parseChildObjects( nullptr ) )
          m_token = EOF_TOK;
       if( m_token != EOF_TOK )
       {
@@ -194,7 +194,7 @@ bool PMPovrayParser::parseBool( )
 bool PMPovrayParser::parseChildObjects( PMCompositeObject* parent,
                                         int max /* = -1 */ )
 {
-   PMObject* child = 0;
+   PMObject* child = nullptr;
    bool finished = false;
    bool error = false;
    bool noChild = false;
@@ -212,7 +212,7 @@ bool PMPovrayParser::parseChildObjects( PMCompositeObject* parent,
          child = m_skippedComments.take( 0 );
       else
       {
-         child = 0;
+         child = nullptr;
          noChild = false;
 
          // some objects
@@ -391,7 +391,7 @@ bool PMPovrayParser::parseChildObjects( PMCompositeObject* parent,
                if( child )
                {
                   error = !parsePattern( ( PMPattern* ) child );
-                  child = 0;
+                  child = nullptr;
                   noChild = true;
                }
                else
@@ -415,7 +415,7 @@ bool PMPovrayParser::parseChildObjects( PMCompositeObject* parent,
                if( child )
                {
                   error = !parseBlendMapModifiers( ( PMBlendMapModifiers* ) child );
-                  child = 0;
+                  child = nullptr;
                   noChild = 0;
                }
                else
@@ -811,7 +811,7 @@ bool PMPovrayParser::parseChildObjects( PMCompositeObject* parent,
          if( !insertChild( child, parent ) )
          {
             delete child;
-            child = 0;
+            child = nullptr;
          }
          else if( child->isA( "Declare" ) )
             checkID( ( PMDeclare* ) child );
@@ -1628,7 +1628,7 @@ bool PMPovrayParser::parseObjectModifiers( PMGraphicalObject* o )
 {
    bool finished = false;
 
-   PMSolidObject* so = 0;
+   PMSolidObject* so = nullptr;
    if( o->isA( "SolidObject" ) )
       so = ( PMSolidObject* ) o;
 
@@ -4443,7 +4443,7 @@ bool PMPovrayParser::parsePigment( PMPigment* pigment, bool parseOuter )
                if( !insertChild( sc, pigment ) )
                {
                   delete sc;
-                  sc = 0;
+                  sc = nullptr;
                }
             }
             break;
@@ -5352,7 +5352,7 @@ bool PMPovrayParser::parseColorMap( PMColorMap* colorMap )
    double f_number1, f_number2;
    PMColor color1, color2;
    PMSolidColor* solidColor;
-   PMSolidColor* lastColor = 0;
+   PMSolidColor* lastColor = nullptr;
    TQValueList<double> mapValues;
    bool newEntry;
    bool twoColors;
@@ -6355,8 +6355,8 @@ bool PMPovrayParser::parseFinish( PMFinish* finish )
 
 bool PMPovrayParser::parseDeclare( PMDeclare* decl )
 {
-   PMObject* child = 0;
-   PMTexture* texture = 0;
+   PMObject* child = nullptr;
+   PMTexture* texture = nullptr;
    bool error = false;
 
    switch( m_token )
@@ -6461,7 +6461,7 @@ bool PMPovrayParser::parseDeclare( PMDeclare* decl )
             if( !insertChild( texture, decl ) )
             {
                delete texture;
-               texture = 0;
+               texture = nullptr;
             }
          }
          break;
@@ -6566,7 +6566,7 @@ bool PMPovrayParser::parseDeclare( PMDeclare* decl )
       if( !insertChild( child, decl ) )
       {
          delete child;
-         child = 0;
+         child = nullptr;
       }
    }
    return !error;
@@ -6591,7 +6591,7 @@ bool PMPovrayParser::parseObject( PMCompositeObject* parent )
             break;
          default:
          {
-            PMObject* lastChild = 0;
+            PMObject* lastChild = nullptr;
             if( parent )
                lastChild = parent->lastChild( );
             else
@@ -6600,7 +6600,7 @@ bool PMPovrayParser::parseObject( PMCompositeObject* parent )
             error = !parseChildObjects( parent, 1 );
             if( !error )
             {
-               PMObject* newLast = 0;
+               PMObject* newLast = nullptr;
                if( parent )
                   newLast = parent->lastChild( );
                else

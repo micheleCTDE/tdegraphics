@@ -42,7 +42,7 @@ public:
    /**
     * Creates a PMPhotonsEdit with parent and name
     */
-   PMPhotonsEdit( TQWidget* parent, const char* name = 0 );
+   PMPhotonsEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

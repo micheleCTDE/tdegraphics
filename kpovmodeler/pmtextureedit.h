@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMTextureEdit with parent and name
     */
-   PMTextureEdit( TQWidget* parent, const char* name = 0 );
+   PMTextureEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

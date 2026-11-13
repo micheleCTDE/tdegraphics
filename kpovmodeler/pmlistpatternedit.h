@@ -43,7 +43,7 @@ public:
    /**
     * Creates a PMListPatternEdit with parent and name
     */
-   PMListPatternEdit( TQWidget* parent, const char* name = 0 );
+   PMListPatternEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

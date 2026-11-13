@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMHeightFieldEdit with parent and name
     */
-   PMHeightFieldEdit( TQWidget* parent, const char* name = 0 );
+   PMHeightFieldEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

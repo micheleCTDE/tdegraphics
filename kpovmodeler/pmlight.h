@@ -288,7 +288,7 @@ protected:
    /** */
    virtual void createViewStructure( );
    /** */
-   virtual PMViewStructure* defaultViewStructure( ) const { return 0; }
+   virtual PMViewStructure* defaultViewStructure( ) const { return nullptr; }
 
 private:
    /**

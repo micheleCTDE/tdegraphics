@@ -169,7 +169,7 @@ void PMPrototypeManager::addPrototype( PMObject* obj )
       while( metaObject )
       {
          if( m_metaDict.find( metaObject->className( ) ) )
-            metaObject = 0;
+            metaObject = nullptr;
          else
          {
             m_metaDict.insert( metaObject->className( ), metaObject );
@@ -204,18 +204,18 @@ const TQValueList<PMDeclareDescription>& PMPrototypeManager::declarationTypes( )
 PMObject* PMPrototypeManager::newObject( const TQString& name ) const
 {
    if( name.isEmpty( ) )
-      return 0;
+      return nullptr;
 
    PMMetaObject* meta = m_metaDict.find( name );
    if( !meta )
-      return 0;
+      return nullptr;
    return meta->newObject( m_pPart );
 }
 
 PMMetaObject* PMPrototypeManager::metaObject( const TQString& name ) const
 {
    if( name.isNull( ) )
-      return 0;
+      return nullptr;
    return m_metaDict.find( name );
 }
 

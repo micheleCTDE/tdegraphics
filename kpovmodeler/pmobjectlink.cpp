@@ -30,7 +30,7 @@
 
 PMDefinePropertyClass( PMObjectLink, PMObjectLinkProperty );
 
-PMMetaObject* PMObjectLink::s_pMetaObject = 0;
+PMMetaObject* PMObjectLink::s_pMetaObject = nullptr;
 PMObject* createNewObjectLink( PMPart* part )
 {
    return new PMObjectLink( part );
@@ -39,13 +39,13 @@ PMObject* createNewObjectLink( PMPart* part )
 PMObjectLink::PMObjectLink( PMPart* part )
       : Base( part )
 {
-   m_pLinkedObject = 0;
+   m_pLinkedObject = nullptr;
 }
 
 PMObjectLink::PMObjectLink( const PMObjectLink& o )
       : Base( o )
 {
-   m_pLinkedObject = 0;
+   m_pLinkedObject = nullptr;
    setLinkedObject( o.m_pLinkedObject );
 }
 
@@ -76,7 +76,7 @@ void PMObjectLink::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -115,7 +115,7 @@ bool PMObjectLink::setLinkedObject( PMDeclare* obj )
    }
    else
    {
-      if( m_pLinkedObject != 0 )
+      if( m_pLinkedObject )
       {
          if( m_pMemento )
          {
@@ -124,7 +124,7 @@ bool PMObjectLink::setLinkedObject( PMDeclare* obj )
             m_pMemento->addChangedObject( m_pLinkedObject, PMCData );
          }
          m_pLinkedObject->removeLinkedObject( this );
-         m_pLinkedObject = 0;
+         m_pLinkedObject = nullptr;
       }
       return true;
    }
@@ -133,8 +133,8 @@ bool PMObjectLink::setLinkedObject( PMDeclare* obj )
 
 void PMObjectLink::setLinkedObjectProperty( PMObject* o )
 {
-   if( o == 0 )
-      setLinkedObject( 0 );
+   if( !o )
+      setLinkedObject( nullptr );
    else if( o->isA( "Declare" ) )
       setLinkedObject( ( PMDeclare* ) o );
 }

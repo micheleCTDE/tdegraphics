@@ -44,10 +44,10 @@ class PMDockSplitter : public TQWidget
   TQ_OBJECT
   
 public:
-  PMDockSplitter(TQWidget *parent= 0, const char *name= 0, TQt::Orientation orient=TQt::Vertical, int pos= 50, bool highResolution=false);  
+  PMDockSplitter(TQWidget *parent= nullptr, const char *name= nullptr, TQt::Orientation orient=TQt::Vertical, int pos= 50, bool highResolution=false);
   virtual ~PMDockSplitter(){};
 
-  void activate(TQWidget *c0, TQWidget *c1 = 0L);
+  void activate(TQWidget *c0, TQWidget *c1 = nullptr);
   void deactivate();
 
   int separatorPos() const;
@@ -99,7 +99,7 @@ class PMDockButton_Private : public TQPushButton
   TQ_OBJECT
   
 public:
-  PMDockButton_Private( TQWidget *parent=0, const char *name=0 );
+  PMDockButton_Private( TQWidget *parent=nullptr, const char *name=nullptr );
   ~PMDockButton_Private();
 
 protected:
@@ -126,7 +126,7 @@ public slots:
   /**
    * Especially used for Tab page docking. Switching the pages requires additional setFocus() for the embedded widget.
    */
-  void slotFocusEmbeddedWidget(TQWidget* w = 0L);
+  void slotFocusEmbeddedWidget(TQWidget* w = nullptr);
 
 public:
   int index;

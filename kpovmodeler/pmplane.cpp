@@ -33,13 +33,13 @@ const double defaultPlaneDistance = 0;
 const PMVector defaultPlaneNormal = PMVector ( 0.0, 1.0, 0.0 );
 
 /** default plane structure */
-PMViewStructure* PMPlane::s_pDefaultViewStructure = 0;
+PMViewStructure* PMPlane::s_pDefaultViewStructure = nullptr;
 double PMPlane::s_planeSize = c_defaultPlaneSize;
 int PMPlane::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMPlane, PMPlaneProperty );
 
-PMMetaObject* PMPlane::s_pMetaObject = 0;
+PMMetaObject* PMPlane::s_pMetaObject = nullptr;
 PMObject* createNewPlane( PMPart* part )
 {
    return new PMPlane( part );
@@ -254,7 +254,7 @@ void PMPlane::setPlaneSize( double size )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -266,11 +266,11 @@ void PMPlane::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

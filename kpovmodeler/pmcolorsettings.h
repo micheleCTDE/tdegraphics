@@ -37,7 +37,7 @@ public:
    /**
     * Default constructor
     */
-   PMColorSettings( TQWidget* parent, const char* name = 0 );
+   PMColorSettings( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displaySettings( );
    /** */

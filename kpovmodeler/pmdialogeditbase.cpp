@@ -98,16 +98,16 @@ const TQString c_globalSettingsCode = TQString(
 PMDialogEditBase::PMDialogEditBase( TQWidget* parent, const char* name )
       : TQWidget( parent, name )
 {
-   m_pDisplayedObject = 0;
-   m_pPart = 0;
+   m_pDisplayedObject = nullptr;
+   m_pPart = nullptr;
 
-   m_pTexturePreviewWidget = 0;
-   m_pOutputWidget = 0;
-   m_pRenderWidget = 0;
-   m_pRenderFrame = 0;
-   m_pPreviewLocalBox = 0;
-   m_pPreviewButton = 0;
-   m_pOutputButton = 0;
+   m_pTexturePreviewWidget = nullptr;
+   m_pOutputWidget = nullptr;
+   m_pRenderWidget = nullptr;
+   m_pRenderFrame = nullptr;
+   m_pPreviewLocalBox = nullptr;
+   m_pPreviewButton = nullptr;
+   m_pOutputButton = nullptr;
 }
 
 PMDialogEditBase::~PMDialogEditBase( )
@@ -315,8 +315,8 @@ void PMDialogEditBase::restoreConfig( TDEConfig* cfg )
 void PMDialogEditBase::findTextures( PMObject*& global, PMObject*& local ) const
 {
    PMObject* o;
-   global = 0;
-   local = 0;
+   global = nullptr;
+   local = nullptr;
 
    for( o = m_pDisplayedObject; o; o = o->parent( ) )
    {
@@ -359,8 +359,8 @@ void PMDialogEditBase::findTextures( PMObject*& global, PMObject*& local ) const
 void PMDialogEditBase::slotTexturePreview( )
 {
    PMObject* o;
-   PMObject* local = 0;
-   PMObject* global = 0;
+   PMObject* local = nullptr;
+   PMObject* global = nullptr;
 
    if( !m_pRenderWidget )
       return;

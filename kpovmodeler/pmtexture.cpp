@@ -25,7 +25,7 @@
 
 PMDefinePropertyClass( PMTexture, PMTextureProperty );
 
-PMMetaObject* PMTexture::s_pMetaObject = 0;
+PMMetaObject* PMTexture::s_pMetaObject = nullptr;
 PMObject* createNewTexture( PMPart* part )
 {
    return new PMTexture( part );
@@ -62,7 +62,7 @@ void PMTexture::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

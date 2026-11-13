@@ -30,18 +30,18 @@
 
 PMDefinePropertyClass( PMTextureBase, PMTextureBaseProperty );
 
-PMMetaObject* PMTextureBase::s_pMetaObject = 0;
+PMMetaObject* PMTextureBase::s_pMetaObject = nullptr;
 
 PMTextureBase::PMTextureBase( PMPart* part )
       : Base( part )
 {
-   m_pLinkedObject = 0;
+   m_pLinkedObject = nullptr;
 }
 
 PMTextureBase::PMTextureBase( const PMTextureBase& b )
       : Base( b )
 {
-   m_pLinkedObject = 0;
+   m_pLinkedObject = nullptr;
    setLinkedObject( b.m_pLinkedObject );
 }
 
@@ -58,7 +58,7 @@ PMMetaObject* PMTextureBase::metaObject( ) const
          new PMTextureBaseProperty( "linkedObject", &PMTextureBase::setLinkedObjectProperty,
                          &PMTextureBase::linkedObjectProperty ) );
       s_pMetaObject->addProperty(
-         new PMTextureBaseProperty( "hasLinkedObject", 0, &PMTextureBase::hasLinkedObject ) );
+         new PMTextureBaseProperty( "hasLinkedObject", nullptr, &PMTextureBase::hasLinkedObject ) );
    }
    return s_pMetaObject;
 }
@@ -68,7 +68,7 @@ void PMTextureBase::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -104,7 +104,7 @@ bool PMTextureBase::setLinkedObject( PMDeclare* obj )
    }
    else
    {
-      if( m_pLinkedObject != 0 )
+      if( m_pLinkedObject )
       {
          if( m_pMemento )
          {
@@ -113,7 +113,7 @@ bool PMTextureBase::setLinkedObject( PMDeclare* obj )
             m_pMemento->addChangedObject( m_pLinkedObject, PMCData );
          }
          m_pLinkedObject->removeLinkedObject( this );
-         m_pLinkedObject = 0;
+         m_pLinkedObject = nullptr;
       }
       return true;
    }
@@ -122,8 +122,8 @@ bool PMTextureBase::setLinkedObject( PMDeclare* obj )
 
 void PMTextureBase::setLinkedObjectProperty( PMObject* o )
 {
-   if( o == 0 )
-      setLinkedObject( 0 );
+   if( !o )
+      setLinkedObject( nullptr );
    else if( o->isA( "Declare" ) )
       setLinkedObject( ( PMDeclare* ) o );
 }

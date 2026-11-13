@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMPigmentEdit with parent and name
     */
-   PMPigmentEdit( TQWidget* parent, const char* name = 0 );
+   PMPigmentEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

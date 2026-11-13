@@ -34,7 +34,7 @@ const double c_defaultmajorRadius = 0.5;
 const bool c_defaultsturm = false;
 
 /** default Torus structure */
-PMViewStructure* PMTorus::s_pDefaultViewStructure = 0;
+PMViewStructure* PMTorus::s_pDefaultViewStructure = nullptr;
 
 int PMTorus::s_vStep = c_defaultTorusVSteps;
 int PMTorus::s_uStep = c_defaultTorusUSteps;
@@ -42,7 +42,7 @@ int PMTorus::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMTorus, PMTorusProperty );
 
-PMMetaObject* PMTorus::s_pMetaObject = 0;
+PMMetaObject* PMTorus::s_pMetaObject = nullptr;
 PMObject* createNewTorus( PMPart* part )
 {
    return new PMTorus( part );
@@ -245,7 +245,7 @@ PMViewStructure* PMTorus::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int uStep = (int)( ( (float)s_uStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
       int vStep = (int)( ( (float)s_vStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
 
@@ -341,7 +341,7 @@ void PMTorus::setUSteps( int u )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -357,7 +357,7 @@ void PMTorus::setVSteps( int v )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -369,11 +369,11 @@ void PMTorus::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

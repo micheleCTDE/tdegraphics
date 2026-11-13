@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMBlobSphereEdit with parent and name
     */
-   PMBlobSphereEdit( TQWidget* parent, const char* name = 0 );
+   PMBlobSphereEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

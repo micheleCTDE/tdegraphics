@@ -25,7 +25,7 @@
 
 PMDefinePropertyClass( PMClippedBy, PMClippedByProperty );
 
-PMMetaObject* PMClippedBy::s_pMetaObject = 0;
+PMMetaObject* PMClippedBy::s_pMetaObject = nullptr;
 PMObject* createNewClippedBy( PMPart* part )
 {
    return new PMClippedBy( part );
@@ -47,7 +47,7 @@ PMMetaObject* PMClippedBy::metaObject( ) const
       s_pMetaObject = new PMMetaObject( "ClippedBy", Base::metaObject( ),
                                         createNewClippedBy );
       s_pMetaObject->addProperty(
-         new PMClippedByProperty( "boundedBy", 0, &PMClippedBy::boundedBy ) );
+         new PMClippedByProperty( "boundedBy", nullptr, &PMClippedBy::boundedBy ) );
    }
    return s_pMetaObject;
 }
@@ -57,7 +57,7 @@ void PMClippedBy::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

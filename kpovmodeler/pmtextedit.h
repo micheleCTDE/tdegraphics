@@ -43,7 +43,7 @@ public:
    /**
     * Creates a PMTextEdit with parent and name
     */
-   PMTextEdit( TQWidget* parent, const char* name = 0 );
+   PMTextEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

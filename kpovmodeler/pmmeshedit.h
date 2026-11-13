@@ -41,7 +41,7 @@ public:
    /**
     * Creates a PMMeshEdit with parent and name
     */
-   PMMeshEdit( TQWidget* parent, const char* name = 0 );
+   PMMeshEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

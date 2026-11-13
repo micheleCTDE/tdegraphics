@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMScaleEdit with parent and name
     */
-   PMScaleEdit( TQWidget* parent, const char* name = 0 );
+   PMScaleEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

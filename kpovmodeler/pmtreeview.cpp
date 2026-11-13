@@ -66,12 +66,12 @@ PMTreeView::PMTreeView( PMPart* part, TQWidget* parent /*= 0*/,
    m_itemSelected = false;
    m_itemDeselected = false;
    m_selectionCleared = false;
-   m_pLastSelected = 0;
+   m_pLastSelected = nullptr;
    m_event = false;
    m_pressed = false;
-   m_pDragOverItem = 0;
+   m_pDragOverItem = nullptr;
    m_acceptSelect = false;
-   m_pressedItem = 0;
+   m_pressedItem = nullptr;
 
    viewport( )->setAcceptDrops( true );
    viewport( )->setMouseTracking( true );
@@ -97,7 +97,7 @@ PMTreeView::~PMTreeView( )
 void PMTreeView::slotObjectChanged( PMObject* obj, const int mode,
                                     TQObject* sender )
 {
-   PMTreeViewItem* pTreeItem = 0;
+   PMTreeViewItem* pTreeItem = nullptr;
    bool as = m_acceptSelect;
    m_acceptSelect = true;
 
@@ -118,7 +118,7 @@ void PMTreeView::slotObjectChanged( PMObject* obj, const int mode,
             if( pParentTreeItem )
             {
                PMObject* hObj = obj->prevSibling( );
-               TQListViewItem* pSibling = 0;
+               TQListViewItem* pSibling = nullptr;
                bool found = false;
 
                if( hObj )
@@ -236,7 +236,7 @@ void PMTreeView::slotObjectChanged( PMObject* obj, const int mode,
 
 PMTreeViewItem* PMTreeView::findObject( const PMObject* obj )
 {
-   PMTreeViewItem* pTreeItem = 0;
+   PMTreeViewItem* pTreeItem = nullptr;
 
    if( !obj->parent( ) )
    {
@@ -257,7 +257,7 @@ PMTreeViewItem* PMTreeView::findObject( const PMObject* obj )
                return pTreeItem;
       }
    }
-   return 0;
+   return nullptr;
 }
 
 
@@ -281,8 +281,8 @@ void PMTreeView::selectItem( TQListViewItem* /*sitem*/ )
 
 void PMTreeView::addChildItems( PMTreeViewItem* item )
 {
-   PMObject* obj = 0;
-   PMTreeViewItem* listItem = 0;
+   PMObject* obj = nullptr;
+   PMTreeViewItem* listItem = nullptr;
 
    for( obj = item->object( )->firstChild( ); obj; obj = obj->nextSibling( ) )
    {
@@ -317,9 +317,9 @@ void PMTreeView::slotRefresh( )
 void PMTreeView::slotClear( )
 {
    clear( );
-   m_pLastSelected = 0;
-   m_pDragOverItem = 0;
-   m_pressedItem = 0;
+   m_pLastSelected = nullptr;
+   m_pDragOverItem = nullptr;
+   m_pressedItem = nullptr;
 }
 
 void PMTreeView::itemSelected( PMTreeViewItem* item, bool selected )
@@ -346,7 +346,7 @@ void PMTreeView::contentsMousePressEvent( TQMouseEvent * e )
 {
    m_itemSelected = false;
    m_itemDeselected = false;
-   m_pLastSelected = 0;
+   m_pLastSelected = nullptr;
    m_selectionCleared = false;
    m_selectOnReleaseEvent = false;
    bool specialAction = false;
@@ -361,7 +361,7 @@ void PMTreeView::contentsMousePressEvent( TQMouseEvent * e )
 
    if( m_selectionCleared )
    {
-      emit objectChanged( 0, PMCNewSelection, this );
+      emit objectChanged( nullptr, PMCNewSelection, this );
       specialAction = true;
    }
    else if( m_itemSelected || m_itemDeselected )
@@ -450,7 +450,7 @@ void PMTreeView::contentsMouseMoveEvent( TQMouseEvent * e )
 {
    m_itemSelected = false;
    m_itemDeselected = false;
-   m_pLastSelected = 0;
+   m_pLastSelected = nullptr;
    m_selectionCleared = false;
 
    m_event = true;
@@ -492,7 +492,7 @@ void PMTreeView::viewportMousePressEvent( TQMouseEvent* e )
              treeStepSize( ) * ( item->depth( ) + ( rootIsDecorated( ) ? 1 : 0 ) )
              + itemMargin( ) ||
              p.x( ) < header( )->cellPos( header( )->mapToActual( 0 ) ) ) )
-         item = 0; // p is on the root decoration
+         item = nullptr; // p is on the root decoration
    }
 
    if( item )
@@ -515,7 +515,7 @@ void PMTreeView::viewportMouseReleaseEvent( TQMouseEvent* e )
       return;
 
    m_pressed = false;
-   m_pressedItem = 0L;
+   m_pressedItem = nullptr;
 
    if( m_selectOnReleaseEvent )
    {
@@ -569,7 +569,7 @@ void PMTreeView::viewportMouseMoveEvent( TQMouseEvent *e )
             {
                kdDebug( PMArea ) << "Drag returned true\n";
                if( !targetDisplaysPart( d->target( ) ) )
-                  m_pPart->dragMoveSelectionTo( 0 );
+                  m_pPart->dragMoveSelectionTo( nullptr );
             }
          }
       }
@@ -585,7 +585,7 @@ void PMTreeView::viewportDragMoveEvent( TQDragMoveEvent *e )
       if( PMObjectDrag::canDecode( e, m_pPart ) )
       {
          PMTreeViewItem *item = ( PMTreeViewItem* ) itemAt( e->pos( ) );
-         PMObject* obj = 0;
+         PMObject* obj = nullptr;
 
          if( !item )
          {
@@ -603,8 +603,8 @@ void PMTreeView::viewportDragMoveEvent( TQDragMoveEvent *e )
             obj = m_pPart->scene( );
             */
 
-            m_pDragOverItem = 0L;
-            obj = 0;
+            m_pDragOverItem = nullptr;
+            obj = nullptr;
          }
          else
          {
@@ -619,7 +619,7 @@ void PMTreeView::viewportDragMoveEvent( TQDragMoveEvent *e )
             else
             {
                accept = false;
-               m_pDragOverItem = 0L;
+               m_pDragOverItem = nullptr;
             }
          }
 
@@ -647,7 +647,7 @@ void PMTreeView::viewportDragMoveEvent( TQDragMoveEvent *e )
 
 void PMTreeView::viewportDragEnterEvent( TQDragEnterEvent *e )
 {
-   m_pDragOverItem = 0L;
+   m_pDragOverItem = nullptr;
 
    if( m_pPart->isReadWrite( ) )
       e->accept( PMObjectDrag::canDecode( e, m_pPart ) );
@@ -657,7 +657,7 @@ void PMTreeView::viewportDragEnterEvent( TQDragEnterEvent *e )
 
 void PMTreeView::viewportDragLeaveEvent( TQDragLeaveEvent* )
 {
-   m_pDragOverItem = 0L;
+   m_pDragOverItem = nullptr;
 }
 
 void PMTreeView::viewportDropEvent( TQDropEvent* e )
@@ -695,27 +695,27 @@ void PMTreeView::viewportDropEvent( TQDropEvent* e )
    else
       e->ignore( );
 
-   m_pDragOverItem = 0L;
+   m_pDragOverItem = nullptr;
 }
 
 void PMTreeView::focusOutEvent( TQFocusEvent* e )
 {
    TQWidget::focusOutEvent( e );
    m_pressed = false;
-   m_pressedItem = 0;
+   m_pressedItem = nullptr;
 }
 
 void PMTreeView::focusInEvent( TQFocusEvent* e )
 {
    TQWidget::focusInEvent( e );
    m_pressed = false;
-   m_pressedItem = 0;
+   m_pressedItem = nullptr;
 }
 
 void PMTreeView::keyPressEvent( TQKeyEvent* e )
 {
    TQListViewItem* current = currentItem( );
-   TQListViewItem* newSelection = 0;
+   TQListViewItem* newSelection = nullptr;
    bool accept = false;
    bool deleteItem = false;
    bool pasteItem = false;

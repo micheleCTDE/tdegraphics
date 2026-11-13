@@ -85,7 +85,7 @@ public:
     */
    virtual PMParser* newParser( PMPart*, TQIODevice* ) const
    {
-      return 0;
+      return nullptr;
    };
    /**
     * Returns a parser to parse the byte array.
@@ -94,7 +94,7 @@ public:
     */
    virtual PMParser* newParser( PMPart*, const TQByteArray& ) const
    {
-      return 0;
+      return nullptr;
    };
    /**
     * Returns an output device to export objects or the complete
@@ -104,14 +104,14 @@ public:
     */
    virtual PMSerializer* newSerializer( TQIODevice* )
    {
-      return 0;
+      return nullptr;
    }
    /**
     * Returns a new renderer
     */
    virtual PMRenderer* newRenderer( PMPart* ) const
    {
-      return 0;
+      return nullptr;
    }
    /**
     * Returns the mime type for this format

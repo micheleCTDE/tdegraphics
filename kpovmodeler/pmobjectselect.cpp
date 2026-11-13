@@ -87,7 +87,7 @@ TQSize PMObjectSelect::s_size = TQSize( 200, 300 );
 PMObjectSelect::PMObjectSelect( TQWidget* parent, const char* name, bool modal )
       : KDialogBase( parent, name, modal, i18n( "Choose Object" ), Ok | Cancel )
 {
-   m_pSelectedObject = 0;
+   m_pSelectedObject = nullptr;
    m_pListBox = new TQListBox( this );
    setMainWidget( m_pListBox );
    setInitialSize( s_size );

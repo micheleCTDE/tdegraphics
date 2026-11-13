@@ -46,7 +46,7 @@ const PMLathe::SplineType defaultSplineType = PMLathe::LinearSpline;
 PMDefinePropertyClass( PMLathe, PMLatheProperty );
 PMDefineEnumPropertyClass( PMLathe, PMLathe::SplineType, PMSplineTypeProperty );
 
-PMMetaObject* PMLathe::s_pMetaObject = 0;
+PMMetaObject* PMLathe::s_pMetaObject = nullptr;
 PMObject* createNewLathe( PMPart* part )
 {
    return new PMLathe( part );
@@ -223,7 +223,7 @@ void PMLathe::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -534,15 +534,15 @@ void PMLathe::controlPoints( PMControlPointList& list )
    TQValueList<PMVector>::Iterator it;
    int i, d;
 
-   PM2DControlPoint* cp = 0;
+   PM2DControlPoint* cp = nullptr;
    TQPtrList<PM2DControlPoint> tmp[2];
 
    for( d = 0; d < 2; ++d )
    {
       if( m_splineType != BezierSpline )
       {
-         PM2DControlPoint* firstPoint = 0;
-         PM2DControlPoint* lastPoint = 0;
+         PM2DControlPoint* firstPoint = nullptr;
+         PM2DControlPoint* lastPoint = nullptr;
 
          for( it = m_points.begin( ), i = 0; it != m_points.end( ); ++it, ++i )
          {
@@ -566,7 +566,7 @@ void PMLathe::controlPoints( PMControlPointList& list )
       }
       else
       {
-         PM2DControlPoint* helpPoint = 0;
+         PM2DControlPoint* helpPoint = nullptr;
 
          for( it = m_points.begin( ), i = 0; it != m_points.end( ); ++it, ++i )
          {

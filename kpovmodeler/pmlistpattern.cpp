@@ -34,28 +34,28 @@ const PMVector brickSizeDefault = PMVector( 8, 6, 4.5 );
 const double mortarDefault = 0.5;
 const double depthDefault = 0;
 
-PMMetaObject* PMListPattern::s_pMetaObject = 0;
-PMMetaObject* PMColorList::s_pMetaObject = 0;
+PMMetaObject* PMListPattern::s_pMetaObject = nullptr;
+PMMetaObject* PMColorList::s_pMetaObject = nullptr;
 PMObject* createNewColorList( PMPart* part )
 {
    return new PMColorList( part );
 }
-PMMetaObject* PMDensityList::s_pMetaObject = 0;
+PMMetaObject* PMDensityList::s_pMetaObject = nullptr;
 PMObject* createNewDensityList( PMPart* part )
 {
    return new PMDensityList( part );
 }
-PMMetaObject* PMNormalList::s_pMetaObject = 0;
+PMMetaObject* PMNormalList::s_pMetaObject = nullptr;
 PMObject* createNewNormalList( PMPart* part )
 {
    return new PMNormalList( part );
 }
-PMMetaObject* PMPigmentList::s_pMetaObject = 0;
+PMMetaObject* PMPigmentList::s_pMetaObject = nullptr;
 PMObject* createNewPigmentList( PMPart* part )
 {
    return new PMPigmentList( part );
 }
-PMMetaObject* PMTextureList::s_pMetaObject = 0;
+PMMetaObject* PMTextureList::s_pMetaObject = nullptr;
 PMObject* createNewTextureList( PMPart* part )
 {
    return new PMTextureList( part );
@@ -143,7 +143,7 @@ void PMListPattern::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -243,7 +243,7 @@ void PMTextureList::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -282,7 +282,7 @@ void PMPigmentList::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -321,7 +321,7 @@ void PMColorList::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -360,7 +360,7 @@ void PMDensityList::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
@@ -406,7 +406,7 @@ void PMNormalList::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

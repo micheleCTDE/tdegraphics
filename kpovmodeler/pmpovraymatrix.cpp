@@ -26,7 +26,7 @@
 
 PMDefinePropertyClass( PMPovrayMatrix, PMPovrayMatrixProperty );
 
-PMMetaObject* PMPovrayMatrix::s_pMetaObject = 0;
+PMMetaObject* PMPovrayMatrix::s_pMetaObject = nullptr;
 PMObject* createNewPovrayMatrix( PMPart* part )
 {
    return new PMPovrayMatrix( part );
@@ -89,7 +89,7 @@ void PMPovrayMatrix::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

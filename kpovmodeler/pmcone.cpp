@@ -39,13 +39,13 @@ const PMVector defaultEnd2 = PMVector ( 0, -defaultHalfConeSize, 0 );
 const bool defaultOpen = false;
 
 /** default cone structure */
-PMViewStructure* PMCone::s_pDefaultViewStructure = 0;
+PMViewStructure* PMCone::s_pDefaultViewStructure = nullptr;
 int PMCone::s_numSteps = c_defaultConeSteps;
 int PMCone::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMCone, PMConeProperty );
 
-PMMetaObject* PMCone::s_pMetaObject = 0;
+PMMetaObject* PMCone::s_pMetaObject = nullptr;
 PMObject* createNewCone( PMPart* part )
 {
    return new PMCone( part );
@@ -256,7 +256,7 @@ PMViewStructure* PMCone::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int steps = (int)( ( (float)s_numSteps / 2 ) * ( globalDetailLevel( ) + 1 ) );
       s_pDefaultViewStructure = new PMViewStructure( steps  * 2,  steps * 3 );
 
@@ -429,7 +429,7 @@ void PMCone::setSteps( int s )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -441,11 +441,11 @@ void PMCone::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

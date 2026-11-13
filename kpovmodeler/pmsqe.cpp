@@ -30,14 +30,14 @@
 const double c_defaultEastWestExponent = 1.0;
 const double c_defaultNorthSouthExponent = 1.0;
 
-PMViewStructure* PMSuperquadricEllipsoid::s_pDefaultViewStructure = 0;
+PMViewStructure* PMSuperquadricEllipsoid::s_pDefaultViewStructure = nullptr;
 int PMSuperquadricEllipsoid::s_vStep = c_defaultSuperquadricEllipsoidVSteps;
 int PMSuperquadricEllipsoid::s_uStep = c_defaultSuperquadricEllipsoidUSteps;
 int PMSuperquadricEllipsoid::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMSuperquadricEllipsoid, PMSuperquadricEllipsoidProperty );
 
-PMMetaObject* PMSuperquadricEllipsoid::s_pMetaObject = 0;
+PMMetaObject* PMSuperquadricEllipsoid::s_pMetaObject = nullptr;
 PMObject* createNewSuperquadricEllipsoid( PMPart* part )
 {
    return new PMSuperquadricEllipsoid( part );
@@ -209,7 +209,7 @@ PMViewStructure* PMSuperquadricEllipsoid::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int uStep = (int)( ( (float)s_uStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
       int vStep = (int)( ( (float)s_vStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
 
@@ -375,7 +375,7 @@ void PMSuperquadricEllipsoid::setUSteps( int u )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -391,7 +391,7 @@ void PMSuperquadricEllipsoid::setVSteps( int v )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -403,11 +403,11 @@ void PMSuperquadricEllipsoid::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

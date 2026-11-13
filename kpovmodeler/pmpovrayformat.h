@@ -35,7 +35,7 @@ class PMPovraySerializeMethodInfo
 public:
    PMPovraySerializeMethodInfo( )
    {
-      m_method = 0;
+      m_method = nullptr;
    }
    PMPovraySerializeMethodInfo( PMPovraySerializeMethod m )
    {

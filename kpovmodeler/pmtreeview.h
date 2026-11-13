@@ -40,7 +40,7 @@ public:
    /**
     * Default constructor
     */
-   PMTreeViewWidget( PMPart* pare, TQWidget* parent, const char* name = 0 );
+   PMTreeViewWidget( PMPart* pare, TQWidget* parent, const char* name = nullptr );
    
    /** */
    virtual TQString viewType( ) const { return TQString( "treeview" ); }
@@ -61,7 +61,7 @@ public:
     * Creates a PMTreeView with parent and name that displays the
     * document doc
     */
-   PMTreeView( PMPart* part, TQWidget* parent = 0, const char* name = 0 );
+   PMTreeView( PMPart* part, TQWidget* parent = nullptr, const char* name = nullptr );
    /**
     * Deletes the PMTreeView
     */

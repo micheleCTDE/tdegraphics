@@ -48,7 +48,7 @@ public:
    /**
     * Creates a PMSurfaceOfRevolutionEdit with parent and name
     */
-   PMSurfaceOfRevolutionEdit( TQWidget* parent, const char* name = 0 );
+   PMSurfaceOfRevolutionEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

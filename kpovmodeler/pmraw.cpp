@@ -27,7 +27,7 @@
 
 PMDefinePropertyClass( PMRaw, PMRawProperty );
 
-PMMetaObject* PMRaw::s_pMetaObject = 0;
+PMMetaObject* PMRaw::s_pMetaObject = nullptr;
 PMObject* createNewRaw( PMPart* part )
 {
    return new PMRaw( part );
@@ -86,7 +86,7 @@ void PMRaw::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

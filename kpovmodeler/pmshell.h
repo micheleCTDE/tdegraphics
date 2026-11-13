@@ -135,7 +135,7 @@ public:
     *
     * If initPosition is true, the widget is docked to the desktop.
     */
-   PMDockWidget* createView( const TQString& t, PMViewOptions* c = 0,
+   PMDockWidget* createView( const TQString& t, PMViewOptions* c = nullptr,
                              bool initPosition = true );
    //PMDockWidget* createTreeView( );
    //PMDockWidget* createDialogView( );

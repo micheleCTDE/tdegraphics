@@ -44,7 +44,7 @@ const double radiusMediaMultiDefault = 1.0;
 PMDefinePropertyClass( PMGlobalPhotons, PMGlobalPhotonsProperty );
 PMDefineEnumPropertyClass( PMGlobalPhotons, PMGlobalPhotons::PMNumberType, PMNumberProperty );
 
-PMMetaObject* PMGlobalPhotons::s_pMetaObject = 0;
+PMMetaObject* PMGlobalPhotons::s_pMetaObject = nullptr;
 PMObject* createNewGlobalPhotons( PMPart* part )
 {
    return new PMGlobalPhotons( part );
@@ -159,7 +159,7 @@ void PMGlobalPhotons::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

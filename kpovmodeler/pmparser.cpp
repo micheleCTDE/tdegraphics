@@ -60,17 +60,17 @@ void PMParser::init( )
    m_pLocalST.setAutoDelete( true );
    
    m_lineNum = -1;
-   m_pResultList = 0;
+   m_pResultList = nullptr;
    m_errors = 0;
    m_warnings = 0;
    m_bFatalError = false;
    m_shownMessages = 0;
    m_messages.clear( );
    
-   m_pTopParent = 0;
+   m_pTopParent = nullptr;
    m_renamedObjectSymbols.clear( );
    m_okDeclares.clear( );
-   m_pNextCheckDeclare = 0;
+   m_pNextCheckDeclare = nullptr;
 }
 
 PMParser::~PMParser( )
@@ -193,7 +193,7 @@ void PMParser::parse( PMObjectList* list, PMObject* parent,
          if( after )
             m_pNextCheckDeclare = after;
          else
-            m_pNextCheckDeclare = 0;
+            m_pNextCheckDeclare = nullptr;
       }
       else
       {
@@ -213,7 +213,7 @@ void PMParser::parse( PMObjectList* list, PMObject* parent,
             }
             else
             {
-               obj = 0;
+               obj = nullptr;
                stop = true;
             }
          }
@@ -224,7 +224,7 @@ void PMParser::parse( PMObjectList* list, PMObject* parent,
          if( obj )
             m_pNextCheckDeclare = obj->prevSibling( );
          else
-            m_pNextCheckDeclare = 0;
+            m_pNextCheckDeclare = nullptr;
       }
    }
    
@@ -232,7 +232,7 @@ void PMParser::parse( PMObjectList* list, PMObject* parent,
 
    TQPtrListIterator<PMSymbol> it( m_renamedObjectSymbols );
    for( ; it.current( ); ++it )
-      it.current( )->setRenamedSymbol( 0 );
+      it.current( )->setRenamedSymbol( nullptr );
    m_renamedObjectSymbols.clear( );
    m_pLocalST.clear( );
 
@@ -288,7 +288,7 @@ bool PMParser::insertChild( PMObject* child, PMObject* parent )
       // insert error
       // remove all links
       PMRecursiveObjectIterator rit( child );
-      PMDeclare* decl = 0;
+      PMDeclare* decl = nullptr;
       
       for( ; rit.current( ); ++rit )
       {
@@ -420,7 +420,7 @@ PMDeclare* PMParser::checkLink( const TQString& id )
       return s->object( );
    }
    
-   return 0;
+   return nullptr;
 }
 
 PMSymbol* PMParser::getSymbol( const TQString& id ) const

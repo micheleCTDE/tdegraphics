@@ -624,7 +624,7 @@ public:
     * have to be treated as if they are inserted after the object after.
     */
    bool canInsert( const PMObject* parentObject, const TQString& className,
-                   const PMObject* after, const PMObjectList* objectsBetween = 0 );
+                   const PMObject* after, const PMObjectList* objectsBetween = nullptr );
 
    /**
     * Returns true if the object can be inserted as child
@@ -636,7 +636,7 @@ public:
     * Same as canInsert( parentObject, object->class( ), after, objectsBetween )
     */
    bool canInsert( const PMObject* parentObject, const PMObject* object,
-                   const PMObject* after, const PMObjectList* objectsBetween = 0 );
+                   const PMObject* after, const PMObjectList* objectsBetween = nullptr );
 
    /**
     * Returns the number of objects that can be inserted at that position

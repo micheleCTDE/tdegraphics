@@ -52,8 +52,8 @@ PMSettingsDialog::PMSettingsDialog( PMPart* part, TQWidget* parent, const char* 
                      parent, name )
 {
    TQStringList sl;
-   TQWidget* w = 0;
-   PMSettingsDialogPage* p = 0;
+   TQWidget* w = nullptr;
+   PMSettingsDialogPage* p = nullptr;
 
    m_pPart = part;
 
@@ -167,7 +167,7 @@ void PMSettingsDialog::slotOk( )
 void PMSettingsDialog::slotDefault( )
 {
    int currentPage = activePageIndex( );
-   PMSettingsDialogPage* page = 0;
+   PMSettingsDialogPage* page = nullptr;
    TQValueList<PMRegisteredSettingsPage>::const_iterator it;
    for( it = m_pages.begin( ); it != m_pages.end( ) && !page; ++it )
       if( ( *it ).index == currentPage )

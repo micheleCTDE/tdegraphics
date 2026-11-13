@@ -28,8 +28,8 @@ PM2DControlPoint::PM2DControlPoint( const PMVector& point,
    m_type = type;
    m_thirdCoordinate = 0;
    m_scale = 1.0;
-   m_pBasePoint = 0;
-   m_pLatheLink = 0;
+   m_pBasePoint = nullptr;
+   m_pLatheLink = nullptr;
 }
 
 void PM2DControlPoint::graphicalChangeStarted( )

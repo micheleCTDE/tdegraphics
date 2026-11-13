@@ -33,7 +33,7 @@ const double c_defaultRadius = 0.5;
 const PMVector c_defaultCentre = PMVector( 0, 0, 0 );
 
 /** default sphere structure */
-PMViewStructure* PMSphere::s_pDefaultViewStructure = 0;
+PMViewStructure* PMSphere::s_pDefaultViewStructure = nullptr;
 
 int PMSphere::s_vStep = c_defaultSphereVSteps;
 int PMSphere::s_uStep = c_defaultSphereUSteps;
@@ -41,7 +41,7 @@ int PMSphere::s_parameterKey = 0;
 
 PMDefinePropertyClass( PMSphere, PMSphereProperty );
 
-PMMetaObject* PMSphere::s_pMetaObject = 0;
+PMMetaObject* PMSphere::s_pMetaObject = nullptr;
 PMObject* createNewSphere( PMPart* part )
 {
    return new PMSphere( part );
@@ -225,7 +225,7 @@ PMViewStructure* PMSphere::defaultViewStructure( ) const
    if( !s_pDefaultViewStructure || s_pDefaultViewStructure->parameterKey( ) != viewStructureParameterKey( ) )
    {
       delete s_pDefaultViewStructure;
-      s_pDefaultViewStructure = 0;
+      s_pDefaultViewStructure = nullptr;
       int uStep = (int)( ( (float)s_uStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
       int vStep = (int)( ( (float)s_vStep / 2 ) * ( globalDetailLevel( ) + 1 ) );
 
@@ -373,7 +373,7 @@ void PMSphere::setUSteps( int u )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -389,7 +389,7 @@ void PMSphere::setVSteps( int v )
       if( s_pDefaultViewStructure )
       {
          delete s_pDefaultViewStructure;
-         s_pDefaultViewStructure = 0;
+         s_pDefaultViewStructure = nullptr;
       }
    }
    else
@@ -401,11 +401,11 @@ void PMSphere::cleanUp( ) const
 {
    if( s_pDefaultViewStructure )
       delete s_pDefaultViewStructure;
-   s_pDefaultViewStructure = 0;
+   s_pDefaultViewStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

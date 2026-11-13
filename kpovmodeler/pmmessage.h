@@ -41,7 +41,7 @@ public:
     * Creates a message with a text and optionally with
     * a link to an object
     */
-   PMMessage( const TQString& text, PMObject* object = 0 );
+   PMMessage( const TQString& text, PMObject* object = nullptr );
    /**
     * Copy constructor
     */

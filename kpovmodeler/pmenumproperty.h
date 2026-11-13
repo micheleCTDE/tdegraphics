@@ -84,7 +84,7 @@ public: \
    typedef EnumType ( ObjectClass::*GetPtr ) ( void ) const; \
    \
    PropertyClass( const char* name, SetPtr setFktn, GetPtr getFktn ) \
-         : PMEnumProperty( name, setFktn == 0, getFktn == 0 ) \
+         : PMEnumProperty( name, setFktn == nullptr, getFktn == nullptr ) \
    { \
       m_setFunktion = setFktn; \
       m_getFunktion = getFktn; \

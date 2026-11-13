@@ -48,7 +48,7 @@ void PMVector::allocateMemory( unsigned int size )
    m_size = size;
    
    if( m_size == 0 )
-      m_coord = 0;
+      m_coord = nullptr;
    else
       m_coord = ( double* ) malloc( sizeof( double ) * m_size );
 }

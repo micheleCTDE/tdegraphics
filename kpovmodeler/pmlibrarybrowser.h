@@ -52,7 +52,7 @@ public:
    /**
     * Default constructor
     */
-   PMLibraryBrowserView( PMPart* part, TQWidget* parent, const char* name = 0 );
+   PMLibraryBrowserView( PMPart* part, TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual TQString viewType( ) const { return TQString( "librarybrowserview" ); }

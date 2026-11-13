@@ -42,7 +42,7 @@ public:
    /**
     * Creates a PMSphereEdit with parent and name
     */
-   PMSphereEdit( TQWidget* parent, const char* name = 0 );
+   PMSphereEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

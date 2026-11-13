@@ -45,7 +45,7 @@ const double majorRadiusDefault = 1.0;
 PMDefinePropertyClass( PMWarp, PMWarpProperty );
 PMDefineEnumPropertyClass( PMWarp, PMWarp::PMWarpType, PMWarpTypeProperty );
 
-PMMetaObject* PMWarp::s_pMetaObject = 0;
+PMMetaObject* PMWarp::s_pMetaObject = nullptr;
 PMObject* createNewWarp( PMPart* part )
 {
    return new PMWarp( part );
@@ -282,7 +282,7 @@ void PMWarp::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -47,7 +47,7 @@ public:
    /**
     * Creates a PMFogEdit with parent and name
     */
-   PMFogEdit( TQWidget* parent, const char* name = 0 );
+   PMFogEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

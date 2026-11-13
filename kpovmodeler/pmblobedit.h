@@ -41,7 +41,7 @@ public:
    /**
     * Creates a PMBlobEdit with parent and name
     */
-   PMBlobEdit( TQWidget* parent, const char* name = 0 );
+   PMBlobEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMLightGroupEdit with parent and name
     */
-   PMLightGroupEdit( TQWidget* parent, const char* name = 0 );
+   PMLightGroupEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

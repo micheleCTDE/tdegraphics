@@ -80,8 +80,8 @@ public:
       m_colormap = 0;
       m_context = nullptr;
       m_colormapAllocated = false;
-      m_display = 0;
-      m_visualInfo = 0;
+      m_display = nullptr;
+      m_visualInfo = nullptr;
    }
    ~PMGLViewStatic( )
    {
@@ -100,7 +100,7 @@ public:
    XVisualInfo* m_visualInfo;
 };
 
-static PMGLViewStatic* s_pSharedData = 0;
+static PMGLViewStatic* s_pSharedData = nullptr;
 static KStaticDeleter<PMGLViewStatic> s_staticDeleter;
 bool PMGLView::s_bDirect = true;
 
@@ -136,7 +136,7 @@ PMGLView::PMGLView( PMPart* part, PMViewType t,
    m_objectActions.setAutoDelete( true );
 
    m_controlPointsPosition.setAutoDelete( true );
-   m_pUnderMouse = 0;
+   m_pUnderMouse = nullptr;
 
    setCamera( m_pPart->firstCamera( ) );
 
@@ -219,7 +219,7 @@ void PMGLView::initializeGL( )
                                                      GLX_VERSION );
                bool mesa_gl = false;
                if( v )
-                  mesa_gl = strstr( v, "Mesa" ) != 0;
+                  mesa_gl = strstr( v, "Mesa" ) != nullptr;
                if( mesa_gl )
                {
                   XStandardColormap* c;
@@ -291,7 +291,7 @@ void PMGLView::initializeGL( )
 
             // create the context
             // this context is shared between all gl views!
-            s_pSharedData->m_context = glXCreateContext( display, vi, 0, s_bDirect );
+            s_pSharedData->m_context = glXCreateContext( display, vi, nullptr, s_bDirect );
 
             if( s_pSharedData->m_context )
                kdDebug( PMArea ) << "PMGLView: glx context created\n";
@@ -323,8 +323,8 @@ void PMGLView::initializeGL( )
                                 &swa );
 
       // tell the windowmanager to use the colormap
-      Window* colorMapWindows = 0;
-      Window* newWindows = 0;
+      Window* colorMapWindows = nullptr;
+      Window* newWindows = nullptr;
       int num;
       if( XGetWMColormapWindows( display, topLevelWidget( )->winId( ),
                                  &colorMapWindows, &num ) )
@@ -570,7 +570,7 @@ void PMGLView::mousePressEvent( TQMouseEvent* e )
                }
             }
             else
-               selectControlPoint( 0, false );
+               selectControlPoint( nullptr, false );
          }
       }
    }
@@ -666,7 +666,7 @@ void PMGLView::mouseReleaseEvent( TQMouseEvent* e )
          }
       }
       else
-         selectControlPoint( 0, false );
+         selectControlPoint( nullptr, false );
 
       m_bMultipleSelectionMode = false;
    }
@@ -974,7 +974,7 @@ void PMGLView::checkUnderMouse( int x, int y )
 
    if( m_bInverseValid && ( m_type != PMViewCamera ) )
    {
-      m_pUnderMouse = 0;
+      m_pUnderMouse = nullptr;
 //      z = -1e10;
 
       v = m_controlPointsPosition.first( );
@@ -1007,7 +1007,7 @@ void PMGLView::checkUnderMouse( int x, int y )
       }
    }
    else
-      m_pUnderMouse = 0;
+      m_pUnderMouse = nullptr;
 
    setCursor( m_pUnderMouse ? crossCursor : arrowCursor );
    if( m_pUnderMouse != old )
@@ -1049,7 +1049,7 @@ void PMGLView::recalculateControlPointPosition( )
    }
    if( !m_bGraphicalChangeMode )
    {
-      m_pUnderMouse = 0;
+      m_pUnderMouse = nullptr;
       emit controlPointMessage( "" );
    }
 }
@@ -1125,9 +1125,9 @@ void PMGLView::slotClear( )
 {
    m_controlPointsPosition.clear( );
    m_controlPoints.clear( );
-   m_pUnderMouse = 0;
-   m_pCamera = 0;
-   m_pActiveObject = 0;
+   m_pUnderMouse = nullptr;
+   m_pCamera = nullptr;
+   m_pActiveObject = nullptr;
 
    slotStopRendering( );
 }
@@ -1161,13 +1161,13 @@ void PMGLView::slotObjectChanged( PMObject* obj, const int mode,
       }
       else
       {
-         m_pActiveObject = 0;
+         m_pActiveObject = nullptr;
          redraw = true;
       }
    }
    if( mode & ( PMCSelected | PMCDeselected ) )
    {
-      m_pActiveObject = 0;
+      m_pActiveObject = nullptr;
       redraw = true;
    }
    if( mode & ( PMCViewStructure | PMCGraphicalChange ) )
@@ -1222,7 +1222,7 @@ void PMGLView::slotObjectChanged( PMObject* obj, const int mode,
    {
       if( obj->type( ) == "Camera" )
          if( m_pCamera == ( PMCamera* ) obj )
-            setCamera( 0 );
+            setCamera( nullptr );
 
       if( m_type == PMGLView::PMViewCamera )
          if( obj->parent( ) )
@@ -1259,7 +1259,7 @@ void PMGLView::repaint( bool graphicalChange )
          if( obj && ( obj->type( ) != "Scene" ) )
             for( ++it; it.current( ) && obj; ++it )
                if( topLevelRenderingObject( it.current( ) ) != obj )
-                  obj = 0;
+                  obj = nullptr;
       }
 
       if( !obj )
@@ -1573,7 +1573,7 @@ void PMGLView::contextMenu( )
       m_pActiveObject->addObjectActions( m_controlPoints, m_objectActions );
       if( !m_objectActions.isEmpty( ) )
       {
-         PMObjectAction* oa = 0;
+         PMObjectAction* oa = nullptr;
          TQPtrListIterator<PMObjectAction> ait( m_objectActions );
 
          for( ; ait.current( ); ++ait )
@@ -1623,7 +1623,7 @@ void PMGLView::slotCameraView( int id )
 void PMGLView::slotObjectAction( int id )
 {
    TQPtrListIterator<PMObjectAction> it( m_objectActions );
-   PMObjectAction* oa = 0;
+   PMObjectAction* oa = nullptr;
 
    for( ; it.current( ) && !oa; ++it )
       if( it.current( )->menuID( ) == id )

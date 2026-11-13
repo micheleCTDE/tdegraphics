@@ -70,7 +70,7 @@ public:
    /**
     * Default constructor
     */
-   PMViewOptionsWidget( TQWidget* parent, const char* name = 0 )
+   PMViewOptionsWidget( TQWidget* parent, const char* name = nullptr )
          : TQWidget( parent, name )
    {
    }
@@ -96,7 +96,7 @@ public:
    /**
     * Default constructor
     */
-   PMViewBase( TQWidget* parent, const char* name = 0, WFlags f = 0 )
+   PMViewBase( TQWidget* parent, const char* name = nullptr, WFlags f = 0 )
          : TQWidget( parent, name, f )
    {
    }

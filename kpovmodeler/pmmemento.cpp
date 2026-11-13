@@ -88,8 +88,8 @@ PMMemento::PMMemento( PMObject* originator )
 {
    m_data.setAutoDelete( true );
    m_changedObjects.setAutoDelete( true );
-   m_pIDData = 0;
-   m_pOriginatorChange = 0;
+   m_pIDData = nullptr;
+   m_pOriginatorChange = nullptr;
    m_pOriginator = originator;
 }
 
@@ -110,7 +110,7 @@ PMMementoData* PMMemento::findData( PMMetaObject* classType, int vID ) const
           ( it.current( )->valueID( ) == vID ) )
          return it.current( );
    }
-   return 0;
+   return nullptr;
 }
 
 void PMMemento::addData( PMMementoData* data )
@@ -193,7 +193,7 @@ TQString PMMemento::oldID( ) const
 void PMMemento::addChangedObject( PMObject* obj, int mode )
 {
    PMObjectChangeListIterator it( m_changedObjects );
-   PMObjectChange* change = 0;
+   PMObjectChange* change = nullptr;
 
    while( it.current( ) && !change )
    {

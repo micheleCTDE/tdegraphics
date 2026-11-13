@@ -53,7 +53,7 @@ public:
     * should be continued.
     */
    PMErrorDialog( const PMMessageList& messages, int errorFlags,
-                  TQWidget* parent = 0, const char* name = 0 );
+                  TQWidget* parent = nullptr, const char* name = nullptr );
 
    static void saveConfig( TDEConfig* cfg );
    static void restoreConfig( TDEConfig* cfg );

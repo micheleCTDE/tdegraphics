@@ -46,7 +46,7 @@ public:
    /**
     * Creates a PMCameraEdit with parent and name
     */
-   PMCameraEdit( TQWidget* parent, const char* name = 0 );
+   PMCameraEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

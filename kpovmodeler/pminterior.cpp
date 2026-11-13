@@ -32,7 +32,7 @@ const double fadePowerDefault = 0.0;
 
 PMDefinePropertyClass( PMInterior, PMInteriorProperty );
 
-PMMetaObject* PMInterior::s_pMetaObject = 0;
+PMMetaObject* PMInterior::s_pMetaObject = nullptr;
 PMObject* createNewInterior( PMPart* part )
 {
    return new PMInterior( part );
@@ -115,7 +115,7 @@ void PMInterior::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

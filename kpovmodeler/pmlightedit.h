@@ -46,7 +46,7 @@ public:
    /**
     * Creates a PMLightEdit with parent and name
     */
-   PMLightEdit( TQWidget* parent, const char* name = 0 );
+   PMLightEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

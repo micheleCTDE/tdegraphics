@@ -42,7 +42,7 @@ const double reflectionMetallicDefault = 1.0;
 
 PMDefinePropertyClass( PMFinish, PMFinishProperty );
 
-PMMetaObject* PMFinish::s_pMetaObject = 0;
+PMMetaObject* PMFinish::s_pMetaObject = nullptr;
 PMObject* createNewFinish( PMPart* part )
 {
    return new PMFinish( part );
@@ -209,7 +209,7 @@ void PMFinish::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

@@ -38,7 +38,7 @@ public:
    /**
     * Creates a PMPlaneEdit with parent and name
     */
-   PMDiscEdit( TQWidget* parent, const char* name = 0 );
+   PMDiscEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

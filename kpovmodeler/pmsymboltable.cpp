@@ -26,17 +26,17 @@ PMSymbol::PMSymbol( const TQString& id, PMDeclare* o )
    setId( id );
    m_type = Object;
    m_pObj = o;
-   m_pVal = 0;
-   m_pRenamedSymbol = 0;
+   m_pVal = nullptr;
+   m_pRenamedSymbol = nullptr;
 }
 
 PMSymbol::PMSymbol( const TQString& id, const PMValue& v )
 {
    setId( id );
    m_type = Value;
-   m_pObj = 0;
+   m_pObj = nullptr;
    m_pVal = new PMValue( v );
-   m_pRenamedSymbol = 0;
+   m_pRenamedSymbol = nullptr;
 }
 
 PMSymbol::~PMSymbol( )
@@ -55,7 +55,7 @@ PMDeclare* PMSymbol::object( ) const
    if( m_type == Object )
       return m_pObj;
    kdError( PMArea ) << "Symbol is not an object\n";
-   return 0;
+   return nullptr;
 }
 
 PMValue PMSymbol::value( ) const

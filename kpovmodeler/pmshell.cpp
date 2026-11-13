@@ -47,7 +47,7 @@ const int c_statusBarInfo = 0;
 const int c_statusBarControlPoints = 1;
 
 PMShell::PMShell( const KURL& url )
-      : PMDockMainWindow( 0, "mainwindow" )
+      : PMDockMainWindow( nullptr, "mainwindow" )
 {
    setPluginLoadingMode( DoNotLoadPlugins );
    setInstance( PMFactory::instance( ), false );
@@ -181,8 +181,8 @@ void PMShell::setupView( )
 PMDockWidget* PMShell::createView( const TQString& t, PMViewOptions* o,
                                    bool initPosition )
 {
-   PMDockWidget* dock = 0;
-   PMViewBase* contents = 0;
+   PMDockWidget* dock = nullptr;
+   PMViewBase* contents = nullptr;
 
    PMViewTypeFactory* factory =
       PMViewFactory::theFactory( )->viewFactory( t );
@@ -199,7 +199,7 @@ PMDockWidget* PMShell::createView( const TQString& t, PMViewOptions* o,
       else
          desc = factory->description( );
 
-      dock = createDockWidget( name, SmallIcon( factory->iconName( ) ), 0L,
+      dock = createDockWidget( name, SmallIcon( factory->iconName( ) ), nullptr,
                                desc, desc );
       contents = factory->newInstance( dock, m_pPart );
       if( o )
@@ -208,7 +208,7 @@ PMDockWidget* PMShell::createView( const TQString& t, PMViewOptions* o,
    else
    {
       // unknown view type
-      dock = createDockWidget( name, SmallIcon( "unknown" ), 0L,
+      dock = createDockWidget( name, SmallIcon( "unknown" ), nullptr,
                                i18n( "Unknown" ), i18n( "Unknown" ) );
       contents = new PMUnknownView( t, dock );
    }
@@ -220,7 +220,7 @@ PMDockWidget* PMShell::createView( const TQString& t, PMViewOptions* o,
    if( initPosition )
    {
       dock->resize( 300, 400 );
-      dock->manualDock( 0, PMDockWidget::DockDesktop, 50,
+      dock->manualDock( nullptr, PMDockWidget::DockDesktop, 50,
                         mapToGlobal( TQPoint( 50, 50 ) ) );
    }
    return dock;
@@ -437,7 +437,7 @@ void PMShell::saveAs( )
    KFileDialog dlg( TQString(),
                     TQString( "*.kpm|" ) + i18n( "Povray Modeler Files (*.kpm)" ) +
                     TQString( "\n*|" ) + i18n( "All Files" ),
-                    0, "filedialog", true );
+                    nullptr, "filedialog", true );
    dlg.setCaption( i18n( "Save As" ) );
    dlg.setOperationMode( KFileDialog::Saving );
    dlg.exec( );
@@ -540,7 +540,7 @@ void PMShell::slotConfigureToolbars( )
 
 void PMShell::slotNewToolbarConfig( )
 {
-   createGUI( 0 );
+   createGUI( nullptr );
    createShellGUI( false );
    createGUI( m_pPart );
    applyMainWindowSettings( TDEGlobal::config( ), "Appearance" );
@@ -549,7 +549,7 @@ void PMShell::slotNewToolbarConfig( )
 void PMShell::updateGUI( )
 {
    saveMainWindowSettings( TDEGlobal::config( ), "Appearance" );
-   createGUI( 0 );
+   createGUI( nullptr );
    createShellGUI( false );
    createGUI( m_pPart );
    applyMainWindowSettings( TDEGlobal::config( ), "Appearance" );
@@ -649,7 +649,7 @@ bool PMShell::overwriteURL( const KURL& u )
       TQString name( u.path( ) );
       info.setFile( name );
       if( info.exists( ) )
-         query = KMessageBox::warningContinueCancel( 0, i18n( "A file with this name already exists.\nDo you want to overwrite it?" ), TQString(), i18n("Overwrite") );
+         query = KMessageBox::warningContinueCancel( nullptr, i18n( "A file with this name already exists.\nDo you want to overwrite it?" ), TQString(), i18n("Overwrite") );
    }
    return ( query == KMessageBox::Continue );
 }

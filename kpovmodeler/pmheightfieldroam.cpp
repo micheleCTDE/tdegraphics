@@ -32,8 +32,8 @@ PMHeightFieldROAM::PMHeightFieldROAM( const TQString &fileName )
    m_waterLevel = m_displayDetail = 0;
    m_mapMod = m_levelMod = true;
    m_fail = false;
-   m_pPoints = 0;
-   m_pTree = 0;
+   m_pPoints = nullptr;
+   m_pTree = nullptr;
 
    if ( !imageToData( fileName ) )
    {
@@ -41,9 +41,9 @@ PMHeightFieldROAM::PMHeightFieldROAM( const TQString &fileName )
          delete [] m_pPoints;
       if ( m_pTree )
          delete [] m_pTree;
-      m_pPoints = 0;
-      m_pTree = 0;
-      m_pNextNode = 0;
+      m_pPoints = nullptr;
+      m_pTree = nullptr;
+      m_pNextNode = nullptr;
       m_size = m_numPoints = m_numNodes = 0;
       m_fail = true;
       return;
@@ -382,7 +382,7 @@ void PMHeightFieldROAM::clearPoints( bool all )
          m_pPoints[i].pos = 0;
       }
       for ( j = 0 ; j < 8 ; ++j )
-         m_pPoints[i].lines[j] = 0;
+         m_pPoints[i].lines[j] = nullptr;
       m_pPoints[i].used = false;
    }
 
@@ -409,11 +409,11 @@ void PMHeightFieldROAM::clearNodes( bool all )
    {
       if ( all )
       {
-         m_pNextNode->lchd = 0;
-         m_pNextNode->rchd = 0;
-         m_pNextNode->base = 0;
-         m_pNextNode->lnbr = 0;
-         m_pNextNode->rnbr = 0;
+         m_pNextNode->lchd = nullptr;
+         m_pNextNode->rchd = nullptr;
+         m_pNextNode->base = nullptr;
+         m_pNextNode->lnbr = nullptr;
+         m_pNextNode->rnbr = nullptr;
          m_pNextNode->vari = 0;
       }
       m_pNextNode->split = false;

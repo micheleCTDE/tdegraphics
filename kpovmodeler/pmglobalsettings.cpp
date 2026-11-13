@@ -46,7 +46,7 @@ const int recursionLimitDefault = 2;
 PMDefinePropertyClass( PMGlobalSettings, PMGlobalSettingsProperty );
 PMDefineEnumPropertyClass( PMGlobalSettings, PMGlobalSettings::PMNoiseType, PMNoiseProperty );
 
-PMMetaObject* PMGlobalSettings::s_pMetaObject = 0;
+PMMetaObject* PMGlobalSettings::s_pMetaObject = nullptr;
 PMObject* createNewGlobalSettings( PMPart* part )
 {
    return new PMGlobalSettings( part );
@@ -163,7 +163,7 @@ void PMGlobalSettings::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

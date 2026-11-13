@@ -46,9 +46,9 @@ const bool jitterDefault = false;
 const int fadePowerDefault = 1;
 const double fadeDistanceDefault = 10.0;
 
-PMViewStructure* PMLight::s_pDefaultPointStructure = 0;
-PMViewStructure* PMLight::s_pDefaultSpotStructure = 0;
-PMViewStructure* PMLight::s_pDefaultCylindricalStructure = 0;
+PMViewStructure* PMLight::s_pDefaultPointStructure = nullptr;
+PMViewStructure* PMLight::s_pDefaultSpotStructure = nullptr;
+PMViewStructure* PMLight::s_pDefaultCylindricalStructure = nullptr;
 double PMLight::s_pointLightSize = 0.25;
 int PMLight::s_nCylinderLines = 8;
 int PMLight::s_nSpotLines = 8;
@@ -58,7 +58,7 @@ PMDefinePropertyClass( PMLight, PMLightProperty );
 PMDefineEnumPropertyClass( PMLight, PMLight::PMLightType, PMTypeProperty );
 PMDefineEnumPropertyClass( PMLight, PMLight::PMAreaType, PMAreaProperty );
 
-PMMetaObject* PMLight::s_pMetaObject = 0;
+PMMetaObject* PMLight::s_pMetaObject = nullptr;
 PMObject* createNewLight( PMPart* part )
 {
    return new PMLight( part );
@@ -1048,17 +1048,17 @@ void PMLight::cleanUp( ) const
 {
    if( s_pDefaultPointStructure )
       delete s_pDefaultPointStructure;
-   s_pDefaultPointStructure = 0;
+   s_pDefaultPointStructure = nullptr;
    if( s_pDefaultSpotStructure )
       delete s_pDefaultSpotStructure;
-   s_pDefaultSpotStructure = 0;
+   s_pDefaultSpotStructure = nullptr;
    if( s_pDefaultCylindricalStructure )
       delete s_pDefaultCylindricalStructure;
-   s_pDefaultCylindricalStructure = 0;
+   s_pDefaultCylindricalStructure = nullptr;
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

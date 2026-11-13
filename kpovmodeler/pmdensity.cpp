@@ -23,7 +23,7 @@
 
 #include <tdelocale.h>
 
-PMMetaObject* PMDensity::s_pMetaObject = 0;
+PMMetaObject* PMDensity::s_pMetaObject = nullptr;
 PMObject* createNewDensity( PMPart* part )
 {
    return new PMDensity( part );
@@ -58,7 +58,7 @@ void PMDensity::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

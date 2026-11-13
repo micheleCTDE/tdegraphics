@@ -61,7 +61,7 @@ public:
     * Constructor
     */
    PMGLView( PMPart* part, PMViewType t,
-             TQWidget* parent = 0, const char* name = 0, WFlags f = 0 );
+             TQWidget* parent = nullptr, const char* name = nullptr, WFlags f = 0 );
    /**
     * Destructor
     */

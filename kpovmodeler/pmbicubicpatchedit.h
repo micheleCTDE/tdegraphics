@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMBicubicPatchEdit with parent and name
     */
-   PMBicubicPatchEdit( TQWidget* parent, const char* name = 0 );
+   PMBicubicPatchEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

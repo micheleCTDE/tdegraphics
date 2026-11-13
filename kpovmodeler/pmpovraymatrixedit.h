@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMPovrayMatrixEdit with parent and name
     */
-   PMPovrayMatrixEdit( TQWidget* parent, const char* name = 0 );
+   PMPovrayMatrixEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -37,7 +37,7 @@ const double pretraceEndDefault = 0.04;
 const int recursionLimitDefault = 2;
 
 PMDefinePropertyClass( PMRadiosity, PMRadiosityProperty );
-PMMetaObject* PMRadiosity::s_pMetaObject = 0;
+PMMetaObject* PMRadiosity::s_pMetaObject = nullptr;
 PMObject* createNewRadiosity( PMPart* part )
 {
    return new PMRadiosity( part );
@@ -131,7 +131,7 @@ void PMRadiosity::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

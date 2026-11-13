@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMCommentEdit with parent and name
     */
-   PMCommentEdit( TQWidget* parent, const char* name = 0 );
+   PMCommentEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

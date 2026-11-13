@@ -42,7 +42,7 @@ PMDistanceControlPoint::PMDistanceControlPoint( const PMVector& base,
 {
    m_distance = distance;
    m_constBasePoint = base;
-   m_pBasePoint = 0;
+   m_pBasePoint = nullptr;
    m_direction = direction;
    m_directionLength = direction.abs( );
    m_extraLine = showExtraLine;

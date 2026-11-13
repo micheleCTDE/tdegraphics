@@ -28,7 +28,7 @@
 
 #include <tdelocale.h>
 
-PMViewFactory* PMViewFactory::s_pInstance = 0;
+PMViewFactory* PMViewFactory::s_pInstance = nullptr;
 KStaticDeleter<PMViewFactory> PMViewFactory::s_staticDeleter;
 
 PMViewFactory::PMViewFactory( )
@@ -69,7 +69,7 @@ PMViewBase* PMViewFactory::newViewInstance( const TQString& viewType,
       return f->newInstance( parent, part );
 
    kdError( PMArea ) << "Unknown view type \"" << viewType << "\"" << endl;
-   return 0;
+   return nullptr;
 }
 
 PMViewOptions* PMViewFactory::newOptionsInstance( const TQString& viewType ) const
@@ -79,7 +79,7 @@ PMViewOptions* PMViewFactory::newOptionsInstance( const TQString& viewType ) con
       return f->newOptionsInstance( );
 
    kdError( PMArea ) << "Unknown view type \"" << viewType << "\"" << endl;
-   return 0;
+   return nullptr;
 }
 
 PMViewTypeFactory* PMViewFactory::viewFactory( const TQString& viewType ) const

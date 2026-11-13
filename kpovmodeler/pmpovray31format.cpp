@@ -127,7 +127,7 @@ PMSerializer* PMPovray31Format::newSerializer( TQIODevice* dev )
 PMRenderer* PMPovray31Format::newRenderer( PMPart* ) const
 {
    // TODO
-   return 0;
+   return nullptr;
 }
 
 TQString PMPovray31Format::mimeType( ) const

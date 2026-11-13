@@ -43,7 +43,7 @@ public:
    /**
     * Creates a PMGlobalPhotonsEdit with parent and name
     */
-   PMGlobalPhotonsEdit( TQWidget* parent, const char* name = 0 );
+   PMGlobalPhotonsEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

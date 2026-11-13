@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMTranslateEdit with parent and name
     */
-   PMTranslateEdit( TQWidget* parent, const char* name = 0 );
+   PMTranslateEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

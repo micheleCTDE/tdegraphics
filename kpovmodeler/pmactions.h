@@ -69,7 +69,7 @@ class PMLabelAction : public TDEAction
    TQ_OBJECT
   
 public:
-   PMLabelAction( const TQString &text, TQObject *parent = 0, const char *name = 0 );
+   PMLabelAction( const TQString &text, TQObject *parent = nullptr, const char *name = nullptr );
    
    virtual int plug( TQWidget *widget, int index = -1 );
    virtual void unplug( TQWidget *widget );

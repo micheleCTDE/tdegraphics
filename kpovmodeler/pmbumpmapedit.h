@@ -50,7 +50,7 @@ public:
    /**
     * Creates a PMBumpMapEdit with parent and name
     */
-   PMBumpMapEdit( TQWidget* parent, const char* name = 0 );
+   PMBumpMapEdit( TQWidget* parent, const char* name = nullptr );
    /** */
    virtual void displayObject( PMObject* o );
    /** */

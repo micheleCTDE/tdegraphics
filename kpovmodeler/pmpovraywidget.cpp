@@ -221,8 +221,8 @@ void PMPovrayWidget::slotClose( )
 
 void PMPovrayWidget::slotSave( )
 {
-   KTempFile* tempFile = 0;
-   TQFile* file = 0;
+   KTempFile* tempFile = nullptr;
+   TQFile* file = nullptr;
    bool ok = true;
 
    if( !s_imageFormatsRegistered )
@@ -288,7 +288,7 @@ void PMPovrayWidget::slotSave( )
             tempFile->close( );
             ok = TDEIO::NetAccess::upload( tempFile->name( ), url );
             tempFile->unlink( );
-            file = 0;
+            file = nullptr;
          }
          else
             file->close( );

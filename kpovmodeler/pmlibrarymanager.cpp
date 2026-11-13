@@ -26,7 +26,7 @@
 
 #include "pmdebug.h"
 
-PMLibraryManager* PMLibraryManager::s_pInstance = 0;
+PMLibraryManager* PMLibraryManager::s_pInstance = nullptr;
 KStaticDeleter<PMLibraryManager> PMLibraryManager::s_staticDeleter;
 
 PMLibraryHandle* PMLibraryManager::getLibraryHandle( const TQString& libraryName ) 

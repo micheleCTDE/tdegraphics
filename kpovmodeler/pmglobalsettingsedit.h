@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMGlobalSettingsEdit with parent and name
     */
-   PMGlobalSettingsEdit( TQWidget* parent, const char* name = 0 );
+   PMGlobalSettingsEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

@@ -47,7 +47,7 @@ public:
    /**
     * Standard constructor
     */
-   PMPovrayWidget( TQWidget* parent = 0, const char* name = 0 );
+   PMPovrayWidget( TQWidget* parent = nullptr, const char* name = nullptr );
    /**
     * Destructor
     */

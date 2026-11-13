@@ -26,7 +26,7 @@
 
 PMDefineEnumPropertyClass( PMCSG, PMCSG::PMCSGType, PMCSGTypeProperty );
 
-PMMetaObject* PMCSG::s_pMetaObject = 0;
+PMMetaObject* PMCSG::s_pMetaObject = nullptr;
 PMObject* createNewCSG( PMPart* part )
 {
    return new PMCSG( part );
@@ -151,7 +151,7 @@ void PMCSG::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

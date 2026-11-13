@@ -40,7 +40,7 @@ public:
    /**
     * Creates a PMSuperquadricEllipsoidEdit with parent and name
     */
-   PMSuperquadricEllipsoidEdit( TQWidget* parent, const char* name = 0 );
+   PMSuperquadricEllipsoidEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

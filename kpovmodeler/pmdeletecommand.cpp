@@ -90,7 +90,7 @@ void PMDeleteCommand::execute( PMCommandManager* theManager )
    if( !m_executed )
    {
       PMDeleteInfoListIterator it( m_infoList );
-      PMDeleteInfo* info = 0;
+      PMDeleteInfo* info = nullptr;
       PMObject* parent;
       
       if( !m_linksCreated )
@@ -199,7 +199,7 @@ void PMDeleteCommand::undo( PMCommandManager* theManager )
 int PMDeleteCommand::errorFlags( PMPart* )
 {
    PMDeleteInfo* info;
-   PMDeclare* decl = 0;
+   PMDeclare* decl = nullptr;
    PMObject* obj;
    bool insideSelection;
    bool ok = true;

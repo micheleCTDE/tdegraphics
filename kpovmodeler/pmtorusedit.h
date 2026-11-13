@@ -41,7 +41,7 @@ public:
    /**
     * Creates a PMSphereEdit with parent and name
     */
-   PMTorusEdit( TQWidget* parent, const char* name = 0 );
+   PMTorusEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

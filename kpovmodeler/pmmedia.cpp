@@ -41,7 +41,7 @@ const double scatteringEccentricityDefault = 0;
 const double scatteringExtinctionDefault = 1.0;
 
 PMDefinePropertyClass( PMMedia, PMMediaProperty );
-PMMetaObject* PMMedia::s_pMetaObject = 0;
+PMMetaObject* PMMedia::s_pMetaObject = nullptr;
 PMObject* createNewMedia( PMPart* part )
 {
    return new PMMedia( part );
@@ -149,7 +149,7 @@ void PMMedia::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }

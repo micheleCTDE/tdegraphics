@@ -44,7 +44,7 @@ public:
    /**
     * Creates a PMInteriorEdit with parent and name
     */
-   PMInteriorEdit( TQWidget* parent, const char* name = 0 );
+   PMInteriorEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

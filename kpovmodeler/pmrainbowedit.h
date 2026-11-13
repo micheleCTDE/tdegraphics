@@ -43,7 +43,7 @@ public:
    /**
     * Creates a PMRainbowEdit with parent and name
     */
-   PMRainbowEdit( TQWidget* parent, const char* name = 0 );
+   PMRainbowEdit( TQWidget* parent, const char* name = nullptr );
 
    /** */
    virtual void displayObject( PMObject* o );

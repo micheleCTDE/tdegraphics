@@ -77,7 +77,7 @@ public:
     */
    PMPart( TQWidget* parentWidget, const char* widgetName,
            TQObject* parent, const char* name, bool readWrite,
-           PMShell* shell = 0 );
+           PMShell* shell = nullptr );
 
    /**
     * construtor of PMPart, calls all init functions to create the
@@ -85,7 +85,7 @@ public:
     */
    PMPart( TQWidget* parentWidget, const char* widgetName,
            TQObject* parent, const char* name, bool readWrite,
-           bool onlyCutPaste, PMShell* shell = 0 );
+           bool onlyCutPaste, PMShell* shell = nullptr );
 
    /**
     * Destructor

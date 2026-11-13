@@ -40,13 +40,13 @@ public:
     * by the part.
     * @see PMIOManager
     */
-   PMObjectDrag( PMPart* part, PMObject* object, TQWidget* dragSource = 0,
-                 const char* name = 0 );
+   PMObjectDrag( PMPart* part, PMObject* object, TQWidget* dragSource = nullptr,
+                 const char* name = nullptr );
    /**
     * Creates a drag object for all objects in objList
     */
-   PMObjectDrag( PMPart* part, const PMObjectList& objList, TQWidget* dragSource = 0,
-                 const char* name = 0 );
+   PMObjectDrag( PMPart* part, const PMObjectList& objList, TQWidget* dragSource = nullptr,
+                 const char* name = nullptr );
    /**
     * Deletes the drag object
     */

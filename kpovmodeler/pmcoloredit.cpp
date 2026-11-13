@@ -39,8 +39,8 @@ PMColorEdit::PMColorEdit( bool filterAndTransmit, TQWidget* parent, const char* 
    }
    else
    {
-      m_edits[3] = 0;
-      m_edits[4] = 0;
+      m_edits[3] = nullptr;
+      m_edits[4] = nullptr;
    }
    m_pButton = new KColorButton( this );
 

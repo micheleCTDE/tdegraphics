@@ -29,7 +29,7 @@ const PMVector scaleDefault = PMVector( 0, 0, 0 );
 
 PMDefinePropertyClass( PMScale, PMScaleProperty );
 
-PMMetaObject* PMScale::s_pMetaObject = 0;
+PMMetaObject* PMScale::s_pMetaObject = nullptr;
 PMObject* createNewScale( PMPart* part )
 {
    return new PMScale( part );
@@ -83,7 +83,7 @@ void PMScale::cleanUp( ) const
    if( s_pMetaObject )
    {
       delete s_pMetaObject;
-      s_pMetaObject = 0;
+      s_pMetaObject = nullptr;
    }
    Base::cleanUp( );
 }
