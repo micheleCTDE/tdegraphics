@@ -2500,7 +2500,7 @@ void PMPart::slotNewMesh( )
 
 void PMPart::slotSearchLibraryObject( )
 {
-   PMLibraryObjectSearch* aux = new PMLibraryObjectSearch( NULL );
+   PMLibraryObjectSearch* aux = new PMLibraryObjectSearch( nullptr );
    aux->show( );
 }
 

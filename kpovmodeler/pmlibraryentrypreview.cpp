@@ -43,7 +43,7 @@ PMLibraryEntryPreview::PMLibraryEntryPreview( TQWidget* parent ) :
    TQWidget( parent )
 {
    setAcceptDrops( true );
-   m_pPart = new PMPart( this, "treeview", NULL, "part", false, true );
+   m_pPart = new PMPart( this, "treeview", nullptr, "part", false, true );
    m_pPart->setReadWrite( false );
    m_readOnly = true;
    m_modified = false;
@@ -243,7 +243,7 @@ void PMLibraryEntryPreview::slotTextChanged( const TQString& /* s */)
 
 void PMLibraryEntryPreview::slotPreviewClicked( )
 {
-   KFileDialog dlg( TQString(), "", NULL, "", false );
+   KFileDialog dlg( TQString(), "", nullptr, "", false );
 
    dlg.setFilter( "image/jpeg image/gif image/tiff image/png image/x-bmp" );
    if( dlg.exec( ) == TQDialog::Accepted )

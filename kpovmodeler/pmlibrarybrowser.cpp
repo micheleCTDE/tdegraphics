@@ -151,7 +151,7 @@ void PMLibraryBrowserViewWidget::slotIconViewSetLibrary( )
 {
    m_pLibraryIconView->setLibrary( m_pFutureLibrary );
    m_pCurrentLibrary = m_pFutureLibrary;
-   m_pFutureLibrary = NULL;
+   m_pFutureLibrary = nullptr;
 }
 
 void PMLibraryBrowserViewWidget::slotSelectionChanged( TQIconViewItem* item )

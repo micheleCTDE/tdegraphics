@@ -64,7 +64,7 @@ class PMLibraryIconView: public TDEIconView
    TQ_OBJECT
   
 public:
-   PMLibraryIconView( TQWidget *parent, const char* name = NULL );
+   PMLibraryIconView( TQWidget *parent, const char* name = nullptr );
 
    /**
     * Set the library base path

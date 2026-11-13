@@ -37,7 +37,7 @@ PMLibraryHandle* PMLibraryManager::getLibraryHandle( const TQString& libraryName
       if( it.current( )->name( ) == libraryName )
          return it.current( );
 
-   return NULL;
+   return nullptr;
 }
 
 PMLibraryManager::PMLibraryManager( )
@@ -92,7 +92,7 @@ void PMLibraryManager::scanLibraries( )
 
       // For each sub directory
       TQFileInfo* fi;
-      for( ; ( fi = it.current( ) ) != NULL; ++it ) 
+      for( ; ( fi = it.current( ) ) != nullptr; ++it )
       {
          // check for the existance of library_index.xml
          // If it's there it's a library
