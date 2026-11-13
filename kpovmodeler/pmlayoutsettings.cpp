@@ -313,7 +313,7 @@ void PMLayoutSettings::slotLayoutSelected( int index )
   m_pViewLayoutName->blockSignals( sb );
   
   PMViewLayout::iterator it;
-  TQListViewItem* previous = NULL;
+  TQListViewItem* previous = nullptr;
   m_pViewEntries->clear( );
   i = 0;
   for( it = ( *m_currentViewLayout ).begin( );
@@ -661,7 +661,7 @@ void PMLayoutSettings::slotAddViewEntryClicked( )
       // If there is no selected the list must be empty
       ( *m_currentViewLayout ).addEntry( p );
       str.setNum( 1 );
-      TQListViewItem* a = new TQListViewItem( m_pViewEntries, NULL,
+      TQListViewItem* a = new TQListViewItem( m_pViewEntries, nullptr,
                                             str, p.viewTypeAsString( ),
                                             p.dockPositionAsString( ) );
       m_pViewEntries->setSelected( a, true );

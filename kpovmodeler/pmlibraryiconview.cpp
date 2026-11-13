@@ -106,8 +106,8 @@ void PMLibraryIconDrag::append( const TQIconDragItem &item, const TQRect &pr,
 PMLibraryIconView::PMLibraryIconView( TQWidget* parent, const char* name )
       : TDEIconView( parent, name )
 {
-   m_pLibrary = NULL;
-   m_pCurrentLibrary = NULL;
+   m_pLibrary = nullptr;
+   m_pCurrentLibrary = nullptr;
    setSelectionMode( Single );
    setMode( Execute );
 }

@@ -78,7 +78,7 @@ public:
    PMGLViewStatic( )
    {
       m_colormap = 0;
-      m_context = NULL;
+      m_context = nullptr;
       m_colormapAllocated = false;
       m_display = 0;
       m_visualInfo = 0;
@@ -87,7 +87,7 @@ public:
    {
       if( m_colormapAllocated )
          XFreeColormap( m_display, m_colormap );
-      if( m_context != NULL )
+      if( m_context )
          glXDestroyContext( m_display, m_context );
       if( m_visualInfo )
          XFree( m_visualInfo );
@@ -293,14 +293,14 @@ void PMGLView::initializeGL( )
             // this context is shared between all gl views!
             s_pSharedData->m_context = glXCreateContext( display, vi, 0, s_bDirect );
 
-            if( s_pSharedData->m_context != NULL )
+            if( s_pSharedData->m_context )
                kdDebug( PMArea ) << "PMGLView: glx context created\n";
 
          }
       }
    }
 
-   if( s_pSharedData->m_context != NULL )
+   if( s_pSharedData->m_context )
    {
       XVisualInfo* vi = s_pSharedData->m_visualInfo;
 
@@ -384,7 +384,7 @@ PMGLView::~PMGLView( )
 
 bool PMGLView::isValid( ) const
 {
-   if( s_pSharedData && ( s_pSharedData->m_context != NULL ) )
+   if( s_pSharedData && s_pSharedData->m_context )
       return true;
    return false;
 }

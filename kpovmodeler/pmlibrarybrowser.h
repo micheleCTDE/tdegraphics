@@ -68,7 +68,7 @@ class PMLibraryBrowserViewWidget: public TQWidget
    TQ_OBJECT
   
 public:
-   PMLibraryBrowserViewWidget( TQWidget *parent, const char* name = NULL );
+   PMLibraryBrowserViewWidget( TQWidget *parent, const char* name = nullptr );
 
 private slots:
    void resizeEvent( TQResizeEvent* ev );

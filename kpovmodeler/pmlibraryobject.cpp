@@ -36,9 +36,9 @@ PMLibraryObject::PMLibraryObject( )
 {
    m_previewLoaded = false;
    m_objectsLoaded = false;
-   m_preview = NULL;
-   m_objects = NULL;
-   m_data = NULL;
+   m_preview = nullptr;
+   m_objects = nullptr;
+   m_data = nullptr;
    m_name = TQString();
    m_description = TQString();
    m_keywords = TQString();
@@ -48,8 +48,8 @@ PMLibraryObject::PMLibraryObject( KURL u )
 {
    m_previewLoaded = false;
    m_objectsLoaded = false;
-   m_preview = NULL;
-   m_objects = NULL;
+   m_preview = nullptr;
+   m_objects = nullptr;
    m_data = new KTar( u.path( ), "application/x-gzip" );
    loadLibraryInfo( );
 }
@@ -134,7 +134,7 @@ TQImage* PMLibraryObject::preview( )
          // Position in the root of the file
          const KArchiveDirectory* root = m_data->directory( );
          if( !root )
-            return NULL;
+            return nullptr;
 
          // Find the object preview
          const KArchiveEntry* entry = root->entry( "preview.png" );
@@ -162,7 +162,7 @@ TQByteArray* PMLibraryObject::objects( )
          // Position in the root of the file
          const KArchiveDirectory* root = m_data->directory( );
          if( !root )
-            return NULL;
+            return nullptr;
 
          // Find the object info
          const KArchiveEntry* entry = root->entry( "objectdata.kpm" );
@@ -190,7 +190,7 @@ TQByteArray* PMLibraryObject::objects( )
             else
             {
                delete m_objects;
-               m_objects = NULL;
+               m_objects = nullptr;
             }
          }
       }

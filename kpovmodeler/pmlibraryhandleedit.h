@@ -42,7 +42,7 @@ public:
     * Construct a dialog to edit the properties of lib. The library will be
     * modified only if Ok is pressed.
     */
-   PMLibraryHandleEdit( PMLibraryHandle* lib, TQWidget *parent = NULL, const char* name = NULL );
+   PMLibraryHandleEdit( PMLibraryHandle* lib, TQWidget *parent = nullptr, const char* name = nullptr );
 
    static void saveConfig( TDEConfig* cfg );
    static void restoreConfig( TDEConfig* cfg );
