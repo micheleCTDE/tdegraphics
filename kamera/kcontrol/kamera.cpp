@@ -46,7 +46,7 @@ K_EXPORT_COMPONENT_FACTORY( kcm_kamera, KKameraConfigFactory( "kcmkamera" ) )
 
 // --------------- Camera control center module widget ---
 
-KKameraConfig *KKameraConfig::m_instance = NULL;
+KKameraConfig *KKameraConfig::m_instance = nullptr;
 
 KKameraConfig::KKameraConfig(TQWidget *parent, const char *name, const TQStringList &)
 	: TDECModule(KKameraConfigFactory::instance(), parent, name)

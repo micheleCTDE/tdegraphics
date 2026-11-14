@@ -89,12 +89,12 @@ int kdemain(int argc, char **argv)
 
 KameraProtocol::KameraProtocol(const TQCString &pool, const TQCString &app)
 : SlaveBase("camera", pool, app),
-m_camera(NULL)
+m_camera(nullptr)
 {
 	// attempt to initialize libgphoto2 and chosen camera (requires locking)
 	// (will init m_camera, since the m_camera's configuration is empty)
 	m_camera = 0;
-	m_file = NULL;
+	m_file = nullptr;
 	m_config = new TDESimpleConfig(KProtocolInfo::config("camera"));
 	m_context = gp_context_new();
 	actiondone = true;
@@ -140,7 +140,7 @@ KameraProtocol::~KameraProtocol()
 	if(m_camera) {
 		closeCamera();
  		gp_camera_free(m_camera);
-		m_camera = NULL;
+		m_camera = nullptr;
 	}
 }
 
@@ -308,12 +308,12 @@ void KameraProtocol::get(const KURL &url)
 		case GP_ERROR_FILE_NOT_FOUND:
 		case GP_ERROR_DIRECTORY_NOT_FOUND:
 			gp_file_unref(m_file);
-			m_file = NULL;
+			m_file = nullptr;
 			error(TDEIO::ERR_DOES_NOT_EXIST, url.fileName());
 			return ;
 		default:
 			gp_file_unref(m_file);
-			m_file = NULL;
+			m_file = nullptr;
 			error(TDEIO::ERR_UNKNOWN, gp_result_as_string(gpr));
 			return;
 	}
@@ -333,7 +333,7 @@ void KameraProtocol::get(const KURL &url)
 	if (gpr != GP_OK) {
 		kdDebug(7123) << "get():: get_data_and_size failed." << endl;
 		gp_file_free(m_file);
-		m_file = NULL;
+		m_file = nullptr;
 		error(TDEIO::ERR_UNKNOWN, gp_result_as_string(gpr));
 		return;
 	}
@@ -365,7 +365,7 @@ void KameraProtocol::get(const KURL &url)
 
 	finished();
 	gp_file_unref(m_file); /* just unref, might be stored in fs */
-	m_file = NULL;
+	m_file = nullptr;
 }
 
 // The TDEIO slave "stat" function.
@@ -548,7 +548,7 @@ void KameraProtocol::listDir(const KURL &url)
 		TQMap<TQString,int>	modelcnt;
 
 		/* Autodetect USB cameras ... */
-		GPContext *glob_context = NULL;
+		GPContext *glob_context = nullptr;
 		int i, count;
 		CameraList *list;
 		CameraAbilitiesList *al;
@@ -688,11 +688,11 @@ void KameraProtocol::listDir(const KURL &url)
 	if (!url.path().compare("/")) {
 		CameraText text;
 		if (GP_OK == gp_camera_get_manual(m_camera, &text, m_context))
-			gp_list_append(specialList,"manual.txt",NULL);
+			gp_list_append(specialList,"manual.txt",nullptr);
 		if (GP_OK == gp_camera_get_about(m_camera, &text, m_context))
-			gp_list_append(specialList,"about.txt",NULL);
+			gp_list_append(specialList,"about.txt",nullptr);
 		if (GP_OK == gp_camera_get_summary(m_camera, &text, m_context))
-			gp_list_append(specialList,"summary.txt",NULL);
+			gp_list_append(specialList,"summary.txt",nullptr);
 	}
 
 	gpr = readCameraFolder(url.path(), dirList, fileList);
@@ -761,7 +761,7 @@ void KameraProtocol::setHost(const TQString& host, int port, const TQString& use
 			kdDebug(7123) << "Configuration change detected" << endl;
 			closeCamera();
 			gp_camera_unref(m_camera);
-			m_camera = NULL;
+			m_camera = nullptr;
 			infoMessage( i18n("Reinitializing camera") );
 		} else {
 			kdDebug(7123) << "Initializing camera" << endl;
@@ -810,7 +810,7 @@ void KameraProtocol::setHost(const TQString& host, int port, const TQString& use
 
 		// register gphoto2 callback functions
 		gp_context_set_status_func(m_context, frontendCameraStatus, this);
-		gp_context_set_progress_funcs(m_context, frontendProgressStart, frontendProgressUpdate, NULL, this);
+		gp_context_set_progress_funcs(m_context, frontendProgressStart, frontendProgressUpdate, nullptr, this);
 		// gp_camera_set_message_func(m_camera, ..., this)
 
 		// set model and port
@@ -890,7 +890,7 @@ void KameraProtocol::translateFileToUDS(UDSEntry &udsEntry, const CameraFileInfo
 		udsEntry.append(atom);
 	} else {
 		atom.m_uds = UDS_MODIFICATION_TIME;
-		atom.m_long = time(NULL); /* NOW */
+		atom.m_long = time(nullptr); /* NOW */
 		udsEntry.append(atom);
 	}
 
@@ -978,7 +978,7 @@ void frontendProgressUpdate(
 	// camera and pass it to TDEIO, to allow progressive display
 	// of the downloaded photo.
 
-	const char *fileData = NULL;
+	const char *fileData = nullptr;
 	long unsigned int fileSize = 0;
 
 	// This merely returns us a pointer to gphoto's internal data
@@ -1023,7 +1023,7 @@ unsigned int frontendProgressStart(
 # elif HAVE___VA_COPY
 	__va_copy(xvalist, args);
 # endif
-	int size=vsnprintf(NULL, 0, format, xvalist);
+	int size=vsnprintf(nullptr, 0, format, xvalist);
 	if(size<=0)
 		return GP_OK; // vsnprintf is broken, better don't do anything.
 
@@ -1076,7 +1076,7 @@ static void frontendCameraStatus(
 # elif HAVE___VA_COPY
 	__va_copy(xvalist, args);
 # endif
-	int size=vsnprintf(NULL, 0, format, xvalist);
+	int size=vsnprintf(nullptr, 0, format, xvalist);
 	if(size<=0)
 		return; // vsnprintf is broken, better don't do anything.
 
