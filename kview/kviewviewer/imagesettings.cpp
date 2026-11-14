@@ -26,7 +26,7 @@
 
 ImageSettings::ImageSettings( TQWidget * parent, const char * name )
 	: KPrintDialogPage( parent, name )
-	, m_pFitImage( 0 )
+	, m_pFitImage( nullptr )
 {
 	setTitle( i18n( "Image Settings" ) );
 

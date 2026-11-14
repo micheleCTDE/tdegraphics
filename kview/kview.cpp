@@ -56,9 +56,9 @@
 #include <kplugininfo.h>
 
 KView::KView()
-    : KParts::MainWindow( 0, "KView" )
-	, m_pViewer( 0 )
-	, m_pCanvas( 0 )
+    : KParts::MainWindow( nullptr, "KView" )
+	, m_pViewer( nullptr )
+	, m_pCanvas( nullptr )
 	, m_pWinModule( new TWinModule( this, TWinModule::INFO_DESKTOP ) )
 	, m_bImageSizeChangedBlocked( false )
 	, m_bFullscreen( false )
@@ -334,7 +334,7 @@ void KView::slotCrop()
 	if( selectarea.isNull() )
 		return;
 	const TQImage * origimg = m_pCanvas->image();
-	if( origimg == 0 )
+	if( !origimg )
 		return;
 
 	m_pCanvas->setImage( origimg->copy( selectarea ) );
@@ -373,7 +373,7 @@ void KView::slotToggleMenubar()
 void KView::slotPreferences()
 {
 	// construct KCD for KView app
-	static KSettings::Dialog * dlg = 0;
+	static KSettings::Dialog * dlg = nullptr;
 	if( ! dlg )
 	{
 		dlg = new KSettings::Dialog( this );
@@ -437,7 +437,7 @@ void KView::jobCompleted()
 
 void KView::jobCompleted( bool /*hasPending*/ )
 {
-	loadingProgress( 0, 101 );
+	loadingProgress( nullptr, 101 );
 	statusBar()->changeItem( "", STATUSBAR_SPEED_ID );
 }
 
@@ -495,7 +495,7 @@ void KView::setupActions( TQObject * partobject )
 	aClose->setEnabled( false );
 	connect( m_pViewer->widget(), TQ_SIGNAL( hasImage( bool ) ), aClose, TQ_SLOT( setEnabled( bool ) ) );
 
-	TQObject * extension = partobject->child( 0, "KParts::BrowserExtension", false );
+	TQObject * extension = partobject->child( nullptr, "KParts::BrowserExtension", false );
 	if( extension )
 	{
 		TQStrList slotNames = extension->metaObject()->slotNames();
@@ -528,7 +528,7 @@ void KView::setupActions( TQObject * partobject )
 	m_paShowStatusBar = ::tqt_cast<TDEToggleAction*>( action( "options_show_statusbar" ) );
 	if( m_paShowStatusBar )
 		connect( m_paShowStatusBar, TQ_SIGNAL( toggled( bool ) ), TQ_SLOT( statusbarToggled( bool ) ) );
-	m_paShowFullScreen = KStdAction::fullScreen( 0, 0, actionCollection(), this );
+	m_paShowFullScreen = KStdAction::fullScreen( nullptr, nullptr, actionCollection(), this );
 	connect( m_paShowFullScreen, TQ_SIGNAL( toggled( bool )), this, TQ_SLOT( slotUpdateFullScreen( bool )));
 	KStdAction::preferences( this, TQ_SLOT( slotPreferences() ), actionCollection() );
 	KStdAction::keyBindings(guiFactory(), TQ_SLOT(configureShortcuts()), 
@@ -681,7 +681,7 @@ TQSize KView::maxCanvasSize()
 
 void KView::loadPlugins()
 {
-	createGUI( 0 );
+	createGUI( nullptr );
 	createShellGUI( false );
 	createGUI( m_pViewer );
 }

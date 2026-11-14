@@ -59,7 +59,7 @@ TQ_OBJECT
 	KParts::ReadOnlyPart *mViewer;
 
 public:
-	PhotoBook(TQWidget *parent, PhotoBookPart *part, const char *name=0);
+	PhotoBook(TQWidget *parent, PhotoBookPart *part, const char *name=nullptr);
 	void openURL(const KURL &url);
 	void updateButton(bool, bool );
 
@@ -116,7 +116,7 @@ TQ_OBJECT
 public:
 	PhotoBookPart(
 			TQWidget *parentWidget, const char *widgetName,
-			TQObject *parent, const char *name=0,
+			TQObject *parent, const char *name=nullptr,
 			const TQStringList& args = TQStringList()
 		);
 	~PhotoBookPart();

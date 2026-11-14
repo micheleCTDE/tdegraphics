@@ -54,19 +54,19 @@ K_EXPORT_COMPONENT_FACTORY( kview_presenterplugin, KViewPresenterFactory( "kview
 KViewPresenter::KViewPresenter( TQObject* parent, const char* name, const TQStringList & )
 	: Plugin( parent, name )
 	, m_pImageList( new ImageListDialog() )
-	, m_paFileOpen( 0 )
+	, m_paFileOpen( nullptr )
 	, m_bDontAdd( false )
-	, m_pCurrentItem( 0 )
+	, m_pCurrentItem( nullptr )
 	, m_pSlideshowTimer( new TQTimer( this ) )
 {
 	kdDebug( 4630 ) << k_funcinfo << endl;
 
-	TQObjectList * viewerList = parent->queryList( 0, "KImageViewer Part", false, false );
+	TQObjectList * viewerList = parent->queryList( nullptr, "KImageViewer Part", false, false );
 	m_pViewer = static_cast<KImageViewer::Viewer *>( viewerList->getFirst() );
 	delete viewerList;
 	if( m_pViewer )
 	{
-		( void ) new TDEAction( i18n( "&Image List..." ), 0, 0,
+		( void ) new TDEAction( i18n( "&Image List..." ), nullptr, 0,
 							this, TQ_SLOT( slotImageList() ),
 							actionCollection(), "plugin_presenter_imageList" );
 		m_paSlideshow = new TDEToggleAction( i18n( "Start &Slideshow" ), Key_S, actionCollection(), "plugin_presenter_slideshow" );
@@ -255,12 +255,12 @@ void KViewPresenter::slotClose()
 {
 	TQListViewItem * next = m_pCurrentItem->itemBelow() ? m_pCurrentItem->itemBelow() : m_pImageList->m_pListView->firstChild();
 	if( next == m_pCurrentItem )
-		next = 0;
+		next = nullptr;
 
 	ImageInfo info( m_pCurrentItem->url() );
 	m_imagelist.remove( info );
 	delete m_pCurrentItem;
-	m_pCurrentItem = 0;
+	m_pCurrentItem = nullptr;
 
 	if( next )
 		changeItem( next );
@@ -288,7 +288,7 @@ void KViewPresenter::changeItem( TQListViewItem * qitem )
 						m_pCurrentItem = static_cast<ImageListItem*>( next );
 
 					if( m_pCurrentItem == item )
-						m_pCurrentItem = 0; // don't create a dangling pointer
+						m_pCurrentItem = nullptr; // don't create a dangling pointer
 					delete item;
 					if( m_pCurrentItem )
 						changeItem( m_pCurrentItem );
@@ -391,7 +391,7 @@ void KViewPresenter::closeAll()
 {
 	m_imagelist.clear();
 	m_pImageList->m_pListView->clear();
-	m_pCurrentItem = 0;
+	m_pCurrentItem = nullptr;
 	if( m_pViewer->closeURL() )
 		m_pViewer->canvas()->clear();
 }

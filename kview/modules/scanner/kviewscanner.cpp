@@ -38,10 +38,10 @@ K_EXPORT_COMPONENT_FACTORY( kview_scannerplugin, KViewScannerFactory( "kviewscan
 KViewScanner::KViewScanner( TQObject* parent, const char* name,
 	                                  const TQStringList & )
   : Plugin( parent, name ),
-  m_pScandlg( 0 ),
-  m_pViewer( 0 )
+  m_pScandlg( nullptr ),
+  m_pViewer( nullptr )
 {
-	TQObjectList * viewerList = parent->queryList( 0, "KImageViewer Part", false, false );
+	TQObjectList * viewerList = parent->queryList( nullptr, "KImageViewer Part", false, false );
 	m_pViewer = static_cast<KImageViewer::Viewer *>( viewerList->getFirst() );
 	delete viewerList;
 	if( m_pViewer )
@@ -72,7 +72,7 @@ void KViewScanner::slotScan()
 		}
 		else
 		{
-			KMessageBox::sorry( 0L,
+			KMessageBox::sorry( nullptr,
 					i18n( "You do not appear to have SANE support, or your scanner "
 						"is not attached properly. Please check these items before "
 						"scanning again." ),

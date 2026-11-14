@@ -37,7 +37,7 @@ class KImageHolder : public TQWidget
 	TQ_OBJECT
   
 	public:
-		KImageHolder( TQWidget *parent = 0, const char * name = 0 );
+		KImageHolder( TQWidget *parent = nullptr, const char * name = nullptr );
 
 		virtual ~KImageHolder();
 

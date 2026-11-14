@@ -31,7 +31,7 @@ class KViewKonqExtension: public KParts::BrowserExtension
 	TQ_OBJECT
   
 	public:
-		KViewKonqExtension( KImageViewer::Canvas *, KViewViewer *parent, const char *name = 0 );
+		KViewKonqExtension( KImageViewer::Canvas *, KViewViewer *parent, const char *name = nullptr );
 		virtual ~KViewKonqExtension() {}
 
 		virtual void setXYOffset( int x, int y );

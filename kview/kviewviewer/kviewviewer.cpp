@@ -59,11 +59,11 @@ KViewViewer::KViewViewer( TQWidget *parentWidget, const char * /*widgetName*/,
 		TQObject *parent, const char *name, const TQStringList & )
 	: KImageViewer::Viewer( parent, name )
 	, m_pParentWidget( parentWidget )
-	, m_pJob( 0 )
-	, m_pExtension( 0 )
-	, m_pCanvas( 0 )
-	, m_pTempFile( 0 )
-	, m_pBuffer( 0 )
+	, m_pJob( nullptr )
+	, m_pExtension( nullptr )
+	, m_pCanvas( nullptr )
+	, m_pTempFile( nullptr )
+	, m_pBuffer( nullptr )
 	, m_pFileWatch( new KDirWatch( this ) )
 {
 	KImageIO::registerFormats();
@@ -175,7 +175,7 @@ TDEAboutData * KViewViewer::createAboutData()
 			I18N_NOOP("(c) 1997-2002, The KView Developers") );
 	aboutData->addAuthor( "Matthias Kretz", I18N_NOOP( "Maintainer" ), "kretz@kde.org" );
 	aboutData->addAuthor( "Sirtaj Singh Kang", I18N_NOOP( "started it all" ), "taj@kde.org" );
-	aboutData->addAuthor( "Simon Hausmann", 0, "hausmann@kde.org" );
+	aboutData->addAuthor( "Simon Hausmann", nullptr, "hausmann@kde.org" );
 	return aboutData;
 }
 
@@ -239,7 +239,7 @@ bool KViewViewer::openURL( const KURL & url )
 	// find the right mime type it'll be determined in openFile()
 	if ( m_url.isLocalFile() )
 	{
-		emit started( 0 );
+		emit started( nullptr );
 		m_file = m_url.path();
 		kdDebug( 4610 ) << "open local file " << m_file << endl;
 		bool ret = openFile();
@@ -357,7 +357,7 @@ void KViewViewer::abortLoad()
 	if ( m_pJob )
 	{
 		m_pJob->kill();
-		m_pJob = 0;
+		m_pJob = nullptr;
 	}
 }
 
@@ -389,7 +389,7 @@ bool KViewViewer::openFile()
 
 		TQImage image( m_pBuffer->buffer() );
 		delete m_pBuffer;
-		m_pBuffer = 0;
+		m_pBuffer = nullptr;
 		if( ! image.isNull() )
 		{
 			TQSize size = image.size();
@@ -409,7 +409,7 @@ bool KViewViewer::openFile()
 			emit setStatusBarText( i18n( "No such file: %1" ).arg( m_file ) );
 			return false;
 		}
-		if( TQImage::imageFormat( m_file ) == 0 )
+		if( !TQImage::imageFormat( m_file ) )
 		{
 			emit setStatusBarText( i18n( "Unknown image format: %1" ).arg( m_file ) );
 			return false;
@@ -491,7 +491,7 @@ void KViewViewer::setupActions()
 	m_paSave->setEnabled( false );
 	m_paSaveAs = KStdAction::saveAs( this, TQ_SLOT( slotSaveAs() ), actionCollection() );
 
-	m_paFitToWin = new TDEAction( i18n( "Fit Image to Window" ), 0, 0, this,
+	m_paFitToWin = new TDEAction( i18n( "Fit Image to Window" ), nullptr, 0, this,
 			TQ_SLOT( slotFitToWin() ), actionCollection(), "fittowin" );
 	m_paZoomIn->setEnabled( false );
 	m_paZoomOut->setEnabled( false );
@@ -574,7 +574,7 @@ void KViewViewer::zoomChanged( double zoom )
 void KViewViewer::slotJobFinished( TDEIO::Job * job )
 {
 	assert( job == m_pJob );
-	m_pJob = 0;
+	m_pJob = nullptr;
 	if (job->error())
 		emit canceled( job->errorString() );
 	else

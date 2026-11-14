@@ -50,7 +50,7 @@ class TDE_EXPORT Viewer : public KParts::ReadWritePart
 	TQ_OBJECT
   
 	public:
-		Viewer( TQObject * parent = 0, const char * name = 0 );
+		Viewer( TQObject * parent = nullptr, const char * name = nullptr );
 
 		virtual ~Viewer();
 
@@ -69,7 +69,7 @@ class TDE_EXPORT Viewer : public KParts::ReadWritePart
 		 * A pointer to the Browser Extension (if available). You should always
 		 * check whether this returns a valid pointer.
 		 */
-		virtual KParts::BrowserExtension * browserExtension() const { return 0; }
+		virtual KParts::BrowserExtension * browserExtension() const { return nullptr; }
 
 	public slots:
 		/**

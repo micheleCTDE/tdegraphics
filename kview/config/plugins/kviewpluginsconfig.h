@@ -28,7 +28,7 @@ class KViewPluginsConfig : public KSettings::PluginPage
 	TQ_OBJECT
   
 	public:
-		KViewPluginsConfig( TQWidget * parent, const char * name = 0, const TQStringList & args = TQStringList() );
+		KViewPluginsConfig( TQWidget * parent, const char * name = nullptr, const TQStringList & args = TQStringList() );
 		~KViewPluginsConfig();
 	private:
 		TDEConfig * m_config;
