@@ -38,7 +38,7 @@ public:
 	       TYPE_V = 2 };
 
 	/** Constructs the widget */
-	KZColorSelector(TQt::Orientation o, TQWidget *parent=0, const char *name=0);
+	KZColorSelector(TQt::Orientation o, TQWidget *parent=nullptr, const char *name=nullptr);
 	~KZColorSelector();
 	/** Sets the selector type */
 	void setType(const int type);
