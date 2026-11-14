@@ -27,7 +27,7 @@ static const char description[] = I18N_NOOP( "TDE Image Viewer" );
 
 static TDECmdLineOptions options[] =
 {
-	{ "+[URL]", I18N_NOOP( "Image to open" ), 0 },
+	{ "+[URL]", I18N_NOOP( "Image to open" ), nullptr },
 	TDECmdLineLastOption
 };
 
@@ -39,7 +39,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 			I18N_NOOP( "(c) 1997-2002, The KView Developers" ) );
 	about.addAuthor( "Matthias Kretz", I18N_NOOP( "Maintainer" ), "kretz@kde.org" );
 	about.addAuthor( "Sirtaj Singh Kang", I18N_NOOP( "started it all" ), "taj@kde.org" );
-	about.addAuthor( "Simon Hausmann", 0, "hausmann@kde.org" );
+	about.addAuthor( "Simon Hausmann", nullptr, "hausmann@kde.org" );
 	TDECmdLineArgs::init( argc, argv, &about );
 	TDECmdLineArgs::addCmdLineOptions( options );
 	TDEApplication app;

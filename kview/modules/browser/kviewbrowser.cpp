@@ -38,8 +38,8 @@ K_EXPORT_COMPONENT_FACTORY( kview_browserplugin, KViewBrowserFactory( "kviewbrow
 
 KViewBrowser::KViewBrowser( TQObject* parent, const char* name, const TQStringList & )
 	: Plugin( parent, name )
-	, m_pDirLister( 0 )
-	, m_pFileItemList( 0 )
+	, m_pDirLister( nullptr )
+	, m_pFileItemList( nullptr )
 	, m_bShowCurrent( false )
 {
 	m_pViewer = static_cast<KImageViewer::Viewer *>( parent );

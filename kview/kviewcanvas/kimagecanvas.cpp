@@ -44,11 +44,11 @@ K_EXPORT_COMPONENT_FACTORY( libkviewcanvas,
 
 KImageCanvas::KImageCanvas( TQWidget * parent, const char * name, const TQStringList & )
 	: TQScrollView( parent, name, WResizeNoErase | WStaticContents )
-	, m_client( 0 )
-	, m_oldClient( 0 )
-	, m_image( 0 )
-	, m_imageTransformed( 0 )
-	, m_pixmap( 0 )
+	, m_client( nullptr )
+	, m_oldClient( nullptr )
+	, m_image( nullptr )
+	, m_imageTransformed( nullptr )
+	, m_pixmap( nullptr )
 	, m_pTimer( new TQTimer( this, "KImageCanvas/Timer" ) )
 	, m_maxsize( Defaults::maxSize )
 	, m_minsize( Defaults::minSize )
@@ -92,8 +92,8 @@ KImageCanvas::KImageCanvas( TQWidget * parent, const char * name, const TQString
 KImageCanvas::~KImageCanvas()
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
-	delete m_image; m_image = 0;
-	delete m_pixmap; m_pixmap = 0;
+	delete m_image; m_image = nullptr;
+	delete m_pixmap; m_pixmap = nullptr;
 }
 
 void KImageCanvas::setBgColor( const TQColor & color )
@@ -201,7 +201,7 @@ void KImageCanvas::setImage( const TQImage & newimage, const TQSize & size )
 void KImageCanvas::setZoom( double zoom )
 {
 	kdDebug( 4620 ) << k_funcinfo << zoom << endl;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	if( zoom > 0.0 && m_zoom != zoom )
@@ -254,7 +254,7 @@ void KImageCanvas::setMinimumImageSize( const TQSize & minsize )
 void KImageCanvas::resizeImage( const TQSize & newsize )
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	TQSize size = newsize;
@@ -338,7 +338,7 @@ void KImageCanvas::setFastScale( bool fastscale )
 	{
 		// wo do scaling with a matrix now, so the m_imageTransformed isn't needed anymore
 		delete m_imageTransformed;
-		m_imageTransformed = 0;
+		m_imageTransformed = nullptr;
 	}
 	else
 	{
@@ -353,7 +353,7 @@ void KImageCanvas::clear()
 	kdDebug( 4620 ) << k_funcinfo << endl;
 	bool emitHasImage = m_image ? true : false;
 	delete m_image;
-	m_image = 0;
+	m_image = nullptr;
 	m_currentsize -= m_currentsize; //zero size
 	if( m_client )
 		m_client->clear();
@@ -364,7 +364,7 @@ void KImageCanvas::clear()
 void KImageCanvas::flipHorizontal( bool change )
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	if( change )
@@ -385,7 +385,7 @@ void KImageCanvas::flipHorizontal( bool change )
 void KImageCanvas::flipVertical( bool change )
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	if( change )
@@ -406,7 +406,7 @@ void KImageCanvas::flipVertical( bool change )
 void KImageCanvas::rotate( double a, bool change )
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	if( change )
@@ -524,7 +524,7 @@ void KImageCanvas::slotUpdateImage()
 {
 	kdDebug( 4620 ) << k_funcinfo << endl;
 	m_bImageUpdateScheduled = false;
-	if( m_image == 0 )
+	if( !m_image )
 		return;
 
 	//only update if something was changed
@@ -922,7 +922,7 @@ void KImageCanvas::finishNewClient()
 	if( m_client )
 		m_client->setDrawRect( m_client->rect() );
 	delete m_oldClient;
-	m_oldClient = 0;
+	m_oldClient = nullptr;
 	emit showingImageDone();
 }
 

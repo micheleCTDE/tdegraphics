@@ -28,7 +28,7 @@ class KViewGeneralConfig : public TDECModule
 	TQ_OBJECT
   
 	public:
-		KViewGeneralConfig( TQWidget * parent, const char * name = 0, const TQStringList & args = TQStringList() );
+		KViewGeneralConfig( TQWidget * parent, const char * name = nullptr, const TQStringList & args = TQStringList() );
 		~KViewGeneralConfig();
 
 		virtual void load();

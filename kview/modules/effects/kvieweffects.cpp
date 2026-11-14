@@ -30,25 +30,25 @@ KViewEffects::KViewEffects( TQObject* parent, const char* name, const TQStringLi
 	, m_opacity( 50 ), m_lastopacity( -1 )
 	, m_intensity( 50 ), m_lastintensity( -1 )
 	, m_color( white )
-	, m_image( 0 )
+	, m_image( nullptr )
 {
-	TQObjectList * viewerList = parent->queryList( 0, "KImageViewer Part", false, false );
+	TQObjectList * viewerList = parent->queryList( nullptr, "KImageViewer Part", false, false );
 	m_pViewer = static_cast<KImageViewer::Viewer *>( viewerList->getFirst() );
 	delete viewerList;
 	if( m_pViewer )
 	{
-		TDEAction * gammaaction = new TDEAction( i18n( "&Gamma Correction..." ), 0, 0,
+		TDEAction * gammaaction = new TDEAction( i18n( "&Gamma Correction..." ), nullptr, 0,
 				this, TQ_SLOT( gamma() ),
 				actionCollection(), "plugin_effects_gamma" );
-		TDEAction * blendaction = new TDEAction( i18n( "&Blend Color..." ), 0, 0,
+		TDEAction * blendaction = new TDEAction( i18n( "&Blend Color..." ), nullptr, 0,
 				this, TQ_SLOT( blend() ),
 				actionCollection(), "plugin_effects_blend" );
-		TDEAction * intensityaction = new TDEAction( i18n( "Change &Intensity (Brightness)..." ), 0, 0,
+		TDEAction * intensityaction = new TDEAction( i18n( "Change &Intensity (Brightness)..." ), nullptr, 0,
 				this, TQ_SLOT( intensity() ),
 				actionCollection(), "plugin_effects_intensity" );
-		gammaaction->setEnabled( m_pViewer->canvas()->image() != 0 );
-		blendaction->setEnabled( m_pViewer->canvas()->image() != 0 );
-		intensityaction->setEnabled( m_pViewer->canvas()->image() != 0 );
+		gammaaction->setEnabled( m_pViewer->canvas()->image() != nullptr );
+		blendaction->setEnabled( m_pViewer->canvas()->image() != nullptr );
+		intensityaction->setEnabled( m_pViewer->canvas()->image() != nullptr );
 		connect( m_pViewer->widget(), TQ_SIGNAL( hasImage( bool ) ), gammaaction, TQ_SLOT( setEnabled( bool ) ) );
 		connect( m_pViewer->widget(), TQ_SIGNAL( hasImage( bool ) ), blendaction, TQ_SLOT( setEnabled( bool ) ) );
 		connect( m_pViewer->widget(), TQ_SIGNAL( hasImage( bool ) ), intensityaction, TQ_SLOT( setEnabled( bool ) ) );
@@ -61,7 +61,7 @@ KViewEffects::~KViewEffects()
 {
 	// no need to delete m_image here since it will always be NULL at this
 	// point.
-	assert( m_image == 0 );
+	assert(!m_image);
 }
 
 void KViewEffects::intensity()
@@ -90,7 +90,7 @@ void KViewEffects::intensity()
 			m_pViewer->canvas()->setImage( *m_image );
 	m_lastintensity = -1;
 	delete m_image;
-	m_image = 0;
+	m_image = nullptr;
 }
 
 void KViewEffects::setIntensity( int intensity )
@@ -144,7 +144,7 @@ void KViewEffects::blend()
 			m_pViewer->canvas()->setImage( *m_image );
 	m_lastopacity = -1;
 	delete m_image;
-	m_image = 0;
+	m_image = nullptr;
 }
 
 void KViewEffects::setOpacity( int opacity )
@@ -198,7 +198,7 @@ void KViewEffects::gamma()
 	}
 	m_lastgamma = -1;
 	delete m_image;
-	m_image = 0;
+	m_image = nullptr;
 }
 
 void KViewEffects::setGammaValue( double gamma )
@@ -237,6 +237,6 @@ inline TQImage * KViewEffects::workImage()
 		changed->detach();
 		return changed;
 	}
-	return 0;
+	return nullptr;
 }
 #include "kvieweffects.moc"

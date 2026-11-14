@@ -31,7 +31,7 @@ class KViewCanvasConfig : public TDECModule
 	TQ_OBJECT
   
 	public:
-		KViewCanvasConfig( TQWidget * parent, const char * name = 0, const TQStringList & args = TQStringList() );
+		KViewCanvasConfig( TQWidget * parent, const char * name = nullptr, const TQStringList & args = TQStringList() );
 		~KViewCanvasConfig();
 
 		void load();

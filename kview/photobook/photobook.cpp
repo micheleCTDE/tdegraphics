@@ -45,7 +45,7 @@ Copyright (c) 2004,2005 Charles Samuels <charles@kde.org>
 #include <kstandarddirs.h>
 
 Previews::Previews(PhotoBook *parent, const TQStringList &mimetypes)
-	: KFileIconView(parent, 0)
+	: KFileIconView(parent, nullptr)
 {
 	mPhotoBook = parent;
 	mMimeTypes = mimetypes;
@@ -114,7 +114,7 @@ void Previews::go(const KFileItem *k)
 
 void Previews::updateButton()
 {
-	mPhotoBook->updateButton( ( nextItem(currentFileItem())!=0L ), ( prevItem(currentFileItem())!=0L ));
+	mPhotoBook->updateButton( nextItem(currentFileItem()) != nullptr, prevItem(currentFileItem()) != nullptr );
 }
 
 void Previews::openURL(const KURL &url)
@@ -167,7 +167,7 @@ PhotoBook::PhotoBook(TQWidget *parent, PhotoBookPart *part, const char *name)
 	{
 		KService::Ptr service = *i;
 		mViewer = KParts::ComponentFactory::
-			createPartInstanceFromService<KParts::ReadOnlyPart>( service, this, 0, this );
+			createPartInstanceFromService<KParts::ReadOnlyPart>( service, this, nullptr, this );
 		
 		// is this the correct way to get the supported mimetypes?
 		if (mViewer)

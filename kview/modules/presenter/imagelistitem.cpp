@@ -26,7 +26,7 @@
 
 ImageListItem::ImageListItem( TDEListView * parent, const KURL & url )
 	: TDEListViewItem( parent, parent->lastItem(), url.prettyURL() )
-	, m_pImage( 0 )
+	, m_pImage( nullptr )
 	, m_filename( TQString() )
 	, m_url( url )
 {

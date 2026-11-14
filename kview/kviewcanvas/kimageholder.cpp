@@ -41,9 +41,9 @@ KImageHolder::KImageHolder( TQWidget * parent, const char * name )
 	, m_xOffset( 0 )
 	, m_yOffset( 0 )
 	, m_pen( new TQPen( TQColor( 255, 255, 255 ), 0, DashLine ) )
-	, m_pPixmap( 0 )
-	, m_pDoubleBuffer( 0 )
-	, m_pCheckboardPixmap( 0 )
+	, m_pPixmap( nullptr )
+	, m_pDoubleBuffer( nullptr )
+	, m_pCheckboardPixmap( nullptr )
 {
 	setBackgroundMode( TQWidget::NoBackground );
 }
@@ -54,10 +54,10 @@ KImageHolder::~KImageHolder()
 	delete m_pPixmap;
 	delete m_pDoubleBuffer;
 	delete m_pCheckboardPixmap;
-	m_pen = 0;
-	m_pPixmap = 0;
-	m_pDoubleBuffer = 0;
-	m_pCheckboardPixmap = 0;
+	m_pen = nullptr;
+	m_pPixmap = nullptr;
+	m_pDoubleBuffer = nullptr;
+	m_pCheckboardPixmap = nullptr;
 }
 
 void KImageHolder::mousePressEvent( TQMouseEvent *ev )
@@ -70,7 +70,7 @@ void KImageHolder::mousePressEvent( TQMouseEvent *ev )
 		return;
 	}
 
-	if( m_pPixmap == 0 )
+	if( !m_pPixmap )
 		return;
 
 	if( ev->button() == TQt::LeftButton || ev->button() == TQt::MidButton )
@@ -254,9 +254,9 @@ void KImageHolder::setImage( const TQMovie & /*movie*/ )
 void KImageHolder::clear()
 {
 	delete m_pPixmap;
-	m_pPixmap = 0;
+	m_pPixmap = nullptr;
 	delete m_pDoubleBuffer;
-	m_pDoubleBuffer = 0;
+	m_pDoubleBuffer = nullptr;
 	hide();
 	clearSelection();
 }
@@ -314,7 +314,7 @@ void KImageHolder::setPixmap( const KPixmap & pixmap )
 	kdDebug( 4620 ) << k_funcinfo << " " << pixmap.width() << 'x' << pixmap.height() << endl;
 	delete m_pPixmap;
 	delete m_pDoubleBuffer;
-	m_pDoubleBuffer = 0;
+	m_pDoubleBuffer = nullptr;
 	m_pPixmap = new KPixmap( pixmap );
 	m_drawRect = m_pPixmap->rect();
 	show();
