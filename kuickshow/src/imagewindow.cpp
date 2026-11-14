@@ -398,7 +398,7 @@ void ImageWindow::scrollImage( int x, int y, bool restrict )
 //     XClearWindow(); // repaint
 //     XMapWindow(), XSync();
 //
-bool ImageWindow::showNextImage( const KURL& url )
+bool ImageWindow::showNextImage( const KURL& url, bool forceReload )
 {
     KuickFile *file = FileCache::self()->getFile( url );
     switch ( file->waitForDownload( this ) ) {
@@ -414,12 +414,12 @@ bool ImageWindow::showNextImage( const KURL& url )
 	    	break; // go on...
     }
 
-    return showNextImage( file );
+    return showNextImage( file, forceReload );
 }
 
-bool ImageWindow::showNextImage( KuickFile *file )
+bool ImageWindow::showNextImage( KuickFile *file, bool forceReload )
 {
-    if ( !loadImage( file ) ) {
+    if ( !loadImage( file, forceReload ) ) {
    	    TQString tmp = i18n("Unable to load the image %1.\n"
                        "Perhaps the file format is unsupported or "
                        "your Imlib is not installed properly.").arg(file->url().prettyURL());
@@ -439,7 +439,7 @@ bool ImageWindow::showNextImage( KuickFile *file )
 
 void ImageWindow::reload()
 {
-    showNextImage( currentFile() );
+    showNextImage( currentFile(), true );
 }
 
 void ImageWindow::pauseSlideShow()
@@ -1019,19 +1019,77 @@ void ImageWindow::toggleFullscreen()
     showWindow();
 }
 
-void ImageWindow::loaded( KuickImage *kuim, bool decoded )
+static bool readExifOrientation( KuickImage *kuim, FlipRotation &orientation )
 {
-	if ( !kdata->isModsEnabled ) {
-		// ### BUG: should be "restorePreviousSize"
-		if ( decoded )
-			undoAutoRotate( kuim );
-		kuim->restoreOriginalSize();
+    KFileMetaInfo metadatas( kuim->file().localFile() );
+    if ( !metadatas.isValid() )
+        return false;
+
+    KFileMetaInfoItem metaitem = metadatas.item("Orientation");
+    if ( !metaitem.isValid() || metaitem.value().isNull() )
+        return false;
+
+    switch ( metaitem.value().toInt() )
+    {
+        default:
+	case 1: orientation = FlipRotation( ROT_0 );   break;
+        case 2: orientation = FlipRotation::hflip();   break;
+        case 3: orientation = FlipRotation( ROT_180 ); break;
+        case 4: orientation = FlipRotation::vflip();   break;
+        case 5: orientation = FlipRotation( ROT_90 )  * FlipRotation::hflip(); break;
+        case 6: orientation = FlipRotation( ROT_90 );  break;
+        case 7: orientation = FlipRotation( ROT_270 ) * FlipRotation::hflip(); break;
+        case 8: orientation = FlipRotation( ROT_270 ); break;
+    }
+    return true;
+}
+
+void ImageWindow::loaded( KuickImage *kuim )
+{
+    if ( !kuim->isFirstLoad() ) {
+	return;
+    }
+    kuim->setFirstLoad( false );
+
+    FlipRotation orientation;
+    if ( readExifOrientation( kuim, orientation ) ) {
+	// If the image was autorotated and the user has disabled it, unrotate the image
+	if ( kuim->isImlibOriented() && !kdata->autoRotation ) {
+	    kuim->flipRotate( orientation.inverse() );
 	}
-	else
-	{
-		autoRotate( kuim );
-		autoScale( kuim );
+	// If the image was not autorotated and the user has enabled it, rotate the image
+	if ( !kuim->isImlibOriented() && kdata->autoRotation ) {
+	    kuim->flipRotate( orientation );
 	}
+    }
+
+    if ( !kdata->isModsEnabled ) {
+	return;
+    }
+
+    // apply default image modifications
+    colMod.brightness = idata->brightness;
+    colMod.contrast = idata->contrast;
+    colMod.gamma = idata->gamma;
+    applyImageModifier( kuim );
+
+    FlipRotation op;
+    if ( kdata->flipVertically )
+	op = FlipRotation::vflip();
+    if ( kdata->flipHorizontally )
+	op *= FlipRotation::hflip();
+    if ( kdata->rotation != ROT_0 )
+	op *= kdata->rotation;
+    kuim->flipRotate( op );
+
+    if ( !kdata->downScale && !kdata->upScale ) {
+	// ### BUG: should be "restorePreviousSize"
+	kuim->restoreOriginalSize();
+    }
+    else
+    {
+	autoScale( kuim );
+    }
 }
 
 // upscale/downscale depending on configuration
@@ -1092,32 +1150,6 @@ void ImageWindow::autoScale( KuickImage *kuim )
 
     if ( doIt )
         kuim->resize( newW, newH, idata->smoothScale ? KuickImage::SMOOTH : KuickImage::FAST );
-}
-
-// only called when kdata->isModsEnabled is true
-bool ImageWindow::autoRotate( KuickImage *kuim )
-{
-    bool exifApplied = kdata->autoRotation && ImlibWidget::autoRotate( kuim );
-
-    // The initial user preferences are applied after metadata handling;
-    // they do not replace the EXIF transform.
-    FlipRotation op;
-    if ( kdata->flipVertically )
-        op = FlipRotation::vflip();
-    if ( kdata->flipHorizontally )
-        op *= FlipRotation::hflip();
-    if ( kdata->rotation != ROT_0 )
-        op *= kdata->rotation;
-
-    bool loaderOrientationUndone = !kdata->autoRotation && undoAutoRotate( kuim );
-    if ( exifApplied || loaderOrientationUndone )
-    {
-        kuim->flipRotate( op );
-    }
-    else
-        kuim->flipRotateAbs( op );
-
-    return true;
 }
 
 int ImageWindow::desktopWidth( bool totalScreen ) const

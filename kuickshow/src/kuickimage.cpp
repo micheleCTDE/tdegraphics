@@ -24,6 +24,9 @@ KuickImage::KuickImage( const KuickFile *file, Imlib_Image im, Imlib_Context con
     myOrigWidth  = myWidth;
     myOrigHeight = myHeight;
     myIsDirty    = true;
+    myFirstLoad	 = true;
+    myImlibOriented = false;
+
     myIm.im      = im;
     mySavedIm.im = nullptr;
 }
