@@ -61,7 +61,7 @@ KCamera::KCamera(const TQString &name, const TQString &path)
 	m_name	= name;
 	m_model	= name;
 	m_path	= path;
-	m_camera = NULL;
+	m_camera = nullptr;
 }
 
 KCamera::~KCamera()
@@ -128,7 +128,7 @@ bool KCamera::initCamera()
 		result = gp_camera_init(m_camera, glob_context);
 		if (result != GP_OK) {
 			gp_camera_free(m_camera);
-			m_camera = NULL;
+			m_camera = nullptr;
 			emit error(
 				i18n("Unable to initialize camera. Check your port settings and camera connectivity and try again."),
 				gp_result_as_string(result));
@@ -239,7 +239,7 @@ void KCamera::invalidateCamera()
 {
 	if (m_camera) {
 		gp_camera_free(m_camera);
-		m_camera = NULL;
+		m_camera = nullptr;
 	}
 }
 
@@ -451,7 +451,7 @@ void KameraDeviceSelectDialog::slot_setModel(TQListViewItem *item)
 
 		// turn off any selected port
 		TQButton *selected = m_portSelectGroup->selected();
-		if(selected != NULL)
+		if(selected)
 			selected->toggle();
 
 	        // if there's only one available port type, make sure it's selected
