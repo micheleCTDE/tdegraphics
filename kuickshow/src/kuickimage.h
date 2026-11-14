@@ -51,8 +51,12 @@ public:
   const KuickFile& file()       const { return *myFile; }
   const KURL& url()             const { return myFile->url(); }
 
-  void		setDirty( bool d )    { myIsDirty = d;    }
+  void		setDirty( bool d )    { myIsDirty = d; }
   bool		isDirty()       const { return myIsDirty; }
+  void		setFirstLoad( bool fl ) { myFirstLoad = fl; }
+  bool		isFirstLoad()   const { return myFirstLoad; }
+  void		setImlibOriented( bool o ) { myImlibOriented = o; }
+  bool		isImlibOriented()   const { return myImlibOriented; }
   bool		fileChangedOnDisk() const;
   Rotation	absRotation()   const { return myIm.orient.rot; }
   bool		flipMode()      const { return myIm.orient.flip; }
@@ -82,6 +86,9 @@ private:
   Imlib_Context myContext;
   Pixmap 	myPixmap;
   bool 		myIsDirty;
+
+  bool 		myFirstLoad;
+  bool 		myImlibOriented;
 
   // On-disk fingerprint of the file at the time this image was loaded,
   // used to detect stale cache entries when a file is replaced

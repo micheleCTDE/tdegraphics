@@ -125,41 +125,32 @@ KuickFile * ImlibWidget::currentFile() const
 // tries to load "file" and returns the according KuickImage *
 // or 0L if unsuccessful
 // Note that the given file MUST already be downloaded prior to calling this function
-KuickImage * ImlibWidget::loadImageInternal( KuickFile * file )
+KuickImage * ImlibWidget::loadImageInternal( KuickFile * file, bool forceReload )
 {
     assert( file->isAvailable() );
 
-    bool decoded = false;
-    KuickImage *kuim = imageCache->getKuimage( file, decoded );
+    KuickImage *kuim = imageCache->getKuimage( file, forceReload );
     if ( !kuim ) {// couldn't load file, maybe corrupt or wrong format
 	kdWarning() << "ImlibWidget: can't load image " << file->url().prettyURL() << endl;
 	return 0L;
     }
 
-    // apply default image modifications
-    colMod.brightness = idata->brightness;
-    colMod.contrast = idata->contrast;
-    colMod.gamma = idata->gamma;
-    applyImageModifier( kuim );
-
-    loaded( kuim, decoded ); // maybe upscale/downscale/rotate in subclasses
+    loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
 
     return kuim;
 }
 
-bool ImlibWidget::loadImage( const KURL& url )
+bool ImlibWidget::loadImage( const KURL& url, bool forceReload )
 {
-    return loadImage( FileCache::self()->getFile( url ));
+    return loadImage( FileCache::self()->getFile( url ), forceReload );
 }
 
-bool ImlibWidget::loadImage( KuickFile * file )
+bool ImlibWidget::loadImage( KuickFile * file, bool forceReload )
 {
     if ( file->waitForDownload( this ) != KuickFile::OK)
     	return false;
     	
-    KuickImage *kuim = loadImageInternal( file );
-    // FIXME - check everywhere if we have a kuim or not!
-
+    KuickImage *kuim = loadImageInternal( file, forceReload );
     if ( kuim ) {
 	m_kuim = kuim;
 	autoUpdate( true ); // -> updateWidget() -> updateGeometry()
@@ -270,91 +261,6 @@ void ImlibWidget::showImageOriginalSize()
     showImage();
 }
 
-static FlipRotation exifOrientation( int orientation )
-{
-    switch ( orientation )
-    {
-        case 2: return FlipRotation::hflip();
-        case 3: return FlipRotation( ROT_180 );
-        case 4: return FlipRotation::vflip();
-        case 5: return FlipRotation( ROT_90 ) * FlipRotation::hflip();
-        case 6: return FlipRotation( ROT_90 );
-        case 7: return FlipRotation( ROT_270 ) * FlipRotation::hflip();
-        case 8: return FlipRotation( ROT_270 );
-        case 1:
-        default: return FlipRotation( ROT_0 );
-    }
-}
-
-static bool readExifOrientation( KuickImage *kuim, FlipRotation& orientation )
-{
-    KFileMetaInfo metadatas( kuim->file().localFile() );
-    if ( !metadatas.isValid() )
-        return false;
-
-    KFileMetaInfoItem metaitem = metadatas.item("Orientation");
-    if ( !metaitem.isValid()
-        || metaitem.value().isNull()
-        )
-        return false;
-
-
-    orientation = exifOrientation( metaitem.value().toInt() );
-    return true;
-}
-
-static bool imlibAutoOrientsExif( KuickImage *kuim, Imlib_Context context )
-{
-#if defined(IMLIB2_VERSION) && IMLIB2_VERSION >= 10705
-    imlib_context_push( context );
-    // Smooth resizing creates an image without a format; the retained
-    // original still identifies which loader handled the image.
-    imlib_context_set_image( kuim->originalImage() );
-    TQString format = imlib_image_format();
-    imlib_context_pop();
-
-    // Imlib2 1.7.5 added automatic EXIF orientation to its JPEG loader.
-    return format == "jpg" || format == "jpeg";
-#else
-    (void) kuim;
-    (void) context;
-    return false;
-#endif
-}
-
-bool ImlibWidget::autoRotate( KuickImage *kuim )
-{
-    FlipRotation orientation;
-    if ( !readExifOrientation( kuim, orientation ) )
-        return false;
-
-    if ( imlibAutoOrientsExif( kuim, context ) )
-    {
-        kuim->flipRotateAbs( FlipRotation( ROT_0 ) );
-        return true;
-    }
-
-    kuim->flipRotateAbs( orientation );
-    return true;
-}
-
-bool ImlibWidget::undoAutoRotate( KuickImage *kuim )
-{
-#if defined(IMLIB2_VERSION) && IMLIB2_VERSION >= 10705
-    FlipRotation orientation;
-    if ( readExifOrientation( kuim, orientation ) &&
-         imlibAutoOrientsExif( kuim, context ) )
-    {
-        kuim->flipRotateAbs( orientation.inverse() );
-        return true;
-    }
-#else
-    (void) kuim;
-#endif
-    return false;
-}
-
-
 void ImlibWidget::setRotation( Rotation rot )
 {
     if ( m_kuim )
@@ -363,7 +269,6 @@ void ImlibWidget::setRotation( Rotation rot )
         autoUpdate( true );
     }
 }
-
 
 // slots connected to Accels and popupmenu
 void ImlibWidget::rotate90()
@@ -661,10 +566,17 @@ Imlib_Image ImageCache::fromTQImage( const TQString& fileName ) const
     return im;
 }
 
-
-KuickImage * ImageCache::getKuimage( KuickFile * file, bool &decoded )
+static bool imlibAutoOrientsExif( const TQString &format )
 {
-    decoded = false;
+#if defined(IMLIB2_VERSION) && IMLIB2_VERSION >= 10705
+    // Imlib2 1.7.5 added automatic EXIF orientation to its JPEG loader.
+    return format == "jpg" || format == "jpeg";
+#endif
+    return false;
+}
+
+KuickImage * ImageCache::getKuimage( KuickFile * file, bool forceReload )
+{
     if ( !file )
 	return 0L;
 
@@ -675,26 +587,27 @@ KuickImage * ImageCache::getKuimage( KuickFile * file, bool &decoded )
     KuickImage *kuim = nullptr;
     int index = fileList.findIndex( file );
     if ( index != -1 ) {
-        kuim = kuickList.at( index );
+	kuim = kuickList.at( index );
 
-        // Drop the cached image if the file was modified on the disk
-        if ( kuim && kuim->fileChangedOnDisk() ) {
-            kuickList.remove( index );
-            fileList.remove( file );
-            kuim = nullptr;
-        }
-        // need to reorder the lists, otherwise we might delete the current
-        // image when a new one is cached and the current one is the last!
-        else if ( index != 0 ) {
-            kuim = kuickList.take( index );
-            kuickList.insert( 0, kuim );
-            fileList.remove( file );
-            fileList.prepend( file );
-        }
+	// Drop the cached image if the file was modified on the disk
+	// or a reload was being requested
+	if ( kuim && (forceReload || kuim->fileChangedOnDisk()) ) {
+	    kuickList.remove( index );
+	    fileList.remove( file );
+	    kuim = nullptr;
+	}
+	// need to reorder the lists, otherwise we might delete the current
+	// image when a new one is cached and the current one is the last!
+	else if ( index != 0 ) {
+	    kuim = kuickList.take( index );
+	    kuickList.insert( 0, kuim );
+	    fileList.remove( file );
+	    fileList.prepend( file );
+	}
 
-        if ( kuim ) {
-            return kuim;
-        }
+	if ( kuim ) {
+	    return kuim;
+	}
     }
 
     if ( !kuim ) {
@@ -702,10 +615,14 @@ KuickImage * ImageCache::getKuimage( KuickFile * file, bool &decoded )
 
 	imlib_context_push(context);
 	Imlib_Image im = imlib_load_image( TQFile::encodeName( file->localFile() ).data() );
+	TQString format;
+	if ( im ) {
+	    imlib_context_set_image( im );
+	    format = imlib_image_format();
+	}
 	imlib_context_pop();
 
-	if ( !im )
-	{
+	if ( !im ) {
 	    // Try loading using TQImage
 	    im = fromTQImage( file->localFile() );
 	}
@@ -714,12 +631,12 @@ KuickImage * ImageCache::getKuimage( KuickFile * file, bool &decoded )
 	    return 0L;
 
 	kuim = new KuickImage( file, im, context );
+	kuim->setImlibOriented( imlibAutoOrientsExif(format) );
 	connect( kuim, TQ_SIGNAL( startRendering() ),   TQ_SLOT( slotBusy() ));
 	connect( kuim, TQ_SIGNAL( stoppedRendering() ), TQ_SLOT( slotIdle() ));
 
 	kuickList.insert( 0, kuim );
 	fileList.prepend( file );
-	decoded = true;
     }
 
     if ( kuickList.count() > (uint) myMaxImages ) {

@@ -43,7 +43,7 @@ public:
   void setMaxImages( int maxImages );
   int  maxImages() const { return myMaxImages; }
 
-  KuickImage* getKuimage( KuickFile * file, bool &decoded );
+  KuickImage* getKuimage( KuickFile * file, bool forceReload = false );
 
 private:
   Imlib_Image fromTQImage( const TQString& fileName ) const;
@@ -76,8 +76,8 @@ public:
 
   KURL          url()                   const;
   KuickFile *   currentFile()           const;
-  bool		loadImage( KuickFile * file );
-  bool		loadImage( const KURL& url );
+  bool		loadImage( KuickFile * file, bool forceReload = false );
+  bool		loadImage( const KURL& url, bool forceReload = false );
   bool 		cacheImage(const KURL& url );
   void   	zoomImage( float );
   void 		setBrightness( int );
@@ -93,13 +93,6 @@ public:
   bool 		isAutoRenderEnabled() 	const  { return isAutoRendering;  }
   const TQColor& backgroundColor() 	const;
   void 		setBackgroundColor( const TQColor& );
-
-  /**
-   * @return true if auto-rotation is not possible, e.g. because no metadata
-   * about orientation is available
-   */
-  virtual bool  autoRotate( KuickImage *kuim );
-
   virtual void  reparent( TQWidget* parent, WFlags f, const TQPoint& p, bool showIt = false );
 
 public slots:
@@ -113,15 +106,14 @@ public slots:
 
 
 protected:
-  KuickImage *	loadImageInternal( KuickFile * file );
-	bool		undoAutoRotate( KuickImage *kuim );
+  KuickImage *	loadImageInternal( KuickFile * file, bool forceReload = false );
   void 		showImage();
   void 		applyImageModifier( KuickImage *kuim );
   void 		resetImageModifier();
   void 		rotate( int );
   void 		updateWidget( bool geometryUpdate=true );
   virtual void 	updateGeometry( int width, int height );
-  virtual void  loaded( KuickImage *, bool decoded ) {}
+  virtual void  loaded( KuickImage * ) {}
   virtual bool  canZoomTo( int newWidth, int newHeight );
   virtual void  rotated( KuickImage *kuim, int rotation ) {}
 

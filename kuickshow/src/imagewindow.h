@@ -43,8 +43,8 @@ class ImageWindow : public ImlibWidget
 public:
   ImageWindow( ImData *_idata=0, TQWidget *parent=0, const char *name=0 );
 
-  bool 		showNextImage( KuickFile * file );
-  bool 		showNextImage( const KURL& url );
+  bool 		showNextImage( KuickFile * file, bool forceReload = false );
+  bool 		showNextImage( const KURL& url, bool forceReload = false );
   void 		scrollImage( int, int, bool restrict=true );
   void		setFullscreen( bool );
   bool 		isFullscreen() 	const { return myIsFullscreen; }
@@ -63,7 +63,6 @@ public:
    */
   void resizeOptimal( int w, int h );
   void autoScale( KuickImage *kuim );
-  virtual bool autoRotate( KuickImage *kuim );
 
   bool          saveImage( const KURL& dest, bool keepOriginalSize );
 
@@ -100,7 +99,7 @@ protected:
   void 		centerImage();
   void          addAlternativeShortcut( TDEAction *action, int key );
   virtual void	updateGeometry( int imWidth, int imHeight );
-  virtual void  loaded( KuickImage *, bool decoded );
+  virtual void  loaded( KuickImage * );
   virtual bool  canZoomTo( int newWidth, int newHeight );
   virtual void  rotated( KuickImage *kuim, int rotation );
 
