@@ -114,7 +114,7 @@ pagenode *KFaxImage::AppendImageNode(int type)
     if (pn) {
 	pn->type = type;
         pn->expander = g31expand;
-	pn->strips = NULL;
+	pn->strips = nullptr;
 	pn->size = TQSize(1728,2339);
 	pn->vres = -1;
 	pn->dpi = KFAX_DPI_FINE;
@@ -138,7 +138,7 @@ bool KFaxImage::NewImage(pagenode *pn, int w, int h)
 void KFaxImage::FreeImage(pagenode *pn)
 {
     pn->image = TQImage();
-    pn->data = NULL;
+    pn->data = nullptr;
     pn->bytes_per_line = 0;
 }
 
@@ -181,7 +181,7 @@ KFaxImage::notetiff()
     unsigned char header[8];
     TQImage::Endian endian;
     t32bits IFDoff;
-    pagenode *pn = NULL;
+    pagenode *pn = nullptr;
     TQString str;
 
     TQFile file(filename());
@@ -210,7 +210,7 @@ KFaxImage::notetiff()
     }
     do {			/* for each page */
 	unsigned char buf[8];
-	unsigned char *dir = NULL , *dp = NULL;
+	unsigned char *dir = nullptr , *dp = nullptr;
 	int ndirent;
 	pixnum iwidth = 1728;
 	pixnum iheight = 2339;
@@ -219,7 +219,7 @@ KFaxImage::notetiff()
 	int t4opt = 0, comp = 0;
 	int orient = TURN_NONE;
 	int yres = 196; /* 98.0 */
-	struct strip *strips = NULL;
+	struct strip *strips = nullptr;
 	unsigned int rowsperstrip = 0;
 	t32bits nstrips = 1;
 
@@ -366,7 +366,7 @@ KFaxImage::notetiff()
 	}
 	IFDoff = get4(dp, endian);
 	free(dir);
-	dir = NULL;
+	dir = nullptr;
 	if (comp == 5) {
           // compression type 5 is LZW compression // XXX
 	  kfaxerror(i18n("Due to patent reasons LZW (Lempel-Ziv & Welch) "
@@ -457,10 +457,10 @@ KFaxImage::getstrip(pagenode *pn, int strip)
     TQFile file(filename());
     if (!file.open(IO_ReadOnly)) {
 	badfile(pn);
-	return NULL;
+	return nullptr;
     }
 
-    if (pn->strips == NULL) {
+    if (!pn->strips) {
 	offset = 0;
 	pn->length = file.size();
     }
@@ -470,7 +470,7 @@ KFaxImage::getstrip(pagenode *pn, int strip)
     }
     else {
       kfaxerror( i18n("Trying to expand too many strips.") );
-      return NULL;
+      return nullptr;
     }
 
     /* round size to full boundary plus t32bits */
@@ -487,12 +487,12 @@ KFaxImage::getstrip(pagenode *pn, int strip)
 	(size_t) file.readBlock((char *)Data, pn->length) != pn->length) { 
 	badfile(pn);
 	free(Data);
-	return NULL;
+	return nullptr;
     }
     file.close();
 
     pn->data = (t16bits *) Data;
-    if (pn->strips == NULL && memcmp(Data, FAXMAGIC, sizeof(FAXMAGIC)-1) == 0) {
+    if (!pn->strips && memcmp(Data, FAXMAGIC, sizeof(FAXMAGIC)-1) == 0) {
 	/* handle ghostscript / PC Research fax file */
       if (Data[24] != 1 || Data[25] != 0){
 	kfaxerror( i18n("Only the first page of the PC Research multipage file will be shown.") );
@@ -511,9 +511,9 @@ KFaxImage::getstrip(pagenode *pn, int strip)
       kfaxerror( i18n("No fax found in file.") );
       badfile(pn);
       free(Data);
-      return NULL;
+      return nullptr;
     }
-    if (pn->strips == NULL)
+    if (!pn->strips)
 	pn->rowsperstrip = pn->size.height();
     return Data;
 }
