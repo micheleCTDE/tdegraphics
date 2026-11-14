@@ -166,7 +166,7 @@ KScanOption *KScanDevice::getGuiElement( const TQCString& name, TQWidget *parent
 KScanDevice::KScanDevice( TQObject *parent )
    : TQObject( parent )
 {
-    SANE_Status sane_stat = sane_init(NULL, NULL );
+    SANE_Status sane_stat = sane_init(nullptr, nullptr );
 
     d = new KScanDevicePrivate();
     
