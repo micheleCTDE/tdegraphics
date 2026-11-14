@@ -538,7 +538,7 @@ drawline(pixnum *run, int LineNum, pagenode *pn)
     }
     
     p = (t32bits *) pn->image.scanLine(LineNum*(2-pn->vres));
-    p1 =(t32bits *)( pn->vres ? 0 : pn->image.scanLine(1+LineNum*(2-pn->vres)));
+    p1 =(t32bits *)( pn->vres ? nullptr : pn->image.scanLine(1+LineNum*(2-pn->vres)));
     r = run;
     acc = 0;
     nacc = 0;
@@ -586,7 +586,7 @@ int
 KFaxImage::GetPartImage(pagenode *pn, int n)
 {
     unsigned char *Data = getstrip(pn, n);
-    if (Data == 0)
+    if (!Data)
 	return 3;
     pn->stripnum = n;
     (*pn->expander)(pn, drawline);
@@ -601,13 +601,13 @@ KFaxImage::GetImage(pagenode *pn)
 	return 1;
 
     int i;
-    if (pn->strips == 0) {
+    if (!pn->strips) {
 
         kdDebug() << "Loading RAW fax file " << m_filename << " size=" << pn->size << endl;
 
 	/* raw file; maybe we don't have the height yet */
 	unsigned char *Data = getstrip(pn, 0);
-	if (Data == 0){
+	if (!Data){
 	  return 0;
 	}
 	if (!NewImage(pn, pn->size.width(), (pn->vres ? 1:2) * pn->size.height()))

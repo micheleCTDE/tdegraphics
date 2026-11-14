@@ -151,7 +151,7 @@ XSizeHints size_hints;
 
 Time Lasttime = 0; 
 
-struct pagenode *viewpage = 0;  
+struct pagenode *viewpage = nullptr;
 
 int viewfaxmain()
 {
@@ -237,7 +237,7 @@ int viewfaxmain()
 	TDECmdLineArgs::usage("--height value is required to interpret raw g4 faxes\n");
     }
 
-    firstpage = lastpage = thispage = helppage = auxpage =  0;
+    firstpage = lastpage = thispage = helppage = auxpage =  nullptr;
 
     for (int i = 0; i < args->count(); i++){
 	loadfile(TQFile::decodeName(args->arg(i)));
@@ -249,7 +249,7 @@ int viewfaxmain()
       exit(1);
     }
 
-    have_no_fax = (firstpage == 0);
+    have_no_fax = (firstpage == nullptr);
 
     Disp = qtdisplay;
     Default_Screen = XDefaultScreen(qtdisplay);
@@ -264,7 +264,7 @@ void TurnFollowing(int How, struct pagenode *pn)
     while (pn) {
 	if (Pimage(pn)) {
 	    FreeImage(Pimage(pn));
-	    pn->extra = 0;
+	    pn->extra = nullptr;
 	}
 	pn->orient ^= How;
 	pn = pn->next;
@@ -290,7 +290,7 @@ drawline(pixnum *run, int LineNum, struct pagenode *pn)
     }
     
     p = (t32bits *) (Pimage(pn)->data + LineNum*(2-pn->vres)*Pimage(pn)->bytes_per_line);
-    p1 =(t32bits *)( pn->vres ? 0 : p + Pimage(pn)->bytes_per_line/sizeof(*p));
+    p1 =(t32bits *)( pn->vres ? nullptr : p + Pimage(pn)->bytes_per_line/sizeof(*p));
     r = run;
     acc = 0;
     nacc = 0;
@@ -339,7 +339,7 @@ GetPartImage(struct pagenode *pn, int n)
 {
     unsigned char *Data = getstrip(pn, n);
 
-    if (Data == 0)
+    if (!Data)
 	return 3;
     pn->stripnum = n;
     (*pn->expander)(pn, drawline);
@@ -350,23 +350,23 @@ GetPartImage(struct pagenode *pn, int n)
 int GetImage(struct pagenode *pn){
     int i;
 
-    if (pn->strips == 0) {
+    if (!pn->strips) {
 
       /*printf("RAW fax file\n");*/
 
 	/* raw file; maybe we don't have the height yet */
 	unsigned char *Data = getstrip(pn, 0);
-	if (Data == 0){
+	if (!Data){
 
 	  return 0;
 	}
 	pn->extra = NewImage(pn->width, pn->vres ?
-			     pn->height : 2*pn->height, 0, 1);
+			     pn->height : 2*pn->height, nullptr, 1);
 
 //printf("height = %d\n",pn->height);
 //printf("setting height to %d\n", pn->vres ? pn->height : 2*pn->height);
 
-	if(pn->extra == 0)
+	if(!pn->extra)
 	  return 0;
 
 	(*pn->expander)(pn, drawline);
@@ -376,9 +376,9 @@ int GetImage(struct pagenode *pn){
       /*printf("MULTI STRIP TIFF fax file\n");*/
 
 	pn->extra = NewImage(pn->width, pn->vres ?
-			     pn->height : 2*pn->height, 0, 1);
+			     pn->height : 2*pn->height, nullptr, 1);
 
-	if(pn->extra == 0)
+	if(!pn->extra)
 	  return 0;
 	pn->stripnum = 0;
 	for (i = 0; i < pn->nstrips; i++){
@@ -464,9 +464,9 @@ XImage *ZoomImage(XImage *Big){
     XFlush(Disp);
     w = (Big->width+1) / 2;
     h = (Big->height+1) / 2;
-    Small = NewImage(w, h, 0, Big->bitmap_bit_order);
-    if(Small == 0)
-      return 0;
+    Small = NewImage(w, h, nullptr, Big->bitmap_bit_order);
+    if(!Small)
+      return nullptr;
 
     Small->xoffset = (Big->xoffset+1)/2;
     for (i = 0; i < Big->height; i += 2) {
@@ -522,8 +522,8 @@ XImage *FlipImage(XImage *Image){
 
     XImage *New = NewImage(Image->width, Image->height,
 			   Image->data, !Image->bitmap_bit_order);
-    if(New == 0)
-      return 0;
+    if(!New)
+      return nullptr;
 
     t32bits *p1 = (t32bits *) Image->data;
     t32bits *p2 = (t32bits *) (Image->data + Image->height *
@@ -540,7 +540,7 @@ XImage *FlipImage(XImage *Image){
     New->xoffset = 32 - (Image->width & 31) - Image->xoffset;
     New->xoffset &= 31;
 
-    Image->data = 0;
+    Image->data = nullptr;
     FreeImage(Image);
     return New;
 }
@@ -550,8 +550,8 @@ XImage *MirrorImage(XImage *Image){
     int i;
     XImage *New = NewImage(Image->width, Image->height,
 			   Image->data, !Image->bitmap_bit_order);
-    if(New == 0)
-      return 0;
+    if(!New)
+      return nullptr;
 
     /* reverse order of 32-bit words in each line */
     for (i = 0; i < Image->height; i++) {
@@ -568,7 +568,7 @@ XImage *MirrorImage(XImage *Image){
     New->xoffset = 32 - (Image->width & 31) - Image->xoffset;
     New->xoffset &= 31;
 
-    Image->data = 0;
+    Image->data = nullptr;
     FreeImage(Image);
     return New;
 }
@@ -582,9 +582,9 @@ XImage *RotImage(XImage *Image){
     int order = Image->bitmap_bit_order;
     int offs = h+Image->xoffset-1;
 
-    New = NewImage(w, h, 0, 1);
-    if (New == 0)
-      return 0;
+    New = NewImage(w, h, nullptr, 1);
+    if (!New)
+      return nullptr;
 
     k = (32 - Image->xoffset) & 3;
     for (i = h - 1; i && k; i--, k--) {
@@ -676,7 +676,7 @@ XImage *RotImage(XImage *Image){
 #define Try(n)								\
     if (n && n != thispage && n->extra) {				\
 	FreeImage((XImage*)n->extra);	\
-	n->extra = 0;						\
+	n->extra = nullptr;						\
 	return 1;							\
     }
 
@@ -693,7 +693,7 @@ release(int quit)
 	    if (pn->extra && pn != thispage && pn != thispage->prev &&
 		pn != thispage->next && pn != lastpage) {
 		FreeImage(Pimage(pn));
-		pn->extra = 0;
+		pn->extra = nullptr;
 		return 1;
 	    }
 	Try(lastpage);
@@ -715,7 +715,7 @@ XImage *NewImage(int w, int h, char *data, int bit_order){
     Display fake;
 
     fake = *Disp;
-    if (data == 0)
+    if (!data)
 	data = xmalloc(((w + 31) & ~31) * h / 8);
     fake.byte_order = ByteOrder;
     fake.bitmap_unit = 32;
@@ -723,7 +723,7 @@ XImage *NewImage(int w, int h, char *data, int bit_order){
 
     int returncode = -1;
     while ((newimage = XCreateImage(&fake, DefaultVisual(Disp, Default_Screen),
-				    1, XYBitmap, 0, data, w, h, 32, 0)) == 0 ){
+				    1, XYBitmap, 0, data, w, h, 32, 0)) == nullptr ){
       
       returncode = release(1);
       if (returncode == 0)
@@ -732,7 +732,7 @@ XImage *NewImage(int w, int h, char *data, int bit_order){
 
     if (returncode == 0){
       kfaxerror("Sorry","Can not allocate Memory for a new Fax Image\n");
-      return 0;
+      return nullptr;
     }
 
     Memused += newimage->bytes_per_line * newimage->height;
@@ -763,7 +763,7 @@ xmalloc(unsigned int size)
 
     while (Memused + size > Memlimit && release(0))
 	;
-    while ((p = (char*) malloc(size)) == 0)
+    while ((p = (char*) malloc(size)) == nullptr)
 	(void) release(1);
     return p;
 }

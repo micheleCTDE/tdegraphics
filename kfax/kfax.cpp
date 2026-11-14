@@ -189,7 +189,7 @@ bool MyApp::x11EventFilter( XEvent * ev)
 }
 
 TopLevel::TopLevel (TQWidget *, const char *name)
-    : TDEMainWindow (0, name)
+    : TDEMainWindow (nullptr, name)
 {
   setMinimumSize (100, 100);
 
@@ -1624,26 +1624,26 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-   {"f", 0, 0 },
-   {"fine",         I18N_NOOP( "Fine resolution" ), 0 },
-   {"n", 0, 0 },
-   {"normal",       I18N_NOOP( "Normal resolution" ), 0 },
-   {"height",       I18N_NOOP( "Height (number of fax lines)" ), 0 },
-   {"w", 0, 0 },
-   {"width",        I18N_NOOP( "Width (dots per fax line)" ), 0 },
-   {"l", 0, 0 },
-   {"landscape",    I18N_NOOP( "Turn image 90 degrees (landscape mode)" ), 0 },
-   {"u", 0, 0 },
-   {"upsidedown",   I18N_NOOP( "Turn image upside down" ), 0 },
-   {"i", 0, 0 },
-   {"invert",       I18N_NOOP( "Invert black and white" ), 0 },
-   {"m", 0, 0 },
+   {"f", nullptr, nullptr },
+   {"fine",         I18N_NOOP( "Fine resolution" ), nullptr },
+   {"n", nullptr, nullptr },
+   {"normal",       I18N_NOOP( "Normal resolution" ), nullptr },
+   {"height",       I18N_NOOP( "Height (number of fax lines)" ), nullptr },
+   {"w", nullptr, nullptr },
+   {"width",        I18N_NOOP( "Width (dots per fax line)" ), nullptr },
+   {"l", nullptr, nullptr },
+   {"landscape",    I18N_NOOP( "Turn image 90 degrees (landscape mode)" ), nullptr },
+   {"u", nullptr, nullptr },
+   {"upsidedown",   I18N_NOOP( "Turn image upside down" ), nullptr },
+   {"i", nullptr, nullptr },
+   {"invert",       I18N_NOOP( "Invert black and white" ), nullptr },
+   {"m", nullptr, nullptr },
    {"mem <bytes>",  I18N_NOOP( "Limit memory use to 'bytes'" ), "8M" },
-   {"r", 0, 0 },
-   {"reverse",      I18N_NOOP( "Fax data is packed lsb first" ), 0 },
-   {"2" ,           I18N_NOOP( "Raw files are g3-2d" ), 0 },
-   {"4",            I18N_NOOP( "Raw files are g4" ), 0 },
-   {"+file(s)",     I18N_NOOP( "Fax file(s) to show" ), 0 },
+   {"r", nullptr, nullptr },
+   {"reverse",      I18N_NOOP( "Fax data is packed lsb first" ), nullptr },
+   {"2" ,           I18N_NOOP( "Raw files are g3-2d" ), nullptr },
+   {"4",            I18N_NOOP( "Raw files are g4" ), nullptr },
+   {"+file(s)",     I18N_NOOP( "Fax file(s) to show" ), nullptr },
    TDECmdLineLastOption
 };
 
@@ -1652,7 +1652,7 @@ int main (int argc, char **argv)
   TDEAboutData aboutData( "kfax", I18N_NOOP("KFax"),
       KFAXVERSION, description, TDEAboutData::License_GPL,
       "(c) 1997-98 Bernd Johannes Wuebben");
-  aboutData.addAuthor( "Bernd Johannes Wuebben", 0, "wuebben@kde.org" );
+  aboutData.addAuthor( "Bernd Johannes Wuebben", nullptr, "wuebben@kde.org" );
   aboutData.addCredit( "Nadeem Hasan", I18N_NOOP( "UI Rewrite, lots of code "
       "cleanups and fixes" ), "nhasan@kde.org" );
   aboutData.addCredit( "Helge Deller", I18N_NOOP( "Printing Rewrite, lots of code "

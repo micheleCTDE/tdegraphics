@@ -61,7 +61,7 @@ class OptionsDialog : public KDialogBase {
   
 
 public:
-    OptionsDialog( TQWidget *parent = 0, const char *name = 0);
+    OptionsDialog( TQWidget *parent = nullptr, const char *name = nullptr);
 
     struct optionsinfo* getInfo();
     void setWidgets(struct optionsinfo *oi);
