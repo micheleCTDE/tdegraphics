@@ -225,7 +225,7 @@ void KColorEditApp::slotFileOpen() {
       if(!fileToOpen.isEmpty())
       {
         if(!doc->openDocument( fileToOpen )) {
-          KMessageBox::sorry(0, doc->errorString());
+          KMessageBox::sorry(nullptr, doc->errorString());
         } else {
           setCaption(doc->title());
           m_actRecent->addURL( KURL::fromPathOrURL( fileToOpen ) );
@@ -267,7 +267,7 @@ bool KColorEditApp::slotFileSaveAs()
                             "Do you want to overwrite it?"),
                        i18n("Warning"), i18n("Overwrite"), KStdGuiItem::cancel() ) == KMessageBox::Yes) {
                 if(!doc->saveDocument( newName )) {
-                    KMessageBox::sorry(0, doc->errorString());
+                    KMessageBox::sorry(nullptr, doc->errorString());
                     result = false;
                 } else {
                     doc->setTitle(saveAsInfo.fileName());
@@ -306,7 +306,7 @@ void KColorEditApp::slotQuit()
   TDEMainWindow* w;
   if(memberList)
   {
-    for(w=memberList->first(); w!=0; w=memberList->next())
+    for(w=memberList->first(); w; w=memberList->next())
     {
       // only close the window if the closeEvent is accepted. If the user presses Cancel on the saveModified() dialog,
       // the window and the application stay open.

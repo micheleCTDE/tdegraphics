@@ -67,7 +67,7 @@ class KColorEditApp : public TDEMainWindow
 
     /** opens a file specified by commandline option
      */
-    void openDocumentFile(const char *_cmdl=0);
+    void openDocumentFile(const char *_cmdl=nullptr);
     /** returns a pointer to the current document connected to the TDEMainWindow instance and is used by
      * the View class to access the document object's methods
      */

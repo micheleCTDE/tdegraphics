@@ -37,7 +37,7 @@ static const char version[] = "v1.0.1";
 
 static TDECmdLineOptions options[] =
 {
-   { "print", I18N_NOOP("Print the selected color to stdout"), 0 },
+   { "print", I18N_NOOP("Print the selected color to stdout"), nullptr },
    TDECmdLineLastOption
 };
 	
@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
   TDEAboutData aboutData( "kcolorchooser", I18N_NOOP("KColorChooser"),
 		version, description, TDEAboutData::License_BSD,
 		"(c) 2000, Waldo Bastian");
-  aboutData.addAuthor("Waldo Bastian",0, "bastian@kde.org");
+  aboutData.addAuthor("Waldo Bastian",nullptr, "bastian@kde.org");
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );
 

@@ -29,7 +29,7 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-  { "+[File]", I18N_NOOP("File to open"), 0 },
+  { "+[File]", I18N_NOOP("File to open"), nullptr },
   TDECmdLineLastOption
   // INSERT YOUR COMMANDLINE OPTIONS HERE
 };
@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
 	TDEAboutData aboutData( "kcoloredit", I18N_NOOP("KColorEdit"),
 		VERSION, description, TDEAboutData::License_GPL,
 		"(c) 2000, Artur Rataj");
-	aboutData.addAuthor("Artur Rataj",0, "art@zeus.polsl.gliwice.pl");
+	aboutData.addAuthor("Artur Rataj",nullptr, "art@zeus.polsl.gliwice.pl");
     aboutData.addCredit( "Nadeem Hasan", I18N_NOOP( "Rewrote UI code "
         "to be KDE standards compliant" ), "nhasan@kde.org" );
 	TDECmdLineArgs::init( argc, argv, &aboutData );

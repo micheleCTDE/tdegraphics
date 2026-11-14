@@ -35,7 +35,7 @@ class ColorSelector : public TQWidget  {
 
 public:
 	/** constructs a color selector widget */
-	ColorSelector(TQWidget *parent=0, const char *name=0);
+	ColorSelector(TQWidget *parent=nullptr, const char *name=nullptr);
 	~ColorSelector();
 	/** @return the selected color */
 	const Color& color();

@@ -47,7 +47,7 @@ class KColorEditView : public TQSplitter {
 
   public:
     /** Constructor for the main view */
-    KColorEditView(TQWidget *parent = 0, const char *name = 0);
+    KColorEditView(TQWidget *parent = nullptr, const char *name = nullptr);
     /** Destructor for the main view */
     ~KColorEditView();
 

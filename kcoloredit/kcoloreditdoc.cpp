@@ -81,7 +81,7 @@ void KColorEditDoc::slotRedrawAllViews(KColorEditView *sender, bool newDocument)
  KColorEditView *w;
   if(m_pViewList)
   {
-    for(w=m_pViewList->first(); w!=0; w=m_pViewList->next())
+    for(w=m_pViewList->first(); w; w=m_pViewList->next())
     {
       if(w!=sender)
         w->redraw(newDocument);
@@ -93,7 +93,7 @@ void KColorEditDoc::slotChangeViewMode(bool viewColorNames) {
  KColorEditView *w;
   if(m_pViewList)
   {
-    for(w=m_pViewList->first(); w!=0; w=m_pViewList->next())
+    for(w=m_pViewList->first(); w; w=m_pViewList->next())
     {
       w->slotViewColorNames(viewColorNames);
     }
@@ -122,7 +122,7 @@ bool KColorEditDoc::saveModified()
              completed = saveDocument(absFilePath());
        	   };
        	   if(!completed)
-							KMessageBox::sorry(0, errorString());
+							KMessageBox::sorry(nullptr, errorString());
            break;
 
       case KMessageBox::No:
@@ -155,7 +155,7 @@ bool KColorEditDoc::newDocument()
   setTitle( i18n("Untitled") );
   setPaletteCursorPos(0);
   setPaletteSelection(0, 0);
-  slotRedrawAllViews(0, true);
+  slotRedrawAllViews(nullptr, true);
   return true;
 }
 
@@ -174,7 +174,7 @@ bool KColorEditDoc::openDocument(const TQString& filename) {
 		setTitle( fileInfo.fileName() );
 		setPaletteCursorPos(m_palette.length());
 		setPaletteSelection(0, 0);
-		slotRedrawAllViews(0, true);
+		slotRedrawAllViews(nullptr, true);
         KColorEditApp *window=(KColorEditApp*)parent();
         window->setCaption(m_title);
 	}
@@ -234,7 +234,7 @@ int KColorEditDoc::paletteSelectionEnd() const {
 void KColorEditDoc::copyToClipboard(Palette& palette) {
 	TQString text;
 	TQTextOStream stream(&text);
-	palette.save(stream, 0, false);
+	palette.save(stream, nullptr, false);
 	TDEApplication::clipboard()->setText(text);
 
     emit clipboardChanged();
@@ -253,7 +253,7 @@ void KColorEditDoc::cut() {
 	setPaletteCursorPos(paletteSelectionBegin());
 	setPaletteSelection(0, 0);
 	setModified(true);
-	slotRedrawAllViews(0);
+	slotRedrawAllViews(nullptr);
 }
 
 void KColorEditDoc::paste() {
@@ -266,7 +266,7 @@ void KColorEditDoc::paste() {
 		setPaletteSelection(paletteCursorPos(), paletteCursorPos() +
 			palettePaste.length());
 		setModified(true);
-		slotRedrawAllViews(0);
+		slotRedrawAllViews(nullptr);
 	}
 }
 
@@ -278,7 +278,7 @@ void KColorEditDoc::insert(int index, const Color& color) {
     setPaletteCursorPos( index );
 	setPaletteSelection(0, 0);
 	setModified(true);
-	slotRedrawAllViews(0);
+	slotRedrawAllViews(nullptr);
 }
 
 void KColorEditDoc::replace(int index, const Color& color) {
@@ -288,6 +288,6 @@ void KColorEditDoc::replace(int index, const Color& color) {
 	m_paletteHistory.replace(index, paletteReplace);
 	setPaletteSelection(0, 0);
 	setModified(true);
-	slotRedrawAllViews(0);
+	slotRedrawAllViews(nullptr);
 }
 #include "kcoloreditdoc.moc"

@@ -72,7 +72,7 @@ public:
 	 *  If saveName is true, palette name is saved.
 	 *  @return whether save was succesfull
 	 */
-	bool save(TQTextStream& stream, const TQFile* file = 0, bool saveName = true);
+	bool save(TQTextStream& stream, const TQFile* file = nullptr, bool saveName = true);
 	/** Saves a palette to a file
 	 *  @return whether save was succesfull
 	 */
