@@ -61,7 +61,7 @@ void FaxRenderer::drawPage(double resolution, RenderedDocumentPage* page)
 #endif
 
   // Paranoid safety checks
-  if (page == 0) {
+  if (!page) {
     kdError() << "FaxRenderer::drawPage(documentPage*) called with argument == 0" << endl;
     return;
   }
@@ -86,7 +86,7 @@ void FaxRenderer::drawPage(double resolution, RenderedDocumentPage* page)
   SimplePageSize psize = pageSizes[page->getPageNumber() - 1];
   if (psize.isValid()) {
     TQPainter *foreGroundPaint = page->getPainter();
-    if (foreGroundPaint != 0) {
+    if (foreGroundPaint != nullptr) {
       // Compute an image for the page.
 
       // WARNING: It may be tempting to compute the image size in

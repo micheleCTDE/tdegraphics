@@ -59,7 +59,7 @@ class TopLevel : public TDEMainWindow
 
 public:
 
-    TopLevel( TQWidget *parent=0, const char *name=0 );
+    TopLevel( TQWidget *parent=nullptr, const char *name=nullptr );
     ~TopLevel();
 
     void openNetFile( const KURL& _url);

@@ -64,7 +64,7 @@ public:
      *  @see: numPages
      */
 
-    KFaxImage( const TQString &filename = TQString(), TQObject *parent = 0, const char *name = 0 );
+    KFaxImage( const TQString &filename = TQString(), TQObject *parent = nullptr, const char *name = nullptr );
 
     /**
      *  Destructor

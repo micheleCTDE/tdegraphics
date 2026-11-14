@@ -33,7 +33,7 @@ class KFAXPrintSettings : public KPrintDialogPage
 	TQ_OBJECT
   
 public:
-	KFAXPrintSettings(TQWidget *parent = 0, const char *name = 0);
+	KFAXPrintSettings(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KFAXPrintSettings();
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

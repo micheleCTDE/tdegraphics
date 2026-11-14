@@ -67,7 +67,7 @@ notefile(const char *name, int type)
     newnode->type = type;
 
 
-    if ((newnode->name = strrchr(newnode->pathname, '/')))
+    if ((newnode->name = strrchr(newnode->pathname, '/')) != nullptr)
 	newnode->name++;
     else
 	newnode->name = newnode->pathname;
@@ -109,7 +109,7 @@ notetiff(const char *name)
     TQString str;
 
 
-    if (!(tf = fopen(name, "r"))) {
+    if ((tf = fopen(name, "r")) == nullptr) {
         TQString mesg = i18n("Unable to open:\n%1\n").arg(TQFile::decodeName(name));
 	kfaxerror(i18n("Sorry"), mesg);
 	return 0;
