@@ -44,13 +44,13 @@ notefile(const char *name, int type)
     struct pagenode *newnode = (struct pagenode *) xmalloc(sizeof *newnode);
 
     *newnode = defaultpage;
-    if (firstpage == NULL){
+    if (!firstpage){
 	firstpage = newnode;
 	auxpage = firstpage;
     }
     newnode->prev = lastpage;
-    newnode->next = NULL;
-    if (lastpage != NULL)
+    newnode->next = nullptr;
+    if (lastpage)
 	lastpage->next = newnode;
     lastpage = newnode;
 
@@ -67,7 +67,7 @@ notefile(const char *name, int type)
     newnode->type = type;
 
 
-    if ((newnode->name = strrchr(newnode->pathname, '/')) != NULL)
+    if ((newnode->name = strrchr(newnode->pathname, '/')))
 	newnode->name++;
     else
 	newnode->name = newnode->pathname;
@@ -76,7 +76,7 @@ notefile(const char *name, int type)
 	newnode->width = 1728;
     if (newnode->vres < 0)
 	newnode->vres = !(newnode->name[0] == 'f' && newnode->name[1] == 'n');
-    newnode->extra = NULL;
+    newnode->extra = nullptr;
 
     return newnode;
 }
@@ -105,11 +105,11 @@ notetiff(const char *name)
     static const char bigTIFF[5] = "\x4d\x4d\x00\x2a";
     int endian;
     t32bits IFDoff;
-    struct pagenode *pn = NULL;
+    struct pagenode *pn = nullptr;
     TQString str;
 
 
-    if ((tf = fopen(name, "r")) == NULL) {
+    if (!(tf = fopen(name, "r"))) {
         TQString mesg = i18n("Unable to open:\n%1\n").arg(TQFile::decodeName(name));
 	kfaxerror(i18n("Sorry"), mesg);
 	return 0;
@@ -132,7 +132,7 @@ notetiff(const char *name)
 	goto nottiff;
     do {			/* for each page */
 	unsigned char buf[8];
-	unsigned char *dir = NULL , *dp = NULL;
+	unsigned char *dir = nullptr , *dp = nullptr;
 	int ndirent;
 	pixnum iwidth = defaultpage.width ? defaultpage.width : 1728;
 	pixnum iheight = defaultpage.height ? defaultpage.height : 2339;
@@ -141,7 +141,7 @@ notetiff(const char *name)
 	int t4opt = 0, comp = 0;
 	int orient = defaultpage.orient;
 	double yres = defaultpage.vres ? 196.0 : 98.0;
-	struct strip *strips = NULL;
+	struct strip *strips = nullptr;
 	unsigned long rowsperstrip = 0;
 	t32bits nstrips = 1;
 
@@ -288,7 +288,7 @@ notetiff(const char *name)
 	}
 	IFDoff = get4(dp, endian);
 	free(dir);
-	dir = NULL;
+	dir = nullptr;
 	if (comp == 5) {
           // compression type 5 is LZW compression
 	  kfaxerror(i18n("Sorry"),i18n("Due to patent reasons KFax can not handle LZW (Lempel-Ziv & Welch) "
@@ -329,13 +329,13 @@ badfile(struct pagenode *pn)
     if (errno)
 	perror(pn->pathname);
     if (pn == firstpage) {
-      if (pn->next == NULL){
+      if (!pn->next){
 	  kfaxerror(i18n("Sorry"),i18n("Bad Fax File"));
 	  return;
       }
       else{
 	firstpage = thispage = firstpage->next;
-	firstpage->prev = NULL;
+	firstpage->prev = nullptr;
       }
     }
     else
@@ -348,7 +348,7 @@ badfile(struct pagenode *pn)
 		break;
 	    }
     if (pn) free(pn);
-    pn = NULL;
+    pn = nullptr;
 }
 
 /* rearrange input bits into t16bits lsb-first chunks */
@@ -402,14 +402,14 @@ getstrip(struct pagenode *pn, int strip)
     so.s = 1;
     if ((fd = open(pn->pathname, O_RDONLY, 0)) < 0) {
 	badfile(pn);
-	return NULL;
+	return nullptr;
     }
 
-    if (pn->strips == NULL) {
+    if (!pn->strips) {
 	if (fstat(fd, &sbuf) != 0) {
 	    close(fd);
 	    badfile(pn);
-	    return NULL;
+	    return nullptr;
 	}
 	offset = 0;
 	pn->length = sbuf.st_size;
@@ -421,7 +421,7 @@ getstrip(struct pagenode *pn, int strip)
     else {
       str = i18n("Trying to expand too many strips\n%1%n").arg(TQFile::decodeName(pn->pathname));
       kfaxerror(i18n("Warning"),str);
-      return NULL;
+      return nullptr;
     }
 
     /* round size to full boundary plus t32bits */
@@ -439,12 +439,12 @@ getstrip(struct pagenode *pn, int strip)
 	badfile(pn);
 	free(Data);
 	close(fd);
-	return NULL;
+	return nullptr;
     }
     close(fd);
 
     pn->data = (t16bits *) Data;
-    if (pn->strips == NULL && memcmp(Data, FAXMAGIC, sizeof(FAXMAGIC)) == 0) {
+    if (!pn->strips && memcmp(Data, FAXMAGIC, sizeof(FAXMAGIC)) == 0) {
 	/* handle ghostscript / PC Research fax file */
       if (Data[24] != 1 || Data[25] != 0){
 	str = i18n("Only the first page of the PC Research multipage file\n%1\nwill be shown\n")
@@ -467,9 +467,9 @@ getstrip(struct pagenode *pn, int strip)
       errno = 0;
       badfile(pn);
       free(Data);
-      return NULL;
+      return nullptr;
     }
-    if (pn->strips == NULL)
+    if (!pn->strips)
 	pn->rowsperstrip = pn->height;
     if (verbose && strip == 0)
 	kdWarning() << pn->name << "\n\twidth = " << pn->width << "\n\theight = "

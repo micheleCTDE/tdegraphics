@@ -442,7 +442,7 @@ static void freeImages()
   for (i = 1; i < MAXZOOM; i++) {
     if (Images[i])
 	FreeImage(Images[i]);
-    Images[i] = NULL;
+    Images[i] = nullptr;
   }
 }
 
@@ -453,7 +453,7 @@ static XImage *generateZoomImages(int maxzoom)
     if (!Images[i-1])
 	continue;
     Image = Images[i] = ZoomImage(Images[i-1]);
-    if(Image == NULL){// out of memory
+    if(!Image){// out of memory
       Image = Images[i -1];
       break;
     }
@@ -762,7 +762,7 @@ void TopLevel::printIt( KPrinter &printer, TQPainter &painter )
       }
     }
 
-    TQImage image( (uchar *)bytes.data(), Image->bytes_per_line*8, Image->height, 1, NULL, 2, TQImage::LittleEndian);
+    TQImage image( (uchar *)bytes.data(), Image->bytes_per_line*8, Image->height, 1, nullptr, 2, TQImage::LittleEndian);
 
     if (first_page_printed)
 	printer.newPage();
@@ -903,7 +903,7 @@ void SetupDisplay(){
 			    BlackPixel(qtdisplay,XDefaultScreen(qtdisplay)),
 			    WhitePixel(qtdisplay,XDefaultScreen(qtdisplay)));
 
-  PaintGC = XCreateGC(qtdisplay, Win, 0L, (XGCValues *) NULL);
+  PaintGC = XCreateGC(qtdisplay, Win, 0L, (XGCValues *) nullptr);
   XSetForeground(qtdisplay, PaintGC, BlackPixel(qtdisplay, XDefaultScreen(qtdisplay) ));
   XSetBackground(qtdisplay, PaintGC, WhitePixel(qtdisplay, XDefaultScreen(qtdisplay) ));
   XSetFunction(qtdisplay, PaintGC, GXcopy);
@@ -1052,7 +1052,7 @@ void TopLevel::handle_X_event(XEvent Event)
       case XK_q:
 	if (viewpage) {
 	  thispage = viewpage;
-	  viewpage = NULL;
+	  viewpage = nullptr;
 	  newPage();
 	  resizeView();
 	  putImage();
@@ -1152,7 +1152,7 @@ void TopLevel::rotatePage()
 
   XDefineCursor(qtdisplay, Win, ReadyCursor);
 
-  if(newrotimage == NULL){ // out of memory
+  if(!newrotimage){ // out of memory
     return;
   }
 
@@ -1181,7 +1181,7 @@ void TopLevel::flipPage()
 
   XDefineCursor(qtdisplay, Win, ReadyCursor);
 
-  if(newflipimage == NULL){ // out of memory
+  if(!newflipimage){ // out of memory
     return;
   }
 
@@ -1207,7 +1207,7 @@ void TopLevel::mirrorPage()
 
   XDefineCursor(qtdisplay, Win, ReadyCursor);
 
-  if(newmirror == NULL){ // out of memory
+  if(!newmirror){ // out of memory
     return;
   }
   thispage->extra = Images[0] = newmirror;
@@ -1251,7 +1251,7 @@ void TopLevel::lastPage()
 
   if ( thispage->next )
   {
-    while(thispage->next != NULL)
+    while(thispage->next)
       thispage = thispage->next;
 
     newPage();
@@ -1269,7 +1269,7 @@ void TopLevel::firstPage()
 
   if ( thispage->prev )
   {
-    while(thispage->prev != NULL)
+    while(thispage->prev)
       thispage = thispage->prev;
 
     newPage();
@@ -1331,7 +1331,7 @@ void TopLevel::newPage(){
     return;
   }
 
-  if (Pimage(thispage) == NULL){
+  if (!Pimage(thispage)){
 
     while((k != 0) && (k != 3) && (k !=1))
       k = GetImage(thispage);
@@ -1399,11 +1399,11 @@ void TopLevel::FreeFax()
   for (pn = firstpage; pn; pn = pn->next){
     if(Pimage(pn)){
        FreeImage(Pimage(pn));
-       pn->extra = NULL;
+       pn->extra = nullptr;
     }
   }
 
-  Image = NULL;
+  Image = nullptr;
 
   for (pn = firstpage; pn; pn = pn->next){
     if(pn->pathname){
@@ -1423,7 +1423,7 @@ void TopLevel::FreeFax()
   if(lastpage)
     free(lastpage);
 
-  firstpage = lastpage = viewpage = thispage = auxpage = NULL;
+  firstpage = lastpage = viewpage = thispage = auxpage = nullptr;
 
   uiUpdate();
 }
