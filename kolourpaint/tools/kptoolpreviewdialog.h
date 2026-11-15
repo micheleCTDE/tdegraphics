@@ -64,7 +64,7 @@ public:
                          const TQString &afterActionText,
                          bool actOnSelection,
                          kpMainWindow *parent,
-                         const char *name = 0);
+                         const char *name = nullptr);
     virtual ~kpToolPreviewDialog ();
 
 private:

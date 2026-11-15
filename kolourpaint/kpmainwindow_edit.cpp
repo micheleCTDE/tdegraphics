@@ -174,7 +174,7 @@ void kpMainWindow::slotCut ()
     if (!m_document || !m_document->selection ())
     {
         kdError () << "kpMainWindow::slotCut () doc=" << m_document
-                   << " sel=" << (m_document ? m_document->selection () : 0)
+                   << " sel=" << (m_document ? m_document->selection () : nullptr)
                    << endl;
         return;
     }
@@ -202,7 +202,7 @@ void kpMainWindow::slotCopy ()
     if (!m_document || !m_document->selection ())
     {
         kdError () << "kpMainWindow::slotCopy () doc=" << m_document
-                   << " sel=" << (m_document ? m_document->selection () : 0)
+                   << " sel=" << (m_document ? m_document->selection () : nullptr)
                    << endl;
         return;
     }
@@ -783,7 +783,7 @@ void kpMainWindow::slotPasteInNewWindow ()
     // Requirement 2. transparent pixels in the image must remain as transparent.
     //
 
-    kpMainWindow *win = new kpMainWindow (0/*no document*/);
+    kpMainWindow *win = new kpMainWindow (nullptr/*no document*/);
     win->show ();
 
     // Make "Edit / Paste in New Window" always paste white pixels as white.
@@ -832,7 +832,7 @@ void kpMainWindow::slotDelete ()
     if (!m_document || !m_document->selection ())
     {
         kdError () << "kpMainWindow::slotDelete () doc=" << m_document
-                   << " sel=" << (m_document ? m_document->selection () : 0)
+                   << " sel=" << (m_document ? m_document->selection () : nullptr)
                    << endl;
         return;
     }
@@ -948,7 +948,7 @@ void kpMainWindow::slotDeselect ()
     if (!m_document || !m_document->selection ())
     {
         kdError () << "kpMainWindow::slotDeselect() doc=" << m_document
-                   << " sel=" << (m_document ? m_document->selection () : 0)
+                   << " sel=" << (m_document ? m_document->selection () : nullptr)
                    << endl;
         return;
     }
@@ -956,7 +956,7 @@ void kpMainWindow::slotDeselect ()
     if (toolHasBegunShape ())
         tool ()->endShapeInternal ();
 
-    addDeselectFirstCommand (0);
+    addDeselectFirstCommand (nullptr);
 }
 
 

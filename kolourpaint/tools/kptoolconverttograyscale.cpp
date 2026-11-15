@@ -43,7 +43,7 @@ kpToolConvertToGrayscaleCommand::kpToolConvertToGrayscaleCommand (bool actOnSele
                                                                   kpMainWindow *mainWindow)
     : kpCommand (mainWindow),
       m_actOnSelection (actOnSelection),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
@@ -101,6 +101,6 @@ void kpToolConvertToGrayscaleCommand::unexecute ()
     doc->setPixmap (m_actOnSelection, *m_oldPixmapPtr);
 
     delete m_oldPixmapPtr;
-    m_oldPixmapPtr = 0;
+    m_oldPixmapPtr = nullptr;
 }
 

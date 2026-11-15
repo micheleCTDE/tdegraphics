@@ -80,7 +80,7 @@ kpToolResizeScaleCommand::kpToolResizeScaleCommand (bool actOnSelection,
       m_actOnSelection (actOnSelection),
       m_type (type),
       m_backgroundColor (mainWindow ? mainWindow->backgroundColor () : kpColor::invalid),
-      m_oldSelection (0)
+      m_oldSelection (nullptr)
 {
     kpDocument *doc = document ();
 
@@ -506,7 +506,7 @@ double kpToolResizeScaleDialog::s_lastPercentWidth = 100,
 
 kpToolResizeScaleDialog::kpToolResizeScaleDialog (kpMainWindow *mainWindow)
     : KDialogBase ((TQWidget *) mainWindow,
-                   0/*name*/,
+                   nullptr/*name*/,
                    true/*modal*/,
                    i18n ("Resize / Scale")/*caption*/,
                    KDialogBase::Ok | KDialogBase::Cancel),
@@ -547,13 +547,13 @@ kpToolResizeScaleDialog::~kpToolResizeScaleDialog ()
 // private
 kpDocument *kpToolResizeScaleDialog::document () const
 {
-    return m_mainWindow ? m_mainWindow->document () : 0;
+    return m_mainWindow ? m_mainWindow->document () : nullptr;
 }
 
 // private
 kpSelection *kpToolResizeScaleDialog::selection () const
 {
-    return document () ? document ()->selection () : 0;
+    return document () ? document ()->selection () : nullptr;
 }
 
 

@@ -309,7 +309,7 @@ void kpToolCrop (kpMainWindow *mainWindow)
     if (!doc)
         return;
 
-    kpSelection *sel = doc ? doc->selection () : 0;
+    kpSelection *sel = doc ? doc->selection () : nullptr;
     if (!sel)
         return;
 

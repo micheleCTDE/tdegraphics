@@ -74,13 +74,13 @@ public:
     static TQPixmap convertToPixmapAsLosslessAsPossible (
         const TQImage &image,
         const kpPixmapFX::WarnAboutLossInfo &wali = kpPixmapFX::WarnAboutLossInfo (),
-        kpDocumentSaveOptions *saveOptions = 0,
-        kpDocumentMetaInfo *metaInfo = 0);
+        kpDocumentSaveOptions *saveOptions = nullptr,
+        kpDocumentMetaInfo *metaInfo = nullptr);
 
     static TQPixmap getPixmapFromFile (const KURL &url, bool suppressDoesntExistDialog,
                                       TQWidget *parent,
-                                      kpDocumentSaveOptions *saveOptions = 0,
-                                      kpDocumentMetaInfo *metaInfo = 0);
+                                      kpDocumentSaveOptions *saveOptions = nullptr,
+                                      kpDocumentMetaInfo *metaInfo = nullptr);
     // TODO: fix: open*() should only be called once.
     //            Create a new kpDocument() if you want to open again.
     void openNew (const KURL &url);
@@ -95,7 +95,7 @@ public:
                                     const kpDocumentMetaInfo &metaInfo,
                                     bool lossyPrompt,
                                     TQWidget *parent,
-                                    bool *userCancelled = 0);
+                                    bool *userCancelled = nullptr);
     static bool savePixmapToFile (const TQPixmap &pixmap,
                                   const KURL &url,
                                   const kpDocumentSaveOptions &saveOptions,

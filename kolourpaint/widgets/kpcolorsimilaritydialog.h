@@ -43,7 +43,7 @@ TQ_OBJECT
 public:
     kpColorSimilarityDialog (kpMainWindow *mainWindow,
                              TQWidget *parent,
-                             const char *name = 0);
+                             const char *name = nullptr);
     virtual ~kpColorSimilarityDialog ();
 
     double colorSimilarity () const;

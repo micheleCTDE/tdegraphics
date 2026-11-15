@@ -40,8 +40,8 @@ TQ_OBJECT
   
 
 public:
-    kpSqueezedTextLabel (TQWidget *parent, const char *name = 0);
-    kpSqueezedTextLabel (const TQString &text, TQWidget *parent, const char *name = 0);
+    kpSqueezedTextLabel (TQWidget *parent, const char *name = nullptr);
+    kpSqueezedTextLabel (const TQString &text, TQWidget *parent, const char *name = nullptr);
 
     virtual TQSize minimumSizeHint () const;
 

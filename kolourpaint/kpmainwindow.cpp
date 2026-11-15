@@ -64,7 +64,7 @@
 
 
 kpMainWindow::kpMainWindow ()
-    : TDEMainWindow (0/*parent*/, "mainWindow"),
+    : TDEMainWindow (nullptr/*parent*/, "mainWindow"),
       m_isFullyConstructed (false)
 {
     init ();
@@ -74,7 +74,7 @@ kpMainWindow::kpMainWindow ()
 }
 
 kpMainWindow::kpMainWindow (const KURL &url)
-    : TDEMainWindow (0/*parent*/, "mainWindow"),
+    : TDEMainWindow (nullptr/*parent*/, "mainWindow"),
       m_isFullyConstructed (false)
 {
     init ();
@@ -84,7 +84,7 @@ kpMainWindow::kpMainWindow (const KURL &url)
 }
 
 kpMainWindow::kpMainWindow (kpDocument *newDoc)
-    : TDEMainWindow (0/*parent*/, "mainWindow"),
+    : TDEMainWindow (nullptr/*parent*/, "mainWindow"),
       m_isFullyConstructed (false)
 {
     init ();
@@ -175,15 +175,15 @@ void kpMainWindow::init ()
 
     d = new kpMainWindowPrivate;
 
-    m_scrollView = 0;
-    m_mainView = 0;
-    m_thumbnail = 0;
-    m_thumbnailView = 0;
-    m_document = 0;
-    m_viewManager = 0;
-    m_colorToolBar = 0;
-    m_toolToolBar = 0;
-    m_commandHistory = 0;
+    m_scrollView = nullptr;
+    m_mainView = nullptr;
+    m_thumbnail = nullptr;
+    m_thumbnailView = nullptr;
+    m_document = nullptr;
+    m_viewManager = nullptr;
+    m_colorToolBar = nullptr;
+    m_toolToolBar = nullptr;
+    m_commandHistory = nullptr;
     m_statusBarCreated = false;
     m_settingSelectionTransparency = 0;
     m_settingTextStyle = 0;
@@ -324,7 +324,7 @@ void kpMainWindow::readProperties (TDEConfig *cfg)
     #if DEBUG_KP_MAIN_WINDOW
         kdDebug () << "\tno url - no document" << endl;
     #endif
-        setDocument (0);
+        setDocument (nullptr);
     }
     // Have a document.
     else
@@ -479,12 +479,12 @@ kpMainWindow::~kpMainWindow ()
     m_isFullyConstructed = false;
 
     // delete document & views
-    setDocument (0);
+    setDocument (nullptr);
 
-    delete m_commandHistory; m_commandHistory = 0;
-    delete m_scrollView; m_scrollView = 0;
+    delete m_commandHistory; m_commandHistory = nullptr;
+    delete m_scrollView; m_scrollView = nullptr;
 
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 
@@ -632,7 +632,7 @@ void kpMainWindow::setDocument (kpDocument *newDoc)
     kdDebug () << "\tdestroying views" << endl;
 #endif
 
-    delete m_mainView; m_mainView = 0;
+    delete m_mainView; m_mainView = nullptr;
     slotDestroyThumbnail ();
 
 #if DEBUG_KP_MAIN_WINDOW
@@ -646,7 +646,7 @@ void kpMainWindow::setDocument (kpDocument *newDoc)
     m_actionDeselect->setEnabled (false);
     m_actionCopyToFile->setEnabled (false);
 
-    delete m_viewManager; m_viewManager = 0;
+    delete m_viewManager; m_viewManager = nullptr;
 
 #if DEBUG_KP_MAIN_WINDOW
     kdDebug () << "\tdestroying document" << endl;
@@ -690,7 +690,7 @@ void kpMainWindow::setDocument (kpDocument *newDoc)
         kdDebug () << "\tcreating views" << endl;
     #endif
         m_mainView = new kpZoomedView (m_document, m_toolToolBar, m_viewManager,
-                                       0/*buddyView*/,
+                                       nullptr/*buddyView*/,
                                        m_scrollView,
                                        m_scrollView->viewport (), "mainView");
         if (m_scrollView)
@@ -910,7 +910,7 @@ void kpMainWindow::dropEvent (TQDropEvent *e)
         kdDebug () << "\tpos toGlobal=" << globalPos << endl;
     #endif
 
-        kpView *view = 0;
+        kpView *view = nullptr;
 
         if (m_viewManager)
         {

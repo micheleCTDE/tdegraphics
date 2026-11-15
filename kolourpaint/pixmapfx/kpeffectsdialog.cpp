@@ -69,10 +69,10 @@ kpEffectsDialog::kpEffectsDialog (bool actOnSelection,
                            parent,
                            name),
       m_delayedUpdateTimer (new TQTimer (this)),
-      m_effectsComboBox (0),
-      m_settingsGroupBox (0),
-      m_settingsLayout (0),
-      m_colorEffectWidget (0)
+      m_effectsComboBox (nullptr),
+      m_settingsGroupBox (nullptr),
+      m_settingsLayout (nullptr),
+      m_colorEffectWidget (nullptr)
 {
 #if DEBUG_KP_EFFECTS_DIALOG
     kdDebug () << "kpEffectsDialog::kpEffectsDialog()" << endl;
@@ -150,7 +150,7 @@ bool kpEffectsDialog::isNoOp () const
 kpColorEffectCommand *kpEffectsDialog::createCommand () const
 {
     if (!m_colorEffectWidget)
-        return 0;
+        return nullptr;
 
     return m_colorEffectWidget->createCommand ();
 }
@@ -206,7 +206,7 @@ void kpEffectsDialog::selectEffect (int which)
 
 
     delete m_colorEffectWidget;
-    m_colorEffectWidget = 0;
+    m_colorEffectWidget = nullptr;
 
 
     m_settingsGroupBox->setCaption (TQString());

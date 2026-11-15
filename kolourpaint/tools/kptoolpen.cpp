@@ -65,9 +65,9 @@ kpToolPen::kpToolPen (Mode mode,
                       kpMainWindow *mainWindow, const char *name)
     : kpTool (text, description, key, mainWindow, name),
       m_mode (mode),
-      m_toolWidgetBrush (0),
-      m_toolWidgetEraserSize (0),
-      m_currentCommand (0)
+      m_toolWidgetBrush (nullptr),
+      m_toolWidgetEraserSize (nullptr),
+      m_currentCommand (nullptr)
 {
 }
 
@@ -76,9 +76,9 @@ kpToolPen::kpToolPen (kpMainWindow *mainWindow)
               TQt::Key_P,
               mainWindow, "tool_pen"),
       m_mode (Pen),
-      m_toolWidgetBrush (0),
-      m_toolWidgetEraserSize (0),
-      m_currentCommand (0)
+      m_toolWidgetBrush (nullptr),
+      m_toolWidgetEraserSize (nullptr),
+      m_currentCommand (nullptr)
 {
 }
 
@@ -123,7 +123,7 @@ TQString kpToolPen::haventBegunDrawUserMessage () const
 // virtual
 void kpToolPen::begin ()
 {
-    m_toolWidgetBrush = 0;
+    m_toolWidgetBrush = nullptr;
     m_brushIsDiagonalLine = false;
 
     kpToolToolBar *tb = toolToolBar ();
@@ -165,14 +165,14 @@ void kpToolPen::end ()
     {
         disconnect (m_toolWidgetEraserSize, TQ_SIGNAL (eraserSizeChanged (int)),
                     this, TQ_SLOT (slotEraserSizeChanged (int)));
-        m_toolWidgetEraserSize = 0;
+        m_toolWidgetEraserSize = nullptr;
     }
 
     if (m_toolWidgetBrush)
     {
         disconnect (m_toolWidgetBrush, TQ_SIGNAL (brushChanged (const TQPixmap &, bool)),
                     this, TQ_SLOT (slotBrushChanged (const TQPixmap &, bool)));
-        m_toolWidgetBrush = 0;
+        m_toolWidgetBrush = nullptr;
     }
 
     kpViewManager *vm = viewManager ();
@@ -435,7 +435,7 @@ void kpToolPen::globalDraw ()
             mainWindow ()->commandHistory ()->addCommand (cmd, false /* don't exec */);
 
             // don't delete - it's up to the commandHistory
-            cmd = 0;
+            cmd = nullptr;
         }
         else
         {
@@ -443,7 +443,7 @@ void kpToolPen::globalDraw ()
             kdDebug () << "\tisNOP" << endl;
         #endif
             delete cmd;
-            cmd = 0;
+            cmd = nullptr;
         }
 
         TQApplication::restoreOverrideCursor ();
@@ -871,7 +871,7 @@ void kpToolPen::cancelShape ()
     m_currentCommand->cancel ();
 
     delete m_currentCommand;
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
 
     updateBrushCursor (false/*no recalc*/);
 
@@ -890,7 +890,7 @@ void kpToolPen::endDraw (const TQPoint &, const TQRect &)
     mainWindow ()->commandHistory ()->addCommand (m_currentCommand, false /* don't exec */);
 
     // don't delete - it's up to the commandHistory
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
 
     updateBrushCursor (false/*no recalc*/);
 

@@ -80,7 +80,7 @@ TQ_OBJECT
 
 public:
     kpToolSkewDialog (bool actOnSelection, kpMainWindow *parent,
-                      const char *name = 0);
+                      const char *name = nullptr);
     virtual ~kpToolSkewDialog ();
 
 private:

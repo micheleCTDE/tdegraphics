@@ -122,7 +122,7 @@ const char *kpSelectionDrag::format (int which) const
     #if DEBUG_KP_SELECTION_DRAG && 0
         kdDebug () << "\treturning non-existent" << endl;
     #endif
-        return 0;
+        return nullptr;
     }
 }
 

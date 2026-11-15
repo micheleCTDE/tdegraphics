@@ -62,7 +62,7 @@ kpToolAirSpray::kpToolAirSpray (kpMainWindow *mainWindow)
     : kpTool (i18n ("Spraycan"), i18n ("Sprays graffiti"),
               TQt::Key_Y,
               mainWindow, "tool_spraycan"),
-      m_currentCommand (0)
+      m_currentCommand (nullptr)
 {
     m_timer = new TQTimer (this);
     connect (m_timer, TQ_SIGNAL (timeout ()), this, TQ_SLOT (actuallyDraw ()));
@@ -85,7 +85,7 @@ void kpToolAirSpray::begin ()
 {
     kpToolToolBar *tb = toolToolBar ();
 
-    m_toolWidgetSpraycanSize = 0;
+    m_toolWidgetSpraycanSize = nullptr;
     m_size = 10;
 
     if (tb)
@@ -112,7 +112,7 @@ void kpToolAirSpray::end ()
     {
         disconnect (m_toolWidgetSpraycanSize, TQ_SIGNAL (spraycanSizeChanged (int)),
                     this, TQ_SLOT (slotSpraycanSizeChanged (int)));
-        m_toolWidgetSpraycanSize = 0;
+        m_toolWidgetSpraycanSize = nullptr;
     }
 
     setUserMessage (haventBegunDrawUserMessage ());
@@ -203,7 +203,7 @@ void kpToolAirSpray::cancelShape ()
     m_currentCommand->cancel ();
 
     delete m_currentCommand;
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
 #endif
 
     setUserMessage (i18n ("Let go of all the mouse buttons."));
@@ -223,7 +223,7 @@ void kpToolAirSpray::endDraw (const TQPoint &, const TQRect &)
     mainWindow ()->commandHistory ()->addCommand (m_currentCommand, false /* don't exec */);
 
     // don't delete - it's up to the commandHistory
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
 
     setUserMessage (haventBegunDrawUserMessage ());
 }
@@ -238,7 +238,7 @@ kpToolAirSprayCommand::kpToolAirSprayCommand (const kpColor &color, int size,
     : kpCommand (mainWindow),
       m_color (color),
       m_size (size),
-      m_newPixmapPtr (0)
+      m_newPixmapPtr (nullptr)
 {
     m_oldPixmap = *document ()->pixmap ();
 }
@@ -277,7 +277,7 @@ void kpToolAirSprayCommand::execute ()
 
         // (will be regenerated in unexecute() if required)
         delete m_newPixmapPtr;
-        m_newPixmapPtr = 0;
+        m_newPixmapPtr = nullptr;
     }
     else
         kdError () << "kpToolAirSprayCommand::execute() has null m_newPixmapPtr" << endl;

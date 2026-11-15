@@ -101,14 +101,14 @@ void kpTool::init (const TQString &text, const TQString &description,
     d = new kpToolPrivate ();
 
     m_key = key;
-    m_action = 0;
+    m_action = nullptr;
     m_ignoreColorSignals = 0;
     m_shiftPressed = false, m_controlPressed = false, m_altPressed = false;  // set in beginInternal()
     m_beganDraw = false;
     m_text = text, m_description = description, m_name = name;
     m_mainWindow = mainWindow;
     m_began = false;
-    m_viewUnderStartPoint = 0;
+    m_viewUnderStartPoint = nullptr;
     m_userShapeStartPoint = KP_INVALID_POINT;
     m_userShapeEndPoint = KP_INVALID_POINT;
     m_userShapeSize = KP_INVALID_SIZE;
@@ -146,7 +146,7 @@ void kpTool::createAction ()
         kdDebug () << "\tdeleting existing" << endl;
     #endif
         ac->remove (m_action);
-        m_action = 0;
+        m_action = nullptr;
     }
 
 
@@ -649,7 +649,7 @@ void kpTool::cancelShapeInternal ()
     {
         m_beganDraw = false;
         cancelShape ();
-        m_viewUnderStartPoint = 0;
+        m_viewUnderStartPoint = nullptr;
 
         emit cancelledShape (viewUnderCursor () ? m_currentPoint : KP_INVALID_POINT);
 
@@ -715,7 +715,7 @@ void kpTool::endDrawInternal (const TQPoint &thisPoint, const TQRect &normalized
     #endif
         endDraw (thisPoint, normalizedRect);
     }
-    m_viewUnderStartPoint = 0;
+    m_viewUnderStartPoint = nullptr;
 
     emit endedDraw (m_currentPoint);
     if (viewUnderCursor ())
@@ -759,23 +759,23 @@ kpMainWindow *kpTool::mainWindow () const
 
 kpDocument *kpTool::document () const
 {
-    return m_mainWindow ? m_mainWindow->document () : 0;
+    return m_mainWindow ? m_mainWindow->document () : nullptr;
 }
 
 kpView *kpTool::viewUnderCursor () const
 {
     kpViewManager *vm = viewManager ();
-    return vm ? vm->viewUnderCursor () : 0;
+    return vm ? vm->viewUnderCursor () : nullptr;
 }
 
 kpViewManager *kpTool::viewManager () const
 {
-    return m_mainWindow ? m_mainWindow->viewManager () : 0;
+    return m_mainWindow ? m_mainWindow->viewManager () : nullptr;
 }
 
 kpToolToolBar *kpTool::toolToolBar () const
 {
-    return m_mainWindow ? m_mainWindow->toolToolBar () : 0;
+    return m_mainWindow ? m_mainWindow->toolToolBar () : nullptr;
 }
 
 kpColor kpTool::color (int which) const
@@ -926,7 +926,7 @@ bool kpTool::currentPointCardinallyNextToLast () const
 
 kpCommandHistory *kpTool::commandHistory () const
 {
-    return m_mainWindow ? m_mainWindow->commandHistory () : 0;
+    return m_mainWindow ? m_mainWindow->commandHistory () : nullptr;
 }
 
 void kpTool::mousePressEvent (TQMouseEvent *e)

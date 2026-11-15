@@ -170,7 +170,7 @@ public:
         }
 
         WarnAboutLossInfo ()
-            : m_parent (0),
+            : m_parent (nullptr),
               m_isValid (false)
         {
         }

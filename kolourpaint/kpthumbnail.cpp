@@ -48,7 +48,7 @@
 kpThumbnail::kpThumbnail (kpMainWindow *parent, const char *name)
     : TQDockWindow (TQDockWindow::OutsideDock, parent, name),
       m_mainWindow (parent),
-      m_view (0)
+      m_view (nullptr)
 {
     if (!parent)
         kdError () << "kpThumbnail::kpThumbnail() requires parent" << endl;
@@ -158,7 +158,7 @@ void kpThumbnail::slotViewDestroyed ()
     kdDebug () << "kpThumbnail::slotViewDestroyed()" << endl;
 #endif
 
-    m_view = 0;
+    m_view = nullptr;
     updateCaption ();
 }
 

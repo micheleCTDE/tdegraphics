@@ -60,11 +60,11 @@ kpToolSelection::kpToolSelection (Mode mode,
                                   const char *name)
     : kpTool (text, description, key, mainWindow, name),
       m_mode (mode),
-      m_currentPullFromDocumentCommand (0),
-      m_currentMoveCommand (0),
-      m_currentResizeScaleCommand (0),
-      m_toolWidgetOpaqueOrTransparent (0),
-      m_currentCreateTextCommand (0),
+      m_currentPullFromDocumentCommand (nullptr),
+      m_currentMoveCommand (nullptr),
+      m_currentResizeScaleCommand (nullptr),
+      m_toolWidgetOpaqueOrTransparent (nullptr),
+      m_currentCreateTextCommand (nullptr),
       m_createNOPTimer (new TQTimer (this)),
       m_RMBMoveUpdateGUITimer (new TQTimer (this))
 {
@@ -187,7 +187,7 @@ void kpToolSelection::begin ()
     }
     else
     {
-        m_toolWidgetOpaqueOrTransparent = 0;
+        m_toolWidgetOpaqueOrTransparent = nullptr;
     }
 
     viewManager ()->setQueueUpdates ();
@@ -203,10 +203,10 @@ void kpToolSelection::begin ()
     m_hadSelectionBeforeDrag = false;  // arbitrary
     m_resizeScaleType = 0;
 
-    m_currentPullFromDocumentCommand = 0;
-    m_currentMoveCommand = 0;
-    m_currentResizeScaleCommand = 0;
-    m_currentCreateTextCommand = 0;
+    m_currentPullFromDocumentCommand = nullptr;
+    m_currentMoveCommand = nullptr;
+    m_currentResizeScaleCommand = nullptr;
+    m_currentCreateTextCommand = nullptr;
 
     m_cancelledShapeButStillHoldingButtons = false;
 
@@ -227,7 +227,7 @@ void kpToolSelection::end ()
     {
         disconnect (m_toolWidgetOpaqueOrTransparent, TQ_SIGNAL (isOpaqueChanged (bool)),
                     this, TQ_SLOT (slotIsOpaqueChanged ()));
-        m_toolWidgetOpaqueOrTransparent = 0;
+        m_toolWidgetOpaqueOrTransparent = nullptr;
     }
 
     viewManager ()->unsetCursor ();
@@ -379,7 +379,7 @@ const TQCursor &kpToolSelection::cursor () const
                << endl;
 #endif
 
-    kpSelection *sel = document () ? document ()->selection () : 0;
+    kpSelection *sel = document () ? document ()->selection () : nullptr;
 
     if (sel && onSelectionResizeHandle () && !controlOrShiftPressed ())
     {
@@ -457,7 +457,7 @@ void kpToolSelection::hover (const TQPoint &point)
 // protected
 void kpToolSelection::popupRMBMenu ()
 {
-    TQPopupMenu *pop = mainWindow () ? mainWindow ()->selectionToolRMBMenu () : 0;
+    TQPopupMenu *pop = mainWindow () ? mainWindow ()->selectionToolRMBMenu () : nullptr;
     if (!pop)
         return;
 
@@ -490,7 +490,7 @@ void kpToolSelection::slotRMBMoveUpdateGUI ()
 
     setSelectionBorderForMove ();
 
-    kpSelection * const sel = document () ? document ()->selection () : 0;
+    kpSelection * const sel = document () ? document ()->selection () : nullptr;
     if (sel)
         setUserShapePoints (sel->topLeft ());
 }
@@ -1037,7 +1037,7 @@ void kpToolSelection::cancelShape ()
                 m_currentMoveCommand->finalize ();
                 m_currentMoveCommand->unexecute ();
                 delete m_currentMoveCommand;
-                m_currentMoveCommand = 0;
+                m_currentMoveCommand = nullptr;
 
                 if (document ()->selection ()->isText ())
                     viewManager ()->setTextCursorBlinkState (true);
@@ -1055,7 +1055,7 @@ void kpToolSelection::cancelShape ()
             if (m_currentCreateTextCommand)
             {
                 delete m_currentCreateTextCommand;
-                m_currentCreateTextCommand = 0;
+                m_currentCreateTextCommand = nullptr;
             }
         }
         else if (m_dragType == ResizeScale)
@@ -1072,7 +1072,7 @@ void kpToolSelection::cancelShape ()
                 m_currentResizeScaleCommand->finalize ();  // (unneeded but let's be safe)
                 m_currentResizeScaleCommand->unexecute ();
                 delete m_currentResizeScaleCommand;
-                m_currentResizeScaleCommand = 0;
+                m_currentResizeScaleCommand = nullptr;
 
                 if (document ()->selection ()->isText ())
                     viewManager ()->setTextCursorBlinkState (true);
@@ -1087,7 +1087,7 @@ void kpToolSelection::cancelShape ()
         #endif
             m_currentPullFromDocumentCommand->unexecute ();
             delete m_currentPullFromDocumentCommand;
-            m_currentPullFromDocumentCommand = 0;
+            m_currentPullFromDocumentCommand = nullptr;
         }
 
 
@@ -1122,10 +1122,10 @@ void kpToolSelection::endDraw (const TQPoint & /*thisPoint*/, const TQRect & /*n
         if (m_currentCreateTextCommand)
         {
             commandHistory ()->addCommand (m_currentCreateTextCommand, false/*no exec*/);
-            m_currentCreateTextCommand = 0;
+            m_currentCreateTextCommand = nullptr;
         }
 
-        kpMacroCommand *cmd = 0;
+        kpMacroCommand *cmd = nullptr;
         if (m_currentMoveCommand)
         {
             if (m_currentMoveCommandIsSmear)
@@ -1160,7 +1160,7 @@ void kpToolSelection::endDraw (const TQPoint & /*thisPoint*/, const TQRect & /*n
             {
                 kdError () << "kpToolSelection::endDraw() pull without move nor resize/scale" << endl;
                 delete m_currentPullFromDocumentCommand;
-                m_currentPullFromDocumentCommand = 0;
+                m_currentPullFromDocumentCommand = nullptr;
             }
             else
             {
@@ -1187,7 +1187,7 @@ void kpToolSelection::endDraw (const TQPoint & /*thisPoint*/, const TQRect & /*n
 
 
                 cmd->addCommand (m_currentPullFromDocumentCommand);
-                m_currentPullFromDocumentCommand = 0;
+                m_currentPullFromDocumentCommand = nullptr;
             }
         }
 
@@ -1195,7 +1195,7 @@ void kpToolSelection::endDraw (const TQPoint & /*thisPoint*/, const TQRect & /*n
         {
             m_currentMoveCommand->finalize ();
             cmd->addCommand (m_currentMoveCommand);
-            m_currentMoveCommand = 0;
+            m_currentMoveCommand = nullptr;
 
             if (document ()->selection ()->isText ())
                 viewManager ()->setTextCursorBlinkState (true);
@@ -1205,7 +1205,7 @@ void kpToolSelection::endDraw (const TQPoint & /*thisPoint*/, const TQRect & /*n
         {
             m_currentResizeScaleCommand->finalize ();
             cmd->addCommand (m_currentResizeScaleCommand);
-            m_currentResizeScaleCommand = 0;
+            m_currentResizeScaleCommand = nullptr;
 
             if (document ()->selection ()->isText ())
                 viewManager ()->setTextCursorBlinkState (true);
@@ -1465,7 +1465,7 @@ kpToolSelectionCreateCommand::kpToolSelectionCreateCommand (const TQString &name
                                                             const kpSelection &fromSelection,
                                                             kpMainWindow *mainWindow)
     : kpNamedCommand (name, mainWindow),
-      m_fromSelection (0),
+      m_fromSelection (nullptr),
       m_textRow (0), m_textCol (0)
 {
     setFromSelection (fromSelection);
@@ -1599,7 +1599,7 @@ kpToolSelectionPullFromDocumentCommand::kpToolSelectionPullFromDocumentCommand (
                                                                                 kpMainWindow *mainWindow)
     : kpNamedCommand (name, mainWindow),
       m_backgroundColor (mainWindow ? mainWindow->backgroundColor () : kpColor::invalid),
-      m_originalSelectionRegion (0)
+      m_originalSelectionRegion (nullptr)
 {
 #if DEBUG_KP_TOOL_SELECTION && 1
     kdDebug () << "kpToolSelectionPullFromDocumentCommand::<ctor>() mainWindow="
@@ -1636,7 +1636,7 @@ void kpToolSelectionPullFromDocumentCommand::execute ()
         return;
     }
 
-    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : 0;
+    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : nullptr;
     if (vm)
         vm->setQueueUpdates ();
 
@@ -1658,7 +1658,7 @@ void kpToolSelectionPullFromDocumentCommand::execute ()
             kdError () << "kpToolSelectionPullFromDocumentCommand::execute() sel="
                        << doc->selection ()
                        << " pixmap="
-                       << (doc->selection () ? doc->selection ()->pixmap () : 0)
+                       << (doc->selection () ? doc->selection ()->pixmap () : nullptr)
                        << endl;
             if (vm)
                 vm->restoreQueueUpdates ();
@@ -1693,7 +1693,7 @@ void kpToolSelectionPullFromDocumentCommand::unexecute ()
         kdError () << "kpToolSelectionPullFromDocumentCommand::unexecute() sel="
                    << doc->selection ()
                    << " pixmap="
-                   << (doc->selection () ? doc->selection ()->pixmap () : 0)
+                   << (doc->selection () ? doc->selection ()->pixmap () : nullptr)
                    << endl;
         return;
     }
@@ -1808,7 +1808,7 @@ kpSelection kpToolSelectionMoveCommand::originalSelection () const
         kdError () << "kpToolSelectionMoveCommand::originalSelection() doc="
                    << doc
                    << " sel="
-                   << (doc ? doc->selection () : 0)
+                   << (doc ? doc->selection () : nullptr)
                    << endl;
         return kpSelection (kpSelection::Rectangle, TQRect ());
     }
@@ -1848,12 +1848,12 @@ void kpToolSelectionMoveCommand::execute ()
     if (!sel || !sel->pixmap ())
     {
         kdError () << "kpToolSelectionMoveCommand::execute() but haven't pulled pixmap yet: "
-                   << "sel=" << sel << " sel->pixmap=" << (sel ? sel->pixmap () : 0)
+                   << "sel=" << sel << " sel->pixmap=" << (sel ? sel->pixmap () : nullptr)
                    << endl;
         return;
     }
 
-    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : 0;
+    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : nullptr;
 
     if (vm)
         vm->setQueueUpdates ();
@@ -1896,12 +1896,12 @@ void kpToolSelectionMoveCommand::unexecute ()
     if (!sel || !sel->pixmap ())
     {
         kdError () << "kpToolSelectionMoveCommand::unexecute() but haven't pulled pixmap yet: "
-                   << "sel=" << sel << " sel->pixmap=" << (sel ? sel->pixmap () : 0)
+                   << "sel=" << sel << " sel->pixmap=" << (sel ? sel->pixmap () : nullptr)
                    << endl;
         return;
     }
 
-    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : 0;
+    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : nullptr;
 
     if (vm)
         vm->setQueueUpdates ();
@@ -2240,7 +2240,7 @@ kpToolSelectionDestroyCommand::kpToolSelectionDestroyCommand (const TQString &na
                                                               kpMainWindow *mainWindow)
     : kpNamedCommand (name, mainWindow),
       m_pushOntoDocument (pushOntoDocument),
-      m_oldSelection (0)
+      m_oldSelection (nullptr)
 {
 }
 
@@ -2365,7 +2365,7 @@ void kpToolSelectionDestroyCommand::unexecute ()
         m_mainWindow->tool ()->somethingBelowTheCursorChanged ();
 
     delete m_oldSelection;
-    m_oldSelection = 0;
+    m_oldSelection = nullptr;
 }
 
 #include <kptoolselection.moc>

@@ -63,7 +63,7 @@ TQ_OBJECT
 
 public:
     kpDualColorButton (kpMainWindow *mainWindow,
-                       TQWidget *parent, const char *name = 0);
+                       TQWidget *parent, const char *name = nullptr);
     virtual ~kpDualColorButton ();
 
     kpColor color (int which) const;
@@ -124,7 +124,7 @@ TQ_OBJECT
 public:
     kpColorCells (TQWidget *parent,
                   TQt::Orientation o = TQt::Horizontal,
-                  const char *name = 0);
+                  const char *name = nullptr);
     virtual ~kpColorCells ();
 
     TQt::Orientation orientation () const;
@@ -160,7 +160,7 @@ TQ_OBJECT
   
 
 public:
-    kpTransparentColorCell (TQWidget *parent, const char *name = 0);
+    kpTransparentColorCell (TQWidget *parent, const char *name = nullptr);
     virtual ~kpTransparentColorCell ();
 
     virtual TQSize sizeHint () const;
@@ -190,7 +190,7 @@ TQ_OBJECT
 public:
     kpColorPalette (TQWidget *parent,
                     TQt::Orientation o = TQt::Horizontal,
-                    const char *name = 0);
+                    const char *name = nullptr);
     virtual ~kpColorPalette ();
 
     TQt::Orientation orientation () const;
@@ -217,7 +217,7 @@ TQ_OBJECT
 public:
     kpColorSimilarityToolBarItem (kpMainWindow *mainWindow,
                                   TQWidget *parent,
-                                  const char *name = 0);
+                                  const char *name = nullptr);
     virtual ~kpColorSimilarityToolBarItem ();
 
 public:
@@ -251,7 +251,7 @@ TQ_OBJECT
   
 
 public:
-    kpColorToolBar (const TQString &label, kpMainWindow *mainWindow, const char *name = 0);
+    kpColorToolBar (const TQString &label, kpMainWindow *mainWindow, const char *name = nullptr);
     virtual ~kpColorToolBar ();
 
     kpColor color (int which) const;

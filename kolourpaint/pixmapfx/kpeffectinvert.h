@@ -96,7 +96,7 @@ TQ_OBJECT
 public:
     kpEffectInvertWidget (bool actOnSelection,
                           kpMainWindow *mainWindow,
-                          TQWidget *parent, const char *name = 0);
+                          TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectInvertWidget ();
 
 

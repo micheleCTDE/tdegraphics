@@ -47,7 +47,7 @@ TQ_OBJECT
   
 
 public:
-    kpDocumentSaveOptionsPreviewDialog (TQWidget *parent, const char *name = 0);
+    kpDocumentSaveOptionsPreviewDialog (TQWidget *parent, const char *name = nullptr);
     virtual ~kpDocumentSaveOptionsPreviewDialog ();
 
     TQSize preferredMinimumSize () const;
@@ -102,8 +102,8 @@ public:
     kpDocumentSaveOptionsWidget (const TQPixmap &docPixmap,
                                  const kpDocumentSaveOptions &saveOptions,
                                  const kpDocumentMetaInfo &metaInfo,
-                                 TQWidget *parent, const char *name = 0);
-    kpDocumentSaveOptionsWidget (TQWidget *parent, const char *name = 0);
+                                 TQWidget *parent, const char *name = nullptr);
+    kpDocumentSaveOptionsWidget (TQWidget *parent, const char *name = nullptr);
 private:
     void init ();
 public:

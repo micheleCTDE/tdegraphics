@@ -74,7 +74,7 @@ KDialogBase (parent, name, false/*non-modal*/,
                    i18n ("Save Preview"),
                    0/*no buttons*/),
 #endif
-      m_filePixmap (0),
+      m_filePixmap (nullptr),
       m_fileSize (0)
 {
     setCaption (i18n ("Save Preview"));
@@ -291,9 +291,9 @@ kpDocumentSaveOptionsWidget::kpDocumentSaveOptionsWidget (
 // private
 void kpDocumentSaveOptionsWidget::init ()
 {
-    m_documentPixmap = 0;
-    m_previewDialog = 0;
-    m_visualParent = 0;
+    m_documentPixmap = nullptr;
+    m_previewDialog = nullptr;
+    m_visualParent = nullptr;
 
 
     m_colorDepthLabel = new TQLabel (i18n ("Convert &to:"), this);
@@ -863,7 +863,7 @@ void kpDocumentSaveOptionsWidget::showPreview (bool yes)
     #endif
 
         m_previewDialog->deleteLater ();
-        m_previewDialog = 0;
+        m_previewDialog = nullptr;
     }
 }
 

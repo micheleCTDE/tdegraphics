@@ -46,13 +46,13 @@ kpColorEffectCommand::kpColorEffectCommand (const TQString &name,
     : kpCommand (mainWindow),
       m_name (name),
       m_actOnSelection (actOnSelection),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
 kpColorEffectCommand::~kpColorEffectCommand ()
 {
-    delete m_oldPixmapPtr; m_oldPixmapPtr = 0;
+    delete m_oldPixmapPtr; m_oldPixmapPtr = nullptr;
 }
 
 
@@ -124,7 +124,7 @@ void kpColorEffectCommand::unexecute ()
     doc->setPixmap (m_actOnSelection, newPixmap);
 
 
-    delete m_oldPixmapPtr; m_oldPixmapPtr = 0;
+    delete m_oldPixmapPtr; m_oldPixmapPtr = nullptr;
 
 
     TQApplication::restoreOverrideCursor ();

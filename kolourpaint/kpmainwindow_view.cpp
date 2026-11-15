@@ -58,7 +58,7 @@
 void kpMainWindow::setupViewMenuActions ()
 {
     m_viewMenuDocumentActionsEnabled = false;
-    m_thumbnailSaveConfigTimer = 0;
+    m_thumbnailSaveConfigTimer = nullptr;
 
 
     TDEActionCollection *ac = actionCollection ();
@@ -994,7 +994,7 @@ void kpMainWindow::createThumbnailView ()
         m_thumbnailView = new kpZoomedThumbnailView (
             m_document, m_toolToolBar, m_viewManager,
             m_mainView,
-            0/*scrollableContainer*/,
+            nullptr/*scrollableContainer*/,
             m_thumbnail, "thumbnailView");
     }
     else
@@ -1002,7 +1002,7 @@ void kpMainWindow::createThumbnailView ()
         m_thumbnailView = new kpUnzoomedThumbnailView (
             m_document, m_toolToolBar, m_viewManager,
             m_mainView,
-            0/*scrollableContainer*/,
+            nullptr/*scrollableContainer*/,
             m_thumbnail, "thumbnailView");
 
     }
@@ -1036,9 +1036,9 @@ void kpMainWindow::destroyThumbnailView ()
         m_viewManager->unregisterView (m_thumbnailView);
 
     if (m_thumbnail)
-        m_thumbnail->setView (0);
+        m_thumbnail->setView (nullptr);
 
-    m_thumbnailView->deleteLater (); m_thumbnailView = 0;
+    m_thumbnailView->deleteLater (); m_thumbnailView = nullptr;
 }
 
 
@@ -1146,6 +1146,6 @@ void kpMainWindow::updateThumbnail ()
         disconnect (m_thumbnail, TQ_SIGNAL (visibilityChanged (bool)),
                     this, TQ_SLOT (slotDestroyThumbnailIfNotVisible (bool)));
 
-        m_thumbnail->deleteLater (); m_thumbnail = 0;
+        m_thumbnail->deleteLater (); m_thumbnail = nullptr;
     }
 }

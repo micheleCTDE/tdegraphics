@@ -483,10 +483,10 @@ kpToolAutoCropCommand::kpToolAutoCropCommand (bool actOnSelection,
       m_rightBorder (rightBorder),
       m_topBorder (topBorder),
       m_botBorder (botBorder),
-      m_leftPixmap (0),
-      m_rightPixmap (0),
-      m_topPixmap (0),
-      m_botPixmap (0)
+      m_leftPixmap (nullptr),
+      m_rightPixmap (nullptr),
+      m_topPixmap (nullptr),
+      m_botPixmap (nullptr)
 {
     kpDocument *doc = document ();
     if (!doc)
@@ -591,10 +591,10 @@ void kpToolAutoCropCommand::deleteUndoPixmaps ()
     kdDebug () << "kpToolAutoCropCommand::deleteUndoPixmaps()" << endl;
 #endif
 
-    delete m_leftPixmap; m_leftPixmap = 0;
-    delete m_rightPixmap; m_rightPixmap = 0;
-    delete m_topPixmap; m_topPixmap = 0;
-    delete m_botPixmap; m_botPixmap = 0;
+    delete m_leftPixmap; m_leftPixmap = nullptr;
+    delete m_rightPixmap; m_rightPixmap = nullptr;
+    delete m_topPixmap; m_topPixmap = nullptr;
+    delete m_botPixmap; m_botPixmap = nullptr;
 }
 
 
@@ -669,14 +669,14 @@ void kpToolAutoCropCommand::unexecute ()
     {
         &m_leftBorder, &m_rightBorder,
         &m_topBorder, &m_botBorder,
-        0
+        nullptr
     };
 
     const TQPixmap *pixmaps [] =
     {
         m_leftPixmap, m_rightPixmap,
         m_topPixmap, m_botPixmap,
-        0
+        nullptr
     };
 
     const TQPixmap **p = pixmaps;

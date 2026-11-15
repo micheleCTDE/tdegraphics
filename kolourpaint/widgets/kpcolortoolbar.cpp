@@ -64,7 +64,7 @@ kpDualColorButton::kpDualColorButton (kpMainWindow *mainWindow,
                                       TQWidget *parent, const char *name)
     : TQFrame (parent, name, TQt::WNoAutoErase/*no flicker*/),
       m_mainWindow (mainWindow),
-      m_backBuffer (0)
+      m_backBuffer (nullptr)
 {
     setFrameStyle (TQFrame::Panel | TQFrame::Sunken);
 
@@ -76,7 +76,7 @@ kpDualColorButton::kpDualColorButton (kpMainWindow *mainWindow,
 
 kpDualColorButton::~kpDualColorButton ()
 {
-    delete m_backBuffer; m_backBuffer = 0;
+    delete m_backBuffer; m_backBuffer = nullptr;
 }
 
 
@@ -349,7 +349,7 @@ void kpDualColorButton::drawContents (TQPainter *p)
         backBufferPainter.fillRect (bgRectInside, colorGroup ().color (TQColorGroup::Button));
     qDrawShadePanel (&backBufferPainter, bgRect, colorGroup (),
                      false/*not sunken*/, 2/*lineWidth*/,
-                     0/*never fill*/);
+                     nullptr/*never fill*/);
 
     TQRect fgRect = foregroundRect ();
     TQRect fgRectInside = TQRect (fgRect.x () + 2, fgRect.y () + 2,
@@ -369,7 +369,7 @@ void kpDualColorButton::drawContents (TQPainter *p)
         backBufferPainter.fillRect (fgRectInside, colorGroup ().color (TQColorGroup::Button));
     qDrawShadePanel (&backBufferPainter, fgRect, colorGroup (),
                      false/*not sunken*/, 2/*lineWidth*/,
-                     0/*never fill*/);
+                     nullptr/*never fill*/);
 
     backBufferPainter.end ();
 
@@ -822,7 +822,7 @@ kpColorPalette::kpColorPalette (TQWidget *parent,
                                 TQt::Orientation o,
                                 const char *name)
     : TQWidget (parent, name),
-      m_boxLayout (0)
+      m_boxLayout (nullptr)
 {
 #if DEBUG_KP_COLOR_TOOL_BAR
     kdDebug () << "kpColorPalette::kpColorPalette()" << endl;

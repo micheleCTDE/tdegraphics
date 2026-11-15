@@ -46,13 +46,13 @@
 
 
 kpViewManager::kpViewManager (kpMainWindow *mainWindow)
-    : m_textCursorBlinkTimer (0),
+    : m_textCursorBlinkTimer (nullptr),
       m_textCursorRow (-1),
       m_textCursorCol (-1),
       m_textCursorBlinkState (true),
       m_mainWindow (mainWindow),
-      m_tempPixmap (0),
-      m_viewUnderCursor (0),
+      m_tempPixmap (nullptr),
+      m_viewUnderCursor (nullptr),
       m_selectionBorderVisible (false),
       m_selectionBorderFinished (false)
 {
@@ -62,14 +62,14 @@ kpViewManager::kpViewManager (kpMainWindow *mainWindow)
 // private
 kpDocument *kpViewManager::document () const
 {
-    return m_mainWindow ? m_mainWindow->document () : 0;
+    return m_mainWindow ? m_mainWindow->document () : nullptr;
 }
 
 kpViewManager::~kpViewManager ()
 {
     unregisterAllViews ();
 
-    delete m_tempPixmap; m_tempPixmap = 0;
+    delete m_tempPixmap; m_tempPixmap = nullptr;
 }
 
 
@@ -99,7 +99,7 @@ void kpViewManager::unregisterView (kpView *view)
     if (view)
     {
         if (view == m_viewUnderCursor)
-            m_viewUnderCursor = 0;
+            m_viewUnderCursor = nullptr;
 
         view->unsetCursor ();
         m_views.removeRef (view);
@@ -136,7 +136,7 @@ void kpViewManager::setTempPixmap (const kpTempPixmap &tempPixmap)
     {
         oldRect = m_tempPixmap->rect ();
         delete m_tempPixmap;
-        m_tempPixmap = 0;
+        m_tempPixmap = nullptr;
     }
 
     m_tempPixmap = new kpTempPixmap (tempPixmap);
@@ -160,7 +160,7 @@ void kpViewManager::invalidateTempPixmap ()
     TQRect oldRect = m_tempPixmap->rect ();
 
     delete m_tempPixmap;
-    m_tempPixmap = 0;
+    m_tempPixmap = nullptr;
 
     updateViews (oldRect);
 }
@@ -219,7 +219,7 @@ void kpViewManager::setTextCursorEnabled (bool yes)
         return;
 
     delete m_textCursorBlinkTimer;
-    m_textCursorBlinkTimer = 0;
+    m_textCursorBlinkTimer = nullptr;
 
     setFastUpdates ();
     setQueueUpdates ();
@@ -472,7 +472,7 @@ kpView *kpViewManager::viewUnderCursor (bool usingTQt) const
         if (m_viewUnderCursor && nonConstThis->m_views.findRef (m_viewUnderCursor) < 0)
         {
             kdError () << "kpViewManager::viewUnderCursor(): invalid view" << endl;
-            nonConstThis->m_viewUnderCursor = 0;
+            nonConstThis->m_viewUnderCursor = nullptr;
         }
 
 
@@ -488,7 +488,7 @@ kpView *kpViewManager::viewUnderCursor (bool usingTQt) const
                 return (*it);
         }
 
-        return 0;
+        return nullptr;
     }
 }
 
@@ -540,7 +540,7 @@ kpView *kpViewManager::activeView () const
             return (*it);
     }
 
-    return 0;
+    return nullptr;
 }
 
 

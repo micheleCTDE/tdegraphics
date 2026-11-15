@@ -118,7 +118,7 @@ kpView::kpView (kpDocument *document,
     d->m_showGrid = false;
     d->m_isBuddyViewScrollableContainerRectangleShown = false;
 
-    d->m_backBuffer = 0;
+    d->m_backBuffer = nullptr;
 
 
     setBackgroundMode (TQt::NoBackground);  // no flicker
@@ -146,7 +146,7 @@ kpDocument *kpView::document () const
 // protected
 kpSelection *kpView::selection () const
 {
-    return document () ? document ()->selection () : 0;
+    return document () ? document ()->selection () : nullptr;
 }
 
 // public
@@ -158,7 +158,7 @@ kpToolToolBar *kpView::toolToolBar () const
 // protected
 kpTool *kpView::tool () const
 {
-    return toolToolBar () ? toolToolBar ()->tool () : 0;
+    return toolToolBar () ? toolToolBar ()->tool () : nullptr;
 }
 
 // public
@@ -176,7 +176,7 @@ kpView *kpView::buddyView () const
 // public
 kpViewScrollableContainer *kpView::buddyViewScrollableContainer () const
 {
-    return (buddyView () ? buddyView ()->scrollableContainer () : 0);
+    return (buddyView () ? buddyView ()->scrollableContainer () : nullptr);
 }
 
 // public
@@ -561,7 +561,7 @@ void kpView::setHasMouse (bool yes)
     if (yes && vm->viewUnderCursor () != this)
         vm->setViewUnderCursor (this);
     else if (!yes && vm->viewUnderCursor () == this)
-        vm->setViewUnderCursor (0);
+        vm->setViewUnderCursor (nullptr);
 }
 
 

@@ -35,7 +35,7 @@
 #include <kpcursorlightcross.h>
 
 
-static const TQCursor *theLightCursor = 0;
+static const TQCursor *theLightCursor = nullptr;
 
 
 // public static
