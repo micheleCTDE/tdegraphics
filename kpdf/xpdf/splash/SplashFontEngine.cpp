@@ -42,14 +42,14 @@ SplashFontEngine::SplashFontEngine(
   int i;
 
   for (i = 0; i < splashFontCacheSize; ++i) {
-    fontCache[i] = NULL;
+    fontCache[i] = nullptr;
   }
 
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (enableFreeType) {
     ftEngine = SplashFTFontEngine::init(aa);
   } else {
-    ftEngine = NULL;
+    ftEngine = nullptr;
   }
 #endif
 }
@@ -82,7 +82,7 @@ SplashFontFile *SplashFontEngine::getFontFile(SplashFontFileID *id) {
       }
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 SplashFontFile *SplashFontEngine::loadType1Font(SplashFontFileID *idA,
@@ -90,7 +90,7 @@ SplashFontFile *SplashFontEngine::loadType1Font(SplashFontFileID *idA,
 						char **enc) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadType1Font(idA, src, enc);
@@ -112,7 +112,7 @@ SplashFontFile *SplashFontEngine::loadType1CFont(SplashFontFileID *idA,
 						 char **enc) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadType1CFont(idA, src, enc);
@@ -134,7 +134,7 @@ SplashFontFile *SplashFontEngine::loadOpenTypeT1CFont(SplashFontFileID *idA,
 						      char **enc) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadOpenTypeT1CFont(idA, src, enc);
@@ -155,7 +155,7 @@ SplashFontFile *SplashFontEngine::loadCIDFont(SplashFontFileID *idA,
 					      SplashFontSrc *src) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadCIDFont(idA, src);
@@ -176,7 +176,7 @@ SplashFontFile *SplashFontEngine::loadOpenTypeCFFFont(SplashFontFileID *idA,
 						      SplashFontSrc *src) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadOpenTypeCFFFont(idA, src);
@@ -200,7 +200,7 @@ SplashFontFile *SplashFontEngine::loadTrueTypeFont(SplashFontFileID *idA,
 						   int faceIndex) {
   SplashFontFile *fontFile;
 
-  fontFile = NULL;
+  fontFile = nullptr;
 #if HAVE_FREETYPE_FREETYPE_H || HAVE_FREETYPE_H
   if (!fontFile && ftEngine) {
     fontFile = ftEngine->loadTrueTypeFont(idA, src,

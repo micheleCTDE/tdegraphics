@@ -71,7 +71,7 @@ SplashBitmap::SplashBitmap(int widthA, int heightA, int rowPad,
   if (alphaA) {
     alpha = (Guchar *)gmallocn(width, height);
   } else {
-    alpha = NULL;
+    alpha = nullptr;
   }
 }
 

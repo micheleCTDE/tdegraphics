@@ -38,8 +38,8 @@ typedef struct _GMemHdr {
 #define gMemDataSize(size) \
   ((((size) + gMemTrlSize - 1) / gMemTrlSize) * gMemTrlSize)
 
-static GMemHdr *gMemHead = NULL;
-static GMemHdr *gMemTail = NULL;
+static GMemHdr *gMemHead = nullptr;
+static GMemHdr *gMemTail = nullptr;
 
 static int gMemIndex = 0;
 static int gMemAlloc = 0;
@@ -64,7 +64,7 @@ void *gmalloc(int size) GMEM_EXCEP {
 #endif
   }
   if (size == 0) {
-    return NULL;
+    return nullptr;
   }
   size1 = gMemDataSize(size);
   if (!(mem = (char *)malloc(size1 + gMemHdrSize + gMemTrlSize))) {
@@ -86,10 +86,10 @@ void *gmalloc(int size) GMEM_EXCEP {
     hdr->prev = gMemTail;
     gMemTail = hdr;
   } else {
-    hdr->prev = NULL;
+    hdr->prev = nullptr;
     gMemHead = gMemTail = hdr;
   }
-  hdr->next = NULL;
+  hdr->next = nullptr;
   ++gMemAlloc;
   gMemInUse += size;
   for (p = (unsigned long *)data; p <= trl; ++p) {
@@ -108,7 +108,7 @@ void *gmalloc(int size) GMEM_EXCEP {
 #endif
   }
   if (size == 0) {
-    return NULL;
+    return nullptr;
   }
   if (!(p = malloc(size))) {
 #if USE_EXCEPTIONS
@@ -140,7 +140,7 @@ void *grealloc(void *p, int size) GMEM_EXCEP {
     if (p) {
       gfree(p);
     }
-    return NULL;
+    return nullptr;
   }
   if (p) {
     hdr = (GMemHdr *)((char *)p - gMemHdrSize);
@@ -167,7 +167,7 @@ void *grealloc(void *p, int size) GMEM_EXCEP {
     if (p) {
       free(p);
     }
-    return NULL;
+    return nullptr;
   }
   if (p) {
     q = realloc(p, size);
@@ -190,7 +190,7 @@ void *gmallocn(int nObjs, int objSize) GMEM_EXCEP {
   int n;
 
   if (nObjs == 0) {
-    return NULL;
+    return nullptr;
   }
   n = nObjs * objSize;
   if (objSize <= 0 || nObjs < 0 || nObjs >= INT_MAX / objSize) {
@@ -208,7 +208,7 @@ void *gmallocn_checkoverflow(int nObjs, int objSize) GMEM_EXCEP {
   int n;
 
   if (nObjs == 0) {
-    return NULL;
+    return nullptr;
   }
   n = nObjs * objSize;
   if (objSize <= 0 || nObjs < 0 || nObjs >= INT_MAX / objSize) {
@@ -216,7 +216,7 @@ void *gmallocn_checkoverflow(int nObjs, int objSize) GMEM_EXCEP {
     throw GMemException();
 #else
     fprintf(stderr, "Bogus memory allocation size\n");
-    return NULL;
+    return nullptr;
 #endif
   }
   return gmalloc(n);
@@ -230,7 +230,7 @@ void *greallocn(void *p, int nObjs, int objSize) GMEM_EXCEP {
     if (p) {
       gfree(p);
     }
-    return NULL;
+    return nullptr;
   }
   n = nObjs * objSize;
   if (objSize <= 0 || nObjs < 0 || nObjs >= INT_MAX / objSize) {
@@ -253,8 +253,8 @@ void gfree(void *p) {
   if (p) {
     hdr = (GMemHdr *)((char *)p - gMemHdrSize);
     if (hdr->magic == gMemMagic &&
-	((hdr->prev == NULL) == (hdr == gMemHead)) &&
-	((hdr->next == NULL) == (hdr == gMemTail))) {
+	((hdr->prev == nullptr) == (hdr == gMemHead)) &&
+	((hdr->next == nullptr) == (hdr == gMemTail))) {
       if (hdr->prev) {
 	hdr->prev->next = hdr->next;
       } else {

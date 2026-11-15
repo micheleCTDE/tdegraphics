@@ -458,7 +458,7 @@ GBool openTempFile(GString **name, FILE **f, char *mode, char *ext) {
     s = new GString();
   }
   s->append("x");
-  t = (int)time(NULL);
+  t = (int)time(nullptr);
   for (i = 0; i < 1000; ++i) {
     sprintf(buf, "%d", t + i);
     s2 = s->copy()->append(buf);
@@ -489,7 +489,7 @@ GBool openTempFile(GString **name, FILE **f, char *mode, char *ext) {
   // with this file name after the tmpnam call and before the fopen
   // call.  I will happily accept fixes to this function for non-Unix
   // OSs.
-  if (!(s = tmpnam(NULL))) {
+  if (!(s = tmpnam(nullptr))) {
     return gFalse;
   }
   *name = new GString(s);
@@ -516,7 +516,7 @@ GBool openTempFile(GString **name, FILE **f, char *mode, char *ext) {
     (*name)->append("/XXXXXX")->append(ext);
     fd = mkstemps((*name)->getCString(), strlen(ext));
 #else
-    if (!(s = tmpnam(NULL))) {
+    if (!(s = tmpnam(nullptr))) {
       return gFalse;
     }
     *name = new GString(s);
@@ -533,7 +533,7 @@ GBool openTempFile(GString **name, FILE **f, char *mode, char *ext) {
     (*name)->append("/XXXXXX");
     fd = mkstemp((*name)->getCString());
 #else // HAVE_MKSTEMP
-    if (!(s = tmpnam(NULL))) {
+    if (!(s = tmpnam(nullptr))) {
       return gFalse;
     }
     *name = new GString(s);
@@ -580,7 +580,7 @@ char *getLine(char *buf, int size, FILE *f) {
   }
   buf[i] = '\0';
   if (i == 0) {
-    return NULL;
+    return nullptr;
   }
   return buf;
 }
@@ -643,7 +643,7 @@ GDir::GDir(char *name, GBool doStatA) {
 #else
   dir = opendir(name);
 #ifdef VMS
-  needParent = strchr(name, '[') != NULL;
+  needParent = strchr(name, '[') != nullptr;
 #endif
 #endif
 }
@@ -653,7 +653,7 @@ GDir::~GDir() {
 #if defined(WIN32)
   if (hnd) {
     FindClose(hnd);
-    hnd = NULL;
+    hnd = nullptr;
   }
 #elif defined(ACORN)
 #elif defined(MACOS)
@@ -671,16 +671,16 @@ GDirEntry *GDir::getNextEntry() {
     e = new GDirEntry(path->getCString(), ffd.cFileName, doStat);
     if (hnd  && !FindNextFile(hnd, &ffd)) {
       FindClose(hnd);
-      hnd = NULL;
+      hnd = nullptr;
     }
   } else {
-    e = NULL;
+    e = nullptr;
   }
 #elif defined(ACORN)
 #elif defined(MACOS)
 #elif defined(VMS)
   struct dirent *ent;
-  e = NULL;
+  e = nullptr;
   if (dir) {
     if (needParent) {
       e = new GDirEntry(path->getCString(), "-", doStat);
@@ -694,7 +694,7 @@ GDirEntry *GDir::getNextEntry() {
   }
 #else
   struct dirent *ent;
-  e = NULL;
+  e = nullptr;
   if (dir) {
     ent = (struct dirent *)readdir(dir);
     if (ent && !strcmp(ent->d_name, ".")) {
@@ -725,7 +725,7 @@ void GDir::rewind() {
   if (dir)
     rewinddir(dir);
 #ifdef VMS
-  needParent = strchr(path->getCString(), '[') != NULL;
+  needParent = strchr(path->getCString(), '[') != nullptr;
 #endif
 #endif
 }

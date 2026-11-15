@@ -57,7 +57,7 @@ SplashFTFontEngine *SplashFTFontEngine::init(GBool aaA) {
   FT_Library libA;
 
   if (FT_Init_FreeType(&libA)) {
-    return NULL;
+    return nullptr;
   }
   return new SplashFTFontEngine(aaA, libA);
 }
@@ -93,7 +93,7 @@ SplashFontFile *SplashFTFontEngine::loadCIDFont(SplashFontFileID *idA,
 
   // check for a CFF font
   if (useCIDs) {
-    cidToGIDMap = NULL;
+    cidToGIDMap = nullptr;
     nCIDs = 0;
   } else {
     if (src->isFile) {
@@ -105,7 +105,7 @@ SplashFontFile *SplashFTFontEngine::loadCIDFont(SplashFontFileID *idA,
       cidToGIDMap = ff->getCIDToGIDMap(&nCIDs);
       delete ff;
     } else {
-      cidToGIDMap = NULL;
+      cidToGIDMap = nullptr;
       nCIDs = 0;
     }
   }
@@ -124,7 +124,7 @@ SplashFontFile *SplashFTFontEngine::loadOpenTypeCFFFont(SplashFontFileID *idA,
   int nCIDs;
   SplashFontFile *ret;
 
-  cidToGIDMap = NULL;
+  cidToGIDMap = nullptr;
   nCIDs = 0;
   isCID = gFalse;
   if (!useCIDs) {
@@ -160,12 +160,12 @@ SplashFontFile *SplashFTFontEngine::loadTrueTypeFont(SplashFontFileID *idA,
   SplashFontFile *ret;
 
   if (!(ff = FoFiTrueType::load(fileName))) {
-    return NULL;
+    return nullptr;
   }
-  tmpFileName = NULL;
-  if (!openTempFile(&tmpFileName, &tmpFile, "wb", NULL)) {
+  tmpFileName = nullptr;
+  if (!openTempFile(&tmpFileName, &tmpFile, "wb", nullptr)) {
     delete ff;
-    return NULL;
+    return nullptr;
   }
   ff->writeTTF(&fileWrite, tmpFile);
   delete ff;
