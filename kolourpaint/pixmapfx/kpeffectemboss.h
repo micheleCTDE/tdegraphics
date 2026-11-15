@@ -71,7 +71,7 @@ TQ_OBJECT
 public:
     kpEffectEmbossWidget (bool actOnSelection,
                           kpMainWindow *mainWindow,
-                          TQWidget *parent, const char *name = 0);
+                          TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectEmbossWidget ();
 
     virtual TQString caption () const;

@@ -103,7 +103,7 @@ void kpMainWindow::setupFileMenuActions ()
     m_actionClose = KStdAction::close (this, TQ_SLOT (slotClose ()), ac);
     m_actionQuit = KStdAction::quit (this, TQ_SLOT (slotQuit ()), ac);
 
-    m_scanDialog = 0;
+    m_scanDialog = nullptr;
 
     enableFileMenuDocumentActions (false);
 }
@@ -305,7 +305,7 @@ kpDocument *kpMainWindow::openInternal (const KURL &url,
     if (!newDoc->open (url, newDocSameNameIfNotExist))
     {
         delete newDoc;
-        return 0;
+        return nullptr;
     }
 
     // Send document to current or new window.
@@ -917,7 +917,7 @@ bool kpMainWindow::slotReload ()
     }
 
 
-    kpDocument *doc = 0;
+    kpDocument *doc = nullptr;
 
     // If it's _supposed to_ come from a URL or it exists
     if (m_document->isFromURL (false/*don't bother checking exists*/) ||
@@ -930,7 +930,7 @@ bool kpMainWindow::slotReload ()
         doc = new kpDocument (1, 1, this);
         if (!doc->open (oldURL))
         {
-            delete doc; doc = 0;
+            delete doc; doc = nullptr;
             return false;
         }
 
@@ -1391,7 +1391,7 @@ void kpMainWindow::slotClose ()
     if (!queryClose ())
         return;
 
-    setDocument (0);
+    setDocument (nullptr);
 }
 
 // private slot

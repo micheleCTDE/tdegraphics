@@ -48,7 +48,7 @@
 kpSelection::kpSelection (const kpSelectionTransparency &transparency)
     : TQObject (),
       m_type (kpSelection::Rectangle),
-      m_pixmap (0)
+      m_pixmap (nullptr)
 {
     setTransparency (transparency);
 }
@@ -60,7 +60,7 @@ kpSelection::kpSelection (Type type, const TQRect &rect, const TQPixmap &pixmap,
       m_rect (rect)
 {
     calculatePoints ();
-    m_pixmap = pixmap.isNull () ? 0 : new TQPixmap (pixmap);
+    m_pixmap = pixmap.isNull () ? nullptr : new TQPixmap (pixmap);
 
     setTransparency (transparency);
 }
@@ -69,7 +69,7 @@ kpSelection::kpSelection (Type type, const TQRect &rect, const kpSelectionTransp
     : TQObject (),
       m_type (type),
       m_rect (rect),
-      m_pixmap (0)
+      m_pixmap (nullptr)
 {
     calculatePoints ();
 
@@ -82,7 +82,7 @@ kpSelection::kpSelection (const TQRect &rect,
     : TQObject (),
       m_type (Text),
       m_rect (rect),
-      m_pixmap (0),
+      m_pixmap (nullptr),
       m_textStyle (textStyle_)
 {
     calculatePoints ();
@@ -97,7 +97,7 @@ kpSelection::kpSelection (const TQPointArray &points, const TQPixmap &pixmap,
       m_rect (points.boundingRect ()),
       m_points (points)
 {
-    m_pixmap = pixmap.isNull () ? 0 : new TQPixmap (pixmap);
+    m_pixmap = pixmap.isNull () ? nullptr : new TQPixmap (pixmap);
     m_points.detach ();
 
     setTransparency (transparency);
@@ -108,7 +108,7 @@ kpSelection::kpSelection (const TQPointArray &points, const kpSelectionTranspare
       m_type (Points),
       m_rect (points.boundingRect ()),
       m_points (points),
-      m_pixmap (0)
+      m_pixmap (nullptr)
 {
     m_points.detach ();
 
@@ -120,7 +120,7 @@ kpSelection::kpSelection (const kpSelection &rhs)
       m_type (rhs.m_type),
       m_rect (rhs.m_rect),
       m_points (rhs.m_points),
-      m_pixmap (rhs.m_pixmap ? new TQPixmap (*rhs.m_pixmap) : 0),
+      m_pixmap (rhs.m_pixmap ? new TQPixmap (*rhs.m_pixmap) : nullptr),
       m_textLines (rhs.m_textLines),
       m_textStyle (rhs.m_textStyle),
       m_transparency (rhs.m_transparency),
@@ -140,7 +140,7 @@ kpSelection &kpSelection::operator= (const kpSelection &rhs)
     m_points.detach ();
 
     delete m_pixmap;
-    m_pixmap = rhs.m_pixmap ? new TQPixmap (*rhs.m_pixmap) : 0;
+    m_pixmap = rhs.m_pixmap ? new TQPixmap (*rhs.m_pixmap) : nullptr;
 
     m_textLines = rhs.m_textLines;
     m_textStyle = rhs.m_textStyle;
@@ -229,7 +229,7 @@ void kpSelection::readFromStream (TQDataStream &stream,
     if (!image.isNull ())
         m_pixmap = new TQPixmap (kpPixmapFX::convertToPixmap (image, false/*no dither*/, wali));
     else
-        m_pixmap = 0;
+        m_pixmap = nullptr;
 #if DEBUG_KP_SELECTION && 1
     kdDebug () << "\timage: w=" << image.width () << " h=" << image.height ()
                << " depth=" << image.depth () << endl;
@@ -250,7 +250,7 @@ void kpSelection::readFromStream (TQDataStream &stream,
 
 kpSelection::~kpSelection ()
 {
-    delete m_pixmap; m_pixmap = 0;
+    delete m_pixmap; m_pixmap = nullptr;
 }
 
 
@@ -544,7 +544,7 @@ void kpSelection::setPixmap (const TQPixmap &pixmap)
     // TODO: If isText(), setting pixmap() to 0 is unexpected (implies
     //       it's a border, not a text box) but saves memory when using
     //       that kpSelection::setPixmap (TQPixmap ()) hack.
-    m_pixmap = pixmap.isNull () ? 0 : new TQPixmap (pixmap);
+    m_pixmap = pixmap.isNull () ? nullptr : new TQPixmap (pixmap);
     TQRect changedRect = boundingRect ();
 
     if (m_pixmap)

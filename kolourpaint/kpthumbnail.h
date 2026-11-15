@@ -41,7 +41,7 @@ TQ_OBJECT
   
 
 public:
-    kpThumbnail (kpMainWindow *parent, const char *name = 0);
+    kpThumbnail (kpMainWindow *parent, const char *name = nullptr);
     virtual ~kpThumbnail ();
 
 public:

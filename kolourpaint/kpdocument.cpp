@@ -85,7 +85,7 @@ kpDocument::kpDocument (int w, int h, kpMainWindow *mainWindow)
       m_saveOptions (new kpDocumentSaveOptions ()),
       m_metaInfo (new kpDocumentMetaInfo ()),
       m_modified (false),
-      m_selection (0),
+      m_selection (nullptr),
       m_oldWidth (-1), m_oldHeight (-1),
       d (new kpDocumentPrivate ())
 {
@@ -1035,7 +1035,7 @@ TQPixmap *kpDocument::pixmap (bool ofSelection) const
         if (m_selection && m_selection->pixmap ())
             return m_selection->pixmap ();
         else
-            return 0;
+            return nullptr;
     }
     else
         return m_pixmap;
@@ -1098,7 +1098,7 @@ void kpDocument::setSelection (const kpSelection &selection)
                << endl;
 #endif
 
-    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : 0;
+    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : nullptr;
     if (vm)
         vm->setQueueUpdates ();
 
@@ -1298,7 +1298,7 @@ TQPixmap kpDocument::getSelectedPixmap (const TQBitmap &maskBitmap_) const
 // public
 bool kpDocument::selectionPullFromDocument (const kpColor &backgroundColor)
 {
-    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : 0;
+    kpViewManager *vm = m_mainWindow ? m_mainWindow->viewManager () : nullptr;
 
     kpSelection *sel = selection ();
 
@@ -1389,7 +1389,7 @@ bool kpDocument::selectionDelete ()
     bool selectionHadPixmap = m_selection ? (bool) m_selection->pixmap () : false;
 
     delete m_selection;
-    m_selection = 0;
+    m_selection = nullptr;
 
 
     // HACK to prevent document from being modified when

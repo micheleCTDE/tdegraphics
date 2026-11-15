@@ -78,7 +78,7 @@ TQ_OBJECT
 public:
     kpEffectReduceColorsWidget (bool actOnSelection,
                                 kpMainWindow *mainWindow,
-                                TQWidget *parent, const char *name = 0);
+                                TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectReduceColorsWidget ();
 
 

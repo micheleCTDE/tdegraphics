@@ -308,8 +308,8 @@ kpToolPolygon::kpToolPolygon (Mode mode,
                               kpMainWindow *mainWindow, const char *name)
     : kpTool (text, description, key, mainWindow, name),
       m_mode (mode),
-      m_toolWidgetFillStyle (0),
-      m_toolWidgetLineWidth (0)
+      m_toolWidgetFillStyle (nullptr),
+      m_toolWidgetLineWidth (nullptr)
 {
 }
 
@@ -318,8 +318,8 @@ kpToolPolygon::kpToolPolygon (kpMainWindow *mainWindow)
               TQt::Key_G,
               mainWindow, "tool_polygon"),
       m_mode (Polygon),
-      m_toolWidgetFillStyle (0),
-      m_toolWidgetLineWidth (0)
+      m_toolWidgetFillStyle (nullptr),
+      m_toolWidgetLineWidth (nullptr)
 {
 }
 
@@ -364,7 +364,7 @@ void kpToolPolygon::begin ()
         if (m_mode == Polygon)
             m_toolWidgetFillStyle = tb->toolWidgetFillStyle ();
         else
-            m_toolWidgetFillStyle = 0;
+            m_toolWidgetFillStyle = nullptr;
 
         m_toolWidgetLineWidth = tb->toolWidgetLineWidth ();
 
@@ -384,8 +384,8 @@ void kpToolPolygon::begin ()
     }
     else
     {
-        m_toolWidgetFillStyle = 0;
-        m_toolWidgetLineWidth = 0;
+        m_toolWidgetFillStyle = nullptr;
+        m_toolWidgetLineWidth = nullptr;
 
         m_lineWidth = 1;
     }
@@ -406,14 +406,14 @@ void kpToolPolygon::end ()
     {
         disconnect (m_toolWidgetFillStyle, TQ_SIGNAL (fillStyleChanged (kpToolWidgetFillStyle::FillStyle)),
                     this, TQ_SLOT (slotFillStyleChanged (kpToolWidgetFillStyle::FillStyle)));
-        m_toolWidgetFillStyle = 0;
+        m_toolWidgetFillStyle = nullptr;
     }
 
     if (m_toolWidgetLineWidth)
     {
         disconnect (m_toolWidgetLineWidth, TQ_SIGNAL (lineWidthChanged (int)),
                     this, TQ_SLOT (slotLineWidthChanged (int)));
-        m_toolWidgetLineWidth = 0;
+        m_toolWidgetLineWidth = nullptr;
     }
 
     viewManager ()->unsetCursor ();

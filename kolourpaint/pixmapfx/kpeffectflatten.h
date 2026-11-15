@@ -81,7 +81,7 @@ TQ_OBJECT
 public:
     kpEffectFlattenWidget (bool actOnSelection,
                            kpMainWindow *mainWindow,
-                           TQWidget *parent, const char *name = 0);
+                           TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectFlattenWidget ();
 
 

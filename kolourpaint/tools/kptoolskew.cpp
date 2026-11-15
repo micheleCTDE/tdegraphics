@@ -62,7 +62,7 @@ kpToolSkewCommand::kpToolSkewCommand (bool actOnSelection,
       m_actOnSelection (actOnSelection),
       m_hangle (hangle), m_vangle (vangle),
       m_backgroundColor (mainWindow ? mainWindow->backgroundColor (actOnSelection) : kpColor::invalid),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
@@ -185,7 +185,7 @@ void kpToolSkewCommand::unexecute ()
 
 
     TQPixmap oldPixmap = *m_oldPixmapPtr;
-    delete m_oldPixmapPtr; m_oldPixmapPtr = 0;
+    delete m_oldPixmapPtr; m_oldPixmapPtr = nullptr;
 
 
     if (!m_actOnSelection)

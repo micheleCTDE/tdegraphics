@@ -176,7 +176,7 @@ void kpMainWindow::enableToolsDocumentActions (bool enable)
     else if (!enable && m_toolToolBar->isEnabled ())
     {
         // don't have a disabled Tool Box with an enabled Tool
-        m_toolToolBar->selectTool (0);
+        m_toolToolBar->selectTool (nullptr);
     }
 
 
@@ -243,7 +243,7 @@ void kpMainWindow::updateToolOptionPrevNextActionsEnabled ()
 // public
 kpTool *kpMainWindow::tool () const
 {
-    return m_toolToolBar ? m_toolToolBar->tool () : 0;
+    return m_toolToolBar ? m_toolToolBar->tool () : nullptr;
 }
 
 // public
@@ -327,7 +327,7 @@ void kpMainWindow::slotToolSelected (kpTool *tool)
     kdDebug () << "kpMainWindow::slotToolSelected (" << tool << ")" << endl;
 #endif
 
-    kpTool *previousTool = m_toolToolBar ? m_toolToolBar->previousTool () : 0;
+    kpTool *previousTool = m_toolToolBar ? m_toolToolBar->previousTool () : nullptr;
 
     if (previousTool)
     {

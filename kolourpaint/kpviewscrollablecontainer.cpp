@@ -395,11 +395,11 @@ kpViewScrollableContainer::kpViewScrollableContainer (kpMainWindow *parent,
     : TQScrollView ((TQWidget *) parent, name, TQt::WStaticContents | TQt::WNoAutoErase),
       m_mainWindow (parent),
       m_contentsXSoon (-1), m_contentsYSoon (-1),
-      m_view (0),
+      m_view (nullptr),
       m_bottomGrip (new kpGrip (kpGrip::Bottom, viewport (), "Bottom Grip")),
       m_rightGrip (new kpGrip (kpGrip::Right, viewport (), "Right Grip")),
       m_bottomRightGrip (new kpGrip (kpGrip::BottomRight, viewport (), "BottomRight Grip")),
-      m_docResizingGrip (0),
+      m_docResizingGrip (nullptr),
       m_dragScrollTimer (new TQTimer (this)),
       m_zoomLevel (100),
       m_scrollTimerRunOnce (false),
@@ -532,7 +532,7 @@ void kpViewScrollableContainer::calculateDocResizingGrip ()
     else if (m_rightGrip->isDrawing ())
         m_docResizingGrip = m_rightGrip;
     else
-        m_docResizingGrip = 0;
+        m_docResizingGrip = nullptr;
 }
 
 // protected
@@ -1092,7 +1092,7 @@ void kpViewScrollableContainer::slotViewDestroyed ()
                << m_view << endl;
 #endif
 
-    m_view = 0;
+    m_view = nullptr;
     updateGrips ();
 }
 
@@ -1152,7 +1152,7 @@ bool kpViewScrollableContainer::beginDragScroll (const TQPoint &docPoint,
                                                  int zoomLevel)
 {
     return beginDragScroll (docPoint, lastDocPoint, zoomLevel,
-                            0/*don't want scrolled notification*/);
+                            nullptr/*don't want scrolled notification*/);
 }
 
 
@@ -1299,7 +1299,7 @@ void kpViewScrollableContainer::contentsDragMoveEvent (TQDragMoveEvent *e)
 // protected slot
 bool kpViewScrollableContainer::slotDragScroll ()
 {
-    return slotDragScroll (0/*don't want scrolled notification*/);
+    return slotDragScroll (nullptr/*don't want scrolled notification*/);
 }
 
 

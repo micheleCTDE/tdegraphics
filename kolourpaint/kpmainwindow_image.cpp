@@ -335,7 +335,7 @@ void kpMainWindow::slotCrop ()
     if (!m_document || !m_document->selection ())
     {
         kdError () << "kpMainWindow::slotCrop() doc=" << m_document
-                   << " sel=" << (m_document ? m_document->selection () : 0)
+                   << " sel=" << (m_document ? m_document->selection () : nullptr)
                    << endl;
         return;
     }

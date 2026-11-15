@@ -89,7 +89,7 @@ private:
     int fillLinesListSize (const TQValueList <kpFloodFill::FillLine> &fillLines) const;
     
     void addLine (int y, int x1, int x2);
-    kpColor pixelColor (int x, int y, bool *beenHere = 0) const;
+    kpColor pixelColor (int x, int y, bool *beenHere = nullptr) const;
     bool shouldGoTo (int x, int y) const;
     void findAndAddLines (const FillLine &fillLine, int dy);
     int findMinX (int y, int x) const;

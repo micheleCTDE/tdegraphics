@@ -191,7 +191,7 @@ void kpToolColorPickerCommand::unexecute ()
 // private
 kpColorToolBar *kpToolColorPickerCommand::colorToolBar () const
 {
-    return m_mainWindow ? m_mainWindow->colorToolBar () : 0;
+    return m_mainWindow ? m_mainWindow->colorToolBar () : nullptr;
 }
 
 #include <kptoolcolorpicker.moc>

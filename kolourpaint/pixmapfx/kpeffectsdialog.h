@@ -53,7 +53,7 @@ TQ_OBJECT
 public:
     kpEffectsDialog (bool actOnSelection,
                      kpMainWindow *parent,
-                     const char *name = 0);
+                     const char *name = nullptr);
     virtual ~kpEffectsDialog ();
 
     virtual bool isNoOp () const;

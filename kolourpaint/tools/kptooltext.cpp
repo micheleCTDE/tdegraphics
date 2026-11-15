@@ -51,7 +51,7 @@ kpToolText::kpToolText (kpMainWindow *mainWindow)
       m_isIMStarted (false),
       m_IMStartCursorRow (0),
       m_IMStartCursorCol (0),
-      m_IMPreeditStr (0)
+      m_IMPreeditStr (nullptr)
 {
 }
 
@@ -70,10 +70,10 @@ void kpToolText::begin ()
     mainWindow ()->enableTextToolBarActions (true);
     viewManager ()->setTextCursorEnabled (true);
 
-    m_insertCommand = 0;
-    m_enterCommand = 0;
-    m_backspaceCommand = 0;
-    m_deleteCommand = 0;
+    m_insertCommand = nullptr;
+    m_enterCommand = nullptr;
+    m_backspaceCommand = nullptr;
+    m_deleteCommand = nullptr;
 
     kpToolSelection::begin ();
 }
@@ -119,10 +119,10 @@ void kpToolText::cancelShape ()
         kpToolSelection::cancelShape ();
     else if (hasBegunText ())
     {
-        m_insertCommand = 0;
-        m_enterCommand = 0;
-        m_backspaceCommand = 0;
-        m_deleteCommand = 0;
+        m_insertCommand = nullptr;
+        m_enterCommand = nullptr;
+        m_backspaceCommand = nullptr;
+        m_deleteCommand = nullptr;
 
         commandHistory ()->undo ();
     }
@@ -141,10 +141,10 @@ void kpToolText::endShape (const TQPoint &thisPoint, const TQRect &normalizedRec
         kpToolSelection::endDraw (thisPoint, normalizedRect);
     else if (hasBegunText ())
     {
-        m_insertCommand = 0;
-        m_enterCommand = 0;
-        m_backspaceCommand = 0;
-        m_deleteCommand = 0;
+        m_insertCommand = nullptr;
+        m_enterCommand = nullptr;
+        m_backspaceCommand = nullptr;
+        m_deleteCommand = nullptr;
     }
     else
         kpToolSelection::endDraw (thisPoint, normalizedRect);

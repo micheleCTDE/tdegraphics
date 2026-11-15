@@ -57,7 +57,7 @@ TQ_OBJECT
   
 
 public:
-    kpToolToolBar (const TQString &label, kpMainWindow *mainWindow, int colsOrRows = 2, const char *name = 0);
+    kpToolToolBar (const TQString &label, kpMainWindow *mainWindow, int colsOrRows = 2, const char *name = nullptr);
     virtual ~kpToolToolBar ();
 
 private:
@@ -132,7 +132,7 @@ private:
         }
 
         kpButtonToolPair ()
-            : m_button (0), m_tool (0)
+            : m_button (nullptr), m_tool (nullptr)
         {
         }
 

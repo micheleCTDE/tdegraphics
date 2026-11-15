@@ -93,7 +93,7 @@ kpMainWindow *kpCommand::mainWindow () const
 // protected
 kpDocument *kpCommand::document () const
 {
-    return m_mainWindow ? m_mainWindow->document () : 0;
+    return m_mainWindow ? m_mainWindow->document () : nullptr;
 }
 
 // protected
@@ -101,7 +101,7 @@ kpSelection *kpCommand::selection () const
 {
     kpDocument *doc = document ();
     if (!doc)
-        return 0;
+        return nullptr;
 
     return doc->selection ();
 }
@@ -110,7 +110,7 @@ kpSelection *kpCommand::selection () const
 // protected
 kpViewManager *kpCommand::viewManager () const
 {
-    return m_mainWindow ? m_mainWindow->viewManager () : 0;
+    return m_mainWindow ? m_mainWindow->viewManager () : nullptr;
 }
 
 
@@ -839,7 +839,7 @@ void kpCommandHistoryBase::updateActions ()
 kpCommand *kpCommandHistoryBase::nextUndoCommand () const
 {
     if (m_undoCommandList.isEmpty ())
-        return 0;
+        return nullptr;
 
     return m_undoCommandList.first ();
 }
@@ -848,7 +848,7 @@ kpCommand *kpCommandHistoryBase::nextUndoCommand () const
 kpCommand *kpCommandHistoryBase::nextRedoCommand () const
 {
     if (m_redoCommandList.isEmpty ())
-        return 0;
+        return nullptr;
 
     return m_redoCommandList.first ();
 }

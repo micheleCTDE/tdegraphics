@@ -58,7 +58,7 @@ public:
     };
 
     kpGrip (GripType type,
-            TQWidget *parent, const char *name = 0);
+            TQWidget *parent, const char *name = nullptr);
     virtual ~kpGrip ();
 
     GripType type () const;
@@ -119,7 +119,7 @@ TQ_OBJECT
   
 
 public:
-    kpViewScrollableContainer (kpMainWindow *parent, const char *name = 0);
+    kpViewScrollableContainer (kpMainWindow *parent, const char *name = nullptr);
     virtual ~kpViewScrollableContainer ();
 
     // Same as contentsX() and contentsY() except that after

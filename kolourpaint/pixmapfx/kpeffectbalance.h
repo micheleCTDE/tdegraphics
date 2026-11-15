@@ -79,7 +79,7 @@ TQ_OBJECT
 public:
     kpEffectBalanceWidget (bool actOnSelection,
                            kpMainWindow *mainWindow,
-                           TQWidget *parent, const char *name = 0);
+                           TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectBalanceWidget ();
 
     virtual TQString caption () const;

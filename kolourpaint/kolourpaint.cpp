@@ -50,7 +50,7 @@
 
 static const TDECmdLineOptions cmdLineOptions [] =
 {
-    {"+[file]", I18N_NOOP ("Image file to open"), 0},
+    {"+[file]", I18N_NOOP ("Image file to open"), nullptr},
     TDECmdLineLastOption
 };
 
@@ -64,8 +64,8 @@ int main (int argc, char *argv [])
         kpVersionText,
         I18N_NOOP ("Paint Program for TDE"),
         TDEAboutData::License_Custom,
-        0/*copyright statement - see licence instead*/,
-        0/*no free text*/
+        nullptr/*copyright statement - see licence instead*/,
+        nullptr/*no free text*/
     );
 
 
@@ -83,7 +83,7 @@ int main (int argc, char *argv [])
     aboutData.addAuthor ("Nuno Pinheiro", I18N_NOOP ("Icons"), "nf.pinheiro@gmail.com");
     aboutData.addAuthor ("Danny Allen", I18N_NOOP ("Icons"), "dannya40uk@yahoo.co.uk");
     aboutData.addAuthor ("Martin Koller",
-                         0/*STRING: string freeze prevents us from writing: Scanning Support*/,
+                         nullptr/*STRING: string freeze prevents us from writing: Scanning Support*/,
                          "m.koller@surfeu.at");
 
 

@@ -166,8 +166,8 @@ kpToolRectangle::kpToolRectangle (Mode mode,
                                   const char *name)
     : kpTool (text, description, key, mainWindow, name),
       m_mode (mode),
-      m_toolWidgetLineWidth (0),
-      m_toolWidgetFillStyle (0)
+      m_toolWidgetLineWidth (nullptr),
+      m_toolWidgetFillStyle (nullptr)
 {
 }
 
@@ -176,8 +176,8 @@ kpToolRectangle::kpToolRectangle (kpMainWindow *mainWindow)
               TQt::Key_R,
               mainWindow, "tool_rectangle"),
       m_mode (Rectangle),
-      m_toolWidgetLineWidth (0),
-      m_toolWidgetFillStyle (0)
+      m_toolWidgetLineWidth (nullptr),
+      m_toolWidgetFillStyle (nullptr)
 {
 }
 
@@ -358,14 +358,14 @@ void kpToolRectangle::end ()
     {
         disconnect (m_toolWidgetLineWidth, TQ_SIGNAL (lineWidthChanged (int)),
                     this, TQ_SLOT (slotLineWidthChanged ()));
-        m_toolWidgetLineWidth = 0;
+        m_toolWidgetLineWidth = nullptr;
     }
 
     if (m_toolWidgetFillStyle)
     {
         disconnect (m_toolWidgetFillStyle, TQ_SIGNAL (fillStyleChanged (kpToolWidgetFillStyle::FillStyle)),
                    this, TQ_SLOT (slotFillStyleChanged ()));
-        m_toolWidgetFillStyle = 0;
+        m_toolWidgetFillStyle = nullptr;
     }
 
     viewManager ()->unsetCursor ();
@@ -558,7 +558,7 @@ kpToolRectangleCommand::kpToolRectangleCommand (kpToolRectangle::Mode mode,
       m_rect (rect),
       m_startPoint (startPoint),
       m_endPoint (endPoint),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
@@ -629,7 +629,7 @@ void kpToolRectangleCommand::unexecute ()
         doc->setPixmapAt (*m_oldPixmapPtr, m_rect.topLeft ());
 
         delete m_oldPixmapPtr;
-        m_oldPixmapPtr = 0;
+        m_oldPixmapPtr = nullptr;
     }
     else
         kdError () << "kpToolRectangleCommand::unexecute() m_oldPixmapPtr null" << endl;

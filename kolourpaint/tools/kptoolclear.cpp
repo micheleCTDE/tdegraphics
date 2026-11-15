@@ -46,7 +46,7 @@ kpToolClearCommand::kpToolClearCommand (bool actOnSelection,
     : kpCommand (mainWindow),
       m_actOnSelection (actOnSelection),
       m_newColor (newColor),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
@@ -55,7 +55,7 @@ kpToolClearCommand::kpToolClearCommand (bool actOnSelection,
     : kpCommand (mainWindow),
       m_actOnSelection (actOnSelection),
       m_newColor (mainWindow ? mainWindow->backgroundColor () : kpColor::invalid),
-      m_oldPixmapPtr (0)
+      m_oldPixmapPtr (nullptr)
 {
 }
 
@@ -131,5 +131,5 @@ void kpToolClearCommand::unexecute ()
 
 
     delete m_oldPixmapPtr;
-    m_oldPixmapPtr = 0;
+    m_oldPixmapPtr = nullptr;
 }

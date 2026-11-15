@@ -47,7 +47,7 @@ public:
     kpColorSimilarityCube (int look,
                            kpMainWindow *mainWindow,
                            TQWidget *parent,
-                           const char *name = 0);
+                           const char *name = nullptr);
     virtual ~kpColorSimilarityCube ();
 
     static const double colorCubeDiagonalDistance;

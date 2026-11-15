@@ -83,11 +83,11 @@ protected:
 kpToolToolBar::kpToolToolBar (const TQString &label, kpMainWindow *mainWindow, int colsOrRows, const char *name)
     : TDEToolBar ((TQWidget *) mainWindow, name, false/*don't use global toolBar settings*/, true/*readConfig*/),
       m_vertCols (colsOrRows),
-      m_buttonGroup (0),
-      m_baseWidget (0),
-      m_baseLayout (0),
-      m_toolLayout (0),
-      m_previousTool (0), m_currentTool (0),
+      m_buttonGroup (nullptr),
+      m_baseWidget (nullptr),
+      m_baseLayout (nullptr),
+      m_toolLayout (nullptr),
+      m_previousTool (nullptr), m_currentTool (nullptr),
       m_defaultIconSize (0)
 {
     setText (label);
@@ -402,7 +402,7 @@ kpToolWidgetBase *kpToolToolBar::shownToolWidget (int which) const
         }
     }
 
-    return 0;
+    return nullptr;
 }
 
 
@@ -445,7 +445,7 @@ void kpToolToolBar::slotToolButtonClicked ()
     kdDebug () << "kpToolToolBar::slotToolButtonClicked() button=" << b << endl;
 #endif
 
-    kpTool *tool = 0;
+    kpTool *tool = nullptr;
     for (TQValueVector <kpButtonToolPair>::iterator it = m_buttonToolPairs.begin ();
          it != m_buttonToolPairs.end ();
          it++)
@@ -584,7 +584,7 @@ void kpToolToolBar::setOrientation (TQt::Orientation o)
                                         5/*arbitrary rows since toolBar auto-expands*/,
                                         m_vertCols,
                                         0/*margin*/,
-                                        0/*spacing*/);
+                                        nullptr/*spacing*/);
     }
     else // if (o == TQt::Horizontal)
     {
@@ -595,7 +595,7 @@ void kpToolToolBar::setOrientation (TQt::Orientation o)
                                         m_vertCols/*rows in this case, since horiz*/,
                                         5/*arbitrary cols since toolBar auto-expands*/,
                                         0/*margin*/,
-                                        0/*spacing*/);
+                                        nullptr/*spacing*/);
     }
 
     int num = 0;

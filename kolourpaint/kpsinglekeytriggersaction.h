@@ -43,7 +43,7 @@ public:
 
     // Avoid inheritance diamond by not deriving from TDEAction
     // so you'll have to implement these by talking to your base TDEAction.
-    virtual const char *actionName () const { return 0; }
+    virtual const char *actionName () const { return nullptr; }
     virtual TDEShortcut actionShortcut () const = 0;
     virtual void actionSetShortcut (const TDEShortcut &shortcut) = 0;
 

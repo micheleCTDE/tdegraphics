@@ -41,9 +41,9 @@ TQ_OBJECT
   
 
 public:
-    kpSelectionDrag (TQWidget *dragSource = 0, const char *name = 0);
-    kpSelectionDrag (const TQImage &image, TQWidget *dragSource = 0, const char *name = 0);
-    kpSelectionDrag (const kpSelection &sel, TQWidget *dragSource = 0, const char *name = 0);
+    kpSelectionDrag (TQWidget *dragSource = nullptr, const char *name = nullptr);
+    kpSelectionDrag (const TQImage &image, TQWidget *dragSource = nullptr, const char *name = nullptr);
+    kpSelectionDrag (const kpSelection &sel, TQWidget *dragSource = nullptr, const char *name = nullptr);
     virtual ~kpSelectionDrag ();
 
     static const char * const selectionMimeType;

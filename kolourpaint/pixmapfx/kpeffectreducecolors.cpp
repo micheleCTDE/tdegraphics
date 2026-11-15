@@ -326,7 +326,7 @@ kpEffectReduceColorsWidget::kpEffectReduceColorsWidget (bool actOnSelection,
     m_24BitRadioButton->setEnabled (screenDepth > 8);
 
 
-    m_defaultRadioButton = 0;
+    m_defaultRadioButton = nullptr;
 
     if (m_24BitRadioButton->isEnabled ())
     {

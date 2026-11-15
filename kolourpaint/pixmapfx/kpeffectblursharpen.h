@@ -79,7 +79,7 @@ TQ_OBJECT
 public:
     kpEffectBlurSharpenWidget (bool actOnSelection,
                                kpMainWindow *mainWindow,
-                               TQWidget *parent, const char *name = 0);
+                               TQWidget *parent, const char *name = nullptr);
     virtual ~kpEffectBlurSharpenWidget ();
 
     virtual TQString caption () const;

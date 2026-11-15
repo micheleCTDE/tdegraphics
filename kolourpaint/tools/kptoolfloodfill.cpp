@@ -55,7 +55,7 @@ kpToolFloodFill::kpToolFloodFill (kpMainWindow *mainWindow)
     : kpTool (i18n ("Flood Fill"), i18n ("Fills regions in the image"),
               TQt::Key_F,
               mainWindow, "tool_flood_fill"),
-      m_currentCommand (0)
+      m_currentCommand (nullptr)
 {
 }
 
@@ -133,7 +133,7 @@ void kpToolFloodFill::cancelShape ()
     m_currentCommand->unexecute ();
 
     delete m_currentCommand;
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
 #endif
 
     setUserMessage (i18n ("Let go of all the mouse buttons."));
@@ -151,7 +151,7 @@ void kpToolFloodFill::endDraw (const TQPoint &, const TQRect &)
         false /* no exec - we already did it up there */);
 
     // don't delete
-    m_currentCommand = 0;
+    m_currentCommand = nullptr;
     setUserMessage (haventBegunDrawUserMessage ());
 }
 
