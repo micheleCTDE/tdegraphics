@@ -284,7 +284,7 @@ int ExifData::ReadJpegSections (TQFile & infile, ReadMode_t ReadMode)
 
                     size = kMax( 0ul, (unsigned long)(infile.size()-infile.at()) );
                     Data = (uchar *)malloc(size);
-                    if (Data == NULL){
+                    if (!Data){
                         throw FatalError("could not allocate data for entire image");
                     }
 
@@ -941,7 +941,7 @@ bool ExifData::isThumbnailSane() {
 // only if it seems sane
 //--------------------------------------------------------------------------
 TQImage ExifData::getThumbnail() {
-  if (!isThumbnailSane()) return NULL;
+  if (!isThumbnailSane()) return nullptr;
   if (!Orientation || Orientation == 1) return Thumbnail;
 
   // now fix orientation

@@ -64,7 +64,7 @@ bool KPSPlugin::readInfo( KFileMetaInfo& info, uint /* what */)
     _dsc = new KDSC;
     _dsc->setCommentHandler( this );
     FILE* fp = fopen( TQFile::encodeName( info.path() ), "r" );
-    if( fp == 0 )
+    if( !fp )
         return false;
     
     char buf[4096];
@@ -75,7 +75,7 @@ bool KPSPlugin::readInfo( KFileMetaInfo& info, uint /* what */)
     }
     fclose( fp );
     delete _dsc;
-    _dsc = 0;
+    _dsc = nullptr;
 
     return _setData > 0;
 }  

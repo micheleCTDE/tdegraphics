@@ -38,7 +38,7 @@ xpmPlugin::xpmPlugin(TQObject *parent, const char *name, const TQStringList &arg
   KFileMimeTypeInfo* info = addMimeTypeInfo( "image/x-xpm" );
 
   // our new group
-  KFileMimeTypeInfo::GroupInfo* group = 0;
+  KFileMimeTypeInfo::GroupInfo* group = nullptr;
   group = addGroupInfo(info, "xpmInfo", i18n("X PixMap File Information"));
 
   KFileMimeTypeInfo::ItemInfo* item;

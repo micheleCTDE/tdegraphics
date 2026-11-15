@@ -37,7 +37,7 @@ KRgbPlugin::KRgbPlugin(TQObject *parent, const char *name, const TQStringList &a
 {
 	KFileMimeTypeInfo* info = addMimeTypeInfo("image/x-rgb");
 
-	KFileMimeTypeInfo::GroupInfo* group = 0;
+	KFileMimeTypeInfo::GroupInfo* group = nullptr;
 	KFileMimeTypeInfo::ItemInfo* item;
 
 

@@ -45,7 +45,7 @@ KTgaPlugin::KTgaPlugin(TQObject *parent, const char *name,
 {
     KFileMimeTypeInfo* info = addMimeTypeInfo( "image/x-targa" );
 
-    KFileMimeTypeInfo::GroupInfo* group = 0L;
+    KFileMimeTypeInfo::GroupInfo* group = nullptr;
 
     group = addGroupInfo(info, "Technical", i18n("Technical Details"));
 
