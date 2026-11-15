@@ -39,7 +39,7 @@ class KGVDocument : public TQObject
 public:
     enum Format { PS, PDF };
 
-    KGVDocument( KGVPart* part, const char* name = 0 );
+    KGVDocument( KGVPart* part, const char* name = nullptr );
     ~KGVDocument();
 
     void readSettings();
@@ -163,7 +163,7 @@ class Pdf2dsc : public TQObject
   
 	
 public:
-    Pdf2dsc( const TQString& ghostscriptPath, TQObject* parent = 0, const char* name = 0 );
+    Pdf2dsc( const TQString& ghostscriptPath, TQObject* parent = nullptr, const char* name = nullptr );
     ~Pdf2dsc();
     
     void run( const TQString& pdfName, const TQString& dscName );

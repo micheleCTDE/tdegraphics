@@ -109,7 +109,7 @@ namespace {
 	TQString version = getGSVersion( Configuration::interpreter() );
 	TQString recommended = recommendSetSafe( version );
 	if ( !recommended.isNull() ) {
-	    KMessageBox::sorry( 0,
+	    KMessageBox::sorry( nullptr,
 		    i18n( "Your version of gs (version %1) is too old, since it has security issues "
 			"which are impossible to resolve. Please upgrade to a newer version.\n"
 			"KGhostView will try to work with it, but it may not display any files at all.\n"
@@ -137,11 +137,11 @@ void  ConfigDialog::showSettings( KGVPart* main ) {
 
     if ( Configuration::redetectionCounter() < currentRedetection ) redoGSDetection();
 
-    TDEConfigDialog* dialog = new TDEConfigDialog( 0, name,
+    TDEConfigDialog* dialog = new TDEConfigDialog( nullptr, name,
 	    Configuration::self(), KDialogBase::IconList );
-    dialog->addPage( new GeneralSettingsWidget( 0, "general-settings" ),
+    dialog->addPage( new GeneralSettingsWidget( nullptr, "general-settings" ),
 	    i18n( "General" ), TQString::fromLatin1( "kghostview" ) );
-    GSSettingsWidget *gssw = new GSSettingsWidget( 0, "gs-settings" );
+    GSSettingsWidget *gssw = new GSSettingsWidget( nullptr, "gs-settings" );
     dialog->addPage( gssw, i18n( "Ghostscript\nConfiguration" ), TQString::fromLatin1( "application-pdf" ) );
 
     gssw->setDetectedVersion(Configuration::version());

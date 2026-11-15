@@ -57,7 +57,7 @@
 //TODO -- don't stay open when no file, go directly to KFileDialog
 
 KGVShell::KGVShell() :
-    _tmpFile( 0 )
+    _tmpFile( nullptr )
 {
     m_gvpart = KParts::ComponentFactory::createPartInstanceFromLibrary< KGVPart >( "libkghostviewpart", this, "kgvpart",
                                                                                    this, "kgvpart" );
@@ -136,7 +136,7 @@ KGVShell::~KGVShell()
     {
 	_tmpFile->setAutoDelete( true );
 	delete _tmpFile;
-	_tmpFile = 0;
+	_tmpFile = nullptr;
     }
 
     // delete m_gvpart;

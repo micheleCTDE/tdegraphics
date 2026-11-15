@@ -32,7 +32,7 @@ class ThumbnailService : public TQObject {
 	TQ_OBJECT
   
 	public:
-		ThumbnailService( KGVMiniWidget* parent, const char* name = 0 );
+		ThumbnailService( KGVMiniWidget* parent, const char* name = nullptr );
 		~ThumbnailService();
 
 	public slots:

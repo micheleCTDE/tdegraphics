@@ -52,13 +52,13 @@ using namespace KGV;
 
 KGVDocument::KGVDocument( KGVPart* part, const char* name ) : 
     TQObject( part, name ),
-    _psFile( 0 ),
+    _psFile( nullptr ),
     _part( part ),
-    _tmpUnzipped( 0 ),
-    _tmpFromPDF( 0 ),
-    _tmpDSC( 0 ),
+    _tmpUnzipped( nullptr ),
+    _tmpFromPDF( nullptr ),
+    _tmpDSC( nullptr ),
     _isFileOpen( false ),
-    _dsc( 0 )
+    _dsc( nullptr )
 
 {
     readSettings();
@@ -257,7 +257,7 @@ void KGVDocument::openPSFile(const TQString &file)
     kdDebug(4500) << "KGVDocument::openPSFile (" << fileName << ")" << endl;
     
     FILE* fp = fopen( TQFile::encodeName( fileName ), "r");
-    if( fp == 0 ) 
+    if( !fp )
     {
 	KMessageBox::error( _part->widget(),
 		i18n( "<qt>Error opening file <nobr><strong>%1</strong></nobr>: %2</qt>" )
@@ -329,12 +329,12 @@ void KGVDocument::close()
     _isFileOpen = false;
 
     delete _dsc; 
-    _dsc = 0;
+    _dsc = nullptr;
 
     if( _psFile )
     {
 	fclose( _psFile );
-	_psFile = 0;
+	_psFile = nullptr;
     }
 
     clearTemporaryFiles();
@@ -389,17 +389,17 @@ void KGVDocument::clearTemporaryFiles()
     if( _tmpUnzipped ) {
 	_tmpUnzipped->setAutoDelete( true );
 	delete _tmpUnzipped;
-	_tmpUnzipped = 0;
+	_tmpUnzipped = nullptr;
     }
     if( _tmpFromPDF ) {
 	_tmpFromPDF->setAutoDelete( true );
 	delete _tmpFromPDF;
-	_tmpFromPDF = 0;
+	_tmpFromPDF = nullptr;
     }
     if( _tmpDSC ) {
 	_tmpDSC->setAutoDelete( true );
 	delete _tmpDSC;
-	_tmpDSC = 0;
+	_tmpDSC = nullptr;
     }
 }
 
@@ -429,7 +429,7 @@ TQStringList KGVDocument::mediaNames() const
 const CDSCMEDIA* KGVDocument::findMediaByName( const TQString& mediaName ) const
 {
     if( !isOpen() )
-	return 0;
+	return nullptr;
     
     if( dsc()->media() ) {
 	for( unsigned int i = 0; i < dsc()->media_count(); i++ ) {
@@ -450,7 +450,7 @@ const CDSCMEDIA* KGVDocument::findMediaByName( const TQString& mediaName ) const
 	m++;
     }
 
-    return 0;
+    return nullptr;
 }
 
 TQSize KGVDocument::computePageSize( const TQString& mediaName ) const
@@ -458,7 +458,7 @@ TQSize KGVDocument::computePageSize( const TQString& mediaName ) const
     kdDebug(4500) << "KGVDocument::computePageSize( " << mediaName << " )" << endl;
 
     if( mediaName == "BoundingBox" ) {
-	if( dsc()->bbox().get() != 0 )
+	if( dsc()->bbox().get() )
 	    return dsc()->bbox()->size();
 	else
 	    return TQSize( 0, 0 );
@@ -528,14 +528,14 @@ void KGVDocument::print()
 	    if( tf.status() == 0 ) 
 	    {
 		if ( printer.pageList().empty() ) { 
-		    KMessageBox::sorry( 0,
+		    KMessageBox::sorry( nullptr,
 			    i18n( "Printing failed because the list of "
 				"pages to be printed was empty." ),
 			    i18n( "Error Printing" ) );
 		} else if ( savePages( tf.name(), printer.pageList() ) ) {
 		    printer.printFiles( TQStringList( tf.name() ), true );
 		} else {
-		    KMessageBox::error( 0, i18n( "<qt><strong>Printing failure:</strong><br>Could not convert to PostScript</qt>" ) );
+		    KMessageBox::error( nullptr, i18n( "<qt><strong>Printing failure:</strong><br>Could not convert to PostScript</qt>" ) );
 		}
 	    }
 	    else 
@@ -566,7 +566,7 @@ void KGVDocument::saveAs()
                           TQString(), 
                           _part->widget(), 
                           TQString() );
-    if( !TDEIO::NetAccess::upload( _fileName, saveURL, 0 ) ) {
+    if( !TDEIO::NetAccess::upload( _fileName, saveURL, nullptr ) ) {
 	// TODO: Proper error dialog
     }
 }
@@ -657,7 +657,7 @@ bool KGVDocument::psCopyDoc( const TQString& inputFile,
     pages = pageList.size();
 
     if( pages == 0 ) {
-	KMessageBox::sorry( 0,
+	KMessageBox::sorry( nullptr,
 		i18n( "Printing failed because the list of "
 				"pages to be printed was empty." ),
 			  i18n( "Error Printing" ) );
@@ -676,7 +676,7 @@ bool KGVDocument::psCopyDoc( const TQString& inputFile,
 	FILE* fp = fopen( TQFile::encodeName( inputFile ), "r");
 	char buf[256];
 	int count;
-	dsc = dsc_init( 0 );
+	dsc = dsc_init( nullptr );
 	while( ( count = fread( buf, 1, sizeof( buf ), fp ) ) != 0 )
 	    dsc_scan_data( dsc, buf, count );
 	fclose( fp );
@@ -802,7 +802,7 @@ void KGVDocument::pdf2psExited( TDEProcess* process )
 
 Pdf2dsc::Pdf2dsc( const TQString& ghostscriptPath, TQObject* parent, const char* name ) :
     TQObject( parent, name ),
-    _process( 0 ),
+    _process( nullptr ),
     _ghostscriptPath( ghostscriptPath )
 {}
 
@@ -840,11 +840,11 @@ void Pdf2dsc::run( const TQString& pdfName, const TQString& dscName )
 
 void Pdf2dsc::kill()
 {
-    if( _process != 0 )
+    if( _process )
     {
 	kdDebug(4500) << "Pdf2dsc: killing current process" << endl;
 	delete _process;
-	_process = 0;
+	_process = nullptr;
     }
 }
 
@@ -854,7 +854,7 @@ void Pdf2dsc::processExited()
     
     emit finished( _process->normalExit() && _process->exitStatus() == 0 );
     delete _process;
-    _process = 0;
+    _process = nullptr;
 }
 
 #include "kgvdocument.moc"

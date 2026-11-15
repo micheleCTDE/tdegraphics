@@ -33,13 +33,13 @@ static TDECmdLineOptions options[] =
     { "page <page-no>",   I18N_NOOP( "Page to open. Use --page=3 to show the third page, for example. Note that if the page does not exist, any other page may be displayed" ),     "1" },
     { "scale <factor>",   I18N_NOOP( "Magnification of the display" ),    "1.0" },
     { "orientation <orientation>",   I18N_NOOP( "The orientation of the shown image. Use either \"auto\", \"portrait\", \"landscape\", \"upsidedown\" or \"seascape\"" ),    "auto" },
-    { "portrait",   I18N_NOOP( "Equivalent to orientation=portrait" ), 0 },
-    { "landscape",   I18N_NOOP( "Equivalent to orientation=landscape" ), 0 },
-    { "upsidedown",   I18N_NOOP( "Equivalent to orientation=upsidedown" ), 0 },
-    { "seascape",   I18N_NOOP( "Equivalent to orientation=seascape" ), 0 },
+    { "portrait",   I18N_NOOP( "Equivalent to orientation=portrait" ), nullptr },
+    { "landscape",   I18N_NOOP( "Equivalent to orientation=landscape" ), nullptr },
+    { "upsidedown",   I18N_NOOP( "Equivalent to orientation=upsidedown" ), nullptr },
+    { "seascape",   I18N_NOOP( "Equivalent to orientation=seascape" ), nullptr },
     // { "watch",   I18N_NOOP( "Turns on watching of a file. This means that whenever the file changes while you are viewing it, kghostview automatically reloads it. This option (which can also be turned on in the menu) is especially useful if you are generating your files from latex or a similar tool." ), 0 },
     // { "page-size", I18N_NOOP( "The page size.\nUse either something like \"A4\" or you can display exact pixel size width-height" ), "auto" }
-    { "+[URL]", I18N_NOOP( "Location to open" ), 0 },
+    { "+[URL]", I18N_NOOP( "Location to open" ), nullptr },
     TDECmdLineLastOption
 };
 

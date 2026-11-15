@@ -46,9 +46,9 @@ using namespace KGV;
 
 KGVMiniWidget::KGVMiniWidget( KGVPart* part, const char* name ) : 
     TQObject( part, name ),
-    _document( 0 ),
+    _document( nullptr ),
     _part( part ),
-    _psWidget( 0 ),
+    _psWidget( nullptr ),
     _usePageLabels( true ),
     _visiblePage( -1 )
 {
@@ -255,7 +255,7 @@ CDSC_ORIENTATION_ENUM KGVMiniWidget::orientation() const
 	return _options.overrideOrientation();
     else if( dsc()->page_orientation() != CDSC_ORIENT_UNKNOWN )
 	return static_cast< CDSC_ORIENTATION_ENUM >( dsc()->page_orientation());
-    else if( dsc()->bbox().get() != 0 
+    else if( dsc()->bbox().get()
 	  && dsc()->bbox()->width() > dsc()->bbox()->height() )
         return CDSC_LANDSCAPE;
     else
@@ -280,7 +280,7 @@ CDSC_ORIENTATION_ENUM KGVMiniWidget::orientation( int pagenumber ) const
     if( !dsc()->epsf() ) {
 	return CDSC_PORTRAIT;
     }
-    if( dsc()->bbox().get() != 0
+    if( dsc()->bbox().get()
           && dsc()->bbox()->width() > dsc()->bbox()->height() ) {
 	return CDSC_LANDSCAPE;
     }
@@ -304,9 +304,9 @@ TQString KGVMiniWidget::pageMedia() const
 {
     if( !_options.overridePageMedia().isNull() )
 	return _options.overridePageMedia();
-    else if( dsc()->page_media() != 0 )
+    else if( dsc()->page_media() )
 	return TQString( dsc()->page_media()->name );
-    else if( dsc()->bbox().get() != 0 )
+    else if( dsc()->bbox().get() )
 	return TQString( "BoundingBox" );
     else
 	return _fallBackPageMedia;
@@ -319,11 +319,11 @@ TQString KGVMiniWidget::pageMedia( int pagenumber ) const
     if ( unsigned( pagenumber ) >= dsc()->page_count() ) return pageMedia();
     if( !_options.overridePageMedia().isNull() )
 	return _options.overridePageMedia();
-    else if( dsc()->page()[ pagenumber ].media != 0 )
+    else if( dsc()->page()[ pagenumber ].media )
 	return TQString( dsc()->page()[ pagenumber ].media->name );
-    else if( dsc()->page_media() != 0 )
+    else if( dsc()->page_media() )
 	return TQString( dsc()->page_media()->name );
-    else if( dsc()->bbox().get() != 0 )
+    else if( dsc()->bbox().get() )
 	return TQString( "BoundingBox" );
     else
 	return _fallBackPageMedia;

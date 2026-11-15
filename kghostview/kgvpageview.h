@@ -33,7 +33,7 @@ class KGVPageView : public TQScrollView
   
 
 public:
-    KGVPageView( TQWidget* parent = 0, const char* name = 0 );
+    KGVPageView( TQWidget* parent = nullptr, const char* name = nullptr );
     ~KGVPageView() { ; }
     
     void setPage( TQWidget* );

@@ -24,7 +24,7 @@
 class KGVPageDecorator : public TQHBox
 {
 public:
-    KGVPageDecorator( TQWidget* parent = 0, const char* name = 0 );
+    KGVPageDecorator( TQWidget* parent = nullptr, const char* name = nullptr );
     ~KGVPageDecorator() { ; }
 
     unsigned int margin()      const;

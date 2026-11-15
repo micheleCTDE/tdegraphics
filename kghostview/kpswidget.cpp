@@ -90,8 +90,8 @@ KPSWidget::KPSWidget( TQWidget* parent, const char* name ) :
     _magnification    ( 1 ),
     _palette          ( Configuration::EnumPalette::Color ),
     _widgetDirty      ( true ),
-    _process          ( 0 ),
-    _buffer           ( 0 ),
+    _process          ( nullptr ),
+    _buffer           ( nullptr ),
     _stdinReady       ( false ),
     _interpreterBusy  ( false ),
     _interpreterReady ( false )
@@ -400,7 +400,7 @@ void KPSWidget::stopInterpreter()
     if( isInterpreterRunning() )
 	_process->kill( SIGHUP );
 
-    _process = 0;
+    _process = nullptr;
     while ( !_inputQueue.empty() ) _inputQueue.pop();
 
     _interpreterBusy = false;
@@ -424,7 +424,7 @@ void KPSWidget::slotProcessExited( TDEProcess* process )
 	} else {
 	    emit ghostscriptError( TQString( i18n( "Process killed or crashed." ) ) );
 	}
-	_process = 0;
+	_process = nullptr;
 	stopInterpreter();
 	unsetCursor();
     }

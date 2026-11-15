@@ -37,9 +37,9 @@ KGVFactory::~KGVFactory()
 {
     delete s_aboutData;
     delete s_instance;
-    s_aboutData = 0;
-    s_instance = 0;
-    s_self = 0;
+    s_aboutData = nullptr;
+    s_instance = nullptr;
+    s_self = nullptr;
 }
 
 TDEInstance *KGVFactory::createInstance()

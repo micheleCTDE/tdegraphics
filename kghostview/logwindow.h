@@ -32,7 +32,7 @@ class LogWindow : public KDialogBase
 
 public:
     LogWindow( const TQString& caption,
-               TQWidget* parent = 0, const char* name = 0 );
+               TQWidget* parent = nullptr, const char* name = nullptr );
 
 public slots:
     void append( const TQString& message );

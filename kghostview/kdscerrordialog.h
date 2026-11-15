@@ -45,7 +45,7 @@ class KDSCErrorDialog : public KDialog, public KDSCErrorHandler
   
 	
 public:
-    KDSCErrorDialog( TQWidget* parent = 0 );
+    KDSCErrorDialog( TQWidget* parent = nullptr );
     
     Response error( const KDSCError& );
 

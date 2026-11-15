@@ -28,7 +28,7 @@ class ScrollBox: public TQFrame
   
 
 public:
-    ScrollBox( TQWidget* parent = 0, const char* name = 0 );
+    ScrollBox( TQWidget* parent = nullptr, const char* name = nullptr );
 
 public slots:
     void setPageSize( const TQSize& );

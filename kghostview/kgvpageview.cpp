@@ -25,7 +25,7 @@
 KGVPageView::KGVPageView( TQWidget* parent, const char* name )
   : TQScrollView( parent, name )
 {
-    _page = 0;
+    _page = nullptr;
 
     setFocusPolicy( TQWidget::StrongFocus );
     viewport()->setFocusPolicy( TQWidget::WheelFocus );
@@ -33,7 +33,7 @@ KGVPageView::KGVPageView( TQWidget* parent, const char* name )
 
 void KGVPageView::setPage( TQWidget* page )
 {
-    if( page != 0 ) {
+    if( page ) {
 	addChild( page );
 	centerContents();
 	_page = page;
