@@ -30,7 +30,7 @@ SVGAnimatedTransformList::SVGAnimatedTransformList()
 	impl->ref();
 }
 
-SVGAnimatedTransformList::SVGAnimatedTransformList(const SVGAnimatedTransformList &other) : impl(0)
+SVGAnimatedTransformList::SVGAnimatedTransformList(const SVGAnimatedTransformList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,12 +66,12 @@ SVGAnimatedTransformList::~SVGAnimatedTransformList()
 
 SVGTransformList SVGAnimatedTransformList::baseVal() const
 {
-	if(!impl) return SVGTransformList(0);
+	if(!impl) return SVGTransformList(nullptr);
 	return SVGTransformList(impl->baseVal());
 }
 
 SVGTransformList SVGAnimatedTransformList::animVal() const
 {
-	if(!impl) return SVGTransformList(0);
+	if(!impl) return SVGTransformList(nullptr);
 	return SVGTransformList(impl->animVal());
 }

@@ -36,10 +36,10 @@ using namespace KSVG;
 
 SVGSVGElement::SVGSVGElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGLocatable(), SVGFitToViewBox(), SVGZoomAndPan()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGSVGElement::SVGSVGElement(const SVGSVGElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGLocatable(other), SVGFitToViewBox(other), SVGZoomAndPan(other), impl(0)
+SVGSVGElement::SVGSVGElement(const SVGSVGElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGLocatable(other), SVGFitToViewBox(other), SVGZoomAndPan(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -84,25 +84,25 @@ SVGSVGElement::~SVGSVGElement()
 
 SVGAnimatedLength SVGSVGElement::x() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGSafeCreator<SVGAnimatedLength, SVGAnimatedLengthImpl>::create(impl->x());
 }
 
 SVGAnimatedLength SVGSVGElement::y() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGSafeCreator<SVGAnimatedLength, SVGAnimatedLengthImpl>::create(impl->y());
 }
 
 SVGAnimatedLength SVGSVGElement::width() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGSafeCreator<SVGAnimatedLength, SVGAnimatedLengthImpl>::create(impl->width());
 }
 
 SVGAnimatedLength SVGSVGElement::height() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGSafeCreator<SVGAnimatedLength, SVGAnimatedLengthImpl>::create(impl->height());
 }
 
@@ -132,7 +132,7 @@ DOM::DOMString SVGSVGElement::contentStyleType() const
 
 SVGRect SVGSVGElement::viewport() const
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGRect(impl->viewport());
 }
 
@@ -174,7 +174,7 @@ bool SVGSVGElement::useCurrentView() const
 
 SVGViewSpec SVGSVGElement::currentView() const
 {
-	if(!impl) return SVGViewSpec(0);
+	if(!impl) return SVGViewSpec(nullptr);
 	return impl->currentView();
 }
 
@@ -192,7 +192,7 @@ float SVGSVGElement::currentScale() const
 
 SVGPoint SVGSVGElement::currentTranslate() const
 {
-	if(!impl) return SVGPoint(0);
+	if(!impl) return SVGPoint(nullptr);
 	return SVGSafeCreator<SVGPoint, SVGPointImpl>::create(impl->currentTranslate());
 }
 
@@ -282,54 +282,54 @@ void SVGSVGElement::deSelectAll()
 
 SVGNumber SVGSVGElement::createSVGNumber()
 {
-	if(!impl) return SVGNumber(0);
+	if(!impl) return SVGNumber(nullptr);
 	return SVGSafeCreator<SVGNumber, SVGNumberImpl>::create(impl->createSVGNumber());
 }
 
 SVGLength SVGSVGElement::createSVGLength()
 {
-	if(!impl) return SVGLength(0);
+	if(!impl) return SVGLength(nullptr);
 	return SVGSafeCreator<SVGLength, SVGLengthImpl>::create(impl->createSVGLength());
 }
 
 SVGAngle SVGSVGElement::createSVGAngle()
 {
-	if(!impl) return SVGAngle(0);
+	if(!impl) return SVGAngle(nullptr);
 	return SVGSafeCreator<SVGAngle, SVGAngleImpl>::create(impl->createSVGAngle());
 }
 
 SVGPoint SVGSVGElement::createSVGPoint()
 {
-	if(!impl) return SVGPoint(0);
+	if(!impl) return SVGPoint(nullptr);
 	return SVGSafeCreator<SVGPoint, SVGPointImpl>::create(impl->createSVGPoint());
 }
 
 SVGMatrix SVGSVGElement::createSVGMatrix()
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGSafeCreator<SVGMatrix, SVGMatrixImpl>::create(impl->createSVGMatrix());
 }
 
 SVGRect SVGSVGElement::createSVGRect()
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGSafeCreator<SVGRect, SVGRectImpl>::create(impl->createSVGRect());
 }
 
 SVGTransform SVGSVGElement::createSVGTransform()
 {
-	if(!impl) return SVGTransform(0);
+	if(!impl) return SVGTransform(nullptr);
 	return SVGSafeCreator<SVGTransform, SVGTransformImpl>::create(impl->createSVGTransform());
 }
 
 SVGTransform SVGSVGElement::createSVGTransformFromMatrix(const SVGMatrix &matrix)
 {
-	if(!impl) return SVGTransform(0);
+	if(!impl) return SVGTransform(nullptr);
 	return SVGSafeCreator<SVGTransform, SVGTransformImpl>::create(impl->createSVGTransformFromMatrix(matrix.handle()));
 }
 
 SVGElement SVGSVGElement::getElementById(const DOM::DOMString &elementId)
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return SVGSafeCreator<SVGElement, SVGElementImpl>::create(impl->getElementById(elementId));
 }

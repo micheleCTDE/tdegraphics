@@ -27,7 +27,7 @@ using namespace KSVG;
 
 SVGTextContentElement::SVGTextContentElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable()
 {
-	impl = new SVGTextContentElementImpl(0);
+	impl = new SVGTextContentElementImpl(nullptr);
 }
 
 SVGTextContentElement::SVGTextContentElement(const SVGTextContentElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other)
@@ -69,7 +69,7 @@ SVGAnimatedLength SVGTextContentElement::textLength() const
 
 SVGAnimatedEnumeration SVGTextContentElement::lengthAdjust() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->lengthAdjust());
 }
 

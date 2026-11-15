@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGFEDiffuseLightingElement::SVGFEDiffuseLightingElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEDiffuseLightingElement::SVGFEDiffuseLightingElement(const SVGFEDiffuseLightingElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEDiffuseLightingElement::SVGFEDiffuseLightingElement(const SVGFEDiffuseLightingElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -69,13 +69,13 @@ SVGFEDiffuseLightingElement::~SVGFEDiffuseLightingElement()
 
 SVGAnimatedString SVGFEDiffuseLightingElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }
 
 SVGAnimatedNumber SVGFEDiffuseLightingElement::surfaceScale() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->surfaceScale());
 }
 

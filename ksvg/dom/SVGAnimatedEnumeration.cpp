@@ -29,7 +29,7 @@ SVGAnimatedEnumeration::SVGAnimatedEnumeration()
 	impl->ref();
 }
 
-SVGAnimatedEnumeration::SVGAnimatedEnumeration(const SVGAnimatedEnumeration &other) : impl(0)
+SVGAnimatedEnumeration::SVGAnimatedEnumeration(const SVGAnimatedEnumeration &other) : impl(nullptr)
 {
 	(*this) = other;
 }

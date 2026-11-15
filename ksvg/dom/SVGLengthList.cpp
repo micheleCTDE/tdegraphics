@@ -30,7 +30,7 @@ SVGLengthList::SVGLengthList()
 	impl->ref();
 }
 
-SVGLengthList::SVGLengthList(const SVGLengthList &other) : impl(0)
+SVGLengthList::SVGLengthList(const SVGLengthList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -78,36 +78,36 @@ void SVGLengthList::clear()
 
 SVGLength *SVGLengthList::initialize(SVGLength *newItem)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->initialize(newItem->handle()));
 }
 
 SVGLength *SVGLengthList::getItem(unsigned long index)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->getItem(index));
 }
 
 SVGLength *SVGLengthList::insertItemBefore(SVGLength *newItem, unsigned long index)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->insertItemBefore(newItem->handle(), index));
 }
 
 SVGLength *SVGLengthList::replaceItem(SVGLength *newItem, unsigned long index)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->replaceItem(newItem->handle(), index));
 }
 
 SVGLength *SVGLengthList::removeItem(unsigned long index)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->removeItem(index));
 }
 
 SVGLength *SVGLengthList::appendItem(SVGLength *newItem)
 {
-	if(!impl) return new SVGLength(0);
+	if(!impl) return new SVGLength(nullptr);
 	return new SVGLength(impl->appendItem(newItem->handle()));
 }

@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGAnimateMotionElement::SVGAnimateMotionElement() : SVGAnimationElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGAnimateMotionElement::SVGAnimateMotionElement(const SVGAnimateMotionElement &other) : SVGAnimationElement(), impl(0)
+SVGAnimateMotionElement::SVGAnimateMotionElement(const SVGAnimateMotionElement &other) : SVGAnimationElement(), impl(nullptr)
 {
 	(*this) = other;
 }

@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGUseElement::SVGUseElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGTransformable(), SVGURIReference()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGUseElement::SVGUseElement(const SVGUseElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGURIReference(other), impl(0)
+SVGUseElement::SVGUseElement(const SVGUseElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGURIReference(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -74,36 +74,36 @@ SVGUseElement::~SVGUseElement()
 
 SVGAnimatedLength SVGUseElement::x() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x());
 }
 
 SVGAnimatedLength SVGUseElement::y() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y());
 }
 
 SVGAnimatedLength SVGUseElement::width() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->width());
 }
 
 SVGAnimatedLength SVGUseElement::height() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->height());
 }
 
 SVGElementInstance SVGUseElement::instanceRoot() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return impl->instanceRoot();
 }
 
 SVGElementInstance SVGUseElement::animatedInstanceRoot() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return impl->animatedInstanceRoot();
 }

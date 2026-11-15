@@ -27,11 +27,11 @@ using namespace KSVG;
 SVGColor::SVGColor()
 {
 	// FIXME: no icc color support...
-	impl = new SVGColorImpl(0);
+	impl = new SVGColorImpl(nullptr);
 	impl->ref();
 }
 
-SVGColor::SVGColor(const SVGColor &other) : impl(0)
+SVGColor::SVGColor(const SVGColor &other) : impl(nullptr)
 {
 	(*this) = other;
 }

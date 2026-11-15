@@ -27,10 +27,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGTests::SVGTests()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGTests::SVGTests(const SVGTests &other) : impl(0)
+SVGTests::SVGTests(const SVGTests &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -58,19 +58,19 @@ SVGTests::~SVGTests()
 
 SVGStringList SVGTests::requiredFeatures() const
 {
-	if(!impl) return SVGStringList(0);
+	if(!impl) return SVGStringList(nullptr);
 	return SVGStringList(impl->requiredFeatures());
 }
 
 SVGStringList SVGTests::requiredExtensions() const
 {
-	if(!impl) return SVGStringList(0);
+	if(!impl) return SVGStringList(nullptr);
 	return SVGStringList(impl->requiredExtensions());
 }
 
 SVGStringList SVGTests::systemLanguage() const
 {
-	if(!impl) return SVGStringList(0);
+	if(!impl) return SVGStringList(nullptr);
 	return SVGStringList(impl->systemLanguage());
 }
 

@@ -30,7 +30,7 @@ SVGAnimatedRect::SVGAnimatedRect()
 	impl->ref();
 }
 
-SVGAnimatedRect::SVGAnimatedRect(const SVGAnimatedRect &other) : impl(0)
+SVGAnimatedRect::SVGAnimatedRect(const SVGAnimatedRect &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,12 +66,12 @@ SVGAnimatedRect::~SVGAnimatedRect()
 
 SVGRect SVGAnimatedRect::baseVal() const
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGRect(impl->baseVal());
 }
 
 SVGRect SVGAnimatedRect::animVal() const
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGRect(impl->animVal());
 }

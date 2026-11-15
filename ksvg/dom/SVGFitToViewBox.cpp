@@ -28,10 +28,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGFitToViewBox::SVGFitToViewBox()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFitToViewBox::SVGFitToViewBox(const SVGFitToViewBox &other) : impl(0)
+SVGFitToViewBox::SVGFitToViewBox(const SVGFitToViewBox &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -59,12 +59,12 @@ SVGFitToViewBox::~SVGFitToViewBox()
 
 SVGAnimatedRect SVGFitToViewBox::viewBox() const
 {
-	if(!impl) return SVGAnimatedRect(0);
+	if(!impl) return SVGAnimatedRect(nullptr);
 	return SVGAnimatedRect(impl->viewBox());
 }
 
 SVGAnimatedPreserveAspectRatio SVGFitToViewBox::preserveAspectRatio() const
 {
-	if(!impl) return SVGAnimatedPreserveAspectRatio(0);
+	if(!impl) return SVGAnimatedPreserveAspectRatio(nullptr);
 	return SVGAnimatedPreserveAspectRatio(impl->preserveAspectRatio());
 }

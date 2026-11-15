@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGFEGaussianBlurElement::SVGFEGaussianBlurElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEGaussianBlurElement::SVGFEGaussianBlurElement(const SVGFEGaussianBlurElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEGaussianBlurElement::SVGFEGaussianBlurElement(const SVGFEGaussianBlurElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -69,19 +69,19 @@ SVGFEGaussianBlurElement::~SVGFEGaussianBlurElement()
 
 SVGAnimatedString SVGFEGaussianBlurElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }
 
 SVGAnimatedNumber SVGFEGaussianBlurElement::stdDeviationX() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->stdDeviationX());
 }
 
 SVGAnimatedNumber SVGFEGaussianBlurElement::stdDeviationY() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->stdDeviationY());
 }
 

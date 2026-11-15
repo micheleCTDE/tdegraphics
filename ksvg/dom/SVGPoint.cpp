@@ -30,7 +30,7 @@ SVGPoint::SVGPoint()
 	impl->ref();
 }
 
-SVGPoint::SVGPoint(const SVGPoint &other) : impl(0)
+SVGPoint::SVGPoint(const SVGPoint &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -90,6 +90,6 @@ float SVGPoint::y()
 
 SVGPoint SVGPoint::matrixTransform(SVGMatrix &matrix)
 {
-	if(!impl) return SVGPoint(0);
+	if(!impl) return SVGPoint(nullptr);
 	return SVGPoint(impl->matrixTransform(*matrix.handle()));
 }

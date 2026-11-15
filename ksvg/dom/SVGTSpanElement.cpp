@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGTSpanElement::SVGTSpanElement() : SVGTextPositioningElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGTSpanElement::SVGTSpanElement(const SVGTSpanElement &other) : SVGTextPositioningElement(other), impl(0)
+SVGTSpanElement::SVGTSpanElement(const SVGTSpanElement &other) : SVGTextPositioningElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

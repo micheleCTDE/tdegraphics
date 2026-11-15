@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGFEFuncGElement::SVGFEFuncGElement() : SVGComponentTransferFunctionElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEFuncGElement::SVGFEFuncGElement(const SVGFEFuncGElement &other) : SVGComponentTransferFunctionElement(other), impl(0)
+SVGFEFuncGElement::SVGFEFuncGElement(const SVGFEFuncGElement &other) : SVGComponentTransferFunctionElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

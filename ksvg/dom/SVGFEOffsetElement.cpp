@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGFEOffsetElement::SVGFEOffsetElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEOffsetElement::SVGFEOffsetElement(const SVGFEOffsetElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEOffsetElement::SVGFEOffsetElement(const SVGFEOffsetElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -69,18 +69,18 @@ SVGFEOffsetElement::~SVGFEOffsetElement()
 
 SVGAnimatedString SVGFEOffsetElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }
 
 SVGAnimatedNumber SVGFEOffsetElement::dx() const
 {
-	if(!impl) return SVGAnimatedNumber(0); // FIXME
+	if(!impl) return SVGAnimatedNumber(nullptr); // FIXME
 	return SVGAnimatedNumber(impl->dx());
 }
 
 SVGAnimatedNumber SVGFEOffsetElement::dy() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->dy());
 }

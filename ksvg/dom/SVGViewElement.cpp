@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGViewElement::SVGViewElement() : SVGElement(), SVGExternalResourcesRequired(), SVGFitToViewBox(), SVGZoomAndPan()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGViewElement::SVGViewElement(const SVGViewElement &other) : SVGElement(other), SVGExternalResourcesRequired(other), SVGFitToViewBox(other), SVGZoomAndPan(other), impl(0)
+SVGViewElement::SVGViewElement(const SVGViewElement &other) : SVGElement(other), SVGExternalResourcesRequired(other), SVGFitToViewBox(other), SVGZoomAndPan(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,6 +70,6 @@ SVGViewElement::~SVGViewElement()
 
 SVGStringList SVGViewElement::viewTarget() const
 {
-	if(!impl) return SVGStringList(0);
+	if(!impl) return SVGStringList(nullptr);
 	return SVGStringList(impl->viewTarget());
 }

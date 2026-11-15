@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGColorProfileElement::SVGColorProfileElement() : SVGElement(), SVGURIReference()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGColorProfileElement::SVGColorProfileElement(const SVGColorProfileElement &other) : SVGElement(other), SVGURIReference(other), impl(0)
+SVGColorProfileElement::SVGColorProfileElement(const SVGColorProfileElement &other) : SVGElement(other), SVGURIReference(other), impl(nullptr)
 {
 	(*this) = other;
 }

@@ -29,7 +29,7 @@ SVGNumber::SVGNumber()
 	impl->ref();
 }
 
-SVGNumber::SVGNumber(const SVGNumber &other) : impl(0)
+SVGNumber::SVGNumber(const SVGNumber &other) : impl(nullptr)
 {
 	(*this) = other;
 }

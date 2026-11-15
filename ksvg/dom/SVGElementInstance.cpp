@@ -32,7 +32,7 @@ SVGElementInstance::SVGElementInstance()
 	impl->ref();
 }
 
-SVGElementInstance::SVGElementInstance(const SVGElementInstance &other) : impl(0)
+SVGElementInstance::SVGElementInstance(const SVGElementInstance &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -68,48 +68,48 @@ SVGElementInstance::~SVGElementInstance()
 
 SVGElement SVGElementInstance::correspondingElement() const
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return SVGElement(impl->correspondingElement());
 }
 
 SVGUseElement SVGElementInstance::correspondingUseElement() const
 {
-	if(!impl) return SVGUseElement(0);
+	if(!impl) return SVGUseElement(nullptr);
 	return SVGUseElement(impl->correspondingUseElement());
 }
 
 SVGElementInstance SVGElementInstance::parentNode() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->parentNode());
 }
 
 SVGElementInstanceList SVGElementInstance::childNodes() const
 {
-	if(!impl) return SVGElementInstanceList(0);
+	if(!impl) return SVGElementInstanceList(nullptr);
 	return SVGElementInstanceList(impl->childNodes());
 }
 
 SVGElementInstance SVGElementInstance::firstChild() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->firstChild());
 }
 
 SVGElementInstance SVGElementInstance::lastChild() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->lastChild());
 }
 
 SVGElementInstance SVGElementInstance::previousSibling() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->previousSibling());
 }
 
 SVGElementInstance SVGElementInstance::nextSibling() const
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->nextSibling());
 }

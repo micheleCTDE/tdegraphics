@@ -30,7 +30,7 @@ SVGAnimatedPreserveAspectRatio::SVGAnimatedPreserveAspectRatio()
 	impl->ref();
 }
 
-SVGAnimatedPreserveAspectRatio::SVGAnimatedPreserveAspectRatio(const SVGAnimatedPreserveAspectRatio &other) : impl(0)
+SVGAnimatedPreserveAspectRatio::SVGAnimatedPreserveAspectRatio(const SVGAnimatedPreserveAspectRatio &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,12 +66,12 @@ SVGAnimatedPreserveAspectRatio::~SVGAnimatedPreserveAspectRatio()
 
 SVGPreserveAspectRatio SVGAnimatedPreserveAspectRatio::baseVal() const
 {
-	if(!impl) return SVGPreserveAspectRatio(0);
+	if(!impl) return SVGPreserveAspectRatio(nullptr);
 	return SVGPreserveAspectRatio(impl->baseVal());
 }
 
 SVGPreserveAspectRatio SVGAnimatedPreserveAspectRatio::animVal() const
 {
-	if(!impl) return SVGPreserveAspectRatio(0);
+	if(!impl) return SVGPreserveAspectRatio(nullptr);
 	return SVGPreserveAspectRatio(impl->animVal());
 }

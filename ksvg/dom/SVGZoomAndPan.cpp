@@ -26,10 +26,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGZoomAndPan::SVGZoomAndPan()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGZoomAndPan::SVGZoomAndPan(const SVGZoomAndPan &other) : impl(0)
+SVGZoomAndPan::SVGZoomAndPan(const SVGZoomAndPan &other) : impl(nullptr)
 {
 	(*this) = other;
 }

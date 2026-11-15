@@ -29,7 +29,7 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGLocatable::SVGLocatable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
 SVGLocatable::SVGLocatable(const SVGLocatable &other)
@@ -60,36 +60,36 @@ SVGLocatable::~SVGLocatable()
 
 SVGElement SVGLocatable::nearestViewportElement() const
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return impl->nearestViewportElement();
 }
 
 SVGElement SVGLocatable::farthestViewportElement() const
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return impl->farthestViewportElement();
 }
 
 SVGRect SVGLocatable::getBBox()
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGRect(impl->getBBox()); // TODO: Check correctness
 }
 
 SVGMatrix SVGLocatable::getCTM()
 {
-	if(!impl) return  SVGMatrix(0);
+	if(!impl) return  SVGMatrix(nullptr);
 	return SVGMatrix(impl->getCTM());
 }
 
 SVGMatrix SVGLocatable::getScreenCTM()
 {
-	if(!impl) return  SVGMatrix(0);
+	if(!impl) return  SVGMatrix(nullptr);
 	return SVGMatrix(impl->getScreenCTM());
 }
 
 SVGMatrix SVGLocatable::getTransformToElement(const SVGElement &element)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->getTransformToElement(element.handle()));
 }

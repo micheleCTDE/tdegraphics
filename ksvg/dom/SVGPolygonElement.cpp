@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGPolygonElement::SVGPolygonElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGTransformable(), SVGAnimatedPoints()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGPolygonElement::SVGPolygonElement(const SVGPolygonElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGAnimatedPoints(other), impl(0)
+SVGPolygonElement::SVGPolygonElement(const SVGPolygonElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGAnimatedPoints(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -73,12 +73,12 @@ SVGPolygonElement::~SVGPolygonElement()
 
 SVGPointList SVGPolygonElement::points()
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->points());
 }
 
 SVGPointList SVGPolygonElement::animatedPoints()
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->animatedPoints());
 }

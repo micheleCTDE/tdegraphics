@@ -27,10 +27,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGStylable::SVGStylable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGStylable::SVGStylable(const SVGStylable &other) : impl(0)
+SVGStylable::SVGStylable(const SVGStylable &other) : impl(nullptr)
 {
 	(*this) = other;
 }

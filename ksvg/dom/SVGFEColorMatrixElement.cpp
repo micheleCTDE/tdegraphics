@@ -28,10 +28,10 @@ using namespace KSVG;
 
 SVGFEColorMatrixElement::SVGFEColorMatrixElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEColorMatrixElement::SVGFEColorMatrixElement(const SVGFEColorMatrixElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEColorMatrixElement::SVGFEColorMatrixElement(const SVGFEColorMatrixElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,18 +70,18 @@ SVGFEColorMatrixElement::~SVGFEColorMatrixElement()
 
 SVGAnimatedString SVGFEColorMatrixElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }
 
 SVGAnimatedEnumeration SVGFEColorMatrixElement::type() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->type());
 }
 
 SVGAnimatedNumberList SVGFEColorMatrixElement::values() const
 {
-	if(!impl) return SVGAnimatedNumberList(0);
+	if(!impl) return SVGAnimatedNumberList(nullptr);
 	return SVGAnimatedNumberList(impl->values());
 }

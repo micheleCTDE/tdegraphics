@@ -30,7 +30,7 @@ SVGAnimatedAngle::SVGAnimatedAngle()
 	impl->ref();
 }
 
-SVGAnimatedAngle::SVGAnimatedAngle(const SVGAnimatedAngle &other) : impl(0)
+SVGAnimatedAngle::SVGAnimatedAngle(const SVGAnimatedAngle &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,12 +66,12 @@ SVGAnimatedAngle::~SVGAnimatedAngle()
 
 SVGAngle SVGAnimatedAngle::baseVal() const
 {
-	if(!impl) return SVGAngle(0);
+	if(!impl) return SVGAngle(nullptr);
 	return SVGAngle(impl->baseVal());
 }
 
 SVGAngle SVGAnimatedAngle::animVal() const
 {
-	if(!impl) return SVGAngle(0);
+	if(!impl) return SVGAngle(nullptr);
 	return SVGAngle(impl->animVal());
 }

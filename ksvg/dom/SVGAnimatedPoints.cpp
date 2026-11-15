@@ -30,7 +30,7 @@ SVGAnimatedPoints::SVGAnimatedPoints()
 	impl->ref();
 }
 
-SVGAnimatedPoints::SVGAnimatedPoints(const SVGAnimatedPoints &other) : impl(0)
+SVGAnimatedPoints::SVGAnimatedPoints(const SVGAnimatedPoints &other) : impl(nullptr)
 {
 	(*this) = other;;
 }
@@ -66,12 +66,12 @@ SVGAnimatedPoints::~SVGAnimatedPoints()
 
 SVGPointList SVGAnimatedPoints::points() const
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->points());
 }
 
 SVGPointList SVGAnimatedPoints::animatedPoints() const
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->animatedPoints());
 }

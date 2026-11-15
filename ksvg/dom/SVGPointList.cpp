@@ -31,7 +31,7 @@ SVGPointList::SVGPointList()
 	impl->ref();
 }
 
-SVGPointList::SVGPointList(const SVGPointList &other) : impl(0)
+SVGPointList::SVGPointList(const SVGPointList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -79,36 +79,36 @@ void SVGPointList::clear()
 
 SVGPoint *SVGPointList::initialize(SVGPoint *newItem)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->initialize(newItem->handle()));
 }
 
 SVGPoint *SVGPointList::getItem(unsigned long index)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->getItem(index));
 }
 
 SVGPoint *SVGPointList::insertItemBefore(SVGPoint *newItem, unsigned long index)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->insertItemBefore(newItem->handle(), index));
 }
 
 SVGPoint *SVGPointList::replaceItem(SVGPoint *newItem, unsigned long index)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->replaceItem(newItem->handle(), index));
 }
 
 SVGPoint *SVGPointList::removeItem(unsigned long index)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->removeItem(index));
 }
 
 SVGPoint *SVGPointList::appendItem(SVGPoint *newItem)
 {
-	if(!impl) return new SVGPoint(0);
+	if(!impl) return new SVGPoint(nullptr);
 	return new SVGPoint(impl->appendItem(newItem->handle()));
 }

@@ -30,7 +30,7 @@ SVGICCColor::SVGICCColor()
 	impl->ref();
 }
 
-SVGICCColor::SVGICCColor(const SVGICCColor &other) : impl(0)
+SVGICCColor::SVGICCColor(const SVGICCColor &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -78,6 +78,6 @@ DOM::DOMString SVGICCColor::colorProfile() const
 
 SVGNumberList SVGICCColor::colors() const
 {
-	if(!impl) return SVGNumberList(0);
+	if(!impl) return SVGNumberList(nullptr);
 	return SVGNumberList(impl->colors());
 }

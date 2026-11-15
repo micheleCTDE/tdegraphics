@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGDefinitionSrcElement::SVGDefinitionSrcElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGDefinitionSrcElement::SVGDefinitionSrcElement(const SVGDefinitionSrcElement &other) : SVGElement(other), impl(0)
+SVGDefinitionSrcElement::SVGDefinitionSrcElement(const SVGDefinitionSrcElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

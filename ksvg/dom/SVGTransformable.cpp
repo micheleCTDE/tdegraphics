@@ -27,7 +27,7 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGTransformable::SVGTransformable() : SVGLocatable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
 SVGTransformable::SVGTransformable(const SVGTransformable &other) : SVGLocatable(other)
@@ -60,6 +60,6 @@ SVGTransformable::~SVGTransformable()
 
 SVGAnimatedTransformList SVGTransformable::transform()
 {
-	if(!impl) return SVGAnimatedTransformList(0);
+	if(!impl) return SVGAnimatedTransformList(nullptr);
 	return SVGAnimatedTransformList(impl->transform());
 }

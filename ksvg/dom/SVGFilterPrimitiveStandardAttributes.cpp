@@ -57,30 +57,30 @@ SVGFilterPrimitiveStandardAttributes::~SVGFilterPrimitiveStandardAttributes()
 
 SVGAnimatedLength SVGFilterPrimitiveStandardAttributes::x() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x());
 }
 
 SVGAnimatedLength SVGFilterPrimitiveStandardAttributes::y() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y());
 }
 
 SVGAnimatedLength SVGFilterPrimitiveStandardAttributes::width() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->width());
 }
 
 SVGAnimatedLength SVGFilterPrimitiveStandardAttributes::height() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->height());
 }
 
 SVGAnimatedString SVGFilterPrimitiveStandardAttributes::result() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->result());
 }

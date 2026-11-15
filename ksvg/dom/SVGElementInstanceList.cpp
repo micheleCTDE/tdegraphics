@@ -30,7 +30,7 @@ SVGElementInstanceList::SVGElementInstanceList()
 	impl->ref();
 }
 
-SVGElementInstanceList::SVGElementInstanceList(const SVGElementInstanceList &other) : impl(0)
+SVGElementInstanceList::SVGElementInstanceList(const SVGElementInstanceList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -72,6 +72,6 @@ unsigned long SVGElementInstanceList::length() const
 
 SVGElementInstance SVGElementInstanceList::item(unsigned long index)
 {
-	if(!impl) return SVGElementInstance(0);
+	if(!impl) return SVGElementInstance(nullptr);
 	return SVGElementInstance(impl->item(index));
 }

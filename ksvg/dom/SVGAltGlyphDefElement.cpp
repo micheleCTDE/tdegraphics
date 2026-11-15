@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGAltGlyphDefElement::SVGAltGlyphDefElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGAltGlyphDefElement::SVGAltGlyphDefElement(const SVGAltGlyphDefElement &other) : SVGElement(other), impl(0)
+SVGAltGlyphDefElement::SVGAltGlyphDefElement(const SVGAltGlyphDefElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

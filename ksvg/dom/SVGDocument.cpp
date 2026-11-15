@@ -33,7 +33,7 @@ SVGDocument::SVGDocument() : DOM::Document(*(new SVGDocumentImpl()))
 	impl->ref();
 }
 
-SVGDocument::SVGDocument(const SVGDocument &other) : DOM::Document(other), impl(0)
+SVGDocument::SVGDocument(const SVGDocument &other) : DOM::Document(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -102,13 +102,13 @@ SVGWindow SVGDocument::window() const
 
 SVGSVGElement SVGDocument::rootElement() const
 {
-	if(!impl) return SVGSVGElement(0);
+	if(!impl) return SVGSVGElement(nullptr);
 	return SVGSVGElement(impl->rootElement());
 }
 
 SVGElement SVGDocument::createElement(const DOM::DOMString &tagName)
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	
 	DOM::Element impl = DOM::Document::createElement(tagName);
 	return SVGElement(SVGDocumentImpl::createElement(tagName, impl));
@@ -116,7 +116,7 @@ SVGElement SVGDocument::createElement(const DOM::DOMString &tagName)
 
 SVGElement SVGDocument::createElementNS(const DOM::DOMString &namespaceURI, const DOM::DOMString &qualifiedName)
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	
 	DOM::Element impl = DOM::Document::createElementNS(namespaceURI, qualifiedName);
 	return SVGElement(SVGDocumentImpl::createElement(qualifiedName, impl));
@@ -131,6 +131,6 @@ KJS::Object SVGDocument::globalJSObject()
 
 KJS::ExecState *SVGDocument::globalJSExec()
 {
-	if(!impl) return 0;
+	if(!impl) return nullptr;
 	return impl->ecmaEngine()->globalExec();
 }

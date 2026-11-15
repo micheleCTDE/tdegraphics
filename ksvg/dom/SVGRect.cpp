@@ -29,7 +29,7 @@ SVGRect::SVGRect()
 	impl->ref();
 }
 
-SVGRect::SVGRect(const SVGRect &other) : impl(0)
+SVGRect::SVGRect(const SVGRect &other) : impl(nullptr)
 {
 	(*this) = other;
 }

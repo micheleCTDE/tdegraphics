@@ -28,10 +28,10 @@ using namespace KSVG;
 
 SVGFETurbulenceElement::SVGFETurbulenceElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFETurbulenceElement::SVGFETurbulenceElement(const SVGFETurbulenceElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFETurbulenceElement::SVGFETurbulenceElement(const SVGFETurbulenceElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,36 +70,36 @@ SVGFETurbulenceElement::~SVGFETurbulenceElement()
 
 SVGAnimatedNumber SVGFETurbulenceElement::baseFrequencyX() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->baseFrequencyX());
 }
 
 SVGAnimatedNumber SVGFETurbulenceElement::baseFrequencyY() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->baseFrequencyY());
 }
 
 SVGAnimatedInteger SVGFETurbulenceElement::numOctaves() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->numOctaves());
 }
 
 SVGAnimatedNumber SVGFETurbulenceElement::seed() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->seed());
 }
 
 SVGAnimatedEnumeration SVGFETurbulenceElement::stitchTiles() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->stitchTiles());
 }
 
 SVGAnimatedEnumeration SVGFETurbulenceElement::type() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->type());
 }

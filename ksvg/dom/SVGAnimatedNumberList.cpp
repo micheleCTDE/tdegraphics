@@ -29,7 +29,7 @@ SVGAnimatedNumberList::SVGAnimatedNumberList()
 	impl->ref();
 }
 
-SVGAnimatedNumberList::SVGAnimatedNumberList(const SVGAnimatedNumberList &other) : impl(0)
+SVGAnimatedNumberList::SVGAnimatedNumberList(const SVGAnimatedNumberList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -65,12 +65,12 @@ SVGAnimatedNumberList::~SVGAnimatedNumberList()
 
 SVGNumberList SVGAnimatedNumberList::baseVal() const
 {
-	if(!impl) return 0;
+	if(!impl) return nullptr;
 	    return impl->animVal();
 }
 
 SVGNumberList SVGAnimatedNumberList::animVal() const
 {
-	if(!impl) return 0;
+	if(!impl) return nullptr;
 	    return impl->baseVal();
 }

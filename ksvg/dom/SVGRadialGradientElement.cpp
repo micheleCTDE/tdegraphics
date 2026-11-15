@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGRadialGradientElement::SVGRadialGradientElement() : SVGGradientElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGRadialGradientElement::SVGRadialGradientElement(const SVGRadialGradientElement &other) : SVGGradientElement(other), impl(0)
+SVGRadialGradientElement::SVGRadialGradientElement(const SVGRadialGradientElement &other) : SVGGradientElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,30 +67,30 @@ SVGRadialGradientElement::~SVGRadialGradientElement()
 
 SVGAnimatedLength SVGRadialGradientElement::cx() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->cx());
 }
 
 SVGAnimatedLength SVGRadialGradientElement::cy() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->cy());
 }
 
 SVGAnimatedLength SVGRadialGradientElement::r() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->r());
 }
 
 SVGAnimatedLength SVGRadialGradientElement::fx() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->fx());
 }
 
 SVGAnimatedLength SVGRadialGradientElement::fy() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->fy());
 }

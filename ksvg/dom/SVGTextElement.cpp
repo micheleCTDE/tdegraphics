@@ -27,7 +27,7 @@ using namespace KSVG;
 
 SVGTextElement::SVGTextElement() : SVGTextPositioningElement(), SVGTransformable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
 SVGTextElement::SVGTextElement(const SVGTextElement &other) : SVGTextPositioningElement(other), SVGTransformable(other)

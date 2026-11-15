@@ -28,10 +28,10 @@ using namespace KSVG;
 
 SVGFilterElement::SVGFilterElement() : SVGElement(), SVGURIReference(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGUnitTypes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFilterElement::SVGFilterElement(const SVGFilterElement &other) : SVGElement(other), SVGURIReference(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGUnitTypes(), impl(0)
+SVGFilterElement::SVGFilterElement(const SVGFilterElement &other) : SVGElement(other), SVGURIReference(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGUnitTypes(), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -73,49 +73,49 @@ SVGFilterElement::~SVGFilterElement()
 
 SVGAnimatedEnumeration SVGFilterElement::filterUnits() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->filterUnits());
 }
 
 SVGAnimatedEnumeration SVGFilterElement::primitiveUnits() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->primitiveUnits());
 }
 
 SVGAnimatedLength SVGFilterElement::x() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x());
 }
 
 SVGAnimatedLength SVGFilterElement::y() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y());
 }
 
 SVGAnimatedLength SVGFilterElement::width() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->width());
 }
 
 SVGAnimatedLength SVGFilterElement::height() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->height());
 }
 
 SVGAnimatedInteger SVGFilterElement::filterResX() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->filterResX());
 }
 
 SVGAnimatedInteger SVGFilterElement::filterResY() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->filterResY());
 }
 

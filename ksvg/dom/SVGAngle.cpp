@@ -29,7 +29,7 @@ SVGAngle::SVGAngle()
 	impl->ref();
 }
 
-SVGAngle::SVGAngle(const SVGAngle &other) : impl(0)
+SVGAngle::SVGAngle(const SVGAngle &other) : impl(nullptr)
 {
 	(*this) = other;
 }

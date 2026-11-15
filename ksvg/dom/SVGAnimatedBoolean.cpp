@@ -29,7 +29,7 @@ SVGAnimatedBoolean::SVGAnimatedBoolean()
 	impl->ref();
 }
 
-SVGAnimatedBoolean::SVGAnimatedBoolean(const SVGAnimatedBoolean &other) : impl(0)
+SVGAnimatedBoolean::SVGAnimatedBoolean(const SVGAnimatedBoolean &other) : impl(nullptr)
 {
 	(*this) = other;
 }

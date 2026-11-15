@@ -35,7 +35,7 @@ SVGMatrix::SVGMatrix(double a, double b, double c, double d, double e, double f)
 	impl->ref();
 }
 
-SVGMatrix::SVGMatrix(const SVGMatrix &other) : impl(0)
+SVGMatrix::SVGMatrix(const SVGMatrix &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -143,66 +143,66 @@ double SVGMatrix::f() const
 
 SVGMatrix SVGMatrix::multiply(SVGMatrix &secondMatrix)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->multiply(secondMatrix.handle()));
 }
 
 SVGMatrix SVGMatrix::inverse()
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->inverse());
 }
 
 SVGMatrix SVGMatrix::translate(const double &x, const double &y)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->translate(x, y));
 }
 
 SVGMatrix SVGMatrix::scale(const double &scaleFactor)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->scale(scaleFactor));
 }
 
 SVGMatrix SVGMatrix::scaleNonUniform(const double &scaleFactorX, const double &scaleFactorY)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->scaleNonUniform(scaleFactorX, scaleFactorY));
 }
 
 SVGMatrix SVGMatrix::rotate(const double &angle)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->rotate(angle));
 }
 
 SVGMatrix SVGMatrix::rotateFromVector(const double &x, const double &y)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->rotateFromVector(x, y));
 }
 
 SVGMatrix SVGMatrix::flipX()
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->flipX());
 }
 
 SVGMatrix SVGMatrix::flipY()
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->flipY());
 }
 
 SVGMatrix SVGMatrix::skewX(const double &angle)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->skewX(angle));
 }
 
 SVGMatrix SVGMatrix::skewY(const double &angle)
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->skewY(angle));
 }

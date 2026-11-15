@@ -31,7 +31,7 @@ SVGViewSpec::SVGViewSpec() : SVGZoomAndPan(), SVGFitToViewBox()
 	impl->ref();
 }
 
-SVGViewSpec::SVGViewSpec(const SVGViewSpec &other) : SVGZoomAndPan(other), SVGFitToViewBox(other), impl(0)
+SVGViewSpec::SVGViewSpec(const SVGViewSpec &other) : SVGZoomAndPan(other), SVGFitToViewBox(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,13 +70,13 @@ SVGViewSpec::~SVGViewSpec()
 
 SVGTransformList SVGViewSpec::transform() const
 {
-	if(!impl) return SVGTransformList(0);
+	if(!impl) return SVGTransformList(nullptr);
 	return SVGTransformList(impl->transform());
 }
 
 SVGElement SVGViewSpec::viewTarget() const
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return SVGElement(impl->viewTarget());
 }
 
