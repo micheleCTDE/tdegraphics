@@ -87,7 +87,7 @@ MiniBar::MiniBar( TQWidget * parent, KPDFDocument * document )
     horLayout->addItem( spacerL );
 
     // central 2r by 3c grid layout that contains all components
-    TQGridLayout * gridLayout = new TQGridLayout( 0, 3,5, 2,1 );
+    TQGridLayout * gridLayout = new TQGridLayout( nullptr, 3,5, 2,1 );
      // top spacer 6x6 px
 //     TQSpacerItem * spacerTop = new TQSpacerItem( 6, 6, TQSizePolicy::Fixed, TQSizePolicy::Fixed );
 //     gridLayout->addMultiCell( spacerTop, 0, 0, 0, 4 );
@@ -329,7 +329,7 @@ PagesEdit::PagesEdit( MiniBar * parent )
 {
     // customize look
     setFrameShadow( TQFrame::Raised );
-    focusOutEvent( 0 );
+    focusOutEvent( nullptr );
 
     // use an integer validator
     m_validator = new TQIntValidator( 1, 1, this );

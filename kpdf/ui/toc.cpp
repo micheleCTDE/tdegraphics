@@ -107,7 +107,7 @@ void TOC::notifySetup( const TQValueVector< KPDFPage * > & /*pages*/, bool docum
 void TOC::addChildren( const TQDomNode & parentNode, TDEListViewItem * parentItem )
 {
     // keep track of the current listViewItem
-    TOCItem * currentItem = 0;
+    TOCItem * currentItem = nullptr;
     TQDomNode n = parentNode.firstChild();
     while( !n.isNull() )
     {
@@ -138,7 +138,7 @@ void TOC::slotExecuted( TQListViewItem *i )
 {
     TOCItem* tocItem = dynamic_cast<TOCItem*>( i );
     // that filters clicks on [+] that for a strange reason don't seem to be TOCItem*
-    if (tocItem == NULL)
+    if (!tocItem)
         return;
     const TQDomElement & e = tocItem->element();
 

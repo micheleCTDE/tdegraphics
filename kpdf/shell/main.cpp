@@ -29,8 +29,8 @@ static const char version[] = "0.5.10";
 
 static TDECmdLineOptions options[] =
 {
-    { "new-instance", I18N_NOOP("Don't reuse existing instance"), 0 },
-    { "+[URL]", I18N_NOOP("Document to open"), 0 },
+    { "new-instance", I18N_NOOP("Don't reuse existing instance"), nullptr },
+    { "+[URL]", I18N_NOOP("Document to open"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -44,14 +44,14 @@ int main(int argc, char** argv)
         TDEAboutData::License_GPL,
         "(C) 2002 Wilco Greven, Christophe Devriese\n(C) 2004-2005 Albert Astals Cid, Enrico Ros");
 
-    about.addAuthor("Wilco Greven", 0, "greven@kde.org");
-    about.addAuthor("Christophe Devriese", 0, "oelewapperke@oelewapperke.org");
-    about.addAuthor("Laurent Montel", 0, "montel@kde.org");
+    about.addAuthor("Wilco Greven", nullptr, "greven@kde.org");
+    about.addAuthor("Christophe Devriese", nullptr, "oelewapperke@oelewapperke.org");
+    about.addAuthor("Laurent Montel", nullptr, "montel@kde.org");
     about.addAuthor("Albert Astals Cid", I18N_NOOP("Current mantainer"), "astals11@terra.es");
-    about.addAuthor("Enrico Ros", 0, "eros.kde@email.it");
+    about.addAuthor("Enrico Ros", nullptr, "eros.kde@email.it");
 
-    about.addCredit("Derek Noonburg", I18N_NOOP("Xpdf author"), 0, "http://www.foolabs.com/xpdf/");
-    about.addCredit("Marco Martin", I18N_NOOP("Icon"), 0, "m4rt@libero.it");
+    about.addCredit("Derek Noonburg", I18N_NOOP("Xpdf author"), nullptr, "http://www.foolabs.com/xpdf/");
+    about.addCredit("Marco Martin", I18N_NOOP("Icon"), nullptr, "m4rt@libero.it");
 
     TDECmdLineArgs::init(argc, argv, &about);
     TDECmdLineArgs::addCmdLineOptions( options );

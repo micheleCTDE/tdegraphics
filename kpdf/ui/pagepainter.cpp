@@ -23,7 +23,7 @@
 void PagePainter::paintPageOnPainter( const KPDFPage * page, int id, int flags,
     TQPainter * destPainter, const TQRect & limits, int width, int height )
 {
-    TQPixmap * pixmap = 0;
+    TQPixmap * pixmap = nullptr;
 
     // if a pixmap is present for given id, use it
     if ( page->m_pixmaps.contains( id ) )
@@ -105,7 +105,7 @@ void PagePainter::paintPageOnPainter( const KPDFPage * page, int id, int flags,
 
     // use backBuffer if 'pixmap direct manipulation' is needed
     bool backBuffer = paintAccessibility || paintHighlights;
-    TQPixmap * backPixmap = 0;
+    TQPixmap * backPixmap = nullptr;
     TQPainter * p = destPainter;
     if ( backBuffer )
     {

@@ -48,8 +48,8 @@ class Generator : public TQObject
         virtual bool loadDocument( const TQString & fileName, TQValueVector< KPDFPage * > & pagesVector ) = 0;
 
         // Document description and Table of contents
-        virtual const DocumentInfo * generateDocumentInfo() { return 0L; }
-        virtual const DocumentSynopsis * generateDocumentSynopsis() { return 0L; }
+        virtual const DocumentInfo * generateDocumentInfo() { return nullptr; }
+        virtual const DocumentSynopsis * generateDocumentSynopsis() { return nullptr; }
 
         // DRM handling
         virtual bool isAllowed( int /*Document::Permisison(s)*/ ) { return true; }
@@ -94,7 +94,7 @@ struct PixmapRequest
 {
     PixmapRequest( int rId, int n, int w, int h, int p, bool a = false, int r = 0 )
         : id( rId ), pageNumber( n ), width( w ), height( h ), rotation( r ),
-        priority( p ), async( a ), page( 0 )  {};
+        priority( p ), async( a ), page( nullptr )  {};
 
     // observer id
     int id;

@@ -102,7 +102,7 @@ class KPDFPage
         //bool hasAnnotation( double x, double y ) const;
         bool hasTransition() const;
 
-        NormalizedRect * findText( const TQString & text, bool keepCase, NormalizedRect * last = 0 ) const;
+        NormalizedRect * findText( const TQString & text, bool keepCase, NormalizedRect * last = nullptr ) const;
         const TQString getText( const NormalizedRect & rect ) const;
         const ObjectRect * hasObject( ObjectRect::ObjectType type, double x, double y ) const;
         //const Annotation * getAnnotation( double x, double y ) const;

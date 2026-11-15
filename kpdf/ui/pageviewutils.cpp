@@ -22,7 +22,7 @@
 #include "conf/settings.h"
 
 PageViewMessage::PageViewMessage( TQWidget * parent )
-    : TQWidget( parent, "pageViewMessage" ), m_timer( 0 )
+    : TQWidget( parent, "pageViewMessage" ), m_timer( nullptr )
 {
     setFocusPolicy( TQWidget::NoFocus );
     setBackgroundMode( NoBackground );

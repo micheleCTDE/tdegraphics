@@ -107,11 +107,11 @@ struct RunningSearch
 /** KPDFDocument **/
 
 KPDFDocument::KPDFDocument(TQWidget *widget)
-    : TQObject(widget), generator( 0 ), d( new KPDFDocumentPrivate )
+    : TQObject(widget), generator( nullptr ), d( new KPDFDocumentPrivate )
 {
     d->allocatedPixmapsTotalMemory = 0;
-    d->memCheckTimer = 0;
-    d->saveBookmarksTimer = 0;
+    d->memCheckTimer = nullptr;
+    d->saveBookmarksTimer = nullptr;
     d->m_lastSearchID = -1;
     KImageIO::registerFormats();
     TQStringList list = TQImage::inputFormatList();
@@ -182,7 +182,7 @@ bool KPDFDocument::openDocument( const TQString & docFile, const KURL & url, con
     if ( !openOk || pages_vector.size() <= 0 )
     {
         delete generator;
-        generator = 0;
+        generator = nullptr;
         return openOk;
     }
 
@@ -239,7 +239,7 @@ void KPDFDocument::closeDocument()
 
     // delete contents generator
     delete generator;
-    generator = 0;
+    generator = nullptr;
 
     d->url = KURL();
 
@@ -367,17 +367,17 @@ bool KPDFDocument::isOpened() const
 
 const DocumentInfo * KPDFDocument::documentInfo() const
 {
-    return generator ? generator->generateDocumentInfo() : NULL;
+    return generator ? generator->generateDocumentInfo() : nullptr;
 }
 
 const DocumentSynopsis * KPDFDocument::documentSynopsis() const
 {
-    return generator ? generator->generateDocumentSynopsis() : NULL;
+    return generator ? generator->generateDocumentSynopsis() : nullptr;
 }
 
 const KPDFPage * KPDFDocument::page( uint n ) const
 {
-    return ( n < pages_vector.count() ) ? pages_vector[n] : 0;
+    return ( n < pages_vector.count() ) ? pages_vector[n] : nullptr;
 }
 
 const DocumentViewport & KPDFDocument::viewport() const
@@ -686,7 +686,7 @@ bool KPDFDocument::searchText( int searchID, const TQString & text, bool fromSta
 
             // loop on a page adding highlights for all found items
             bool addedHighlights = false;
-            NormalizedRect * lastMatch = 0;
+            NormalizedRect * lastMatch = nullptr;
             while ( 1 )
             {
                 if ( lastMatch )
@@ -725,10 +725,10 @@ bool KPDFDocument::searchText( int searchID, const TQString & text, bool fromSta
         // find out from where to start/resume search from
         int viewportPage = (*d->viewportIterator).pageNumber;
         int currentPage = fromStart ? 0 : ((s->continueOnPage != -1) ? s->continueOnPage : viewportPage);
-        KPDFPage * lastPage = fromStart ? 0 : pages_vector[ currentPage ];
+        KPDFPage * lastPage = fromStart ? nullptr : pages_vector[ currentPage ];
 
         // continue checking last SearchPage first (if it is the current page)
-        NormalizedRect * match = 0;
+        NormalizedRect * match = nullptr;
         if ( lastPage && lastPage->number() == s->continueOnPage )
         {
             if ( newText )
@@ -830,7 +830,7 @@ bool KPDFDocument::searchText( int searchID, const TQString & text, bool fromSta
                 if ( newHue < 0 )
                     newHue += 360;
                 TQColor wordColor = TQColor( newHue, baseSat, baseVal, TQColor::Hsv );
-                NormalizedRect * lastMatch = 0;
+                NormalizedRect * lastMatch = nullptr;
                 // add all highlights for current word
                 bool wordMatched = false;
                 while ( 1 )
@@ -928,7 +928,7 @@ bool KPDFDocument::continueLastSearch()
 
 void KPDFDocument::toggleBookmark( int n )
 {
-    KPDFPage * page = ( n < (int)pages_vector.count() ) ? pages_vector[ n ] : 0;
+    KPDFPage * page = ( n < (int)pages_vector.count() ) ? pages_vector[ n ] : nullptr;
     if ( page )
     {
         page->setBookmark( !page->hasBookmark() );
@@ -1144,7 +1144,7 @@ void KPDFDocument::requestDone( PixmapRequest * req )
 void KPDFDocument::sendGeneratorRequest()
 {
     // find a request
-    PixmapRequest * request = 0;
+    PixmapRequest * request = nullptr;
     while ( !d->pixmapRequestsStack.isEmpty() && !request )
     {
         PixmapRequest * r = d->pixmapRequestsStack.last();
