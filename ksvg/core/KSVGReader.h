@@ -56,7 +56,7 @@ protected:
 	SVGDocumentImpl *doc();
 	KSVGCanvas *canvas();
 
-	void setFinished(bool error, const TQString &errorDesc = 0);
+	void setFinished(bool error, const TQString &errorDesc = nullptr);
 
 private:
 	struct Private;

@@ -41,7 +41,7 @@ namespace KSVG
 class Helper
 {
 public:
-	static Helper *self(KSVGReader *reader = 0);
+	static Helper *self(KSVGReader *reader = nullptr);
 
 	void destroy();
 
@@ -113,7 +113,7 @@ private:
 
 using namespace KSVG;
 
-Helper *Helper::m_instance = 0;
+Helper *Helper::m_instance = nullptr;
 
 Helper::Helper(KSVGReader *reader)
 {
@@ -122,11 +122,11 @@ Helper::Helper(KSVGReader *reader)
 
 Helper *Helper::self(KSVGReader *reader)
 {
-	if(m_instance && reader != 0)
+	if(m_instance && reader)
 		m_instance->m_reader = reader;
 	if(!m_instance)
 	{
-		Q_ASSERT(reader != 0);
+		Q_ASSERT(reader);
 		m_instance = new Helper(reader);
 	}
 
@@ -163,8 +163,8 @@ SVGSVGElementImpl *Helper::nextSVGElement(DOM::Node elem)
 
 bool InputHandler::startDocument()
 {
-	m_rootNode = 0;
-	m_currentNode = 0;
+	m_rootNode = nullptr;
+	m_currentNode = nullptr;
 	m_noRendering = false;
 
 	KSimpleConfig config("ksvgpluginrc");
@@ -218,8 +218,8 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 {
 	kdDebug(26001) << "InputHandler::startElement, namespaceURI " << namespaceURI << " qName " << qName << endl;
 
-	SVGElementImpl *newElement = 0;
-	SVGSVGElementImpl *svg = 0;
+	SVGElementImpl *newElement = nullptr;
+	SVGSVGElementImpl *svg = nullptr;
 
 	if(qName == "svg")
 	{
@@ -230,7 +230,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 		Helper::self()->addSVGElement(svg, impl.handle());
 
 		// Need this before we can find our ownerSVGElement (AP)
-		if(m_currentNode != 0)
+		if(m_currentNode)
 		{
 			m_currentNode->appendChild(*svg);
 		}
@@ -268,7 +268,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 			}
 		}
 
-		if(m_rootNode == 0)
+		if(!m_rootNode)
 		{
 			Helper::self()->doc()->appendChild(*svg);
 			Helper::self()->doc()->setRootElement(svg);
@@ -289,7 +289,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 
 		// m_currentNode == 0 if we are dynamically extending the dom (parsexml...)
 		// and the file doesn't have a root element
-		if(m_currentNode != 0)
+		if(m_currentNode)
 			m_currentNode->appendChild(*newElement);
 		else
 			Helper::self()->doc()->appendChild(*newElement);
@@ -304,7 +304,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 
 	newElement->setAttributes(attrs);
 
-	if(svg && svg->ownerSVGElement() == 0)
+	if(svg && !svg->ownerSVGElement())
 	{
 		SVGImageElementImpl *parentImage = Helper::self()->doc()->parentImage();
 
@@ -321,7 +321,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 	if(locatable)
 	{
 		// Set up the cached screenCTM
-		SVGLocatableImpl *locatableParent = 0;
+		SVGLocatableImpl *locatableParent = nullptr;
 		DOM::Node parentNode = newElement->parentNode();
 
 		if(!parentNode.isNull())
@@ -332,7 +332,7 @@ bool InputHandler::startElement(const TQString &namespaceURI, const TQString &, 
 				locatableParent = dynamic_cast<SVGLocatableImpl *>(parent);
 		}
 
-		SVGMatrixImpl *parentMatrix = 0;
+		SVGMatrixImpl *parentMatrix = nullptr;
 
 		if(locatableParent)
 			parentMatrix = locatableParent->getScreenCTM();

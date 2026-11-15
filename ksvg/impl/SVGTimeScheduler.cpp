@@ -186,7 +186,7 @@ void SVGTimeScheduler::slotTimerNotify()
 {
 	TQTimer *senderTimer = const_cast<TQTimer *>(static_cast<const TQTimer *>(sender()));
 
-	SVGTimer *svgTimer = 0;
+	SVGTimer *svgTimer = nullptr;
 	SVGTimerList::iterator it;
 	for(it = m_timerList.begin(); it != m_timerList.end(); ++it)
 	{
@@ -200,7 +200,7 @@ void SVGTimeScheduler::slotTimerNotify()
 
 	if(!svgTimer)
 	{
-		svgTimer = (*m_intervalTimer == senderTimer) ? m_intervalTimer : 0;
+		svgTimer = (*m_intervalTimer == senderTimer) ? m_intervalTimer : nullptr;
 	
 		if(!svgTimer)
 			return;

@@ -47,7 +47,7 @@ namespace KSVG
 }
 
 static KStaticDeleter<DocumentFactory> s_deleter;
-static DocumentFactory *s_factory = 0;
+static DocumentFactory *s_factory = nullptr;
 
 DocumentFactory::DocumentFactory() : m_d(new Private())
 {

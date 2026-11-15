@@ -95,7 +95,7 @@ KSVG::SVGMouseEventImpl *KSVGWidget::newMouseEvent(KSVG::SVGEvent::EventId id, T
 												   (event->state() & TQt::ShiftButton), // shiftKeyArg
 												   (event->state() & TQt::MetaButton), // metaKeyArg
 												   button, // buttonArg
-												   0);
+												   nullptr);
 
 	mev->ref();
 

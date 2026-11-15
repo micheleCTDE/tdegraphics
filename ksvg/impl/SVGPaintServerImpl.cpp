@@ -28,7 +28,7 @@ using namespace KSVG;
 
 SVGPaintServerImpl::SVGPaintServerImpl()
 {
-	m_paintServer = 0;
+	m_paintServer = nullptr;
 }
 
 SVGPaintServerImpl::~SVGPaintServerImpl()
@@ -37,7 +37,7 @@ SVGPaintServerImpl::~SVGPaintServerImpl()
 
 CanvasPaintServer *SVGPaintServerImpl::paintServer(SVGDocumentImpl *doc, const TQString& id)
 {
-	CanvasPaintServer *pserver = 0;
+	CanvasPaintServer *pserver = nullptr;
 	SVGElementImpl *element = doc->rootElement()->getElementById(id);
 
 	if(element)

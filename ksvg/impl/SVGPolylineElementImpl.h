@@ -35,7 +35,7 @@ public:
 	SVGPolylineElementImpl(DOM::ElementImpl *);
 	virtual ~SVGPolylineElementImpl() { }
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 
 	virtual void drawMarkers();
 

@@ -29,7 +29,7 @@
 
 using namespace KSVG;
 
-CanvasFactory *CanvasFactory::s_factory = 0;
+CanvasFactory *CanvasFactory::s_factory = nullptr;
 
 CanvasFactory::CanvasFactory()
 {
@@ -70,7 +70,7 @@ void CanvasFactory::queryCanvas()
 
 		CanvasInfo *cinfo = new CanvasInfo();
 		cinfo->service = ptr;
-		cinfo->canvas = 0;
+		cinfo->canvas = nullptr;
 		cinfo->name = name;
 		cinfo->internal = internal;
 	
@@ -95,7 +95,7 @@ KSVGCanvas *CanvasFactory::loadCanvas(int width, int height)
 
 	TQPtrListIterator<CanvasInfo> it(m_canvasList);
 	CanvasInfo *info = it.current();
-	while((info = it.current()) != 0)
+	while((info = it.current()) != nullptr)
 	{
 		if(info->internal == load)
 		{
@@ -103,7 +103,7 @@ KSVGCanvas *CanvasFactory::loadCanvas(int width, int height)
 			args.prepend(TQString::number(width));
 			args.prepend(TQString::number(height));
 		
-			info->canvas = KParts::ComponentFactory::createInstanceFromLibrary<KSVGCanvas>(TQFile::encodeName(info->service->library()), 0, 0, args);
+			info->canvas = KParts::ComponentFactory::createInstanceFromLibrary<KSVGCanvas>(TQFile::encodeName(info->service->library()), nullptr, nullptr, args);
 
 			if(info->canvas)
 				return info->canvas;
@@ -117,7 +117,7 @@ KSVGCanvas *CanvasFactory::loadCanvas(int width, int height)
 		++it;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 int CanvasFactory::itemInList(KSVGCanvas *canvas)
@@ -125,7 +125,7 @@ int CanvasFactory::itemInList(KSVGCanvas *canvas)
 	TQPtrListIterator<CanvasInfo> it(m_canvasList);
 	CanvasInfo *info = it.current();
 	unsigned int i = 0;
-	while((info = it.current()) != 0)
+	while((info = it.current()) != nullptr)
 	{
 		if(info->canvas == canvas)
 			return i;
@@ -141,7 +141,7 @@ TQString CanvasFactory::internalNameFor(const TQString &name)
 {
 	TQPtrListIterator<CanvasInfo> it(m_canvasList);
 	CanvasInfo *info = it.current();
-	while((info = it.current()) != 0)
+	while((info = it.current()) != nullptr)
 	{
 		if(info->name == name)
 			return info->internal;
@@ -156,12 +156,12 @@ void CanvasFactory::deleteCanvas(KSVGCanvas *canvas)
 {
 	TQPtrListIterator<CanvasInfo> it(m_canvasList);
 	CanvasInfo *info = it.current();
-	while((info = it.current()) != 0)
+	while((info = it.current()) != nullptr)
 	{
 		if(info->canvas == canvas)
 		{
 			delete info->canvas;
-			info->canvas = 0;
+			info->canvas = nullptr;
 		}
 
 		++it;

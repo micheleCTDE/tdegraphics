@@ -67,7 +67,7 @@ public:
 
 	virtual void setAttributes();
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 	virtual void removeItem(KSVGCanvas *c);
 
 	SVGUnitConverter *converter() const { return m_converter; }

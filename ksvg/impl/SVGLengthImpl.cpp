@@ -60,7 +60,7 @@ SVGLengthImpl::SVGLengthImpl(LengthMode mode, SVGElementImpl *context) : DOM::Do
 	m_unitType = SVG_LENGTHTYPE_UNKNOWN;
 	m_value = 0;
 	m_valueInSpecifiedUnits = 0;
-	m_bboxContext = 0;
+	m_bboxContext = nullptr;
 }
 
 SVGLengthImpl::SVGLengthImpl(const SVGLengthImpl &other) : DOM::DomShared()
@@ -114,7 +114,7 @@ float SVGLengthImpl::value()
 	if(m_unitType == SVG_LENGTHTYPE_PERCENTAGE)
 	{
 		float value = m_valueInSpecifiedUnits / 100.0;
-		SVGRectImpl *bbox = 0;
+		SVGRectImpl *bbox = nullptr;
 		if(m_bboxContext && (bbox = m_bboxContext->getBBox()))
 		{
 			float result = 0;
@@ -282,7 +282,7 @@ void SVGLengthImpl::convertNumToPx()
 				bool sizeLocal = (style->getFontSize() != -1);
 				bool familyLocal = (style->getFontFamily() && style->getFontFamily()->getFirst());
 				
-				SVGStylableImpl *parentStyle = 0;
+				SVGStylableImpl *parentStyle = nullptr;
 				if((!sizeLocal || !familyLocal) && m_context)
 						parentStyle = dynamic_cast<SVGStylableImpl *>(m_context->ownerDoc()->getElementFromHandle(m_context->parentNode().handle()));
 				

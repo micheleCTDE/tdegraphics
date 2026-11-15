@@ -43,7 +43,7 @@ using namespace KSVG;
 SVGColorImpl::SVGColorImpl(SVGElementImpl *object) : m_object(object)
 {
 	m_colorType = SVG_COLORTYPE_UNKNOWN;
-	m_iccColor = 0;
+	m_iccColor = nullptr;
 }
 
 SVGColorImpl::SVGColorImpl(const SVGColorImpl &other) : DOM::DomShared()
@@ -407,7 +407,7 @@ void SVGColorImpl::setRGBColorICCColor(const DOM::DOMString &rgbColor, const DOM
 
 	iccTarget = SVGURIReferenceImpl::getTarget(iccTarget);
 
-	SVGColorProfileElementImpl *handle = 0;
+	SVGColorProfileElementImpl *handle = nullptr;
 	if(m_object)
 		handle = static_cast<SVGColorProfileElementImpl *>(dynamic_cast<SVGElementImpl *>(m_object)->ownerDoc()->rootElement()->getElementById(iccTarget));
 

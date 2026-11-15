@@ -65,7 +65,7 @@ Value SVGTransformListImplProtoFunc::call(ExecState *exec, Object &thisObj, cons
 
 SVGTransformImpl *SVGTransformListImpl::consolidate()
 {
-	SVGTransformImpl *trans = 0;
+	SVGTransformImpl *trans = nullptr;
 	
 	if(numberOfItems()>0)
 	{
@@ -87,7 +87,7 @@ SVGTransformImpl *SVGTransformListImpl::consolidate()
 
 SVGMatrixImpl *SVGTransformListImpl::concatenate() const
 {
-	SVGMatrixImpl *matrix = 0;
+	SVGMatrixImpl *matrix = nullptr;
 
 	if(numberOfItems()>0)
 	{

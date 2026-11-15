@@ -166,7 +166,7 @@ void CanvasText::handleTSpan(KSVGCanvas *canvas, const SVGMatrixImpl *screenCTM,
 		else if(element->nodeName() == "tspan" || element->nodeName() == "tref")
 		{
 			tspanFound = true;
-			handleTSpan(canvas, screenCTM, curx, cury, endx, endy, element, textChunk, 0);
+			handleTSpan(canvas, screenCTM, curx, cury, endx, endy, element, textChunk, nullptr);
 		}
 	}
 
@@ -232,7 +232,7 @@ KSVGTextChunk *CanvasText::createTextChunk(KSVGCanvas *canvas, const SVGMatrixIm
 					TQString target = SVGURIReferenceImpl::getTarget(tpath->href()->baseVal().string());
 					SVGPathElementImpl *path = dynamic_cast<SVGPathElementImpl *>(tpath->ownerSVGElement()->getElementById(target));
 
-					T2P::BezierPath *bpath = 0;
+					T2P::BezierPath *bpath = nullptr;
 					if(path && path->item())
 						bpath = tpath->ownerDoc()->canvas()->toBezierPath(path->item());
 
@@ -276,7 +276,7 @@ KSVGTextChunk *CanvasText::createTextChunk(KSVGCanvas *canvas, const SVGMatrixIm
 					}
 				}
 				else if(element->nodeName() == "tspan" || element->nodeName() == "tref")
-					handleTSpan(canvas, screenCTM, curx, cury, endx, endy, element, textChunk, 0);
+					handleTSpan(canvas, screenCTM, curx, cury, endx, endy, element, textChunk, nullptr);
 			}
 		}
 	}

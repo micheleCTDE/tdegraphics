@@ -35,7 +35,7 @@ public:
 	SVGPolygonElementImpl(DOM::ElementImpl *);
 	virtual ~SVGPolygonElementImpl() { }
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 
 	virtual void drawMarkers();
 

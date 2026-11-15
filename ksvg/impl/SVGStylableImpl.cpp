@@ -56,14 +56,14 @@ SVGStylableImpl::SVGStylableImpl(SVGElementImpl *object) : m_object(object)
 
 	// Initialize all pointers to 0
 	// Important!
-	m_color = 0;
-	m_fillColor = 0;
-	m_stopColor = 0;
-	m_dashArray = 0;
-	m_dashOffset = 0; 
-	m_strokeWidth = 0;
-	m_strokeColor = 0;
-	m_fontFamily = 0;
+	m_color = nullptr;
+	m_fillColor = nullptr;
+	m_stopColor = nullptr;
+	m_dashArray = nullptr;
+	m_dashOffset = nullptr;
+	m_strokeWidth = nullptr;
+	m_strokeColor = nullptr;
+	m_fontFamily = nullptr;
 
 	m_fillOpacity = 1;
 	m_strokeOpacity = 1;
@@ -98,7 +98,7 @@ SVGStylableImpl::~SVGStylableImpl()
 
 void SVGStylableImpl::processStyle()
 {
-	SVGStylableImpl *parentStyle = 0;
+	SVGStylableImpl *parentStyle = nullptr;
 	if(m_object && m_object->ownerDoc())
 		parentStyle = dynamic_cast<SVGStylableImpl *>(m_object->ownerDoc()->getElementFromHandle((*m_object).parentNode().handle()));
 
@@ -108,7 +108,7 @@ void SVGStylableImpl::processStyle()
 		m_strokeColor = new SVGPaintImpl(m_object);
 		m_strokeColor->ref();
 
-		SVGPaintImpl *strokeColor = 0L;
+		SVGPaintImpl *strokeColor = nullptr;
 		if(parentStyle)
 			strokeColor = parentStyle->getStrokeColor();
 
@@ -124,7 +124,7 @@ void SVGStylableImpl::processStyle()
 		m_fillColor = new SVGPaintImpl(m_object);
 		m_fillColor->ref();
 
-		SVGPaintImpl *fillColor = 0;
+		SVGPaintImpl *fillColor = nullptr;
 		if(parentStyle)
 			fillColor = parentStyle->getFillColor();
 
@@ -139,7 +139,7 @@ void SVGStylableImpl::processStyle()
 	{
 		m_color = new SVGColorImpl(m_object);
 		m_color->ref();
-		SVGColorImpl *color = 0;
+		SVGColorImpl *color = nullptr;
 		if(parentStyle)
 			color = parentStyle->getColor();
 
@@ -162,7 +162,7 @@ void SVGStylableImpl::processStyle()
 		m_strokeWidth = new SVGAnimatedLengthImpl(LENGTHMODE_OTHER, m_object);
 		m_strokeWidth->ref();
 
-		SVGAnimatedLengthImpl *strokeWidth = 0;
+		SVGAnimatedLengthImpl *strokeWidth = nullptr;
 		if(parentStyle)
 			strokeWidth = parentStyle->getStrokeWidth();
 
@@ -223,7 +223,7 @@ void SVGStylableImpl::processStyle()
 		m_dashOffset = new SVGAnimatedLengthImpl(LENGTHMODE_OTHER, m_object);
 		m_dashOffset->ref();
 
-		SVGAnimatedLengthImpl *dashOffset = 0;
+		SVGAnimatedLengthImpl *dashOffset = nullptr;
 		if(parentStyle)
 			dashOffset = parentStyle->getDashOffset();
 
@@ -236,7 +236,7 @@ void SVGStylableImpl::processStyle()
 	// Spec: default "none" -> 0 == empty dash array
 	if(~m_flags & SVG_STYLE_FLAG_STROKE_DASH_ARRAY)
 	{
-		SVGAnimatedLengthListImpl *dashArray = 0;
+		SVGAnimatedLengthListImpl *dashArray = nullptr;
 		if(parentStyle)
 			dashArray = parentStyle->getDashArray();
 
@@ -250,7 +250,7 @@ void SVGStylableImpl::processStyle()
 			*m_dashArray = *dashArray;
 		}
 		else
-			m_dashArray = 0;
+			m_dashArray = nullptr;
 	}
 
 	// Spec: default "1" -> 1 == Not opaque
@@ -346,7 +346,7 @@ void SVGStylableImpl::processStyle()
 			m_fontFamily->ref();
 		}
 
-		SVGStringListImpl *fontFamily = 0;
+		SVGStringListImpl *fontFamily = nullptr;
 		if(parentStyle)
 			fontFamily = parentStyle->getFontFamily();
 

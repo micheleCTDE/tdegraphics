@@ -37,8 +37,8 @@ using namespace KSVG;
 
 SVGLocatableImpl::SVGLocatableImpl()
 {
-	m_nearestViewportElement = 0;
-	m_farthestViewportElement = 0;
+	m_nearestViewportElement = nullptr;
+	m_farthestViewportElement = nullptr;
 	m_cachedScreenCTM = SVGSVGElementImpl::createSVGMatrix();
 	m_cachedScreenCTMIsValid = false;
 }

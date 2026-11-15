@@ -107,7 +107,7 @@ T2P::BezierPath *LibartCanvas::toBezierPath(CanvasItem *item) const
 {
 	LibartPath *path = dynamic_cast<LibartPath *>(item);
 	if(!path)
-		return 0;
+		return nullptr;
 
 	// Only handle LibartPath items
 	//T2P::BezierPathLibart *result = new T2P::BezierPathLibart(path->m_array.data());
@@ -308,11 +308,11 @@ ArtSVP *LibartCanvas::clipSingleSVP(ArtSVP *svp, SVGShapeImpl *shape)
 		clippedSvp = s;
 	}
 
-	if(dynamic_cast<SVGPatternElementImpl *>(shape) != 0)
+	if(dynamic_cast<SVGPatternElementImpl *>(shape))
 	{
 		// TODO: inherit clipping paths into tile space
 	}
-	else if(dynamic_cast<SVGMarkerElementImpl *>(shape) != 0)
+	else if(dynamic_cast<SVGMarkerElementImpl *>(shape))
 	{
 		SVGMarkerElementImpl *marker = static_cast<SVGMarkerElementImpl *>(shape);
 
@@ -364,12 +364,12 @@ void LibartCanvas::drawSVP(ArtSVP *svp, art_u32 color, TQByteArray mask, TQRect 
 	if(m_nrChannels == 3)
 	{
 		if(mask.data())
-			art_ksvg_rgb_svp_alpha_mask(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 3 + y0 * 3 * m_width, m_width * 3, 0, (art_u8 *)mask.data());
+			art_ksvg_rgb_svp_alpha_mask(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 3 + y0 * 3 * m_width, m_width * 3, nullptr, (art_u8 *)mask.data());
 		else
-			art_rgb_svp_alpha(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 3 + y0 * 3 * m_width, m_width * 3, 0);
+			art_rgb_svp_alpha(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 3 + y0 * 3 * m_width, m_width * 3, nullptr);
 	}
 	else
-		art_ksvg_rgba_svp_alpha(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 4 + y0 * 4 * m_width, m_width * 4, 0, (art_u8 *)mask.data());
+		art_ksvg_rgba_svp_alpha(svp, x0, y0, x1 + 1, y1 + 1, color, m_buffer + x0 * 4 + y0 * 4 * m_width, m_width * 4, nullptr, (art_u8 *)mask.data());
 }
 
 ArtSVP *LibartCanvas::copy_svp(const ArtSVP *svp)
@@ -419,5 +419,5 @@ ArtSVP *LibartCanvas::svpFromPolygon(const KSVGPolygon& polygon)
 		return svp;
 	}
 	else
-		return 0;
+		return nullptr;
 } 

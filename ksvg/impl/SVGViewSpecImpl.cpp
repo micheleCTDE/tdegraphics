@@ -33,7 +33,7 @@ SVGViewSpecImpl::SVGViewSpecImpl() : SVGZoomAndPanImpl(), SVGFitToViewBoxImpl()
 	m_transform = new SVGTransformListImpl();
 	m_transform->ref();
 
-	m_viewTarget = new SVGElementImpl(0);
+	m_viewTarget = new SVGElementImpl(nullptr);
 	m_viewTarget->ref();
 }
 

@@ -186,7 +186,7 @@ bool SVGColorProfileElementImpl::canLoad(bool remote, bool &tempFile, TQString &
 	{
 		if(remote)
 		{
-			if(TDEIO::NetAccess::download(file, open, 0))
+			if(TDEIO::NetAccess::download(file, open, nullptr))
 				tempFile = true;
 		}
 	}

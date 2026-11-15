@@ -43,7 +43,7 @@ SVGAnimationElementImpl::SVGAnimationElementImpl(DOM::ElementImpl *impl) : SVGEl
 	KSVG_EMPTY_FLAGS
 
 	m_connected = false;
-	m_targetElement = 0;
+	m_targetElement = nullptr;
 
 	m_values = new SVGStringListImpl();
 	m_keyTimes= new SVGStringListImpl();

@@ -67,7 +67,7 @@ public:
 	static void copyAttributes(SVGElementImpl *src, SVGElementImpl *dst);
 
 	// SVGAnimatedLengthList
-	static void parseLengthList(SVGAnimatedLengthListImpl *list, const TQString &lengths, LengthMode mode = LENGTHMODE_UNKNOWN, SVGElementImpl *object = 0);
+	static void parseLengthList(SVGAnimatedLengthListImpl *list, const TQString &lengths, LengthMode mode = LENGTHMODE_UNKNOWN, SVGElementImpl *object = nullptr);
 
 	// SVGStringList
 	static void parseList(SVGStringListImpl *list, char seperator, const TQString &data);

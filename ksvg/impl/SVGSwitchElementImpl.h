@@ -44,7 +44,7 @@ public:
 	SVGSwitchElementImpl(DOM::ElementImpl *);
 	virtual ~SVGSwitchElementImpl();
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 	virtual bool isContainer() const { return true; }
 
 public:

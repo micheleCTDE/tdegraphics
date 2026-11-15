@@ -35,15 +35,15 @@ using namespace KSVG;
 #include "ksvg_scriptinterpreter.h"
 #include "ksvg_ecma.h"
 
-SVGElementImpl::Factory *SVGElementImpl::Factory::m_instance = 0;
+SVGElementImpl::Factory *SVGElementImpl::Factory::m_instance = nullptr;
 
 SVGElementImpl::SVGElementImpl(DOM::ElementImpl *impl) : DOM::DomShared(), DOM::Element(impl), SVGDOMElementBridge(static_cast<DOM::Element>(*this))
 {
 	KSVG_EMPTY_FLAGS
 
-	m_ownerSVGElement = 0;
-	m_viewportElement = 0;
-	m_ownerDoc = 0;
+	m_ownerSVGElement = nullptr;
+	m_viewportElement = nullptr;
+	m_ownerDoc = nullptr;
 
 	m_mouseOver = false;
 	m_focus = false;
@@ -368,7 +368,7 @@ DOM::DOMString SVGElementImpl::getAttributeInternal(const DOM::DOMString &name)
 
 bool SVGElementImpl::hasAttribute(const DOM::DOMString &name)
 {
-	return m_attributes.find(name.string()) != 0;
+	return m_attributes.find(name.string()) != nullptr;
 }
 
 bool SVGElementImpl::hasAttributes()
@@ -562,7 +562,7 @@ bool SVGElementImpl::dispatchEvent(SVGEventImpl *evt, bool tempEvent)
 		}
 	}
 
-	evt->setCurrentTarget(0);
+	evt->setCurrentTarget(nullptr);
 	evt->setEventPhase(0); // I guess this is correct, the spec does not seem to say
 						   // anything about the default event handler phase.
 	

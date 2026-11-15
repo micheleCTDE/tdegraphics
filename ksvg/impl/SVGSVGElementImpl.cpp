@@ -90,12 +90,12 @@ SVGSVGElementImpl::SVGSVGElementImpl(DOM::ElementImpl *impl) : SVGContainerImpl(
 
 	m_useCurrentView = false;
 
-	m_clip[0] = 0;
-	m_clip[1] = 0;
-	m_clip[2] = 0;
-	m_clip[3] = 0;
+	m_clip[0] = nullptr;
+	m_clip[1] = nullptr;
+	m_clip[2] = nullptr;
+	m_clip[3] = nullptr;
 
-	m_rootParentScreenCTM = 0;
+	m_rootParentScreenCTM = nullptr;
 
 	m_localMatrix = SVGSVGElementImpl::createSVGMatrix();
 }
@@ -166,7 +166,7 @@ void SVGSVGElementImpl::setAttributes()
 	m_viewport->setWidth(width()->baseVal()->value());
 	m_viewport->setHeight(height()->baseVal()->value());
 
-	if(isRootElement() && ownerDoc()->parentImage() == 0)
+	if(isRootElement() && !ownerDoc()->parentImage())
 	{
 		if(ownerDoc()->canvas())
 			ownerDoc()->canvas()->setViewportDimension(int(ceil(width()->baseVal()->value() * currentScale())), int(ceil(height()->baseVal()->value() * currentScale())));
@@ -519,9 +519,9 @@ const SVGMatrixImpl *SVGSVGElementImpl::localMatrix()
 
 	m_localMatrix->reset();
 
-	if(ownerSVGElement() == 0)
+	if(!ownerSVGElement())
 	{
-		if(m_rootParentScreenCTM != 0)
+		if(m_rootParentScreenCTM)
 			m_localMatrix->copy(m_rootParentScreenCTM);
 
 		// We're the outermost svg element.
@@ -607,7 +607,7 @@ TQRect SVGSVGElementImpl::clip()
 
 void SVGSVGElementImpl::setRootParentScreenCTM(SVGMatrixImpl *screenCTM)
 {
-	if(m_rootParentScreenCTM != 0)
+	if(m_rootParentScreenCTM)
 		m_rootParentScreenCTM->deref();
 
 	m_rootParentScreenCTM = screenCTM;
@@ -618,7 +618,7 @@ bool SVGSVGElementImpl::prepareMouseEvent(const TQPoint &p, const TQPoint &a, SV
 {
 	// mop: central bool var which turns to true once the current "mouseover" element has been found
 	bool ret = false, dorerender = false;
-	SVGElementImpl *elem = 0;
+	SVGElementImpl *elem = nullptr;
 	
 	SVGMatrixImpl *ctm = getCTM();
 	TQPoint userA = ctm->qmatrix().invert().map(a);
@@ -648,7 +648,7 @@ bool SVGSVGElementImpl::prepareMouseEvent(const TQPoint &p, const TQPoint &a, SV
 			}
 			
 			// mop: unset last target once we left it
-			ownerDoc()->setLastTarget(0);
+			ownerDoc()->setLastTarget(nullptr);
 		}
 	}
 
@@ -731,7 +731,7 @@ bool SVGSVGElementImpl::prepareMouseEvent(const TQPoint &p, const TQPoint &a, SV
 		}
 
 		// Hyperlink support
-		SVGAElementImpl* link=0;
+		SVGAElementImpl* link=nullptr;
 		if(dolinktest && !mev->defaultPrevented())
 		{
 			link = SVGAElementImpl::getLink(elem);

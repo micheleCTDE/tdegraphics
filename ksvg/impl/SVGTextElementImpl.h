@@ -41,7 +41,7 @@ public:
 
 	virtual long getNumberOfChars();
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 
 	virtual SVGRectImpl *getBBox();
 

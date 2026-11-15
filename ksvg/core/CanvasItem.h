@@ -73,7 +73,7 @@ public:
 	void setReferenced(bool referenced) { m_referenced = referenced; }
 	bool referenced() const { return m_referenced; }
 
-	virtual SVGElementImpl *element() const { return 0; }
+	virtual SVGElementImpl *element() const { return nullptr; }
 
 protected:
 	unsigned int m_zIndex;
@@ -83,7 +83,7 @@ protected:
 class CanvasItemPtr
 {
 public:
-	CanvasItemPtr() : ptr(0) { }
+	CanvasItemPtr() : ptr(nullptr) { }
 	CanvasItemPtr(CanvasItem *p) : ptr(p) { }
 
 	bool operator<=(const CanvasItemPtr& that) const

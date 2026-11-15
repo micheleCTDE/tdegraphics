@@ -32,10 +32,10 @@ class KSVGPluginFactory : public KParts::Factory
 TQ_OBJECT
   
 public:
-	KSVGPluginFactory(TQObject *parent = 0, const char *name = 0);
+	KSVGPluginFactory(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KSVGPluginFactory();
 	
-	virtual KParts::Part *createPartObject(TQWidget *parentWidget = 0, const char *widgetName = 0, TQObject *parent = 0, const char *name = 0, const char *classname = "KParts::Part", const TQStringList &args = TQStringList());
+	virtual KParts::Part *createPartObject(TQWidget *parentWidget = nullptr, const char *widgetName = nullptr, TQObject *parent = nullptr, const char *name = nullptr, const char *classname = "KParts::Part", const TQStringList &args = TQStringList());
 	
 	static TDEInstance *instance();
 

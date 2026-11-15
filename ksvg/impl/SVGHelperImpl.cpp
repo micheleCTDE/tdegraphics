@@ -116,7 +116,7 @@ void SVGHelperImpl::parseLengthList(SVGAnimatedLengthListImpl *list, const TQStr
 	TQStringList::ConstIterator it = sublengths.begin();
 	TQStringList::ConstIterator end = sublengths.end();
 	
-	SVGLengthImpl *lengthImpl = 0;
+	SVGLengthImpl *lengthImpl = nullptr;
 	for(; it != end; ++it)
 	{
 		lengthImpl = new SVGLengthImpl(mode, object);

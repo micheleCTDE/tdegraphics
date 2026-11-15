@@ -24,13 +24,13 @@ using namespace T2P;
 
 Glyph::Glyph()
 {
-	m_bezierPath = 0;
+	m_bezierPath = nullptr;
 }
 
 Glyph::~Glyph()
 {
 	delete m_bezierPath;
-	m_bezierPath = 0;
+	m_bezierPath = nullptr;
 }
 
 Affine &Glyph::affine()
@@ -69,7 +69,7 @@ GlyphAffinePair::GlyphAffinePair(const Glyph *glyph, const Affine &affine)
 {
 	m_glyph = glyph;
 	m_affine = affine;
-	m_transformatedPath = 0;
+	m_transformatedPath = nullptr;
 }
 
 GlyphAffinePair::~GlyphAffinePair()

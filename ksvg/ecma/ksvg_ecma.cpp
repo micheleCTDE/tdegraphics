@@ -62,8 +62,8 @@ KSVGEcma::KSVGEcma(SVGDocumentImpl *doc) : m_doc(doc)
 	m_init = false;
 	m_hasListeners = false;
 
-	m_window = 0;
-	m_interpreter = 0;
+	m_window = nullptr;
+	m_interpreter = nullptr;
 
 	m_ecmaEventListeners.setAutoDelete(true);
 }
@@ -234,7 +234,7 @@ void KSVGEcma::postUrl(ExecState *exec, ::KURL url, const TQString &data, const 
 // Helpers
 Value KSVG::getDOMNode(ExecState *exec, DOM::Node n)
 {
-	ObjectImp *ret = 0;
+	ObjectImp *ret = nullptr;
 	if(n.isNull())
 		return Null();
 
@@ -244,7 +244,7 @@ Value KSVG::getDOMNode(ExecState *exec, DOM::Node n)
 	if(request)
 		return Value(request);
 
-	SVGElementImpl *elem = 0;
+	SVGElementImpl *elem = nullptr;
 
 	switch(n.nodeType())
 	{

@@ -71,7 +71,7 @@ void KSVGEcmaEventListener::handleEvent(SVGEventImpl *evt)
 		Object thisObj = Object::dynamicCast(getDOMNode(exec, *evt->currentTarget()));
 		Value retval = m_listener.call(exec, thisObj, args);
 
-		interpreter->setCurrentEvent(0);
+		interpreter->setCurrentEvent(nullptr);
 		
 		if(exec->hadException())
 		{
