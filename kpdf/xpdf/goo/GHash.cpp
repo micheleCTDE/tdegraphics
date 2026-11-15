@@ -41,7 +41,7 @@ GHash::GHash(GBool deleteKeysA) {
   size = 7;
   tab = (GHashBucket **)gmallocn(size, sizeof(GHashBucket *));
   for (h = 0; h < size; ++h) {
-    tab[h] = NULL;
+    tab[h] = nullptr;
   }
   len = 0;
 }
@@ -130,7 +130,7 @@ void *GHash::lookup(GString *key) {
   int h;
 
   if (!(p = find(key, &h))) {
-    return NULL;
+    return nullptr;
   }
   return p->val.p;
 }
@@ -150,7 +150,7 @@ void *GHash::lookup(char *key) {
   int h;
 
   if (!(p = find(key, &h))) {
-    return NULL;
+    return nullptr;
   }
   return p->val.p;
 }
@@ -172,7 +172,7 @@ void *GHash::remove(GString *key) {
   int h;
 
   if (!(p = find(key, &h))) {
-    return NULL;
+    return nullptr;
   }
   q = &tab[h];
   while (*q != p) {
@@ -218,7 +218,7 @@ void *GHash::remove(char *key) {
   int h;
 
   if (!(p = find(key, &h))) {
-    return NULL;
+    return nullptr;
   }
   q = &tab[h];
   while (*q != p) {
@@ -260,7 +260,7 @@ int GHash::removeInt(char *key) {
 void GHash::startIter(GHashIter **iter) {
   *iter = new GHashIter;
   (*iter)->h = -1;
-  (*iter)->p = NULL;
+  (*iter)->p = nullptr;
 }
 
 GBool GHash::getNext(GHashIter **iter, GString **key, void **val) {
@@ -273,7 +273,7 @@ GBool GHash::getNext(GHashIter **iter, GString **key, void **val) {
   while (!(*iter)->p) {
     if (++(*iter)->h == size) {
       delete *iter;
-      *iter = NULL;
+      *iter = nullptr;
       return gFalse;
     }
     (*iter)->p = tab[(*iter)->h];
@@ -293,7 +293,7 @@ GBool GHash::getNext(GHashIter **iter, GString **key, int *val) {
   while (!(*iter)->p) {
     if (++(*iter)->h == size) {
       delete *iter;
-      *iter = NULL;
+      *iter = nullptr;
       return gFalse;
     }
     (*iter)->p = tab[(*iter)->h];
@@ -305,7 +305,7 @@ GBool GHash::getNext(GHashIter **iter, GString **key, int *val) {
 
 void GHash::killIter(GHashIter **iter) {
   delete *iter;
-  *iter = NULL;
+  *iter = nullptr;
 }
 
 void GHash::expand() {
@@ -318,7 +318,7 @@ void GHash::expand() {
   size = 2*size + 1;
   tab = (GHashBucket **)gmallocn(size, sizeof(GHashBucket *));
   for (h = 0; h < size; ++h) {
-    tab[h] = NULL;
+    tab[h] = nullptr;
   }
   for (i = 0; i < oldSize; ++i) {
     while (oldTab[i]) {
@@ -341,7 +341,7 @@ GHashBucket *GHash::find(GString *key, int *h) {
       return p;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 GHashBucket *GHash::find(char *key, int *h) {
@@ -353,7 +353,7 @@ GHashBucket *GHash::find(char *key, int *h) {
       return p;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 int GHash::hash(GString *key) {

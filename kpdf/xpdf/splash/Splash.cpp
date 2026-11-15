@@ -163,7 +163,7 @@ inline void Splash::pipeInit(SplashPipe *pipe, int x, int y,
 			     SplashCoord aInput, GBool usesShape,
 			     GBool nonIsolatedGroup) {
   pipeSetXY(pipe, x, y);
-  pipe->pattern = NULL;
+  pipe->pattern = nullptr;
 
   // source color
   if (pattern) {
@@ -559,14 +559,14 @@ inline void Splash::pipeSetXY(SplashPipe *pipe, int x, int y) {
   if (bitmap->alpha) {
     pipe->destAlphaPtr = &bitmap->alpha[y * bitmap->width + x];
   } else {
-    pipe->destAlphaPtr = NULL;
+    pipe->destAlphaPtr = nullptr;
   }
   if (state->inNonIsolatedGroup && alpha0Bitmap->alpha) {
     pipe->alpha0Ptr =
         &alpha0Bitmap->alpha[(alpha0Y + y) * alpha0Bitmap->width +
 			     (alpha0X + x)];
   } else {
-    pipe->alpha0Ptr = NULL;
+    pipe->alpha0Ptr = nullptr;
   }
 }
 
@@ -786,7 +786,7 @@ Splash::Splash(SplashBitmap *bitmapA, GBool vectorAntialiasA,
 			     1.5);
     }
   } else {
-    aaBuf = NULL;
+    aaBuf = nullptr;
   }
   clearModRegion();
   debugMode = gFalse;
@@ -809,7 +809,7 @@ Splash::Splash(SplashBitmap *bitmapA, GBool vectorAntialiasA,
 			     1.5);
     }
   } else {
-    aaBuf = NULL;
+    aaBuf = nullptr;
   }
   clearModRegion();
   debugMode = gFalse;
@@ -1162,7 +1162,7 @@ void Splash::strokeNarrow(SplashPath *path) {
 
   xPath = new SplashXPath(path, state->matrix, state->flatness, gFalse);
 
-  pipeInit(&pipe, 0, 0, state->strokePattern, NULL, state->strokeAlpha,
+  pipeInit(&pipe, 0, 0, state->strokePattern, nullptr, state->strokeAlpha,
 	   gFalse, gFalse);
 
   for (i = 0, seg = xPath->segs; i < xPath->length; ++i, ++seg) {
@@ -1528,7 +1528,7 @@ SplashError Splash::fillWithPattern(SplashPath *path, GBool eo,
       yMaxI = state->clip->getYMaxI();
     }
 
-    pipeInit(&pipe, 0, yMinI, pattern, NULL, alpha, vectorAntialias, gFalse);
+    pipeInit(&pipe, 0, yMinI, pattern, nullptr, alpha, vectorAntialias, gFalse);
 
     // draw the spans
     if (vectorAntialias) {
@@ -1598,7 +1598,7 @@ SplashError Splash::xorFill(SplashPath *path, GBool eo) {
 
     origBlendFunc = state->blendFunc;
     state->blendFunc = &blendXor;
-    pipeInit(&pipe, 0, yMinI, state->fillPattern, NULL, 1, gFalse, gFalse);
+    pipeInit(&pipe, 0, yMinI, state->fillPattern, nullptr, 1, gFalse, gFalse);
 
     // draw the spans
     for (y = yMinI; y <= yMaxI; ++y) {
@@ -1706,7 +1706,7 @@ void Splash::fillGlyph2(int x0, int y0, SplashGlyphBitmap *glyph, GBool noClip) 
     if (noClip) {
       if (glyph->aa) {
 	pipeInit(&pipe, xStart, yStart,
-		 state->fillPattern, NULL, state->fillAlpha, gTrue, gFalse);
+		 state->fillPattern, nullptr, state->fillAlpha, gTrue, gFalse);
 	for (yy = 0, y1 = yStart; yy < yyLimit; ++yy, ++y1) {
 	  pipeSetXY(&pipe, xStart, y1);
 	  for (xx = 0, x1 = xStart; xx < xxLimit; ++xx, ++x1) {
@@ -1726,7 +1726,7 @@ void Splash::fillGlyph2(int x0, int y0, SplashGlyphBitmap *glyph, GBool noClip) 
 	const int widthEight = (int)ceil(glyph->w / 8.0);
 
 	pipeInit(&pipe, xStart, yStart,
-		 state->fillPattern, NULL, state->fillAlpha, gFalse, gFalse);
+		 state->fillPattern, nullptr, state->fillAlpha, gFalse, gFalse);
 	for (yy = 0, y1 = yStart; yy < yyLimit; ++yy, ++y1) {
 	  pipeSetXY(&pipe, xStart, y1);
 	  for (xx = 0, x1 = xStart; xx < xxLimit; xx += 8) {
@@ -1748,7 +1748,7 @@ void Splash::fillGlyph2(int x0, int y0, SplashGlyphBitmap *glyph, GBool noClip) 
     } else {
       if (glyph->aa) {
 	pipeInit(&pipe, xStart, yStart,
-		 state->fillPattern, NULL, state->fillAlpha, gTrue, gFalse);
+		 state->fillPattern, nullptr, state->fillAlpha, gTrue, gFalse);
 	for (yy = 0, y1 = yStart; yy < yyLimit; ++yy, ++y1) {
 	  pipeSetXY(&pipe, xStart, y1);
 	  for (xx = 0, x1 = xStart; xx < xxLimit; ++xx, ++x1) {
@@ -1772,7 +1772,7 @@ void Splash::fillGlyph2(int x0, int y0, SplashGlyphBitmap *glyph, GBool noClip) 
 	const int widthEight = (int)ceil(glyph->w / 8.0);
 
 	pipeInit(&pipe, xStart, yStart,
-		 state->fillPattern, NULL, state->fillAlpha, gFalse, gFalse);
+		 state->fillPattern, nullptr, state->fillAlpha, gFalse, gFalse);
 	for (yy = 0, y1 = yStart; yy < yyLimit; ++yy, ++y1) {
 	  pipeSetXY(&pipe, xStart, y1);
 	  for (xx = 0, x1 = xStart; xx < xxLimit; xx += 8) {
@@ -1949,7 +1949,7 @@ SplashError Splash::fillImageMask(SplashImageMaskSource src, void *srcData,
   pixBuf = (SplashColorPtr)gmallocn(yp + 1, w);
 
   // initialize the pixel pipe
-  pipeInit(&pipe, 0, 0, state->fillPattern, NULL, state->fillAlpha,
+  pipeInit(&pipe, 0, 0, state->fillPattern, nullptr, state->fillAlpha,
 	   gTrue, gFalse);
   if (vectorAntialias) {
     drawAAPixelInit();
@@ -2249,7 +2249,7 @@ SplashError Splash::drawImage(SplashImageSource src, void *srcData,
   if (srcAlpha) {
     alphaBuf = (Guchar *)gmallocn(yp + 1, w);
   } else {
-    alphaBuf = NULL;
+    alphaBuf = nullptr;
   }
 
   pixAcc0 = pixAcc1 = pixAcc2 = 0; // make gcc happy
@@ -2258,7 +2258,7 @@ SplashError Splash::drawImage(SplashImageSource src, void *srcData,
 #endif
 
   // initialize the pixel pipe
-  pipeInit(&pipe, 0, 0, NULL, pix, state->fillAlpha,
+  pipeInit(&pipe, 0, 0, nullptr, pix, state->fillAlpha,
 	   srcAlpha || (vectorAntialias && clipRes != splashClipAllInside),
 	   gFalse);
   if (vectorAntialias) {
@@ -2565,7 +2565,7 @@ SplashError Splash::drawImage(SplashImageSource src, void *srcData,
       if (n > 0) {
 	p = colorBuf;
 	for (i = 0; i < n; ++i) {
-	  (*src)(srcData, p, NULL);
+	  (*src)(srcData, p, nullptr);
 	  p += w * nComps;
 	}
       }
@@ -2819,7 +2819,7 @@ SplashError Splash::composite(SplashBitmap *src, int xSrc, int ySrc,
   }
 
   if (src->alpha) {
-    pipeInit(&pipe, xDest, yDest, NULL, pixel, state->fillAlpha,
+    pipeInit(&pipe, xDest, yDest, nullptr, pixel, state->fillAlpha,
 	     gTrue, nonIsolated);
     for (y = 0; y < h; ++y) {
       pipeSetXY(&pipe, xDest, yDest + y);
@@ -2840,7 +2840,7 @@ SplashError Splash::composite(SplashBitmap *src, int xSrc, int ySrc,
       }
     }
   } else {
-    pipeInit(&pipe, xDest, yDest, NULL, pixel, state->fillAlpha,
+    pipeInit(&pipe, xDest, yDest, nullptr, pixel, state->fillAlpha,
 	     gFalse, nonIsolated);
     for (y = 0; y < h; ++y) {
       pipeSetXY(&pipe, xDest, yDest + y);

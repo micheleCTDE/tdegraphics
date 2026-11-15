@@ -91,7 +91,7 @@ SplashXPathScanner::SplashXPathScanner(SplashXPath *xPathA, GBool eoA) {
 
   interY = yMin - 1;
   xPathIdx = 0;
-  inter = NULL;
+  inter = nullptr;
   interLen = interSize = 0;
 }
 

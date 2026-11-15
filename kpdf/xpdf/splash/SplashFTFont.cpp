@@ -269,7 +269,7 @@ SplashPath *SplashFTFont::getGlyphPath(int c) {
 
   ff = (SplashFTFontFile *)fontFile;
   ff->face->size = sizeObj;
-  FT_Set_Transform(ff->face, &textMatrix, NULL);
+  FT_Set_Transform(ff->face, &textMatrix, nullptr);
   slot = ff->face->glyph;
   if (ff->codeToGID && c < ff->codeToGIDLen) {
     gid = ff->codeToGID[c];
@@ -278,13 +278,13 @@ SplashPath *SplashFTFont::getGlyphPath(int c) {
   }
   if (ff->trueType && gid == 0) {
     // skip the TrueType notdef glyph
-    return NULL;
+    return nullptr;
   }
   if (FT_Load_Glyph(ff->face, gid, FT_LOAD_NO_BITMAP)) {
-    return NULL;
+    return nullptr;
   }
   if (FT_Get_Glyph(slot, &glyph)) {
-    return NULL;
+    return nullptr;
   }
   path.path = new SplashPath();
   path.textScale = textScale;

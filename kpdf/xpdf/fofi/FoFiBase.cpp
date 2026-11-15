@@ -38,7 +38,7 @@ char *FoFiBase::readFile(char *fileName, int *fileLen) {
   int n;
 
   if (!(f = fopen(fileName, "rb"))) {
-    return NULL;
+    return nullptr;
   }
   fseek(f, 0, SEEK_END);
   n = (int)ftell(f);
@@ -47,7 +47,7 @@ char *FoFiBase::readFile(char *fileName, int *fileLen) {
   if ((int)fread(buf, 1, n, f) != n) {
     gfree(buf);
     fclose(f);
-    return NULL;
+    return nullptr;
   }
   fclose(f);
   *fileLen = n;

@@ -135,7 +135,7 @@ public:
   // complete and correct, it will be written unmodified.  (Not useful
   // for OpenType CFF fonts.)
   void writeTTF(FoFiOutputFunc outputFunc, void *outputStream,
-		char *name = NULL, Gushort *codeToGID = NULL);
+		char *name = nullptr, Gushort *codeToGID = nullptr);
 
 private:
 

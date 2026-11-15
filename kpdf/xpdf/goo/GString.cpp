@@ -68,7 +68,7 @@ static char *formatStrings[] = {
   "s",
   "t",
   "w",
-  NULL
+  nullptr
 };
 
 //------------------------------------------------------------------------
@@ -99,7 +99,7 @@ inline void GString::resize(int length1) {
 }
 
 GString::GString() {
-  s = NULL;
+  s = nullptr;
   resize(length = 0);
   s[0] = '\0';
 }
@@ -107,27 +107,27 @@ GString::GString() {
 GString::GString(const char *sA) {
   int n = strlen(sA);
 
-  s = NULL;
+  s = nullptr;
   resize(length = n);
   memcpy(s, sA, n + 1);
 }
 
 GString::GString(const char *sA, int lengthA) {
-  s = NULL;
+  s = nullptr;
   resize(length = lengthA);
   memcpy(s, sA, length * sizeof(char));
   s[length] = '\0';
 }
 
 GString::GString(GString *str, int idx, int lengthA) {
-  s = NULL;
+  s = nullptr;
   resize(length = lengthA);
   memcpy(s, str->getCString() + idx, length);
   s[length] = '\0';
 }
 
 GString::GString(GString *str) {
-  s = NULL;
+  s = nullptr;
   resize(length = str->getLength());
   memcpy(s, str->getCString(), length + 1);
 }
@@ -136,7 +136,7 @@ GString::GString(GString *str1, GString *str2) {
   int n1 = str1->getLength();
   int n2 = str2->getLength();
 
-  s = NULL;
+  s = nullptr;
   resize(length = n1 + n2);
   memcpy(s, str1->getCString(), n1);
   memcpy(s + n1, str2->getCString(), n2 + 1);
