@@ -30,9 +30,9 @@
 RenderedDocumentPagePrinter::RenderedDocumentPagePrinter(KPrinter *kp)
 {
   printer = kp;
-  printerPainter = 0;
+  printerPainter = nullptr;
 
-  if (printer == 0) {
+  if (!printer) {
     kdError(1223) << "RenderedDocumentPagePrinter::RenderedDocumentPagePixmap() called with printer == 0" << endl;
     return;
   }
@@ -43,7 +43,7 @@ RenderedDocumentPagePrinter::RenderedDocumentPagePrinter(KPrinter *kp)
 
 TQSize RenderedDocumentPagePrinter::size()
 {
-  if (printer == 0) {
+  if (!printer) {
     kdError(1223) << "RenderedDocumentPagePrinter::size() called with printer == 0" << endl;
     return TQSize(0,0);
   }

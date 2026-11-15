@@ -128,7 +128,7 @@ class MarkList: public TQScrollView
   
 
 public:
-  MarkList(TQWidget* parent = 0, const char* name = 0);
+  MarkList(TQWidget* parent = nullptr, const char* name = nullptr);
   virtual ~MarkList();
 
   void setPageCache(DocumentPageCache*);

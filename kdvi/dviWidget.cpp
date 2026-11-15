@@ -36,7 +36,7 @@ void DVIWidget::mousePressEvent(TQMouseEvent* e)
 
   // Get a pointer to the page contents
   RenderedDviPagePixmap* pageData = dynamic_cast<RenderedDviPagePixmap*>(documentCache->getPage(pageNr));
-  if (pageData == 0)
+  if (!pageData)
   {
     kdDebug(4300) << "DVIWidget::mousePressEvent(...) pageData for page #" << pageNr << " is empty" << endl;
     return;
@@ -92,7 +92,7 @@ void DVIWidget::mouseMoveEvent(TQMouseEvent* e)
   if ( e->state() == 0 ) {
     // Get a pointer to the page contents
     RenderedDviPagePixmap* pageData = dynamic_cast<RenderedDviPagePixmap*>(documentCache->getPage(pageNr));
-    if (pageData == 0) {
+    if (!pageData) {
       kdDebug(4300) << "DVIWidget::mouseMoveEvent(...) pageData for page #" << pageNr << " is empty" << endl;
       return;
     }

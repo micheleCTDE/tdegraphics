@@ -49,7 +49,7 @@ fontPool::fontPool()
 		     "For this, KDVI uses a number of external programs, such as MetaFont. You can find "
 		     "the output of these programs later in the document info dialog." ),
 	       i18n( "KDVI is generating fonts. Please wait." ),
-	       0 )
+	       nullptr )
 {
 #ifdef DEBUG_FONTPOOL
   kdDebug(4300) << "fontPool::fontPool() called" << endl;
@@ -127,7 +127,7 @@ void fontPool::setParameters( bool _useFontHints )
   if (_useFontHints != useFontHints) {
     double displayResolution = displayResolution_in_dpi;
     TeXFontDefinition *fontp = fontList.first();
-    while(fontp != 0 ) {
+    while(fontp ) {
       fontp->setDisplayResolution(displayResolution * fontp->enlargement);
       fontp=fontList.next();
     }
@@ -143,7 +143,7 @@ TeXFontDefinition* fontPool::appendx(const TQString& fontname, TQ_UINT32 checksu
   // natural resolution is already in the fontpool, and use that, if
   // possible.
   TeXFontDefinition *fontp = fontList.first();
-  while( fontp != 0 ) {
+  while( fontp ) {
     if ((fontname == fontp->fontname) && ( (int)(enlargement*1000.0+0.5)) == (int)(fontp->enlargement*1000.0+0.5)) {
       // if font is already in the list
       fontp->mark_as_used();
@@ -157,7 +157,7 @@ TeXFontDefinition* fontPool::appendx(const TQString& fontname, TQ_UINT32 checksu
   double displayResolution = displayResolution_in_dpi;
 
   fontp = new TeXFontDefinition(fontname, displayResolution*enlargement, checksum, scale, this, enlargement);
-  if (fontp == 0) {
+  if (!fontp) {
     kdError(4300) << i18n("Could not allocate memory for a font structure!") << endl;
     exit(0);
   }
@@ -195,14 +195,14 @@ TQString fontPool::status()
 	       .arg(i18n("Comment")) );
 
  TeXFontDefinition *fontp = fontList.first();
-  while ( fontp != 0 ) {
+  while ( fontp ) {
     TQString errMsg, encoding;
 
     if (!(fontp->flags & TeXFontDefinition::FONT_VIRTUAL)) {
 #ifdef HAVE_FREETYPE
       encoding = fontp->getFullEncodingName();
 #endif
-      if (fontp->font != 0)
+      if (fontp->font)
 	errMsg = fontp->font->errorMessage;
       else
 	errMsg = i18n("Font file not found");
@@ -237,7 +237,7 @@ bool fontPool::areFontsLocated()
 
   // Is there a font whose name we did not try to find out yet?
   TeXFontDefinition *fontp = fontList.first();
-  while( fontp != 0 ) {
+  while( fontp ) {
     if ( !fontp->isLocated() )
       return false;
     fontp=fontList.next();
@@ -281,7 +281,7 @@ void fontPool::locateFonts()
   if (!areFontsLocated()) {
     markFontsAsLocated();
     TQString details = TQString("<qt><p><b>PATH:</b> %1</p>%2</qt>").arg(getenv("PATH")).arg(kpsewhichOutput);
-    KMessageBox::detailedError( 0, i18n("<qt><p>KDVI was not able to locate all the font files "
+    KMessageBox::detailedError( nullptr, i18n("<qt><p>KDVI was not able to locate all the font files "
 					"which are necessary to display the current DVI file. "
 					"Your document might be unreadable.</p></qt>"),
 				details,
@@ -325,7 +325,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
   // Names of fonts that shall be located
   TQ_UINT16 numFontsInJob = 0;
   TeXFontDefinition *fontp = fontList.first();
-  while ( fontp != 0 ) {
+  while ( fontp ) {
     if (!fontp->isLocated()) {
       numFontsInJob++;
       
@@ -363,7 +363,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
 			"and your document might by unreadable. If this error is reproducable "
 			"please report the issue to the KDVI developers using the 'Help' menu.<p>" );
     TQApplication::restoreOverrideCursor();
-    KMessageBox::error( 0, TQString("<qt>%1%2</qt>").arg(importanceOfKPSEWHICH).arg(msg),
+    KMessageBox::error( nullptr, TQString("<qt>%1%2</qt>").arg(importanceOfKPSEWHICH).arg(msg),
 			i18n("Problem locating fonts - KDVI") );
     markFontsAsLocated();
     return;
@@ -379,7 +379,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
   
   // Handle fatal errors.
   if (!kpsewhichIO.normalExit()) {
-    KMessageBox::sorry( 0, "<qt><p>The font generation was aborted. As a result, "
+    KMessageBox::sorry( nullptr, "<qt><p>The font generation was aborted. As a result, "
 			"some font files could not be located, and your document might be unreadable.</p></qt>",
 			i18n("Font generation aborted - KDVI") );
     
@@ -401,7 +401,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
 			  "really works.</p>");
       TQString details = TQString("<qt><p><b>PATH:</b> %1</p>%2</qt>").arg(getenv("PATH")).arg(kpsewhichOutput);
       
-      KMessageBox::detailedError( 0, TQString("<qt>%1%2</qt>").arg(importanceOfKPSEWHICH).arg(msg), details,
+      KMessageBox::detailedError( nullptr, TQString("<qt>%1%2</qt>").arg(importanceOfKPSEWHICH).arg(msg), details,
 				  i18n("Problem locating fonts - KDVI") );
       // This makes sure the we don't try to run kpsewhich again
       markFontsAsLocated();
@@ -416,7 +416,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
   
   // Now associate the file names found with the fonts
   fontp=fontList.first();
-  while ( fontp != 0 ) {
+  while ( fontp ) {
     if (fontp->filename.isEmpty() == true) {
       TQStringList matchingFiles;
 #ifdef HAVE_FREETYPE
@@ -435,7 +435,7 @@ void fontPool::locateFonts(bool makePK, bool locateTFMonly, bool *virtualFontsFo
 	fontp->fontNameReceiver(fname);
 	fontp->flags |= TeXFontDefinition::FONT_KPSE_NAME;
 	if (fname.endsWith(".vf")) {
-	  if (virtualFontsFound != 0)
+	  if (virtualFontsFound)
 	    *virtualFontsFound = true;
 	  // Constructing a virtual font will most likely insert other
 	  // fonts into the fontList. After that, fontList.next() will
@@ -462,7 +462,7 @@ void fontPool::setCMperDVIunit( double _CMperDVI )
   CMperDVIunit = _CMperDVI;
 
   TeXFontDefinition *fontp = fontList.first();
-  while(fontp != 0 ) {
+  while(fontp ) {
     fontp->setDisplayResolution(displayResolution_in_dpi * fontp->enlargement);
     fontp=fontList.next();
   }
@@ -490,7 +490,7 @@ void fontPool::setDisplayResolution( double _displayResolution_in_dpi )
   double displayResolution = displayResolution_in_dpi;
   
   TeXFontDefinition *fontp = fontList.first();
-  while(fontp != 0 ) {
+  while(fontp ) {
     fontp->setDisplayResolution(displayResolution * fontp->enlargement);
     fontp=fontList.next();
   }
@@ -505,7 +505,7 @@ void fontPool::setDisplayResolution( double _displayResolution_in_dpi )
 void fontPool::markFontsAsLocated()
 {
   TeXFontDefinition *fontp=fontList.first();
-  while ( fontp != 0 ) {
+  while ( fontp ) {
     fontp->markAsLocated();
     fontp = fontList.next();
   }
@@ -520,7 +520,7 @@ void fontPool::mark_fonts_as_unused()
 #endif
   
   TeXFontDefinition  *fontp = fontList.first();
-  while ( fontp != 0 ) {
+  while ( fontp ) {
     fontp->flags &= ~TeXFontDefinition::FONT_IN_USE;
     fontp=fontList.next();
   }
@@ -534,7 +534,7 @@ void fontPool::release_fonts()
 #endif
 
   TeXFontDefinition  *fontp = fontList.first();
-  while(fontp != 0) {
+  while(fontp) {
     if ((fontp->flags & TeXFontDefinition::FONT_IN_USE) != TeXFontDefinition::FONT_IN_USE) {
       fontList.removeRef(fontp);
       fontp = fontList.first();

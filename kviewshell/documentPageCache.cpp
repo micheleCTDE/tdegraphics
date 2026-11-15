@@ -178,15 +178,15 @@ RenderedDocumentPagePixmap* DocumentPageCache::getPage(const PageNumber& pageNr)
   // Paranoid checks
   if (renderer.isNull()) {
     kdError(1223) << "DocumentPageCache::getPage(..) called but no renderer was set" << endl;
-    return 0;
+    return nullptr;
   }
   if (!pageNr.isValid()) {
     kdError(1223) << "DocumentPageCache::getPage( " << pageNr << " ) called, with invalid argument." << endl;
-    return 0;
+    return nullptr;
   }
   if (renderer->totalPages() < pageNr) {
     kdError(1223) << "DocumentPageCache::getPage( " << pageNr << " ) called but document contains only " << renderer->totalPages() << " pages." << endl;
-    return 0;
+    return nullptr;
   }
 
   // First check if the page that we are looking for is in the cache
@@ -201,9 +201,9 @@ RenderedDocumentPagePixmap* DocumentPageCache::getPage(const PageNumber& pageNr)
   page = createDocumentPagePixmap();
 
   // If that failed, issue an error message and quit.
-  if (page == 0) {
+  if (!page) {
     kdError(1223) << "DocumentPageCache::getPage(..) cannot allocate DocumentPage structure" << endl;
-    return 0;
+    return nullptr;
   }
   
   // Now 'page' contains a point to a page structure that we can

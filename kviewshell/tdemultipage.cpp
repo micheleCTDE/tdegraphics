@@ -155,7 +155,7 @@ void KMultiPage::slotSave()
     formats = fileFormats().grep(ending).join("\n");
   }
 
-  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, 0, i18n("Save File As"));
+  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, nullptr, i18n("Save File As"));
 
   if (fileName.isEmpty())
     return;
@@ -166,7 +166,7 @@ void KMultiPage::slotSave()
     fileName = fileName+ending;
 
   if (TQFile(fileName).exists()) {
-    int r = KMessageBox::warningContinueCancel (0, i18n("The file %1\nexists. Shall I overwrite that file?").arg(fileName),
+    int r = KMessageBox::warningContinueCancel (nullptr, i18n("The file %1\nexists. Shall I overwrite that file?").arg(fileName),
 				       i18n("Overwrite File"), i18n("Overwrite"));
     if (r == KMessageBox::Cancel)
       return;
@@ -225,7 +225,7 @@ bool KMultiPage::closeURL()
 void KMultiPage::slotIOJobFinished ( TDEIO::Job *job )
 {
   if ( job->error() )
-    job->showErrorDialog( 0L );
+    job->showErrorDialog( nullptr );
 }
 
 void KMultiPage::slotShowScrollbars(bool status)
@@ -430,7 +430,7 @@ void KMultiPage::generateDocumentWidgets(const PageNumber& _startPage)
   DocumentWidget *documentWidget;
   for(TQ_UINT16 i=0; i<widgetList.size(); i++) {
     documentWidget = widgetList[i];
-    if (documentWidget == 0) {
+    if (!documentWidget) {
       documentWidget = createDocumentWidget();
 
       widgetList.insert(i, documentWidget);
@@ -448,7 +448,7 @@ void KMultiPage::generateDocumentWidgets(const PageNumber& _startPage)
     // number of pages is acceptable. If an acceptable value is found,
     // nothing is done, and otherwise '1' is set as a default.
     documentWidget = widgetList[0];
-    if (documentWidget != 0) { // Paranoia safety check
+    if (documentWidget) { // Paranoia safety check
       documentWidget->setPageNumber(startPage);
       documentWidget->update();
     } else
@@ -458,7 +458,7 @@ void KMultiPage::generateDocumentWidgets(const PageNumber& _startPage)
     // starting from firstShownPage.
     for(TQ_UINT16 i=0; i<widgetList.size(); i++) {
       documentWidget = widgetList[i];
-      if (documentWidget != 0) // Paranoia safety check
+      if (documentWidget) // Paranoia safety check
       {
         if (KVSPrefs::viewMode() == KVSPrefs::EnumViewMode::Overview)
           documentWidget->setPageNumber(i+tableauStartPage);
@@ -533,7 +533,7 @@ bool KMultiPage::gotoPage(const PageNumber& page, int y, bool isLink)
         for (unsigned int i = 0; i < widgetList.size(); i++)
         {
           pageWidget = (DocumentWidget*)(widgetList[i]);
-          if (pageWidget != 0)
+          if (pageWidget)
             pageWidget->setPageNumber(tableauStartPage + i);
         }
         scrollView()->layoutPages();
@@ -561,7 +561,7 @@ bool KMultiPage::gotoPage(const PageNumber& page, int y, bool isLink)
     pageWidget = (DocumentWidget*)(widgetList[0]);
 
     // Paranoia security check
-    if (pageWidget == 0) {
+    if (!pageWidget) {
       kdError(4300) << "KMultiPage::goto_Page() called with widgetList.size() == 1, but widgetList[0] == 0" << endl;
       return false;
     }
@@ -589,7 +589,7 @@ bool KMultiPage::gotoPage(const PageNumber& page, int y, bool isLink)
       return false;
     }
     pageWidget = (DocumentWidget*)(widgetList[page-1]);
-    if (pageWidget == 0) {
+    if (!pageWidget) {
       kdError(4300) << "KMultiPage::goto_Page() called with widgetList.size() > 1, but widgetList[page] == 0" << endl;
       return false;
     }
@@ -665,7 +665,7 @@ PageNumber KMultiPage::currentPageNumber()
 void KMultiPage::doGoBack()
 {
   HistoryItem *it = document_history.back();
-  if (it != 0)
+  if (it)
     gotoPage(it->page, it->ypos, false); // Do not add a history item.
   else
     kdDebug(4300) << "Faulty return -- bad history buffer" << endl;
@@ -676,7 +676,7 @@ void KMultiPage::doGoBack()
 void KMultiPage::doGoForward()
 {
   HistoryItem *it = document_history.forward();
-  if (it != 0)
+  if (it)
     gotoPage(it->page, it->ypos, false); // Do not add a history item.
   else
     kdDebug(4300) << "Faulty return -- bad history buffer" << endl;
@@ -694,7 +694,7 @@ void KMultiPage::renderModeChanged()
   for (TQ_UINT16 i=0; i < widgetList.size(); i++)
   {
     DocumentWidget* documentWidget = widgetList[i];
-    if (documentWidget == 0)
+    if (!documentWidget)
       continue;
 
     documentWidget->update();
@@ -716,7 +716,7 @@ void KMultiPage::repaintAllVisibleWidgets()
   for(TQ_UINT16 i=0; i<widgetList.size(); i++)
   {
     DocumentWidget* documentWidget = widgetList[i];
-    if (documentWidget == 0)
+    if (!documentWidget)
       continue;
 
     // Resize, if necessary
@@ -763,7 +763,7 @@ void KMultiPage::print()
 
   // Allocate the printer structure
   KPrinter *printer = getPrinter();
-  if (printer == 0)
+  if (!printer)
     return;
 
   // initialize the printer using the print dialog
@@ -793,7 +793,7 @@ void KMultiPage::print()
 	tqApp->processEvents();
 	
 	TQPainter *paint = rdpp.getPainter();
-	if (paint != 0) {
+	if (paint) {
 	  // Before drawing the page, we figure out the zoom-value,
 	  // taking the "page sizes and placement" options from the
 	  // printer dialog into account
@@ -881,7 +881,7 @@ void KMultiPage::updateWidgetSize(const PageNumber& pageNumber)
   for(TQ_UINT16 i=0; i<widgetList.size(); i++)
   {
     DocumentWidget* documentWidget = widgetList[i];
-    if (documentWidget == 0)
+    if (!documentWidget)
       continue;
 
     if (documentWidget->getPageNumber() == pageNumber)
@@ -1120,7 +1120,7 @@ void KMultiPage::lastPage()
 void KMultiPage::scroll(TQ_INT32 deltaInPixel)
 {
   TQScrollBar* scrollBar = scrollView()->verticalScrollBar();
-  if (scrollBar == 0) {
+  if (!scrollBar) {
     kdError(4300) << "KMultiPage::scroll called without scrollBar" << endl;
     return;
   }
@@ -1169,7 +1169,7 @@ void KMultiPage::scroll(TQ_INT32 deltaInPixel)
 void KMultiPage::scrollUp()
 {
   TQScrollBar* scrollBar = scrollView()->verticalScrollBar();
-  if (scrollBar == 0)
+  if (!scrollBar)
     return;
 
   scroll(-scrollBar->lineStep());
@@ -1179,7 +1179,7 @@ void KMultiPage::scrollUp()
 void KMultiPage::scrollDown()
 {
   TQScrollBar* scrollBar = scrollView()->verticalScrollBar();
-  if (scrollBar == 0)
+  if (!scrollBar)
     return;
 
   scroll(scrollBar->lineStep());
@@ -1301,7 +1301,7 @@ void KMultiPage::gotoPage(const TextSelection& selection)
 
   RenderedDocumentPage* pageData = pageCache->getPage(selection.getPageNumber());
 
-  if (pageData == 0) {
+  if (!pageData) {
 #ifdef DEBUG_DOCUMENTWIDGET
     kdDebug(4300) << "DocumentWidget::paintEvent: no documentPage generated" << endl;
 #endif
@@ -1410,7 +1410,7 @@ void KMultiPage::findNextText()
 
   TextSelection foundSelection;
 
-  RenderedDocumentPagePixmap* searchPage = 0;
+  RenderedDocumentPagePixmap* searchPage = nullptr;
 
   for(unsigned int i = 0; i < numberOfPages(); i++)
   {
@@ -1550,7 +1550,7 @@ void KMultiPage::findPrevText()
 
   TextSelection foundSelection;
 
-  RenderedDocumentPagePixmap* searchPage = 0;
+  RenderedDocumentPagePixmap* searchPage = nullptr;
 
   for(unsigned int i = 0; i < numberOfPages(); i++)
   {
@@ -1797,7 +1797,7 @@ void KMultiPage::enableActions(bool fileLoaded)
 void KMultiPage::wheelEvent(TQWheelEvent *e)
 {
   TQScrollBar *sb = scrollView()->verticalScrollBar();
-  if (sb == 0)
+  if (!sb)
     return;
 
   // Zoom in/out
@@ -1831,19 +1831,19 @@ KPrinter *KMultiPage::getPrinter(bool enablePageSizeFeatures)
 {
     // Allocate a new KPrinter structure, if necessary
   KPrinter *printer = new KPrinter(true);
-  if (printer == 0) {
+  if (!printer) {
     kdError(1223) << "KMultiPage::getPrinter(..): Cannot allocate new KPrinter structure" << endl;
-    return 0;
+    return nullptr;
   }
   
   // Allocate a new KPrintDialogPage structure and add it to the
   // printer, if the tdemultipage implementation requests that
   if (enablePageSizeFeatures == true) {
     KPrintDialogPage_PageOptions *pageOptions = new KPrintDialogPage_PageOptions();
-    if (pageOptions == 0) {
+    if (!pageOptions) {
       kdError(1223) << "KMultiPage::getPrinter(..): Cannot allocate new KPrintDialogPage_PageOptions structure" << endl;
       delete printer;
-      return 0;
+      return nullptr;
     }
     printer->addDialogPage( pageOptions );
   }

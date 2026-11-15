@@ -17,11 +17,11 @@
 
 static TDECmdLineOptions options[] =
 {
-  { "u", 0, 0 },
-  { "unique", I18N_NOOP("Check if the file is loaded in another KDVI.\nIf it is, bring up the other KDVI. Otherwise, load the file."), 0 },
-  { "g", 0, 0 },
-  { "goto <pagenumber>", I18N_NOOP("Navigate to this page"), 0 },
-  { "+file(s)", I18N_NOOP("Files to load"), 0 },
+  { "u", nullptr, nullptr },
+  { "unique", I18N_NOOP("Check if the file is loaded in another KDVI.\nIf it is, bring up the other KDVI. Otherwise, load the file."), nullptr },
+  { "g", nullptr, nullptr },
+  { "goto <pagenumber>", I18N_NOOP("Navigate to this page"), nullptr },
+  { "+file(s)", I18N_NOOP("Files to load"), nullptr },
   TDECmdLineLastOption
 };
 

@@ -35,13 +35,13 @@ KPrintDialogPage_DJVUConversionOptions::KPrintDialogPage_DJVUConversionOptions( 
   setTitle( i18n("DJVU to PS Conversion") );
 
   kprintDialogPage_pageoptions_baseLayout = new TQVBoxLayout( this, 11, 6, "kprintDialogPage_pageoptions_baseLayout"); 
-  if (kprintDialogPage_pageoptions_baseLayout == 0) {
+  if (!kprintDialogPage_pageoptions_baseLayout) {
     kdError(1223) << "KPrintDialogPage_DJVUPageOptions::KPrintDialogPage_DJVUPageOptions() cannot create layout" << endl;
     return;
   }
   
   wdg = new kprintDialogPage_DJVUconversionoptions_basewidget(this, "basewdg" );
-  if (wdg != 0) {
+  if (wdg) {
     kprintDialogPage_pageoptions_baseLayout->addWidget( wdg );
   }
 }
@@ -50,7 +50,7 @@ KPrintDialogPage_DJVUConversionOptions::KPrintDialogPage_DJVUConversionOptions( 
 
 void KPrintDialogPage_DJVUConversionOptions::getOptions( TQMap<TQString,TQString>& opts, bool )
 {
-  if (wdg == 0) 
+  if (!wdg)
     return;
 
   opts["kde-kdjvu-pslevel"] = TQString::number(wdg->psLevel->currentItem() + 1);
@@ -75,7 +75,7 @@ void KPrintDialogPage_DJVUConversionOptions::getOptions( TQMap<TQString,TQString
 
 void KPrintDialogPage_DJVUConversionOptions::setOptions( const TQMap<TQString,TQString>& opts )
 {
-  if (wdg == 0)
+  if (!wdg)
     return;
 
   bool ok;

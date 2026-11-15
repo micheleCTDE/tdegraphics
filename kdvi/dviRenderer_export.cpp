@@ -59,15 +59,15 @@ void dviRenderer::exportPDF()
   // attached to the slow "exportCommand_terminated", which is smart
   // enough to ignore the exit status of the editor if another command
   // has been called meanwhile. See also the exportPS method.
-  if (proc != 0) {
+  if (proc) {
     // Make sure all further output of the programm is ignored
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), 0, 0);
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), 0, 0);
-    proc = 0;
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), nullptr, nullptr);
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), nullptr, nullptr);
+    proc = nullptr;
   }
 
   // That sould also not happen.
-  if (dviFile == NULL)
+  if (!dviFile)
     return;
 
   // Is the dvipdfm-Programm available ??
@@ -81,7 +81,7 @@ void dviRenderer::exportPDF()
     }
   }
   if (found == false) {
-    KMessageBox::sorry(0, i18n("KDVI could not locate the program 'dvipdfm' on your computer. That program is "
+    KMessageBox::sorry(nullptr, i18n("KDVI could not locate the program 'dvipdfm' on your computer. That program is "
 			       "essential for the export function to work. You can, however, convert "
 			       "the DVI-file to PDF using the print function of KDVI, but that will often "
 			       "produce documents which print ok, but are of inferior quality if viewed in the "
@@ -117,18 +117,18 @@ void dviRenderer::exportPDF()
 					  "Please be patient."),
 				     i18n("Waiting for dvipdfm to finish..."),
 				     parentWidget, i18n("dvipdfm progress dialog"), false );
-  if (progress != 0) {
+  if (progress) {
     progress->TextLabel2->setText( i18n("Please be patient") );
     progress->setTotalSteps( dviFile->total_pages );
     tqApp->connect(progress, TQ_SIGNAL(finished()), this, TQ_SLOT(abortExternalProgramm()));
   }
 
   proc = new KShellProcess();
-  if (proc == 0) {
+  if (!proc) {
     kdError(4300) << "Could not allocate ShellProcess for the dvipdfm command." << endl;
     return;
   }
-  tqApp->disconnect( this, TQ_SIGNAL(mySignal()), 0, 0 );
+  tqApp->disconnect( this, TQ_SIGNAL(mySignal()), nullptr, nullptr );
 
   tqApp->connect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), this, TQ_SLOT(dvips_output_receiver(TDEProcess *, char *, int)));
   tqApp->connect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), this, TQ_SLOT(dvips_output_receiver(TDEProcess *, char *, int)));
@@ -166,14 +166,14 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
   // attached to the slow "exportCommand_terminated", which is smart
   // enough to ignore the exit status of the editor if another command
   // has been called meanwhile. See also the exportPDF method.
-  if (proc != 0) {
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), 0, 0);
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), 0, 0);
-    proc = 0;
+  if (proc) {
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), nullptr, nullptr);
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), nullptr, nullptr);
+    proc = nullptr;
   }
 
   // That sould also not happen.
-  if (dviFile == NULL)
+  if (!dviFile)
     return;
 
   if (dviFile->numberOfExternalNONPSFiles != 0) {
@@ -220,7 +220,7 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
 					  "Please be patient."),
 				     i18n("Waiting for dvips to finish..."),
 				     parentWidget, i18n("dvips progress dialog"), false );
-  if (progress != 0) {
+  if (progress) {
     progress->TextLabel2->setText( i18n("Please be patient") );
     progress->setTotalSteps( dviFile->total_pages );
     tqApp->connect(progress, TQ_SIGNAL(finished()), this, TQ_SLOT(abortExternalProgramm()));
@@ -248,7 +248,7 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
   // Sourcefile is the name of the DVI which is used by dvips, either
   // the original file, or a temporary file with a new numbering.
   TQString sourceFileName = dviFile->filename;
-  if ((options.isEmpty() == false) || (dviFile->suggestedPageSize != 0) ) {
+  if (!options.isEmpty() || dviFile->suggestedPageSize) {
     // Get a name for a temporary file.
     KTempFile export_tmpFile;
     export_tmpFileName = export_tmpFile.name();
@@ -274,11 +274,11 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
 	command_pointer = dviFile->dvi_Data() + dviFile->page_offset[current_page];
 	end_pointer     = dviFile->dvi_Data() + dviFile->page_offset[current_page+1];
       } else
-	command_pointer = end_pointer = 0;
+	command_pointer = end_pointer = nullptr;
       
       memset((char *) &currinf.data, 0, sizeof(currinf.data));
       currinf.fonttable = &(dviFile->tn_table);
-      currinf._virtual  = NULL;
+      currinf._virtual  = nullptr;
       prescan(&dviRenderer::prescan_removePageSizeInfo);
     }
     
@@ -289,7 +289,7 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
   
   // Allocate and initialize the shell process.
   proc = new KShellProcess();
-  if (proc == 0) {
+  if (!proc) {
     kdError(4300) << "Could not allocate ShellProcess for the dvips command." << endl;
     return;
   }
@@ -305,7 +305,7 @@ void dviRenderer::exportPS(const TQString& fname, const TQString& options, KPrin
   proc->clearArguments();
   TQFileInfo finfo(dviFile->filename);
   *proc << TQString("cd %1; dvips").arg(KShellProcess::quote(finfo.dirPath(true)));
-  if (printer == 0)
+  if (!printer)
     *proc << "-z"; // export Hyperlinks
   if (options.isEmpty() == false)
     *proc << options;
@@ -328,7 +328,7 @@ void dviRenderer::dvips_output_receiver(TDEProcess *, char *buffer, int buflen)
   TQString op = TQString::fromLocal8Bit(buffer, buflen);
 
   info->outputReceiver(op);
-  if (progress != 0)
+  if (progress)
     progress->show();
 }
 
@@ -343,7 +343,7 @@ void dviRenderer::dvips_terminated(TDEProcess *sproc)
   if ((proc == sproc) && (sproc->normalExit() == true) && (sproc->exitStatus() != 0))
     KMessageBox::error( parentWidget, export_errorString );
 
-  if (export_printer != 0)
+  if (export_printer)
     export_printer->printFiles( TQStringList(export_fileName), true );
 
   // Kill and delete the remaining process, delete the printer, etc.
@@ -373,20 +373,20 @@ void dviRenderer::editorCommand_terminated(TDEProcess *sproc)
 void dviRenderer::abortExternalProgramm()
 {
   delete proc; // Deleting the TDEProcess kills the child.
-  proc = 0;
+  proc = nullptr;
   
   if (export_tmpFileName.isEmpty() != true) {
     unlink(TQFile::encodeName(export_tmpFileName)); // That should delete the file.
     export_tmpFileName = "";
   }
   
-  if (progress != 0) {
+  if (progress) {
     progress->hide();
     delete progress;
-    progress = 0;
+    progress = nullptr;
   }
   
   delete export_printer;
-  export_printer  = 0;
+  export_printer  = nullptr;
   export_fileName = "";
 }

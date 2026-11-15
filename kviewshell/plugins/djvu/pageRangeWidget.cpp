@@ -26,7 +26,7 @@
 PageRangeWidget::PageRangeWidget( TQ_UINT16 _from, TQ_UINT16 _to, TQ_UINT16 _current, TQWidget *parent, const char *name) : PageRangeWidget_base(parent, name)
 {
   // Paranoid security checks
-  if ((from == 0) || (to == 0))
+  if (!from || !to)
     return;
   if (_from > _to) {
     kdError() << "PageRangeWidget::PageRangeWidget(..): from > to" << endl;

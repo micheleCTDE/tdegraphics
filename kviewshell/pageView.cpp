@@ -35,7 +35,7 @@ PageView::PageView( TQWidget* parent, const char* name )
 {
   moveTool = true;
 
-  widgetList = 0;
+  widgetList = nullptr;
   viewport()->setFocusPolicy(TQWidget::StrongFocus);
 
   setResizePolicy(TQScrollView::Manual);
@@ -60,7 +60,7 @@ PageView::PageView( TQWidget* parent, const char* name )
 
 void PageView::addChild( TQPtrVector<DocumentWidget> *wdgList )
 {
-  if( wdgList == 0 ) {
+  if( !wdgList ) {
     kdError(1223) << "PageView::addChild(...) called with invalid arguments" << endl;
     return;
   }
@@ -90,7 +90,7 @@ bool PageView::readUp()
     // Coordinate of the top of the viewport
     int top = contentsY();
 
-    DocumentWidget* widget = 0;
+    DocumentWidget* widget = nullptr;
     // Find the widget(s) that intersect the top of the viewport
     // TODO: It would be better to use a binary search.
     for(TQ_UINT16 i=0; i<widgetList->size(); i++)
@@ -119,7 +119,7 @@ bool PageView::readDown()
     // Coordinate of the bottom of the viewport
     int bottom = contentsY() + visibleHeight();
 
-    DocumentWidget* widget = 0;
+    DocumentWidget* widget = nullptr;
     // Find the widget(s) that intersect the bottom of the viewport
     // TODO: It would be better to use a binary search.
     for(TQ_UINT16 i=0; i<widgetList->size(); i++)
@@ -298,7 +298,7 @@ void PageView::setFullScreenMode(bool fullScreen)
 void PageView::layoutPages(bool zoomChanged)
 {
   // Paranoid safety check
-  if (widgetList == 0)
+  if (!widgetList)
     return;
 
   // If there are no widgets, e.g. because the last widget has been
@@ -492,7 +492,7 @@ void PageView::viewportPaintEvent(TQPaintEvent* e)
   // Region from which rectangles occupied by child widgets will by substracted.
   TQRegion backgroundArea(e->rect());
 
-  if (widgetList != 0)
+  if (widgetList)
   {
     for (unsigned int i = 0; i < widgetList->count(); i++)
     {
@@ -531,7 +531,7 @@ void PageView::viewportPaintEvent(TQPaintEvent* e)
 void PageView::calculateCurrentPageNumber(int x, int y)
 {
   // Safety check
-  if (widgetList == 0)
+  if (!widgetList)
     return;
 
   TQRect viewportRect(x, y, visibleWidth(), visibleHeight());
@@ -540,13 +540,13 @@ void PageView::calculateCurrentPageNumber(int x, int y)
   //          << viewportRect.width() << ", " << viewportRect.height() << ")" << endl;
 
   int maxVisiblePixels = 0;
-  DocumentWidget* _currentWidget = 0;
+  DocumentWidget* _currentWidget = nullptr;
 
   for (TQ_UINT16 i = 0; i < widgetList->size(); i++)
   {
     DocumentWidget* documentWidget = widgetList->at(i);
     // Safety check
-    if (documentWidget == 0)
+    if (!documentWidget)
       continue;
 
     // Check if the Widget is visible
@@ -573,7 +573,7 @@ void PageView::calculateCurrentPageNumber(int x, int y)
   }
 
   // No page is visible
-  if (_currentWidget == 0)
+  if (!_currentWidget)
     return;
 
   // Return the number of the current page

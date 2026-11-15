@@ -18,13 +18,13 @@
 
 static TDECmdLineOptions options[] =
 {
-  { "u", 0, 0},
-  { "unique", I18N_NOOP("Check if the file is loaded in another kviewshell.\nIf it is, bring up the other kviewshell. Otherwise, load the file."), 0 },
-  { "m", 0, 0},
-  { "mimetype <mimetype>", I18N_NOOP("Loads a plugin which supports files of type <mimetype>,\nif one is installed."), 0 },
-  { "g", 0, 0},
-  { "goto <pagenumber>", I18N_NOOP("Navigate to this page"), 0 },
-  { "+file(s)", I18N_NOOP("Files to load"), 0 },
+  { "u", nullptr, nullptr},
+  { "unique", I18N_NOOP("Check if the file is loaded in another kviewshell.\nIf it is, bring up the other kviewshell. Otherwise, load the file."), nullptr },
+  { "m", nullptr, nullptr},
+  { "mimetype <mimetype>", I18N_NOOP("Loads a plugin which supports files of type <mimetype>,\nif one is installed."), nullptr },
+  { "g", nullptr, nullptr},
+  { "goto <pagenumber>", I18N_NOOP("Navigate to this page"), nullptr },
+  { "+file(s)", I18N_NOOP("Files to load"), nullptr },
   TDECmdLineLastOption
 };
 

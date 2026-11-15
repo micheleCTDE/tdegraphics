@@ -88,7 +88,7 @@ void DjVuRenderer::drawPage(double resolution, RenderedDocumentPage* page)
 #endif
 
   // Paranoid safety checks
-  if (page == 0) {
+  if (!page) {
     kdError() << "DjVuRenderer::drawPage(documentPage*) called with argument == 0" << endl;
     return;
   }
@@ -152,7 +152,7 @@ void DjVuRenderer::drawPage(double resolution, RenderedDocumentPage* page)
     djvuPixmap = djvuPage->get_bg_pixmap(pageRect, pageRect);
 
   TQPainter* foreGroundPaint = page->getPainter();
-  if (foreGroundPaint != 0) 
+  if (foreGroundPaint)
   {
     if(djvuPixmap && Prefs::renderMode() != Prefs::EnumRenderMode::BlackAndWhite)
     {
@@ -382,7 +382,7 @@ void DjVuRenderer::getAnnotations(RenderedDocumentPage* page, GP<DjVuImage> djvu
 
 bool DjVuRenderer::initializeDocument()
 {
-  if (document == 0)
+  if (!document)
     return false;
 
   if (!document->wait_for_complete_init()) {
@@ -456,7 +456,7 @@ GP<DjVuTXT> DjVuRenderer::getText(PageNumber pageNumber)
       iff->close_chunk();
     }
   }
-  return 0;
+  return nullptr;
 }
 
 void DjVuRenderer::fillInText(RenderedDocumentPage* page, const GP<DjVuTXT>& text, DjVuTXT::Zone& zone, TQSize& djvuPageSize)
@@ -569,7 +569,7 @@ void DjVuRenderer::getText(RenderedDocumentPage* page)
 
 bool DjVuRenderer::convertToPSFile( DjVuToPS &converter, TQString filename, TQValueList<int> &pageList )
 {
-  if (document == 0) {
+  if (!document) {
     kdError(1223) << "DjVuRenderer::convertToPSFile(..) called when document was 0" << endl;
     return false;
   }
@@ -621,7 +621,7 @@ bool DjVuRenderer::convertToPSFile( DjVuToPS &converter, TQString filename, TQVa
 void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
 {
   // Paranoia security checks
-  if (document == 0) {
+  if (!document) {
     kdError(1223) << "DjVuRenderer::deletePages(...) called when no document was loaded" << endl;
     return;
   }
@@ -632,7 +632,7 @@ void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
 
   TQMutexLocker locker( &mutex );
 
-  KProgressDialog *pdialog = 0;
+  KProgressDialog *pdialog = nullptr;
   if (to-from > 9) {
     pdialog = new KProgressDialog(parentWidget, "Printing-ProgressDialog", i18n("Deleting pages..."), i18n("Please wait while pages are removed..."), true);
     pdialog->showCancelButton(false);
@@ -645,10 +645,10 @@ void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
   // set the document pointer temporarily to 0, so that no-one tries
   // to render a page while we are deleting pages
   GP<DjVuDocEditor> document_new = document;
-  document = 0;
+  document = nullptr;
 
   // Delete pages
-  if (pdialog == 0) {
+  if (!pdialog) {
     GList<int> pageList;
     for(TQ_UINT16 i=from; i<= to; i++)
       pageList.append(i-1);
@@ -671,7 +671,7 @@ void DjVuRenderer::deletePages(TQ_UINT16 from, TQ_UINT16 to)
 
 bool DjVuRenderer::save(const TQString &filename)
 {
-  if (document == 0) {
+  if (!document) {
     kdError() << "DjVuRenderer::save(..) called when document==0" << endl;
     return false;
   }
@@ -698,7 +698,7 @@ bool DjVuRenderer::save(const TQString &filename)
 
 void DjVuRenderer::printerInfoCallBack(int page_num, int page_count, int, DjVuToPS::Stage, void *pd)
 {
-  if (pd == 0)
+  if (!pd)
     return;
   
   // Update the progress dialog.

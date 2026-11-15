@@ -127,7 +127,7 @@ public:
   void          draw_page();
 
 public slots:
-  void          exportPS(const TQString& fname = TQString(), const TQString& options = TQString(), KPrinter* printer = 0);
+  void          exportPS(const TQString& fname = TQString(), const TQString& options = TQString(), KPrinter* printer = nullptr);
   void          exportPDF();
 
   void          showInfo();

@@ -20,13 +20,13 @@ fontEncoding *fontEncodingPool::findByName(const TQString &name)
 {
   fontEncoding *ptr = dictionary.find( name );
   
-  if (ptr == 0) {
+  if (!ptr) {
     ptr = new fontEncoding(name);
     if (ptr->isValid())
       dictionary.insert(name, ptr );
     else {
       delete ptr;
-      ptr = 0;
+      ptr = nullptr;
     }
   } 
   

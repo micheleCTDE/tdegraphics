@@ -34,7 +34,7 @@ pageInfo::pageInfo(const TQString& _PostScriptString) {
 
 
 pageInfo::~pageInfo() {
-  if (PostScriptString != 0L)
+  if (PostScriptString)
     delete PostScriptString;
 }
 
@@ -54,7 +54,7 @@ ghostscript_interface::ghostscript_interface() {
 }
 
 ghostscript_interface::~ghostscript_interface() {
-  if (PostScriptHeaderString != 0L)
+  if (PostScriptHeaderString)
     delete PostScriptHeaderString;
 }
 
@@ -64,7 +64,7 @@ void ghostscript_interface::setPostScript(const PageNumber& page, const TQString
   kdDebug(4300) << "ghostscript_interface::setPostScript( " << page << ", ... )" << endl;
 #endif
 
-  if (pageList.find(page) == 0) {
+  if (!pageList.find(page)) {
     pageInfo *info = new pageInfo(PostScript);
     // Check if dict is big enough
     if (pageList.count() > pageList.size() -2)
@@ -88,7 +88,7 @@ void ghostscript_interface::setBackgroundColor(const PageNumber& page, const TQC
   kdDebug(4300) << "ghostscript_interface::setBackgroundColor( " << page << ", " << background_color << " )" << endl;
 #endif
 
-  if (pageList.find(page) == 0) {
+  if (!pageList.find(page)) {
     pageInfo *info = new pageInfo(TQString());
     info->background = background_color;
     if (permanent)
@@ -109,7 +109,7 @@ void ghostscript_interface::restoreBackgroundColor(const PageNumber& page)
 #ifdef DEBUG_PSGS
   kdDebug(4300) << "ghostscript_interface::restoreBackgroundColor( " << page << " )" << endl;
 #endif
-  if (pageList.find(page) == 0)
+  if (!pageList.find(page))
     return;
 
   pageInfo *info = pageList.find(page);
@@ -124,7 +124,7 @@ TQColor ghostscript_interface::getBackgroundColor(const PageNumber& page) const 
   kdDebug(4300) << "ghostscript_interface::getBackgroundColor( " << page << " )" << endl;
 #endif
 
-  if (pageList.find(page) == 0) 
+  if (!pageList.find(page))
     return TQt::white;
   else 
     return pageList.find(page)->background;
@@ -186,7 +186,7 @@ void ghostscript_interface::gs_generate_graphics_file(const PageNumber& page, co
         // Start page
      << "1 0 bop 0 0 a \n";
 
-  if (PostScriptHeaderString->latin1() != NULL)
+  if (PostScriptHeaderString->latin1())
     os << PostScriptHeaderString->latin1();
 
   if (info->background != TQt::white) {
@@ -197,7 +197,7 @@ void ghostscript_interface::gs_generate_graphics_file(const PageNumber& page, co
     os << colorCommand.latin1();
   }
 
-  if (info->PostScriptString->latin1() != NULL)
+  if (info->PostScriptString->latin1())
     os << info->PostScriptString->latin1();
 
   os << "end\n"
@@ -246,7 +246,7 @@ void ghostscript_interface::gs_generate_graphics_file(const PageNumber& page, co
 	gsDevice = knownDevices.begin();
 	if (knownDevices.isEmpty())
 	  // TODO: show a requestor of some sort.
-	  KMessageBox::detailedError(0, 
+	  KMessageBox::detailedError(nullptr,
 				     i18n("<qt>The version of Ghostview that is installed on this computer does not contain "
 					  "any of the Ghostview device drivers that are known to KDVI. PostScript "
 					  "support has therefore been turned off in KDVI.</qt>"), 
@@ -283,7 +283,7 @@ void ghostscript_interface::graphics(const PageNumber& page, double dpi, long ma
   kdDebug(4300) << "ghostscript_interface::graphics( " << page << ", " << dpi << ", ... ) called." << endl;
 #endif
 
-  if (paint == 0) {
+  if (!paint) {
     kdError(4300) << "ghostscript_interface::graphics(PageNumber page, double dpi, long magnification, TQPainter *paint) called with paint == 0" << endl;
     return;
   }
@@ -296,7 +296,7 @@ void ghostscript_interface::graphics(const PageNumber& page, double dpi, long ma
   pageInfo *info = pageList.find(page);
 
   // No PostScript? Then return immediately.
-  if ((info == 0) || (info->PostScriptString->isEmpty())) {
+  if (!info || info->PostScriptString->isEmpty()) {
 #ifdef DEBUG_PSGS
     kdDebug(4300) << "No PostScript found. Not drawing anything." << endl;
 #endif

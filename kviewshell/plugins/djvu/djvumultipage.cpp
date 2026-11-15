@@ -62,7 +62,7 @@ DjVuMultiPage::DjVuMultiPage(TQWidget *parentWidget, const char *widgetName, TQO
   renderModes.append(i18n("Black and White"));
   renderModes.append(i18n("Show foreground only"));
   renderModes.append(i18n("Show background only"));
-  renderModeAction = new TDESelectAction (i18n("Render Mode"), 0, 0, 0, actionCollection(), "render_mode");
+  renderModeAction = new TDESelectAction (i18n("Render Mode"), 0, nullptr, nullptr, actionCollection(), "render_mode");
   renderModeAction->setItems(renderModes);
 
   renderModeAction->setCurrentItem(Prefs::renderMode());
@@ -200,11 +200,11 @@ void DjVuMultiPage::print()
 
   // Allocate the printer structure
   KPrinter *printer = getPrinter(false);
-  if (printer == 0)
+  if (!printer)
     return;
 
   KPrintDialogPage_DJVUPageOptions *pageOptions = new KPrintDialogPage_DJVUPageOptions();
-  if (pageOptions == 0) {
+  if (!pageOptions) {
     kdError(1223) << "DjVuMultiPage::print(): Cannot allocate new KPrintDialogPage_PageOptions structure" << endl;
     delete printer;
     return;
@@ -212,7 +212,7 @@ void DjVuMultiPage::print()
   printer->addDialogPage( pageOptions );
 
   KPrintDialogPage_DJVUConversionOptions *conversionOptions = new KPrintDialogPage_DJVUConversionOptions();
-  if (pageOptions == 0) {
+  if (!pageOptions) {
     kdError(1223) << "DjVuMultiPage::print(): Cannot allocate new KPrintDialogPage_ConversionOptions structure" << endl;
     delete printer;
     return;
@@ -323,7 +323,7 @@ void DjVuMultiPage::slotSave()
     formats = fileFormats().grep(ending).join("\n");
   }
 
-  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, 0, i18n("Save File As"));
+  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, nullptr, i18n("Save File As"));
 
   if (fileName.isEmpty())
     return;

@@ -51,9 +51,9 @@ void KDVIMultiPage::doExportText()
 #endif
 
   // Paranoid safety checks
-  if (DVIRenderer.dviFile == 0)
+  if (!DVIRenderer.dviFile)
     return;
-  if (DVIRenderer.dviFile->dvi_Data() == 0 )
+  if (!DVIRenderer.dviFile->dvi_Data() )
     return;
   
   if (KMessageBox::warningContinueCancel( scrollView(),

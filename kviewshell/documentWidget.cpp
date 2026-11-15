@@ -54,13 +54,13 @@ TQColor DocumentWidget::backgroundColorForCorners;
 namespace {
 
 /** Holds the icon used as a overlay on pages which are not drawn yet. */
-TQPixmap* busyIcon = 0;
+TQPixmap* busyIcon = nullptr;
 
 /** Internal storages used in the shadow drawing routines in the
     drawContents method.*/
-TQPixmap* URShadow = 0;
-TQPixmap* BRShadow = 0;
-TQPixmap* BLShadow = 0;
+TQPixmap* URShadow = nullptr;
+TQPixmap* BRShadow = nullptr;
+TQPixmap* BLShadow = nullptr;
 
 } // namespace anon
 
@@ -266,7 +266,7 @@ void DocumentWidget::paintEvent(TQPaintEvent *e)
   }
 
   RenderedDocumentPagePixmap *pageData = documentCache->getPage(pageNr);
-  if (pageData == 0) {
+  if (!pageData) {
 #ifdef DEBUG_DOCUMENTWIDGET
     kdDebug(1223) << "DocumentWidget::paintEvent: no documentPage generated" << endl;
 #endif
@@ -382,7 +382,7 @@ void DocumentWidget::select(const TextSelection& newSelection)
 {
   // Get a pointer to the page contents
   RenderedDocumentPage *pageData = documentCache->getPage(pageNr);
-  if (pageData == 0) {
+  if (!pageData) {
     kdDebug(1223) << "DocumentWidget::select() pageData for page #" << pageNr << " is empty" << endl;
     return;
   }
@@ -404,7 +404,7 @@ void DocumentWidget::selectAll()
 
   // Get a pointer to the page contents
   RenderedDocumentPage *pageData = documentCache->getPage(pageNr);
-  if (pageData == 0) {
+  if (!pageData) {
     kdDebug(1223) << "DocumentWidget::selectAll() pageData for page #" << pageNr << " is empty" << endl;
     return;
   }
@@ -444,7 +444,7 @@ void DocumentWidget::mousePressEvent ( TQMouseEvent * e )
 
   // Get a pointer to the page contents
   RenderedDocumentPage *pageData = documentCache->getPage(pageNr);
-  if (pageData == 0) {
+  if (!pageData) {
     kdDebug(1223) << "DocumentWidget::selectAll() pageData for page #" << pageNr << " is empty" << endl;
     return;
   }
@@ -496,7 +496,7 @@ void DocumentWidget::mouseReleaseEvent ( TQMouseEvent *e )
 
       // Get a pointer to the page contents
       RenderedDocumentPage* pageData = documentCache->getPage(pageNr);
-      if (pageData == 0) 
+      if (!pageData)
       {
         kdDebug(1223) << "DocumentWidget::mouseReleaseEvent() pageData for page #" << pageNr << " is empty" << endl;
         return;
@@ -527,7 +527,7 @@ void DocumentWidget::mouseMoveEvent ( TQMouseEvent * e )
 
   // Get a pointer to the page contents
   RenderedDocumentPage *pageData = documentCache->getPage(pageNr);
-  if (pageData == 0) {
+  if (!pageData) {
     kdDebug(1223) << "DocumentWidget::selectAll() pageData for page #" << pageNr << " is empty" << endl;
     return;
   }
@@ -638,7 +638,7 @@ void DocumentWidget::updateSelection(const TextSelection& newTextSelection)
 
       // Get a pointer to the page contents
       RenderedDocumentPage* pageData = documentCache->getPage(pageNr);
-      if (pageData == 0) 
+      if (!pageData)
       {
         kdDebug(1223) << "DocumentWidget::mouseReleaseEvent() pageData for page #" << pageNr << " is empty" << endl;
         return;

@@ -129,7 +129,7 @@ void KDVIMultiPage::slotEmbedPostScript()
 
 void KDVIMultiPage::setEmbedPostScriptAction()
 {
-  if ((DVIRenderer.dviFile == 0) || (DVIRenderer.dviFile->numberOfExternalPSFiles == 0))
+  if (!DVIRenderer.dviFile || DVIRenderer.dviFile->numberOfExternalPSFiles == 0)
     embedPSAction->setEnabled(false);
   else
     embedPSAction->setEnabled(true);
@@ -150,7 +150,7 @@ void KDVIMultiPage::slotSave()
     formats = fileFormats().grep(ending).join("\n");
   }
 
-  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, 0, i18n("Save File As"));
+  TQString fileName = KFileDialog::getSaveFileName(TQString(), formats, nullptr, i18n("Save File As"));
 
   if (fileName.isEmpty())
     return;
@@ -161,14 +161,14 @@ void KDVIMultiPage::slotSave()
     fileName = fileName+ending;
 
   if (TQFile(fileName).exists()) {
-    int r = KMessageBox::warningContinueCancel (0, i18n("The file %1\nexists. Do you want to overwrite that file?").arg(fileName),
+    int r = KMessageBox::warningContinueCancel (nullptr, i18n("The file %1\nexists. Do you want to overwrite that file?").arg(fileName),
                        i18n("Overwrite File"), i18n("Overwrite"));
     if (r == KMessageBox::Cancel)
       return;
   }
 
   // TODO: error handling...
-  if ((DVIRenderer.dviFile != 0) && (DVIRenderer.dviFile->dvi_Data() != 0))
+  if (DVIRenderer.dviFile && DVIRenderer.dviFile->dvi_Data())
     DVIRenderer.dviFile->saveAs(fileName);
   
   return;
@@ -178,7 +178,7 @@ void KDVIMultiPage::slotSave()
 void KDVIMultiPage::slotSave_defaultFilename()
 {
   // TODO: error handling...
-  if (DVIRenderer.dviFile != 0)
+  if (DVIRenderer.dviFile)
     DVIRenderer.dviFile->saveAs(m_file);
   return;
 }
@@ -200,7 +200,7 @@ TQStringList KDVIMultiPage::fileFormats() const
 
 void KDVIMultiPage::addConfigDialogs(TDEConfigDialog* configDialog)
 {
-  static optionDialogFontsWidget* fontConfigWidget = 0;
+  static optionDialogFontsWidget* fontConfigWidget = nullptr;
   
   fontConfigWidget = new optionDialogFontsWidget(scrollView());
   optionDialogSpecialWidget* specialConfigWidget = new optionDialogSpecialWidget(scrollView());
@@ -232,7 +232,7 @@ void KDVIMultiPage::print()
   // entries in the "Page Size & Placement" tab of the printer dialog.
   KPrinter *printer = getPrinter(false);
   // Abort with an error message if no KPrinter could be initialized
-  if (printer == 0) {
+  if (!printer) {
     kdError(4300) << "KPrinter not available" << endl;
     return;
   }
