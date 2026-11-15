@@ -74,7 +74,7 @@ class SVGDocumentImpl : public TQObject,
 TQ_OBJECT
   
 public:
-	SVGDocumentImpl(bool anim = true, bool bFit = false, SVGImageElementImpl *parentImage = 0);
+	SVGDocumentImpl(bool anim = true, bool bFit = false, SVGImageElementImpl *parentImage = nullptr);
 	virtual ~SVGDocumentImpl();
 
 	float screenPixelsPerMillimeterX() const;
@@ -94,7 +94,7 @@ public:
 
 	SVGWindowImpl *window();
 
-	static SVGElementImpl *createElement(const DOM::DOMString &name, DOM::Element impl, SVGDocumentImpl *doc = 0);
+	static SVGElementImpl *createElement(const DOM::DOMString &name, DOM::Element impl, SVGDocumentImpl *doc = nullptr);
 
 	bool open(const KURL &url);
 	void rerender();

@@ -111,5 +111,5 @@ SVGAElementImpl *SVGAElementImpl::getLink(SVGElementImpl *sourceElem)
 		}
 	}
 
-	return 0;
+	return nullptr;
 }

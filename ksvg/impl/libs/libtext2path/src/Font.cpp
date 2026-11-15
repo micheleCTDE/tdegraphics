@@ -100,8 +100,8 @@ Font::Font(Converter *context) : m_context(context)
 {
 	m_ready = false;
 
-	m_fontFace = 0;
-	m_fontParams = 0;
+	m_fontFace = nullptr;
+	m_fontParams = nullptr;
 }
 
 Font::~Font()
@@ -124,11 +124,11 @@ std::string Font::buildRequest(const FontVisualParams *fontParams, int &id)
 	FcPattern *pattern;
 	std::string fileName;
 
-	pattern = FcPatternBuild(0,
+	pattern = FcPatternBuild(nullptr,
 							 FC_WEIGHT, FcTypeInteger, fontParams->weight(),
 							 FC_SLANT, FcTypeInteger, fontParams->slant(),
 							 FC_SIZE, FcTypeDouble, fontParams->size(),
-							 NULL);
+							 nullptr);
 
 	// Add multiple font names
 	std::list<std::string> &fontList = const_cast<FontVisualParams *>(fontParams)->fontList();
@@ -153,7 +153,7 @@ std::string Font::buildRequest(const FontVisualParams *fontParams, int &id)
 
 	// Match the pattern!
 	FcResult result;
-	FcPattern *match = FcFontMatch(0, pattern, &result);
+	FcPattern *match = FcFontMatch(nullptr, pattern, &result);
 
 	// Destroy pattern
 	FcPatternDestroy(pattern);
@@ -204,7 +204,7 @@ bool Font::load(const FontVisualParams *fontParams)
 	{
 		std::cout << "Font::load(), font does not contain outlines. Aborting!" << std::endl;
 		FT_Done_Face(m_fontFace);
-		m_fontFace = 0;
+		m_fontFace = nullptr;
 		return false;
 	}
 
@@ -220,7 +220,7 @@ bool Font::load(const FontVisualParams *fontParams)
 				std::cout << "Font::load(), unable to select unicode charmap. Aborting!" << std::endl;
 
 				FT_Done_Face(m_fontFace);
-				m_fontFace = 0;
+				m_fontFace = nullptr;
 
 				return false;
 			}

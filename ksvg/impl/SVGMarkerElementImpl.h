@@ -59,7 +59,7 @@ public:
 	void setOrientToAngle(SVGAngleImpl *angle);
 
 	virtual void setAttributes();
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 	
 	void draw(SVGShapeImpl *referencingElement, double x, double y, double lwidth, double angle);
 	

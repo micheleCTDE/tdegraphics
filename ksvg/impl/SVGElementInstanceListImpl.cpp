@@ -38,5 +38,5 @@ unsigned long SVGElementInstanceListImpl::length() const
 
 SVGElementInstanceImpl *SVGElementInstanceListImpl::item(unsigned long /*index*/)
 {
-	return 0;
+	return nullptr;
 }

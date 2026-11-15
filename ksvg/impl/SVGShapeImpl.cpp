@@ -40,7 +40,7 @@ using namespace KSVG;
 
 SVGShapeImpl::SVGShapeImpl(DOM::ElementImpl *impl) : SVGElementImpl(impl)
 {
-	m_item = 0;
+	m_item = nullptr;
 }
 
 SVGShapeImpl::~SVGShapeImpl()
@@ -155,6 +155,6 @@ void SVGShapeImpl::removeItem(KSVGCanvas *c)
 	if(m_item && c)
 	{
 		c->removeItem(m_item);
-		m_item = 0;
+		m_item = nullptr;
 	}
 }

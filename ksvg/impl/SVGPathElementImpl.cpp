@@ -448,7 +448,7 @@ Value SVGPathElementImpl::getValueProperty(ExecState *exec, int token) const
 		{
 				TQString d;
 				unsigned int nrSegs = pathSegList()->numberOfItems();
-				SVGPathSegImpl *curseg = 0;
+				SVGPathSegImpl *curseg = nullptr;
 				for(unsigned int i = 0; i < nrSegs; i++)
 				{
 					curseg = pathSegList()->getItem(i);

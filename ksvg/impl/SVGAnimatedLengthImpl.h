@@ -33,7 +33,7 @@ class SVGElementImpl;
 class SVGAnimatedLengthImpl : public DOM::DomShared
 {
 public:
-	SVGAnimatedLengthImpl(LengthMode mode = LENGTHMODE_UNKNOWN, SVGElementImpl *object = 0);
+	SVGAnimatedLengthImpl(LengthMode mode = LENGTHMODE_UNKNOWN, SVGElementImpl *object = nullptr);
 	SVGAnimatedLengthImpl(const SVGAnimatedLengthImpl &);
 	virtual ~SVGAnimatedLengthImpl();
 

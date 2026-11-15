@@ -124,7 +124,7 @@ public:
 	TQPaintDevice *directWindow() { return m_directWindow; }
 
 	T2P::FontVisualParams *fontVisualParams(SVGStylableImpl *style) const;
-	virtual T2P::BezierPath *toBezierPath(CanvasItem *item) const { Q_UNUSED(item); return 0; }
+	virtual T2P::BezierPath *toBezierPath(CanvasItem *item) const { Q_UNUSED(item); return nullptr; }
 
 	// Assign z indices to the element and its children, starting with z, and 
 	// return the next z value to be used.

@@ -123,7 +123,7 @@ public:
 
 	virtual bool prepareMouseEvent(const TQPoint &, const TQPoint &, SVGMouseEventImpl *);
 
-	virtual void createItem(KSVGCanvas *c = 0) { Q_UNUSED(c); }
+	virtual void createItem(KSVGCanvas *c = nullptr) { Q_UNUSED(c); }
 	virtual void removeItem(KSVGCanvas *c) { Q_UNUSED(c); }
 
 	// Element creation
@@ -150,7 +150,7 @@ public:
 			ElementMap::const_iterator it = m_elementMap.find(tag);
 			if(it != m_elementMap.end())
 				return it->second(impl);
-			return 0;
+			return nullptr;
 		}
 
 	private:

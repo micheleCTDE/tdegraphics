@@ -75,7 +75,7 @@ SVGMaskElementImpl::SVGMaskElementImpl(DOM::ElementImpl *impl) : SVGElementImpl(
 	m_converter->add(m_width);
 	m_converter->add(m_height);
 
-	m_canvas = 0;
+	m_canvas = nullptr;
 
 	m_maskCache.setMaxTotalCost(1024 * 1024);
 }
@@ -266,7 +266,7 @@ SVGMaskElementImpl::Mask SVGMaskElementImpl::createMask(SVGShapeImpl *referencin
 
 	TQ_UINT32 *imageBits = new TQ_UINT32[imageWidth * imageHeight];
 
-	if(m_canvas == 0)
+	if(!m_canvas)
 		m_canvas = CanvasFactory::self()->loadCanvas(imageWidth, imageHeight);
 
 	m_canvas->setup(reinterpret_cast<unsigned char *>(imageBits), imageWidth, imageHeight);
@@ -399,7 +399,7 @@ SVGMaskElementImpl::Mask SVGMaskElementImpl::createMask(SVGShapeImpl *referencin
 {
 	converter()->finalize(referencingElement, ownerSVGElement(), maskUnits()->baseVal());
 
-	SVGMatrixImpl *refCTM = 0;
+	SVGMatrixImpl *refCTM = nullptr;
 	SVGLocatableImpl *locatableRef = dynamic_cast<SVGLocatableImpl *>(referencingElement);
 	if(locatableRef)
 		refCTM = locatableRef->getScreenCTM();
@@ -427,7 +427,7 @@ SVGMaskElementImpl::Mask SVGMaskElementImpl::createMask(SVGShapeImpl *referencin
 		}
 
 		// Generate a mask-coordinates to screen-coordinates matrix
-		SVGMatrixImpl *matrix = 0;
+		SVGMatrixImpl *matrix = nullptr;
 		if(locatableRef)
 			matrix = locatableRef->getScreenCTM();
 		else
@@ -504,10 +504,10 @@ TQByteArray SVGMaskElementImpl::maskRectangle(SVGShapeImpl *shape, const TQRect&
 			if(parent)
 				shape = dynamic_cast<SVGShapeImpl *>(parent);
 			else
-				shape = 0;
+				shape = nullptr;
 		}
 		else
-			shape = 0;
+			shape = nullptr;
 
 	} while(shape);
 

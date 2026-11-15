@@ -93,7 +93,7 @@ KSVGPlugin::KSVGPlugin(TQWidget *wparent, const char *, TQObject *parent, const 
 
 	ksvgd->zoomFactor = 1.0;
 
-	ksvgd->doc = 0;
+	ksvgd->doc = nullptr;
 
 	ksvgd->window = new KSVGWidget(this, wparent, "Rendering Widget");
 	connect(ksvgd->window, TQ_SIGNAL(browseURL(const TQString &)), this, TQ_SLOT(browseURL(const TQString &)));
@@ -134,8 +134,8 @@ KSVGPlugin::KSVGPlugin(TQWidget *wparent, const char *, TQObject *parent, const 
 	TQStringList items;
 	TQPtrList<KSVG::CanvasInfo> canvasList = KSVG::CanvasFactory::self()->canvasList();
 	TQPtrListIterator<KSVG::CanvasInfo> it(canvasList);
-	KSVG::CanvasInfo *canvasInfo = 0;
-	while((canvasInfo = it.current()) != 0)
+	KSVG::CanvasInfo *canvasInfo = nullptr;
+	while((canvasInfo = it.current()))
 	{
 		items << canvasInfo->name;
 		++it;
@@ -215,7 +215,7 @@ bool KSVGPlugin::openURL(const KURL &url)
 		bitBlt(ksvgd->window, 0, 0, ksvgd->backgroundPixmap, 0, 0, ksvgd->backgroundPixmap->width(), ksvgd->backgroundPixmap->height());
 		ksvgd->zoomFactor = 1;
 
-		emit started(0);
+		emit started(nullptr);
 		ksvgd->doc->open(url);
 		emit completed();
 	}

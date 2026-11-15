@@ -41,7 +41,7 @@ SVGTransformableImpl::SVGTransformableImpl() : SVGLocatableImpl()
 	m_transform = new SVGAnimatedTransformListImpl();
 	m_transform->ref();
 
-	m_localMatrix = 0;
+	m_localMatrix = nullptr;
 }
 
 SVGTransformableImpl::SVGTransformableImpl(const SVGTransformableImpl &other) : SVGLocatableImpl()
@@ -120,7 +120,7 @@ void SVGTransformableImpl::updateLocalMatrix()
 		if(m_localMatrix)
 		{
 			m_localMatrix->deref();
-			m_localMatrix = 0;
+			m_localMatrix = nullptr;
 		}
 	}
 

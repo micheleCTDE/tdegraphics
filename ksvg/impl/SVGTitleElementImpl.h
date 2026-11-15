@@ -38,7 +38,7 @@ public:
 	SVGTitleElementImpl(DOM::ElementImpl *);
 	virtual ~SVGTitleElementImpl();
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 
 public:
 	KSVG_BRIDGE

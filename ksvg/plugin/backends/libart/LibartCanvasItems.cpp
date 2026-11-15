@@ -95,10 +95,10 @@ using namespace KSVG;
 
 LibartShape::LibartShape(LibartCanvas *c, SVGStylableImpl *style) : m_canvas(c), m_style(style)
 {
-	m_fillSVP = 0;
-	m_strokeSVP = 0;
-	m_fillPainter = 0;
-	m_strokePainter = 0;
+	m_fillSVP = nullptr;
+	m_strokeSVP = nullptr;
+	m_fillPainter = nullptr;
+	m_strokePainter = nullptr;
 }
 
 LibartShape::~LibartShape()
@@ -181,7 +181,7 @@ void LibartShape::update(CanvasItemUpdate reason, int param1, int param2)
 		if(m_strokeSVP)
 		{
 			art_svp_free(m_strokeSVP);
-			m_strokeSVP = 0;
+			m_strokeSVP = nullptr;
 		}
 		init();
 		m_canvas->invalidate(this, true);
@@ -287,25 +287,25 @@ void LibartShape::init()
 {
 	if(m_style->isFilled())
 	{
-		if(m_fillPainter == 0)
+		if(!m_fillPainter)
 			m_fillPainter = new LibartFillPainter(m_style);
 	}
 	else
 	{
 		delete m_fillPainter;
-		m_fillPainter = 0;
+		m_fillPainter = nullptr;
 	}
 
 	// Spec: A zero value causes no stroke to be painted.
 	if(m_style->isStroked() && m_style->getStrokeWidth()->baseVal()->value() > 0)
 	{
-		if(m_strokePainter == 0)
+		if(!m_strokePainter)
 			m_strokePainter = new LibartStrokePainter(m_style);
 	}
 	else
 	{
 		delete m_strokePainter;
-		m_strokePainter = 0;
+		m_strokePainter = nullptr;
 	}
 }
 
@@ -326,8 +326,8 @@ void LibartShape::freeSVPs()
 	if(m_strokeSVP)
 		art_svp_free(m_strokeSVP);
 
-	m_fillSVP = 0;
-	m_strokeSVP = 0;
+	m_fillSVP = nullptr;
+	m_strokeSVP = nullptr;
 }
 
 void LibartShape::calcClipSVP(ArtVpath *vec, SVGStylableImpl *style, const SVGMatrixImpl *matrix, _ArtSVP **clipSVP)
@@ -859,7 +859,7 @@ void LibartLine::init(const SVGMatrixImpl *screenCTM)
 	{
 		calcSVPs(vec, m_line, screenCTM, &m_strokeSVP, &m_fillSVP);
 		art_svp_free(m_fillSVP);
-		m_fillSVP = 0;
+		m_fillSVP = nullptr;
 	}
 	else
 		calcClipSVP(vec, m_line, screenCTM, &m_fillSVP);
@@ -1233,7 +1233,7 @@ void LibartPath::svgClosePath()
 LibartClipPath::LibartClipPath(LibartCanvas *c, SVGClipPathElementImpl *clipPath)
 : CanvasClipPath(clipPath), m_canvas(c)
 {
-	m_clipSVP = 0;
+	m_clipSVP = nullptr;
 	m_clipItems.setAutoDelete(true);
 }
 
@@ -1247,12 +1247,12 @@ void LibartClipPath::update(CanvasItemUpdate, int, int)
 {
 	if(m_clipSVP)
 		art_svp_free(m_clipSVP);
-	m_clipSVP = 0;
+	m_clipSVP = nullptr;
 }
 
 void LibartClipPath::init()
 {
-	SVGMatrixImpl *clipMatrix = 0;
+	SVGMatrixImpl *clipMatrix = nullptr;
 	
 	// Start with referencing element's coordinate system
 	SVGLocatableImpl *locatableReferrer = dynamic_cast<SVGLocatableImpl *>(m_clipPath->getBBoxTarget());
@@ -1278,7 +1278,7 @@ void LibartClipPath::init()
 	if(m_clipSVP)
 	{
 		art_svp_free(m_clipSVP);
-		m_clipSVP = 0;
+		m_clipSVP = nullptr;
 	}
 
 	DOM::Node node = m_clipPath->firstChild();
@@ -1316,7 +1316,7 @@ void LibartClipPath::init()
 				if(!one)
 					break;
 
-				if(m_clipSVP == 0)
+				if(!m_clipSVP)
 					m_clipSVP = LibartCanvas::copy_svp(one);
 				else
 				{
@@ -1436,7 +1436,7 @@ TQRect LibartText::bbox() const
 	TQPtrListIterator<SVPElement> it2(m_drawStrokeItems);
 
 	SVPElement *fill = it1.current(), *stroke = it2.current();
-	while(fill != 0 || stroke != 0)
+	while(fill || stroke)
 	{
 		ArtIRect *irect = new ArtIRect();
 		ArtVpath *vpath = art_vpath_from_svp((stroke && stroke->svp) ? stroke->svp : fill->svp);
@@ -1497,7 +1497,7 @@ void LibartText::update(CanvasItemUpdate reason, int param1, int param2)
 		TQPtrListIterator<SVPElement> it1(m_drawFillItems);
 		TQPtrListIterator<SVPElement> it2(m_drawStrokeItems);
 		SVPElement *fill = it1.current(), *stroke = it2.current();
-		while(fill != 0 || stroke != 0)
+		while(fill || stroke)
 		{
 			SVGTextContentElementImpl *text = fill ? fill->element : stroke->element;
 
@@ -1536,7 +1536,7 @@ void LibartText::update(CanvasItemUpdate reason, int param1, int param2)
 		KSVGHelper::matrixToAffine(m_text->screenCTM(), affine);
 
 		SVPElement *fill = it1.current(), *stroke = it2.current();
-		while(fill != 0 || stroke != 0)
+		while(fill || stroke)
 		{
 			SVGTextContentElementImpl *text = fill ? fill->element : stroke->element;
 
@@ -1563,7 +1563,7 @@ void LibartText::draw()
 	TQPtrListIterator<SVPElement> it2(m_drawStrokeItems);
 
 	SVPElement *fill = it1.current(), *stroke = it2.current();
-	while(fill != 0 || stroke != 0)
+	while(fill || stroke)
 	{
 		SVGTextContentElementImpl *text = fill ? fill->element : stroke->element;
 		if(!text || !text->getVisible() || !text->getDisplay() || !text->directRender())
@@ -1592,7 +1592,7 @@ bool LibartText::isVisible()
 	TQPtrListIterator<SVPElement> it2(m_drawStrokeItems);
 
 	SVPElement *fill = it1.current(), *stroke = it2.current();
-	while(fill != 0 || stroke != 0)
+	while(fill || stroke)
 	{
 		SVGTextContentElementImpl *text = fill ? fill->element : stroke->element;
 		if(text && text->getVisible() && text->getDisplay() && text->directRender())
@@ -1637,7 +1637,7 @@ void LibartText::renderCallback(SVGTextContentElementImpl *element, const SVGMat
 			result = temp;
 		}
 
-		ArtSVP *fillSVP = 0, *strokeSVP = 0;
+		ArtSVP *fillSVP = nullptr, *strokeSVP = nullptr;
 
 		if(m_context == NORMAL)
 			LibartShape::calcSVPs(result, m_text, screenCTM, &strokeSVP, &fillSVP);
@@ -1766,13 +1766,13 @@ void LibartText::initClipItem()
 
 ArtSVP *LibartText::clipSVP()
 {
-	ArtSVP *svp = 0;
+	ArtSVP *svp = nullptr;
 	TQPtrListIterator<SVPElement> it(m_drawFillItems);
 
 	SVPElement *fill = it.current();
 	while(fill && fill->svp)
 	{
-		if(svp == 0)
+		if(!svp)
 			svp = LibartCanvas::copy_svp(fill->svp);
 		else
 		{
@@ -1798,14 +1798,14 @@ ArtRender *LibartPaintServer::createRenderer(TQRect bbox, KSVGCanvas *c)
 
 	// Note: We always pass 3 for the number of channels since the ART_ALPHA parameter
 	// adds the alpha channel when present.
-	ArtRender *render = 0;
+	ArtRender *render = nullptr;
 	render = art_render_new(TQMIN(x0, x1),
 							TQMIN(y0, y1),
 							TQMAX(x0, x1) + 1,
 							TQMAX(y0, y1) + 1,
 							c->renderingBuffer() + x0 * c->nrChannels() + y0 * c->rowStride(),
 							c->rowStride(), 3, 8,
-							c->nrChannels() == 3 ? ART_ALPHA_NONE : ART_ALPHA_PREMUL, 0);
+							c->nrChannels() == 3 ? ART_ALPHA_NONE : ART_ALPHA_PREMUL, nullptr);
 
 	return render;
 }
@@ -1925,7 +1925,7 @@ void LibartLinearGradient::render(KSVGCanvas *c, ArtSVP *svp, float opacity, TQB
 
 		// Respect current transformation matrix (so gradients zoom with...)
 		SVGTransformableImpl *transformable = dynamic_cast<SVGTransformableImpl *>(getBBoxTarget());
-		SVGMatrixImpl *matrix = 0;
+		SVGMatrixImpl *matrix = nullptr;
 		if(transformable)
 			matrix = transformable->getScreenCTM();
 		else
@@ -2053,7 +2053,7 @@ void LibartRadialGradient::render(KSVGCanvas *c, ArtSVP *svp, float opacity, TQB
 
 		// Respect current transformation matrix (so gradients zoom with...)
 		SVGTransformableImpl *transformable = dynamic_cast<SVGTransformableImpl *>(getBBoxTarget());
-		SVGMatrixImpl *matrix = 0;
+		SVGMatrixImpl *matrix = nullptr;
 		if(transformable)
 			matrix = transformable->getScreenCTM();
 		else
@@ -2202,6 +2202,6 @@ void LibartPattern::render(KSVGCanvas *c, ArtSVP *svp, float opacity, TQByteArra
 
 		int alpha = int(opacity * 255 + 0.5);
 
-		ksvg_art_rgb_texture(svp, c->renderingBuffer() + screenBBox.x() * c->nrChannels() + screenBBox.y() * c->rowStride(), screenBBox.left(), screenBBox.top(), screenBBox.right() + 1, screenBBox.bottom() + 1, c->rowStride(), c->nrChannels(), tile.image().bits(), tile.image().width(), tile.image().height(), tile.image().width() * 4, affine, ART_FILTER_NEAREST, 0L, alpha, (art_u8 *)mask.data());
+		ksvg_art_rgb_texture(svp, c->renderingBuffer() + screenBBox.x() * c->nrChannels() + screenBBox.y() * c->rowStride(), screenBBox.left(), screenBBox.top(), screenBBox.right() + 1, screenBBox.bottom() + 1, c->rowStride(), c->nrChannels(), tile.image().bits(), tile.image().width(), tile.image().height(), tile.image().width() * 4, affine, ART_FILTER_NEAREST, nullptr, alpha, (art_u8 *)mask.data());
 	}
 }

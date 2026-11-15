@@ -39,7 +39,7 @@ using namespace KSVG;
 
 KSVGLoader::KSVGLoader() : m_data(0)
 {
-	m_job = 0;
+	m_job = nullptr;
 }
 
 KSVGLoader::~KSVGLoader()
@@ -49,7 +49,7 @@ KSVGLoader::~KSVGLoader()
 TQString KSVGLoader::loadXML(::KURL url)
 {
 	TQString tmpFile;
-	if(TDEIO::NetAccess::download(url, tmpFile, 0))
+	if(TDEIO::NetAccess::download(url, tmpFile, nullptr))
 	{
 		TQIODevice *dev = KFilterDev::deviceForFile(tmpFile, "application/x-gzip", true);
 		TQByteArray contents;
@@ -67,7 +67,7 @@ void KSVGLoader::getSVGContent(::KURL url)
 {
 	if(!url.prettyURL().isEmpty())
 	{
-		if(m_job == 0)
+		if(!m_job)
 			m_job = TDEIO::get(url, false, false);
 
 		m_job->setAutoErrorHandlingEnabled(true);
@@ -134,7 +134,7 @@ void KSVGLoader::slotResult(TDEIO::Job *job)
 			}
 			else
 			{
-				m_job = 0;
+				m_job = nullptr;
 				emit gotResult(new TQBuffer(m_data));
 				m_data.resize(0);
 			}
@@ -164,7 +164,7 @@ void KSVGLoader::slotResult(TDEIO::Job *job)
 				{
 					const char *imageFormat = TQImageIO::imageFormat(&buffer);
 
-					if(imageFormat != 0)
+					if(imageFormat)
 					{
 						TQImageIO imageIO(&buffer, imageFormat);
 
@@ -256,7 +256,7 @@ public:
 	{
 		kdDebug(26001) << "CharacterDataSearcher::characters, read " << ch.latin1() << endl;
 
-		if(m_tagFound != 0)
+		if(!m_tagFound.isNull())
 			m_result += ch;
 
 		return true;
@@ -296,8 +296,8 @@ public:
 
 	virtual bool startDocument()
 	{
-		m_result = 0;
-		m_currentNode = 0;
+		m_result = nullptr;
+		m_currentNode = nullptr;
 		
 		return true;
 	}

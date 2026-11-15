@@ -24,11 +24,11 @@ using namespace T2P;
 
 GlyphTracer::GlyphTracer()
 {
-	m_moveTo = 0;
-	m_lineTo = 0;
-	m_conicBezier = 0;
-	m_cubicBezier = 0;
-	m_outlineMethods = 0;
+	m_moveTo = nullptr;
+	m_lineTo = nullptr;
+	m_conicBezier = nullptr;
+	m_cubicBezier = nullptr;
+	m_outlineMethods = nullptr;
 }
 
 GlyphTracer::~GlyphTracer()

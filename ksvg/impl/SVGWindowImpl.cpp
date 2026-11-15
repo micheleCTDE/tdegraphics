@@ -38,7 +38,7 @@ using namespace KSVG;
 
 SVGWindowImpl::SVGWindowImpl()
 {
-	m_document = 0;
+	m_document = nullptr;
 }
 
 SVGWindowImpl::SVGWindowImpl(SVGDocumentImpl *doc)
@@ -165,12 +165,12 @@ long SVGWindowImpl::setTimeout(const DOM::DOMString &/*code*/, const long &/*del
 
 void SVGWindowImpl::alert(const DOM::DOMString &message, const TQString &title)
 {
-	KMessageBox::error(0L, TQStyleSheet::convertFromPlainText(message.string()), title);
+	KMessageBox::error(nullptr, TQStyleSheet::convertFromPlainText(message.string()), title);
 }
 
 bool SVGWindowImpl::confirm(const DOM::DOMString &message, const TQString &title)
 {
-	return KMessageBox::warningContinueCancel(0L, TQStyleSheet::convertFromPlainText(message.string()), title, KStdGuiItem::ok()) == KMessageBox::Continue;
+	return KMessageBox::warningContinueCancel(nullptr, TQStyleSheet::convertFromPlainText(message.string()), title, KStdGuiItem::ok()) == KMessageBox::Continue;
 }
 
 DOM::DOMString SVGWindowImpl::prompt(const DOM::DOMString &message, const DOM::DOMString &_default, const TQString &)

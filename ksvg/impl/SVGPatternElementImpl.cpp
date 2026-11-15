@@ -82,7 +82,7 @@ SVGPatternElementImpl::SVGPatternElementImpl(DOM::ElementImpl *impl) : SVGElemen
 
 	m_patternElements.append(this);
 
-	m_canvas = 0;
+	m_canvas = nullptr;
 	m_location = this;
 
 	m_tileCache.setMaxTotalCost(1024 * 1024);
@@ -155,7 +155,7 @@ void SVGPatternElementImpl::createItem(KSVGCanvas *c)
 void SVGPatternElementImpl::removeItem(KSVGCanvas *)
 {
 	delete m_paintServer;
-	m_paintServer = 0;
+	m_paintServer = nullptr;
 }
 
 // Ecma stuff
@@ -311,7 +311,7 @@ TQImage SVGPatternElementImpl::createTile(SVGShapeImpl *referencingElement, int 
 	TQImage image(imageWidth, imageHeight, 32);
 	image.setAlphaBuffer(true);
 
-	if(m_canvas == 0)
+	if(!m_canvas)
 	{
 		m_canvas = CanvasFactory::self()->loadCanvas(image.width(), image.height());
 		m_canvas->setBackgroundColor(tqRgba(0, 0, 0, 0));
@@ -382,7 +382,7 @@ TQImage SVGPatternElementImpl::createTile(SVGShapeImpl *referencingElement, int 
 		TQPtrListIterator<CanvasItem> it(items);
 		CanvasItem *item;
 
-		while((item = *it) != 0)
+		while((item = *it) != nullptr)
 		{
 			TQRect bbox = item->bbox();
 			allItemsBBox |= bbox;
@@ -455,7 +455,7 @@ SVGPatternElementImpl::Tile SVGPatternElementImpl::createTile(SVGShapeImpl *refe
 	converter()->finalize(referencingElement, ownerSVGElement(), patternUnits()->baseVal());
 
 	SVGTransformableImpl *transformable = dynamic_cast<SVGTransformableImpl *>(referencingElement);
-	SVGMatrixImpl *matrix = 0;
+	SVGMatrixImpl *matrix = nullptr;
 	if(transformable)
 		matrix = transformable->getScreenCTM();
 	else

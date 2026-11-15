@@ -50,7 +50,7 @@ public:
 	SVGAnimatedLengthImpl *cy();
 	SVGAnimatedLengthImpl *r();
 
-	virtual void createItem(KSVGCanvas *c = 0);
+	virtual void createItem(KSVGCanvas *c = nullptr);
 	virtual void setAttributes();
 
 	virtual SVGRectImpl *getBBox();

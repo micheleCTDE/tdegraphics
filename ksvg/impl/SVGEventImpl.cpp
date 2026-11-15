@@ -46,8 +46,8 @@ SVGEventImpl::SVGEventImpl()
 	m_createTime = TQDateTime::currentDateTime();
 	m_defaultHandled = false;
 
-	m_target = 0;
-	m_currentTarget = 0;
+	m_target = nullptr;
+	m_currentTarget = nullptr;
 }
 
 SVGEventImpl::SVGEventImpl(SVGEvent::EventId _id, bool canBubbleArg, bool cancelableArg)
@@ -65,8 +65,8 @@ SVGEventImpl::SVGEventImpl(SVGEvent::EventId _id, bool canBubbleArg, bool cancel
 	m_createTime = TQDateTime::currentDateTime();
 	m_defaultHandled = false;
 
-	m_target = 0;
-	m_currentTarget = 0;
+	m_target = nullptr;
+	m_currentTarget = nullptr;
 }
 
 SVGEventImpl::~SVGEventImpl()
@@ -338,7 +338,7 @@ Value SVGUIEventImplProtoFunc::call(ExecState *exec, Object &thisObj, const List
 
 SVGKeyEventImpl::SVGKeyEventImpl() : SVGUIEventImpl()
 {
-	qKeyEvent = 0;
+	qKeyEvent = nullptr;
 }
 
 SVGKeyEventImpl::SVGKeyEventImpl(TQKeyEvent *key, DOM::AbstractView &view, SVGEvent::EventId _id) : SVGUIEventImpl(_id, true, true, view, 0)
@@ -533,7 +533,7 @@ SVGKeyEventImpl::SVGKeyEventImpl(SVGEvent::EventId _id,
 		bool numPadArg)
 : SVGUIEventImpl(_id, canBubbleArg, cancelableArg, viewArg, detailArg)
 {
-	qKeyEvent = 0;
+	qKeyEvent = nullptr;
 	m_keyVal = keyValArg;
 	m_virtKeyVal = virtKeyValArg;
 	m_inputGenerated = inputGeneratedArg;

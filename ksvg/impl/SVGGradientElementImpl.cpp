@@ -236,7 +236,7 @@ void SVGGradientElementImpl::createItem(KSVGCanvas *c)
 void SVGGradientElementImpl::removeItem(KSVGCanvas *)
 {
 	delete m_paintServer;
-	m_paintServer = 0;
+	m_paintServer = nullptr;
 }
 
 /*

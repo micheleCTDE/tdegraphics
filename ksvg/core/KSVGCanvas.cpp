@@ -52,7 +52,7 @@ using namespace KSVG;
 
 KSVGCanvas::KSVGCanvas(unsigned int width, unsigned int height) : m_viewportWidth(width), m_viewportHeight(height), m_width(width), m_height(height)
 {
-	m_fontContext = 0;
+	m_fontContext = nullptr;
 
 	m_items.setAutoDelete(true);
 
@@ -61,7 +61,7 @@ KSVGCanvas::KSVGCanvas(unsigned int width, unsigned int height) : m_viewportWidt
 
 	m_zoom = 1;
 
-	m_buffer = 0;
+	m_buffer = nullptr;
 
 	m_backgroundColor = TQColor(250, 250, 250);
 
@@ -73,13 +73,13 @@ void KSVGCanvas::setup(TQPaintDevice *drawWindow, TQPaintDevice *directWindow)
 	m_drawWindow = drawWindow;
 	m_directWindow = directWindow;
 
-	m_buffer = 0;
+	m_buffer = nullptr;
 	m_nrChannels = 3;
 
 	setRenderBufferSize(m_width, m_height);
 
 	xlib_rgb_init_with_depth(m_drawWindow->x11Display(), XScreenOfDisplay(m_drawWindow->x11Display(), m_drawWindow->x11Screen()), m_drawWindow->x11Depth());
-	m_gc = XCreateGC(m_drawWindow->x11Display(), m_drawWindow->handle(), 0, 0);
+	m_gc = XCreateGC(m_drawWindow->x11Display(), m_drawWindow->handle(), 0, nullptr);
 }
 
 void KSVGCanvas::setViewportDimension(unsigned int w, unsigned int h)
@@ -92,8 +92,8 @@ void KSVGCanvas::setViewportDimension(unsigned int w, unsigned int h)
 void KSVGCanvas::setup(unsigned char *buffer, unsigned int width, unsigned int height)
 {
 	setBuffer(buffer);
-	m_drawWindow = 0;
-	m_directWindow = 0;
+	m_drawWindow = nullptr;
+	m_directWindow = nullptr;
 
 	m_nrChannels = 4;
 
@@ -105,7 +105,7 @@ void KSVGCanvas::setup(unsigned char *buffer, unsigned int width, unsigned int h
 
 	setRenderBufferSize(m_width, m_height);
 
-	m_gc = 0;
+	m_gc = nullptr;
 }
 
 void KSVGCanvas::setBuffer(unsigned char *buffer)

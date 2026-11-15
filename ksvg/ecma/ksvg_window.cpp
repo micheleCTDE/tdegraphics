@@ -104,7 +104,7 @@ using namespace KSVG;
 
 KSVG_IMPLEMENT_PROTOFUNC(WindowFunc, Window)
 
-const ClassInfo KSVG::Window::s_classInfo = { "Window", 0, &s_hashTable, 0 };
+const ClassInfo KSVG::Window::s_classInfo = { "Window", nullptr, &s_hashTable, nullptr };
 
 KSVG::Window::Window(KSVG::SVGDocumentImpl *p) : ObjectImp(), m_doc(p)
 {
@@ -355,7 +355,7 @@ Value WindowFunc::call(ExecState *exec, Object &thisObj, const List &args)
 		{
 			SVGDocumentImpl *doc = new SVGDocumentImpl();
 			doc->ref();
-			doc->attach(0);
+			doc->attach(nullptr);
 
 			// So we can find it later...
 			(const_cast<Window *>(window))->doc()->addToDocumentDict(doc->handle(), doc);

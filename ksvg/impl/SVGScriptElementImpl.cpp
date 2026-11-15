@@ -39,7 +39,7 @@ SVGScriptElementImpl::SVGScriptElementImpl(DOM::ElementImpl *impl) : TQObject(),
 {
 	KSVG_EMPTY_FLAGS
 
-	m_job = 0;
+	m_job = nullptr;
 	m_added = false;
 }
 
@@ -72,7 +72,7 @@ void SVGScriptElementImpl::setAttributes()
 	{
 		KURL url(ownerDoc()->baseUrl(), href);
 
-		if(m_job == 0)
+		if(!m_job)
 			m_job = TDEIO::get(url, false, false);
 
 		connect(m_job, TQ_SIGNAL(data(TDEIO::Job *, const TQByteArray &)), this, TQ_SLOT(slotData(TDEIO::Job *, const TQByteArray &)));
@@ -88,7 +88,7 @@ void SVGScriptElementImpl::slotData(TDEIO::Job *, const TQByteArray &data)
 
 void SVGScriptElementImpl::slotResult(TDEIO::Job *)
 {
-	m_job = 0;
+	m_job = nullptr;
 
 	// Append a NULL terminator so we don't die
 	m_data.resize(m_data.size() + 1);

@@ -42,7 +42,7 @@ namespace T2P
 		 * 0 <= t <= 1. The tangent vector and the normal vector are
 		 * normalized (length=1).
 		 */
-		virtual void pointTangentNormalAt(double t, Point *p = 0, Point *tn = 0, Point *n = 0) = 0;		
+		virtual void pointTangentNormalAt(double t, Point *p = nullptr, Point *tn = nullptr, Point *n = nullptr) = 0;
 	
 		/**
 		 * Calculates the axis-aligned bounding box.

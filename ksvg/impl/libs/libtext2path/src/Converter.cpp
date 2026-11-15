@@ -53,7 +53,7 @@ Converter::Converter(GlyphTracer *tracer) : m_glyphTracer(tracer)
 {
 	m_init = false;
 	m_kerning = true;
-	m_library = 0;
+	m_library = nullptr;
 }
 
 Converter::~Converter()
@@ -219,7 +219,7 @@ SharedGlyph Converter::calcGlyph(const GlyphRenderParams *params, Affine &affine
 			matrix.yx = (FT_Fixed)( sin(angle) * 0x10000L);
 			matrix.yy = (FT_Fixed)( cos(angle) * 0x10000L);
 
-			FT_Glyph_Transform(reinterpret_cast<FT_Glyph>(ftGlyph), &matrix, 0);
+			FT_Glyph_Transform(reinterpret_cast<FT_Glyph>(ftGlyph), &matrix, nullptr);
 		}
 	}
 
@@ -250,7 +250,7 @@ SharedGlyph Converter::calcGlyph(const GlyphRenderParams *params, Affine &affine
 
 GlyphSet *Converter::calcString(Font *font, const unsigned short *text, unsigned int length, Affine &affine, const GlyphLayoutParams *params, BezierPath *bpath)
 {
-	unsigned short *bidi = 0;
+	unsigned short *bidi = nullptr;
 
 	// 0. Apply BiDi Rules
 	if(params->useBidi())
@@ -263,7 +263,7 @@ GlyphSet *Converter::calcString(Font *font, const unsigned short *text, unsigned
 		for(unsigned int i = 0; i < length; i++)
 			unicodeIn[i] = text[i];
 	
-		fribidi_log2vis(unicodeIn, length, &baseDir, unicodeOut, 0, 0, 0); 
+		fribidi_log2vis(unicodeIn, length, &baseDir, unicodeOut, nullptr, nullptr, nullptr);
 	
 		for(unsigned int i = 0; i < length; i++)
 			bidi[i] = unicodeOut[i];

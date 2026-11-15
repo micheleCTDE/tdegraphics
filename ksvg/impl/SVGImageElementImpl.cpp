@@ -71,12 +71,12 @@ SVGImageElementImpl::SVGImageElementImpl(DOM::ElementImpl *impl) : TQObject(), S
 	m_height->ref();
 	m_height->baseVal()->setValueAsString("-1");
 
-	m_preserveAspectRatio = 0;
+	m_preserveAspectRatio = nullptr;
 
-	m_doc = 0;
-	m_image = 0;
-	m_svgRoot = 0;
-	m_colorProfile = 0;
+	m_doc = nullptr;
+	m_image = nullptr;
+	m_svgRoot = nullptr;
+	m_colorProfile = nullptr;
 	m_colorProfileApplied = false;
 }
 
@@ -313,7 +313,7 @@ void SVGImageElementImpl::removeItem(KSVGCanvas *c)
 			m_svgRoot->removeItem(c);
 
 		c->removeItem(m_item);
-		m_item = 0;
+		m_item = nullptr;
 	}
 }
 
@@ -398,7 +398,7 @@ void SVGImageElementImpl::setImage(TQImage *image)
 	{
 		*m_image = m_image->convertDepth(32);
 
-		if(m_colorProfile != 0 && !m_colorProfileApplied)
+		if(m_colorProfile && !m_colorProfileApplied)
 		{
 			m_colorProfileApplied = true;
 			applyColorProfile();

@@ -92,7 +92,7 @@ public: \
 // For classes which need to be accessable with getElementById -> elements
 #define KSVG_NO_TAG_BRIDGE \
 public: \
-	KJS::ObjectImp *bridge(KJS::ExecState *) const { return 0; }
+	KJS::ObjectImp *bridge(KJS::ExecState *) const { return nullptr; }
 
 #define KSVG_BRIDGE \
 public: \
@@ -254,7 +254,7 @@ namespace KSVG
     { \
       return KJS::cacheGlobalObject<ClassProto>( exec, "[[" ClassName ".prototype]]" ); \
     } \
-    const KJS::ClassInfo ClassProto::info = { ClassName, 0, &s_hashTable, 0 }; \
+    const KJS::ClassInfo ClassProto::info = { ClassName, nullptr, &s_hashTable, nullptr }; \
 
 // same as KSVG_IMPLEMENT_PROTOTYPE but with a parent class to forward calls to
 // Not used within KSVG up to now - each class does a self proto lookup in generateddata.cpp
@@ -276,7 +276,7 @@ namespace KSVG
     { \
       return KJS::cacheGlobalObject<ClassProto>( exec, "[[" ClassName ".prototype]]" ); \
     } \
-    const KJS::ClassInfo ClassProto::info = { ClassName, 0, &s_hashTable, 0 }; \
+    const KJS::ClassInfo ClassProto::info = { ClassName, nullptr, &s_hashTable, nullptr }; \
 
 #define KSVG_IMPLEMENT_PROTOFUNC(ClassFunc,Class) \
   namespace KSVG { \

@@ -98,7 +98,7 @@ private:
 	class CacheKey
 	{
 	public:
-		CacheKey()  : m_element(0), m_width(0), m_height(0) {}
+		CacheKey()  : m_element(nullptr), m_width(0), m_height(0) {}
 		CacheKey(SVGElementImpl *element, int width, int height) : m_element(element), m_width(width), m_height(height) {}
 		bool operator==(const CacheKey& other) const { return m_element == other.m_element && m_width == other.m_width && m_height == other.m_height; }
 

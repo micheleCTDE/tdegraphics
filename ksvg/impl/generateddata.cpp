@@ -165,223 +165,223 @@ using namespace KJS;
 
 // For all classes with generated data: the ClassInfo
 const DOM::DOMString SVGAElementImpl::s_tagName = "a";
-const ClassInfo SVGAElementImpl::s_classInfo = {"KSVG::SVGAElementImpl",0,&SVGAElementImpl::s_hashTable,0};
+const ClassInfo SVGAElementImpl::s_classInfo = {"KSVG::SVGAElementImpl",nullptr,&SVGAElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGAltGlyphDefElementImpl::s_tagName = "altGlyphDef";
-const ClassInfo SVGAltGlyphDefElementImpl::s_classInfo = {"KSVG::SVGAltGlyphDefElementImpl",0,0,0};
+const ClassInfo SVGAltGlyphDefElementImpl::s_classInfo = {"KSVG::SVGAltGlyphDefElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGAltGlyphElementImpl::s_tagName = "altGlyph";
-const ClassInfo SVGAltGlyphElementImpl::s_classInfo = {"KSVG::SVGAltGlyphElementImpl",0,0,0};
-const ClassInfo SVGAngleImpl::s_classInfo = {"KSVG::SVGAngleImpl",0,&SVGAngleImpl::s_hashTable,0};
-const ClassInfo SVGAngleImplConstructor::s_classInfo = {"KSVG::SVGAngleImplConstructor",0,&SVGAngleImplConstructor::s_hashTable,0};
+const ClassInfo SVGAltGlyphElementImpl::s_classInfo = {"KSVG::SVGAltGlyphElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGAngleImpl::s_classInfo = {"KSVG::SVGAngleImpl",nullptr,&SVGAngleImpl::s_hashTable,nullptr};
+const ClassInfo SVGAngleImplConstructor::s_classInfo = {"KSVG::SVGAngleImplConstructor",nullptr,&SVGAngleImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGAnimateColorElementImpl::s_tagName = "animateColor";
-const ClassInfo SVGAnimateColorElementImpl::s_classInfo = {"KSVG::SVGAnimateColorElementImpl",0,0,0};
+const ClassInfo SVGAnimateColorElementImpl::s_classInfo = {"KSVG::SVGAnimateColorElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGAnimateElementImpl::s_tagName = "animate";
-const ClassInfo SVGAnimateElementImpl::s_classInfo = {"KSVG::SVGAnimateElementImpl",0,0,0};
+const ClassInfo SVGAnimateElementImpl::s_classInfo = {"KSVG::SVGAnimateElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGAnimateMotionElementImpl::s_tagName = "animateMotion";
-const ClassInfo SVGAnimateMotionElementImpl::s_classInfo = {"KSVG::SVGAnimateMotionElementImpl",0,0,0};
+const ClassInfo SVGAnimateMotionElementImpl::s_classInfo = {"KSVG::SVGAnimateMotionElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGAnimateTransformElementImpl::s_tagName = "animateTransform";
-const ClassInfo SVGAnimateTransformElementImpl::s_classInfo = {"KSVG::SVGAnimateTransformElementImpl",0,0,0};
-const ClassInfo SVGAnimatedAngleImpl::s_classInfo = {"KSVG::SVGAnimatedAngleImpl",0,&SVGAnimatedAngleImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedBooleanImpl::s_classInfo = {"KSVG::SVGAnimatedBooleanImpl",0,&SVGAnimatedBooleanImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedEnumerationImpl::s_classInfo = {"KSVG::SVGAnimatedEnumerationImpl",0,&SVGAnimatedEnumerationImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedIntegerImpl::s_classInfo = {"KSVG::SVGAnimatedIntegerImpl",0,&SVGAnimatedIntegerImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedLengthImpl::s_classInfo = {"KSVG::SVGAnimatedLengthImpl",0,&SVGAnimatedLengthImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedLengthListImpl::s_classInfo = {"KSVG::SVGAnimatedLengthListImpl",0,&SVGAnimatedLengthListImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedNumberImpl::s_classInfo = {"KSVG::SVGAnimatedNumberImpl",0,&SVGAnimatedNumberImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedNumberListImpl::s_classInfo = {"KSVG::SVGAnimatedNumberListImpl",0,&SVGAnimatedNumberListImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedPathDataImpl::s_classInfo = {"KSVG::SVGAnimatedPathDataImpl",0,&SVGAnimatedPathDataImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedPointsImpl::s_classInfo = {"KSVG::SVGAnimatedPointsImpl",0,&SVGAnimatedPointsImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedPreserveAspectRatioImpl::s_classInfo = {"KSVG::SVGAnimatedPreserveAspectRatioImpl",0,&SVGAnimatedPreserveAspectRatioImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedRectImpl::s_classInfo = {"KSVG::SVGAnimatedRectImpl",0,&SVGAnimatedRectImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedStringImpl::s_classInfo = {"KSVG::SVGAnimatedStringImpl",0,&SVGAnimatedStringImpl::s_hashTable,0};
-const ClassInfo SVGAnimatedTransformListImpl::s_classInfo = {"KSVG::SVGAnimatedTransformListImpl",0,&SVGAnimatedTransformListImpl::s_hashTable,0};
-const ClassInfo SVGAnimationElementImpl::s_classInfo = {"KSVG::SVGAnimationElementImpl",0,&SVGAnimationElementImpl::s_hashTable,0};
+const ClassInfo SVGAnimateTransformElementImpl::s_classInfo = {"KSVG::SVGAnimateTransformElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGAnimatedAngleImpl::s_classInfo = {"KSVG::SVGAnimatedAngleImpl",nullptr,&SVGAnimatedAngleImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedBooleanImpl::s_classInfo = {"KSVG::SVGAnimatedBooleanImpl",nullptr,&SVGAnimatedBooleanImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedEnumerationImpl::s_classInfo = {"KSVG::SVGAnimatedEnumerationImpl",nullptr,&SVGAnimatedEnumerationImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedIntegerImpl::s_classInfo = {"KSVG::SVGAnimatedIntegerImpl",nullptr,&SVGAnimatedIntegerImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedLengthImpl::s_classInfo = {"KSVG::SVGAnimatedLengthImpl",nullptr,&SVGAnimatedLengthImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedLengthListImpl::s_classInfo = {"KSVG::SVGAnimatedLengthListImpl",nullptr,&SVGAnimatedLengthListImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedNumberImpl::s_classInfo = {"KSVG::SVGAnimatedNumberImpl",nullptr,&SVGAnimatedNumberImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedNumberListImpl::s_classInfo = {"KSVG::SVGAnimatedNumberListImpl",nullptr,&SVGAnimatedNumberListImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedPathDataImpl::s_classInfo = {"KSVG::SVGAnimatedPathDataImpl",nullptr,&SVGAnimatedPathDataImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedPointsImpl::s_classInfo = {"KSVG::SVGAnimatedPointsImpl",nullptr,&SVGAnimatedPointsImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedPreserveAspectRatioImpl::s_classInfo = {"KSVG::SVGAnimatedPreserveAspectRatioImpl",nullptr,&SVGAnimatedPreserveAspectRatioImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedRectImpl::s_classInfo = {"KSVG::SVGAnimatedRectImpl",nullptr,&SVGAnimatedRectImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedStringImpl::s_classInfo = {"KSVG::SVGAnimatedStringImpl",nullptr,&SVGAnimatedStringImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimatedTransformListImpl::s_classInfo = {"KSVG::SVGAnimatedTransformListImpl",nullptr,&SVGAnimatedTransformListImpl::s_hashTable,nullptr};
+const ClassInfo SVGAnimationElementImpl::s_classInfo = {"KSVG::SVGAnimationElementImpl",nullptr,&SVGAnimationElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGCircleElementImpl::s_tagName = "circle";
-const ClassInfo SVGCircleElementImpl::s_classInfo = {"KSVG::SVGCircleElementImpl",0,&SVGCircleElementImpl::s_hashTable,0};
+const ClassInfo SVGCircleElementImpl::s_classInfo = {"KSVG::SVGCircleElementImpl",nullptr,&SVGCircleElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGClipPathElementImpl::s_tagName = "clipPath";
-const ClassInfo SVGClipPathElementImpl::s_classInfo = {"KSVG::SVGClipPathElementImpl",0,&SVGClipPathElementImpl::s_hashTable,0};
-const ClassInfo SVGColorImpl::s_classInfo = {"KSVG::SVGColorImpl",0,&SVGColorImpl::s_hashTable,0};
-const ClassInfo SVGColorImplConstructor::s_classInfo = {"KSVG::SVGColorImplConstructor",0,&SVGColorImplConstructor::s_hashTable,0};
+const ClassInfo SVGClipPathElementImpl::s_classInfo = {"KSVG::SVGClipPathElementImpl",nullptr,&SVGClipPathElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGColorImpl::s_classInfo = {"KSVG::SVGColorImpl",nullptr,&SVGColorImpl::s_hashTable,nullptr};
+const ClassInfo SVGColorImplConstructor::s_classInfo = {"KSVG::SVGColorImplConstructor",nullptr,&SVGColorImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGColorProfileElementImpl::s_tagName = "color-profile";
-const ClassInfo SVGColorProfileElementImpl::s_classInfo = {"KSVG::SVGColorProfileElementImpl",0,&SVGColorProfileElementImpl::s_hashTable,0};
-const ClassInfo SVGComponentTransferFunctionElementImpl::s_classInfo = {"KSVG::SVGComponentTransferFunctionElementImpl",0,0,0};
-const ClassInfo SVGContainerImpl::s_classInfo = {"KSVG::SVGContainerImpl",0,0,0};
-const ClassInfo SVGCursorElementImpl::s_classInfo = {"KSVG::SVGCursorElementImpl",0,&SVGCursorElementImpl::s_hashTable,0};
-const ClassInfo SVGDOMCharacterDataBridge::s_classInfo = {"KSVG::SVGDOMCharacterDataBridge",0,&SVGDOMCharacterDataBridge::s_hashTable,0};
-const ClassInfo SVGDOMDOMImplementationBridge::s_classInfo = {"KSVG::SVGDOMDOMImplementationBridge",0,&SVGDOMDOMImplementationBridge::s_hashTable,0};
-const ClassInfo SVGDOMDocumentFragmentBridge::s_classInfo = {"KSVG::SVGDOMDocumentFragmentBridge",0,&SVGDOMDocumentFragmentBridge::s_hashTable,0};
-const ClassInfo SVGDOMElementBridge::s_classInfo = {"KSVG::SVGDOMElementBridge",0,&SVGDOMElementBridge::s_hashTable,0};
-const ClassInfo SVGDOMNodeBridge::s_classInfo = {"KSVG::SVGDOMNodeBridge",0,&SVGDOMNodeBridge::s_hashTable,0};
-const ClassInfo SVGDOMNodeListBridge::s_classInfo = {"KSVG::SVGDOMNodeListBridge",0,&SVGDOMNodeListBridge::s_hashTable,0};
-const ClassInfo SVGDOMTextBridge::s_classInfo = {"KSVG::SVGDOMTextBridge",0,&SVGDOMTextBridge::s_hashTable,0};
-const ClassInfo SVGDefinitionSrcElementImpl::s_classInfo = {"KSVG::SVGDefinitionSrcElementImpl",0,0,0};
+const ClassInfo SVGColorProfileElementImpl::s_classInfo = {"KSVG::SVGColorProfileElementImpl",nullptr,&SVGColorProfileElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGComponentTransferFunctionElementImpl::s_classInfo = {"KSVG::SVGComponentTransferFunctionElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGContainerImpl::s_classInfo = {"KSVG::SVGContainerImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGCursorElementImpl::s_classInfo = {"KSVG::SVGCursorElementImpl",nullptr,&SVGCursorElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGDOMCharacterDataBridge::s_classInfo = {"KSVG::SVGDOMCharacterDataBridge",nullptr,&SVGDOMCharacterDataBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMDOMImplementationBridge::s_classInfo = {"KSVG::SVGDOMDOMImplementationBridge",nullptr,&SVGDOMDOMImplementationBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMDocumentFragmentBridge::s_classInfo = {"KSVG::SVGDOMDocumentFragmentBridge",nullptr,&SVGDOMDocumentFragmentBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMElementBridge::s_classInfo = {"KSVG::SVGDOMElementBridge",nullptr,&SVGDOMElementBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMNodeBridge::s_classInfo = {"KSVG::SVGDOMNodeBridge",nullptr,&SVGDOMNodeBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMNodeListBridge::s_classInfo = {"KSVG::SVGDOMNodeListBridge",nullptr,&SVGDOMNodeListBridge::s_hashTable,nullptr};
+const ClassInfo SVGDOMTextBridge::s_classInfo = {"KSVG::SVGDOMTextBridge",nullptr,&SVGDOMTextBridge::s_hashTable,nullptr};
+const ClassInfo SVGDefinitionSrcElementImpl::s_classInfo = {"KSVG::SVGDefinitionSrcElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGDefsElementImpl::s_tagName = "defs";
-const ClassInfo SVGDefsElementImpl::s_classInfo = {"KSVG::SVGDefsElementImpl",0,0,0};
+const ClassInfo SVGDefsElementImpl::s_classInfo = {"KSVG::SVGDefsElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGDescElementImpl::s_tagName = "desc";
-const ClassInfo SVGDescElementImpl::s_classInfo = {"KSVG::SVGDescElementImpl",0,0,0};
-const ClassInfo SVGDocumentImpl::s_classInfo = {"KSVG::SVGDocumentImpl",0,&SVGDocumentImpl::s_hashTable,0};
-const ClassInfo SVGElementImpl::s_classInfo = {"KSVG::SVGElementImpl",0,&SVGElementImpl::s_hashTable,0};
+const ClassInfo SVGDescElementImpl::s_classInfo = {"KSVG::SVGDescElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGDocumentImpl::s_classInfo = {"KSVG::SVGDocumentImpl",nullptr,&SVGDocumentImpl::s_hashTable,nullptr};
+const ClassInfo SVGElementImpl::s_classInfo = {"KSVG::SVGElementImpl",nullptr,&SVGElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGEllipseElementImpl::s_tagName = "ellipse";
-const ClassInfo SVGEllipseElementImpl::s_classInfo = {"KSVG::SVGEllipseElementImpl",0,&SVGEllipseElementImpl::s_hashTable,0};
-const ClassInfo SVGEventImpl::s_classInfo = {"KSVG::SVGEventImpl",0,&SVGEventImpl::s_hashTable,0};
-const ClassInfo SVGExternalResourcesRequiredImpl::s_classInfo = {"KSVG::SVGExternalResourcesRequiredImpl",0,&SVGExternalResourcesRequiredImpl::s_hashTable,0};
-const ClassInfo SVGFEBlendElementImpl::s_classInfo = {"KSVG::SVGFEBlendElementImpl",0,0,0};
-const ClassInfo SVGFEColorMatrixElementImpl::s_classInfo = {"KSVG::SVGFEColorMatrixElementImpl",0,0,0};
-const ClassInfo SVGFEComponentTransferElementImpl::s_classInfo = {"KSVG::SVGFEComponentTransferElementImpl",0,0,0};
-const ClassInfo SVGFECompositeElementImpl::s_classInfo = {"KSVG::SVGFECompositeElementImpl",0,0,0};
-const ClassInfo SVGFEConvolveMatrixElementImpl::s_classInfo = {"KSVG::SVGFEConvolveMatrixElementImpl",0,0,0};
-const ClassInfo SVGFEDiffuseLightingElementImpl::s_classInfo = {"KSVG::SVGFEDiffuseLightingElementImpl",0,0,0};
-const ClassInfo SVGFEDisplacementMapElementImpl::s_classInfo = {"KSVG::SVGFEDisplacementMapElementImpl",0,0,0};
-const ClassInfo SVGFEDistantLightElementImpl::s_classInfo = {"KSVG::SVGFEDistantLightElementImpl",0,0,0};
-const ClassInfo SVGFEFloodElementImpl::s_classInfo = {"KSVG::SVGFEFloodElementImpl",0,0,0};
-const ClassInfo SVGFEFuncAElementImpl::s_classInfo = {"KSVG::SVGFEFuncAElementImpl",0,0,0};
-const ClassInfo SVGFEFuncBElementImpl::s_classInfo = {"KSVG::SVGFEFuncBElementImpl",0,0,0};
-const ClassInfo SVGFEFuncGElementImpl::s_classInfo = {"KSVG::SVGFEFuncGElementImpl",0,0,0};
-const ClassInfo SVGFEFuncRElementImpl::s_classInfo = {"KSVG::SVGFEFuncRElementImpl",0,0,0};
-const ClassInfo SVGFEGaussianBlurElementImpl::s_classInfo = {"KSVG::SVGFEGaussianBlurElementImpl",0,0,0};
-const ClassInfo SVGFEImageElementImpl::s_classInfo = {"KSVG::SVGFEImageElementImpl",0,0,0};
-const ClassInfo SVGFEMergeElementImpl::s_classInfo = {"KSVG::SVGFEMergeElementImpl",0,0,0};
-const ClassInfo SVGFEMergeNodeElementImpl::s_classInfo = {"KSVG::SVGFEMergeNodeElementImpl",0,0,0};
-const ClassInfo SVGFEMorphologyElementImpl::s_classInfo = {"KSVG::SVGFEMorphologyElementImpl",0,0,0};
-const ClassInfo SVGFEOffsetElementImpl::s_classInfo = {"KSVG::SVGFEOffsetElementImpl",0,0,0};
-const ClassInfo SVGFEPointLightElementImpl::s_classInfo = {"KSVG::SVGFEPointLightElementImpl",0,0,0};
-const ClassInfo SVGFESpecularLightingElementImpl::s_classInfo = {"KSVG::SVGFESpecularLightingElementImpl",0,0,0};
-const ClassInfo SVGFESpotLightElementImpl::s_classInfo = {"KSVG::SVGFESpotLightElementImpl",0,0,0};
-const ClassInfo SVGFETileElementImpl::s_classInfo = {"KSVG::SVGFETileElementImpl",0,0,0};
-const ClassInfo SVGFETurbulenceElementImpl::s_classInfo = {"KSVG::SVGFETurbulenceElementImpl",0,0,0};
-const ClassInfo SVGFilterElementImpl::s_classInfo = {"KSVG::SVGFilterElementImpl",0,0,0};
-const ClassInfo SVGFitToViewBoxImpl::s_classInfo = {"KSVG::SVGFitToViewBoxImpl",0,&SVGFitToViewBoxImpl::s_hashTable,0};
-const ClassInfo SVGFontElementImpl::s_classInfo = {"KSVG::SVGFontElementImpl",0,0,0};
-const ClassInfo SVGFontFaceElementImpl::s_classInfo = {"KSVG::SVGFontFaceElementImpl",0,0,0};
-const ClassInfo SVGFontFaceFormatElementImpl::s_classInfo = {"KSVG::SVGFontFaceFormatElementImpl",0,0,0};
-const ClassInfo SVGFontFaceNameElementImpl::s_classInfo = {"KSVG::SVGFontFaceNameElementImpl",0,0,0};
-const ClassInfo SVGFontFaceSrcElementImpl::s_classInfo = {"KSVG::SVGFontFaceSrcElementImpl",0,0,0};
-const ClassInfo SVGFontFaceUriElementImpl::s_classInfo = {"KSVG::SVGFontFaceUriElementImpl",0,0,0};
-const ClassInfo SVGForeignObjectElementImpl::s_classInfo = {"KSVG::SVGForeignObjectElementImpl",0,&SVGForeignObjectElementImpl::s_hashTable,0};
+const ClassInfo SVGEllipseElementImpl::s_classInfo = {"KSVG::SVGEllipseElementImpl",nullptr,&SVGEllipseElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGEventImpl::s_classInfo = {"KSVG::SVGEventImpl",nullptr,&SVGEventImpl::s_hashTable,nullptr};
+const ClassInfo SVGExternalResourcesRequiredImpl::s_classInfo = {"KSVG::SVGExternalResourcesRequiredImpl",nullptr,&SVGExternalResourcesRequiredImpl::s_hashTable,nullptr};
+const ClassInfo SVGFEBlendElementImpl::s_classInfo = {"KSVG::SVGFEBlendElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEColorMatrixElementImpl::s_classInfo = {"KSVG::SVGFEColorMatrixElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEComponentTransferElementImpl::s_classInfo = {"KSVG::SVGFEComponentTransferElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFECompositeElementImpl::s_classInfo = {"KSVG::SVGFECompositeElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEConvolveMatrixElementImpl::s_classInfo = {"KSVG::SVGFEConvolveMatrixElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEDiffuseLightingElementImpl::s_classInfo = {"KSVG::SVGFEDiffuseLightingElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEDisplacementMapElementImpl::s_classInfo = {"KSVG::SVGFEDisplacementMapElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEDistantLightElementImpl::s_classInfo = {"KSVG::SVGFEDistantLightElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEFloodElementImpl::s_classInfo = {"KSVG::SVGFEFloodElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEFuncAElementImpl::s_classInfo = {"KSVG::SVGFEFuncAElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEFuncBElementImpl::s_classInfo = {"KSVG::SVGFEFuncBElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEFuncGElementImpl::s_classInfo = {"KSVG::SVGFEFuncGElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEFuncRElementImpl::s_classInfo = {"KSVG::SVGFEFuncRElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEGaussianBlurElementImpl::s_classInfo = {"KSVG::SVGFEGaussianBlurElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEImageElementImpl::s_classInfo = {"KSVG::SVGFEImageElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEMergeElementImpl::s_classInfo = {"KSVG::SVGFEMergeElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEMergeNodeElementImpl::s_classInfo = {"KSVG::SVGFEMergeNodeElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEMorphologyElementImpl::s_classInfo = {"KSVG::SVGFEMorphologyElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEOffsetElementImpl::s_classInfo = {"KSVG::SVGFEOffsetElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFEPointLightElementImpl::s_classInfo = {"KSVG::SVGFEPointLightElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFESpecularLightingElementImpl::s_classInfo = {"KSVG::SVGFESpecularLightingElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFESpotLightElementImpl::s_classInfo = {"KSVG::SVGFESpotLightElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFETileElementImpl::s_classInfo = {"KSVG::SVGFETileElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFETurbulenceElementImpl::s_classInfo = {"KSVG::SVGFETurbulenceElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFilterElementImpl::s_classInfo = {"KSVG::SVGFilterElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFitToViewBoxImpl::s_classInfo = {"KSVG::SVGFitToViewBoxImpl",nullptr,&SVGFitToViewBoxImpl::s_hashTable,nullptr};
+const ClassInfo SVGFontElementImpl::s_classInfo = {"KSVG::SVGFontElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFontFaceElementImpl::s_classInfo = {"KSVG::SVGFontFaceElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFontFaceFormatElementImpl::s_classInfo = {"KSVG::SVGFontFaceFormatElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFontFaceNameElementImpl::s_classInfo = {"KSVG::SVGFontFaceNameElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFontFaceSrcElementImpl::s_classInfo = {"KSVG::SVGFontFaceSrcElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGFontFaceUriElementImpl::s_classInfo = {"KSVG::SVGFontFaceUriElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGForeignObjectElementImpl::s_classInfo = {"KSVG::SVGForeignObjectElementImpl",nullptr,&SVGForeignObjectElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGGElementImpl::s_tagName = "g";
-const ClassInfo SVGGElementImpl::s_classInfo = {"KSVG::SVGGElementImpl",0,0,0};
+const ClassInfo SVGGElementImpl::s_classInfo = {"KSVG::SVGGElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGGlyphElementImpl::s_tagName = "glyph";
-const ClassInfo SVGGlyphElementImpl::s_classInfo = {"KSVG::SVGGlyphElementImpl",0,&SVGGlyphElementImpl::s_hashTable,0};
+const ClassInfo SVGGlyphElementImpl::s_classInfo = {"KSVG::SVGGlyphElementImpl",nullptr,&SVGGlyphElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGGlyphRefElementImpl::s_tagName = "glyphRef";
-const ClassInfo SVGGlyphRefElementImpl::s_classInfo = {"KSVG::SVGGlyphRefElementImpl",0,&SVGGlyphRefElementImpl::s_hashTable,0};
-const ClassInfo SVGGradientElementImpl::s_classInfo = {"KSVG::SVGGradientElementImpl",0,&SVGGradientElementImpl::s_hashTable,0};
-const ClassInfo SVGGradientElementImplConstructor::s_classInfo = {"KSVG::SVGGradientElementImplConstructor",0,&SVGGradientElementImplConstructor::s_hashTable,0};
-const ClassInfo SVGHKernElementImpl::s_classInfo = {"KSVG::SVGHKernElementImpl",0,0,0};
-const ClassInfo SVGICCColorImpl::s_classInfo = {"KSVG::SVGICCColorImpl",0,&SVGICCColorImpl::s_hashTable,0};
+const ClassInfo SVGGlyphRefElementImpl::s_classInfo = {"KSVG::SVGGlyphRefElementImpl",nullptr,&SVGGlyphRefElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGGradientElementImpl::s_classInfo = {"KSVG::SVGGradientElementImpl",nullptr,&SVGGradientElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGGradientElementImplConstructor::s_classInfo = {"KSVG::SVGGradientElementImplConstructor",nullptr,&SVGGradientElementImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGHKernElementImpl::s_classInfo = {"KSVG::SVGHKernElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGICCColorImpl::s_classInfo = {"KSVG::SVGICCColorImpl",nullptr,&SVGICCColorImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGImageElementImpl::s_tagName = "image";
-const ClassInfo SVGImageElementImpl::s_classInfo = {"KSVG::SVGImageElementImpl",0,&SVGImageElementImpl::s_hashTable,0};
-const ClassInfo SVGKeyEventImpl::s_classInfo = {"KSVG::SVGKeyEventImpl",0,&SVGKeyEventImpl::s_hashTable,0};
-const ClassInfo SVGLangSpaceImpl::s_classInfo = {"KSVG::SVGLangSpaceImpl",0,&SVGLangSpaceImpl::s_hashTable,0};
-const ClassInfo SVGLengthImpl::s_classInfo = {"KSVG::SVGLengthImpl",0,&SVGLengthImpl::s_hashTable,0};
-const ClassInfo SVGLengthImplConstructor::s_classInfo = {"KSVG::SVGLengthImplConstructor",0,&SVGLengthImplConstructor::s_hashTable,0};
-const ClassInfo SVGLengthListImpl::s_classInfo = {"KSVG::SVGLengthListImpl",0,&SVGLengthListImpl::s_hashTable,0};
+const ClassInfo SVGImageElementImpl::s_classInfo = {"KSVG::SVGImageElementImpl",nullptr,&SVGImageElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGKeyEventImpl::s_classInfo = {"KSVG::SVGKeyEventImpl",nullptr,&SVGKeyEventImpl::s_hashTable,nullptr};
+const ClassInfo SVGLangSpaceImpl::s_classInfo = {"KSVG::SVGLangSpaceImpl",nullptr,&SVGLangSpaceImpl::s_hashTable,nullptr};
+const ClassInfo SVGLengthImpl::s_classInfo = {"KSVG::SVGLengthImpl",nullptr,&SVGLengthImpl::s_hashTable,nullptr};
+const ClassInfo SVGLengthImplConstructor::s_classInfo = {"KSVG::SVGLengthImplConstructor",nullptr,&SVGLengthImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGLengthListImpl::s_classInfo = {"KSVG::SVGLengthListImpl",nullptr,&SVGLengthListImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGLineElementImpl::s_tagName = "line";
-const ClassInfo SVGLineElementImpl::s_classInfo = {"KSVG::SVGLineElementImpl",0,&SVGLineElementImpl::s_hashTable,0};
+const ClassInfo SVGLineElementImpl::s_classInfo = {"KSVG::SVGLineElementImpl",nullptr,&SVGLineElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGLinearGradientElementImpl::s_tagName = "linearGradient";
-const ClassInfo SVGLinearGradientElementImpl::s_classInfo = {"KSVG::SVGLinearGradientElementImpl",0,&SVGLinearGradientElementImpl::s_hashTable,0};
-const ClassInfo SVGLocatableImpl::s_classInfo = {"KSVG::SVGLocatableImpl",0,&SVGLocatableImpl::s_hashTable,0};
-const ClassInfo SVGMPathElementImpl::s_classInfo = {"KSVG::SVGMPathElementImpl",0,0,0};
+const ClassInfo SVGLinearGradientElementImpl::s_classInfo = {"KSVG::SVGLinearGradientElementImpl",nullptr,&SVGLinearGradientElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGLocatableImpl::s_classInfo = {"KSVG::SVGLocatableImpl",nullptr,&SVGLocatableImpl::s_hashTable,nullptr};
+const ClassInfo SVGMPathElementImpl::s_classInfo = {"KSVG::SVGMPathElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGMarkerElementImpl::s_tagName = "marker";
-const ClassInfo SVGMarkerElementImpl::s_classInfo = {"KSVG::SVGMarkerElementImpl",0,&SVGMarkerElementImpl::s_hashTable,0};
-const ClassInfo SVGMarkerElementImplConstructor::s_classInfo = {"KSVG::SVGMarkerElementImplConstructor",0,&SVGMarkerElementImplConstructor::s_hashTable,0};
+const ClassInfo SVGMarkerElementImpl::s_classInfo = {"KSVG::SVGMarkerElementImpl",nullptr,&SVGMarkerElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGMarkerElementImplConstructor::s_classInfo = {"KSVG::SVGMarkerElementImplConstructor",nullptr,&SVGMarkerElementImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGMaskElementImpl::s_tagName = "mask";
-const ClassInfo SVGMaskElementImpl::s_classInfo = {"KSVG::SVGMaskElementImpl",0,&SVGMaskElementImpl::s_hashTable,0};
-const ClassInfo SVGMatrixImpl::s_classInfo = {"KSVG::SVGMatrixImpl",0,&SVGMatrixImpl::s_hashTable,0};
-const ClassInfo SVGMetadataElementImpl::s_classInfo = {"KSVG::SVGMetadataElementImpl",0,0,0};
-const ClassInfo SVGMissingGlyphElementImpl::s_classInfo = {"KSVG::SVGMissingGlyphElementImpl",0,0,0};
-const ClassInfo SVGMouseEventImpl::s_classInfo = {"KSVG::SVGMouseEventImpl",0,&SVGMouseEventImpl::s_hashTable,0};
-const ClassInfo SVGMutationEventImpl::s_classInfo = {"KSVG::SVGMutationEventImpl",0,0,0};
-const ClassInfo SVGNumberImpl::s_classInfo = {"KSVG::SVGNumberImpl",0,&SVGNumberImpl::s_hashTable,0};
-const ClassInfo SVGNumberListImpl::s_classInfo = {"KSVG::SVGNumberListImpl",0,&SVGNumberListImpl::s_hashTable,0};
-const ClassInfo SVGPaintImpl::s_classInfo = {"KSVG::SVGPaintImpl",0,&SVGPaintImpl::s_hashTable,0};
-const ClassInfo SVGPaintImplConstructor::s_classInfo = {"KSVG::SVGPaintImplConstructor",0,&SVGPaintImplConstructor::s_hashTable,0};
+const ClassInfo SVGMaskElementImpl::s_classInfo = {"KSVG::SVGMaskElementImpl",nullptr,&SVGMaskElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGMatrixImpl::s_classInfo = {"KSVG::SVGMatrixImpl",nullptr,&SVGMatrixImpl::s_hashTable,nullptr};
+const ClassInfo SVGMetadataElementImpl::s_classInfo = {"KSVG::SVGMetadataElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGMissingGlyphElementImpl::s_classInfo = {"KSVG::SVGMissingGlyphElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGMouseEventImpl::s_classInfo = {"KSVG::SVGMouseEventImpl",nullptr,&SVGMouseEventImpl::s_hashTable,nullptr};
+const ClassInfo SVGMutationEventImpl::s_classInfo = {"KSVG::SVGMutationEventImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGNumberImpl::s_classInfo = {"KSVG::SVGNumberImpl",nullptr,&SVGNumberImpl::s_hashTable,nullptr};
+const ClassInfo SVGNumberListImpl::s_classInfo = {"KSVG::SVGNumberListImpl",nullptr,&SVGNumberListImpl::s_hashTable,nullptr};
+const ClassInfo SVGPaintImpl::s_classInfo = {"KSVG::SVGPaintImpl",nullptr,&SVGPaintImpl::s_hashTable,nullptr};
+const ClassInfo SVGPaintImplConstructor::s_classInfo = {"KSVG::SVGPaintImplConstructor",nullptr,&SVGPaintImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGPathElementImpl::s_tagName = "path";
-const ClassInfo SVGPathElementImpl::s_classInfo = {"KSVG::SVGPathElementImpl",0,&SVGPathElementImpl::s_hashTable,0};
-const ClassInfo SVGPathSegArcAbsImpl::s_classInfo = {"KSVG::SVGPathSegArcAbsImpl",0,&SVGPathSegArcAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegArcRelImpl::s_classInfo = {"KSVG::SVGPathSegArcRelImpl",0,&SVGPathSegArcRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegClosePathImpl::s_classInfo = {"KSVG::SVGPathSegClosePathImpl",0,0,0};
-const ClassInfo SVGPathSegCurvetoCubicAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicAbsImpl",0,&SVGPathSegCurvetoCubicAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoCubicRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicRelImpl",0,&SVGPathSegCurvetoCubicRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoCubicSmoothAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicSmoothAbsImpl",0,&SVGPathSegCurvetoCubicSmoothAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoCubicSmoothRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicSmoothRelImpl",0,&SVGPathSegCurvetoCubicSmoothRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoQuadraticAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticAbsImpl",0,&SVGPathSegCurvetoQuadraticAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoQuadraticRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticRelImpl",0,&SVGPathSegCurvetoQuadraticRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoQuadraticSmoothAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticSmoothAbsImpl",0,&SVGPathSegCurvetoQuadraticSmoothAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegCurvetoQuadraticSmoothRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticSmoothRelImpl",0,&SVGPathSegCurvetoQuadraticSmoothRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegImpl::s_classInfo = {"KSVG::SVGPathSegImpl",0,&SVGPathSegImpl::s_hashTable,0};
-const ClassInfo SVGPathSegImplConstructor::s_classInfo = {"KSVG::SVGPathSegImplConstructor",0,&SVGPathSegImplConstructor::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoAbsImpl",0,&SVGPathSegLinetoAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoHorizontalAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoHorizontalAbsImpl",0,&SVGPathSegLinetoHorizontalAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoHorizontalRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoHorizontalRelImpl",0,&SVGPathSegLinetoHorizontalRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoRelImpl",0,&SVGPathSegLinetoRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoVerticalAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoVerticalAbsImpl",0,&SVGPathSegLinetoVerticalAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegLinetoVerticalRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoVerticalRelImpl",0,&SVGPathSegLinetoVerticalRelImpl::s_hashTable,0};
-const ClassInfo SVGPathSegListImpl::s_classInfo = {"KSVG::SVGPathSegListImpl",0,&SVGPathSegListImpl::s_hashTable,0};
-const ClassInfo SVGPathSegMovetoAbsImpl::s_classInfo = {"KSVG::SVGPathSegMovetoAbsImpl",0,&SVGPathSegMovetoAbsImpl::s_hashTable,0};
-const ClassInfo SVGPathSegMovetoRelImpl::s_classInfo = {"KSVG::SVGPathSegMovetoRelImpl",0,&SVGPathSegMovetoRelImpl::s_hashTable,0};
+const ClassInfo SVGPathElementImpl::s_classInfo = {"KSVG::SVGPathElementImpl",nullptr,&SVGPathElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegArcAbsImpl::s_classInfo = {"KSVG::SVGPathSegArcAbsImpl",nullptr,&SVGPathSegArcAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegArcRelImpl::s_classInfo = {"KSVG::SVGPathSegArcRelImpl",nullptr,&SVGPathSegArcRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegClosePathImpl::s_classInfo = {"KSVG::SVGPathSegClosePathImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGPathSegCurvetoCubicAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicAbsImpl",nullptr,&SVGPathSegCurvetoCubicAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoCubicRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicRelImpl",nullptr,&SVGPathSegCurvetoCubicRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoCubicSmoothAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicSmoothAbsImpl",nullptr,&SVGPathSegCurvetoCubicSmoothAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoCubicSmoothRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoCubicSmoothRelImpl",nullptr,&SVGPathSegCurvetoCubicSmoothRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoQuadraticAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticAbsImpl",nullptr,&SVGPathSegCurvetoQuadraticAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoQuadraticRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticRelImpl",nullptr,&SVGPathSegCurvetoQuadraticRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoQuadraticSmoothAbsImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticSmoothAbsImpl",nullptr,&SVGPathSegCurvetoQuadraticSmoothAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegCurvetoQuadraticSmoothRelImpl::s_classInfo = {"KSVG::SVGPathSegCurvetoQuadraticSmoothRelImpl",nullptr,&SVGPathSegCurvetoQuadraticSmoothRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegImpl::s_classInfo = {"KSVG::SVGPathSegImpl",nullptr,&SVGPathSegImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegImplConstructor::s_classInfo = {"KSVG::SVGPathSegImplConstructor",nullptr,&SVGPathSegImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoAbsImpl",nullptr,&SVGPathSegLinetoAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoHorizontalAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoHorizontalAbsImpl",nullptr,&SVGPathSegLinetoHorizontalAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoHorizontalRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoHorizontalRelImpl",nullptr,&SVGPathSegLinetoHorizontalRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoRelImpl",nullptr,&SVGPathSegLinetoRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoVerticalAbsImpl::s_classInfo = {"KSVG::SVGPathSegLinetoVerticalAbsImpl",nullptr,&SVGPathSegLinetoVerticalAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegLinetoVerticalRelImpl::s_classInfo = {"KSVG::SVGPathSegLinetoVerticalRelImpl",nullptr,&SVGPathSegLinetoVerticalRelImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegListImpl::s_classInfo = {"KSVG::SVGPathSegListImpl",nullptr,&SVGPathSegListImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegMovetoAbsImpl::s_classInfo = {"KSVG::SVGPathSegMovetoAbsImpl",nullptr,&SVGPathSegMovetoAbsImpl::s_hashTable,nullptr};
+const ClassInfo SVGPathSegMovetoRelImpl::s_classInfo = {"KSVG::SVGPathSegMovetoRelImpl",nullptr,&SVGPathSegMovetoRelImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGPatternElementImpl::s_tagName = "pattern";
-const ClassInfo SVGPatternElementImpl::s_classInfo = {"KSVG::SVGPatternElementImpl",0,&SVGPatternElementImpl::s_hashTable,0};
-const ClassInfo SVGPointImpl::s_classInfo = {"KSVG::SVGPointImpl",0,&SVGPointImpl::s_hashTable,0};
-const ClassInfo SVGPointListImpl::s_classInfo = {"KSVG::SVGPointListImpl",0,&SVGPointListImpl::s_hashTable,0};
-const ClassInfo SVGPolyElementImpl::s_classInfo = {"KSVG::SVGPolyElementImpl",0,0,0};
+const ClassInfo SVGPatternElementImpl::s_classInfo = {"KSVG::SVGPatternElementImpl",nullptr,&SVGPatternElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGPointImpl::s_classInfo = {"KSVG::SVGPointImpl",nullptr,&SVGPointImpl::s_hashTable,nullptr};
+const ClassInfo SVGPointListImpl::s_classInfo = {"KSVG::SVGPointListImpl",nullptr,&SVGPointListImpl::s_hashTable,nullptr};
+const ClassInfo SVGPolyElementImpl::s_classInfo = {"KSVG::SVGPolyElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGPolygonElementImpl::s_tagName = "polygon";
-const ClassInfo SVGPolygonElementImpl::s_classInfo = {"KSVG::SVGPolygonElementImpl",0,0,0};
+const ClassInfo SVGPolygonElementImpl::s_classInfo = {"KSVG::SVGPolygonElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGPolylineElementImpl::s_tagName = "polyline";
-const ClassInfo SVGPolylineElementImpl::s_classInfo = {"KSVG::SVGPolylineElementImpl",0,0,0};
-const ClassInfo SVGPreserveAspectRatioImpl::s_classInfo = {"KSVG::SVGPreserveAspectRatioImpl",0,&SVGPreserveAspectRatioImpl::s_hashTable,0};
-const ClassInfo SVGPreserveAspectRatioImplConstructor::s_classInfo = {"KSVG::SVGPreserveAspectRatioImplConstructor",0,&SVGPreserveAspectRatioImplConstructor::s_hashTable,0};
+const ClassInfo SVGPolylineElementImpl::s_classInfo = {"KSVG::SVGPolylineElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGPreserveAspectRatioImpl::s_classInfo = {"KSVG::SVGPreserveAspectRatioImpl",nullptr,&SVGPreserveAspectRatioImpl::s_hashTable,nullptr};
+const ClassInfo SVGPreserveAspectRatioImplConstructor::s_classInfo = {"KSVG::SVGPreserveAspectRatioImplConstructor",nullptr,&SVGPreserveAspectRatioImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGRadialGradientElementImpl::s_tagName = "radialGradient";
-const ClassInfo SVGRadialGradientElementImpl::s_classInfo = {"KSVG::SVGRadialGradientElementImpl",0,&SVGRadialGradientElementImpl::s_hashTable,0};
+const ClassInfo SVGRadialGradientElementImpl::s_classInfo = {"KSVG::SVGRadialGradientElementImpl",nullptr,&SVGRadialGradientElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGRectElementImpl::s_tagName = "rect";
-const ClassInfo SVGRectElementImpl::s_classInfo = {"KSVG::SVGRectElementImpl",0,&SVGRectElementImpl::s_hashTable,0};
-const ClassInfo SVGRectImpl::s_classInfo = {"KSVG::SVGRectImpl",0,&SVGRectImpl::s_hashTable,0};
+const ClassInfo SVGRectElementImpl::s_classInfo = {"KSVG::SVGRectElementImpl",nullptr,&SVGRectElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGRectImpl::s_classInfo = {"KSVG::SVGRectImpl",nullptr,&SVGRectImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGSVGElementImpl::s_tagName = "svg";
-const ClassInfo SVGSVGElementImpl::s_classInfo = {"KSVG::SVGSVGElementImpl",0,&SVGSVGElementImpl::s_hashTable,0};
+const ClassInfo SVGSVGElementImpl::s_classInfo = {"KSVG::SVGSVGElementImpl",nullptr,&SVGSVGElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGScriptElementImpl::s_tagName = "script";
-const ClassInfo SVGScriptElementImpl::s_classInfo = {"KSVG::SVGScriptElementImpl",0,&SVGScriptElementImpl::s_hashTable,0};
+const ClassInfo SVGScriptElementImpl::s_classInfo = {"KSVG::SVGScriptElementImpl",nullptr,&SVGScriptElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGSetElementImpl::s_tagName = "set";
-const ClassInfo SVGSetElementImpl::s_classInfo = {"KSVG::SVGSetElementImpl",0,0,0};
-const ClassInfo SVGShapeImpl::s_classInfo = {"KSVG::SVGShapeImpl",0,0,0};
+const ClassInfo SVGSetElementImpl::s_classInfo = {"KSVG::SVGSetElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGShapeImpl::s_classInfo = {"KSVG::SVGShapeImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGStopElementImpl::s_tagName = "stop";
-const ClassInfo SVGStopElementImpl::s_classInfo = {"KSVG::SVGStopElementImpl",0,&SVGStopElementImpl::s_hashTable,0};
-const ClassInfo SVGStringListImpl::s_classInfo = {"KSVG::SVGStringListImpl",0,&SVGStringListImpl::s_hashTable,0};
-const ClassInfo SVGStylableImpl::s_classInfo = {"KSVG::SVGStylableImpl",0,&SVGStylableImpl::s_hashTable,0};
+const ClassInfo SVGStopElementImpl::s_classInfo = {"KSVG::SVGStopElementImpl",nullptr,&SVGStopElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGStringListImpl::s_classInfo = {"KSVG::SVGStringListImpl",nullptr,&SVGStringListImpl::s_hashTable,nullptr};
+const ClassInfo SVGStylableImpl::s_classInfo = {"KSVG::SVGStylableImpl",nullptr,&SVGStylableImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGStyleElementImpl::s_tagName = "style";
-const ClassInfo SVGStyleElementImpl::s_classInfo = {"KSVG::SVGStyleElementImpl",0,&SVGStyleElementImpl::s_hashTable,0};
+const ClassInfo SVGStyleElementImpl::s_classInfo = {"KSVG::SVGStyleElementImpl",nullptr,&SVGStyleElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGSwitchElementImpl::s_tagName = "switch";
-const ClassInfo SVGSwitchElementImpl::s_classInfo = {"KSVG::SVGSwitchElementImpl",0,0,0};
+const ClassInfo SVGSwitchElementImpl::s_classInfo = {"KSVG::SVGSwitchElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGSymbolElementImpl::s_tagName = "symbol";
-const ClassInfo SVGSymbolElementImpl::s_classInfo = {"KSVG::SVGSymbolElementImpl",0,&SVGSymbolElementImpl::s_hashTable,0};
+const ClassInfo SVGSymbolElementImpl::s_classInfo = {"KSVG::SVGSymbolElementImpl",nullptr,&SVGSymbolElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGTRefElementImpl::s_tagName = "tref";
-const ClassInfo SVGTRefElementImpl::s_classInfo = {"KSVG::SVGTRefElementImpl",0,0,0};
+const ClassInfo SVGTRefElementImpl::s_classInfo = {"KSVG::SVGTRefElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGTSpanElementImpl::s_tagName = "tspan";
-const ClassInfo SVGTSpanElementImpl::s_classInfo = {"KSVG::SVGTSpanElementImpl",0,0,0};
-const ClassInfo SVGTestsImpl::s_classInfo = {"KSVG::SVGTestsImpl",0,&SVGTestsImpl::s_hashTable,0};
-const ClassInfo SVGTextContentElementImpl::s_classInfo = {"KSVG::SVGTextContentElementImpl",0,&SVGTextContentElementImpl::s_hashTable,0};
-const ClassInfo SVGTextContentElementImplConstructor::s_classInfo = {"KSVG::SVGTextContentElementImplConstructor",0,&SVGTextContentElementImplConstructor::s_hashTable,0};
+const ClassInfo SVGTSpanElementImpl::s_classInfo = {"KSVG::SVGTSpanElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGTestsImpl::s_classInfo = {"KSVG::SVGTestsImpl",nullptr,&SVGTestsImpl::s_hashTable,nullptr};
+const ClassInfo SVGTextContentElementImpl::s_classInfo = {"KSVG::SVGTextContentElementImpl",nullptr,&SVGTextContentElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGTextContentElementImplConstructor::s_classInfo = {"KSVG::SVGTextContentElementImplConstructor",nullptr,&SVGTextContentElementImplConstructor::s_hashTable,nullptr};
 const DOM::DOMString SVGTextElementImpl::s_tagName = "text";
-const ClassInfo SVGTextElementImpl::s_classInfo = {"KSVG::SVGTextElementImpl",0,0,0};
+const ClassInfo SVGTextElementImpl::s_classInfo = {"KSVG::SVGTextElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGTextPathElementImpl::s_tagName = "textPath";
-const ClassInfo SVGTextPathElementImpl::s_classInfo = {"KSVG::SVGTextPathElementImpl",0,&SVGTextPathElementImpl::s_hashTable,0};
-const ClassInfo SVGTextPathElementImplConstructor::s_classInfo = {"KSVG::SVGTextPathElementImplConstructor",0,&SVGTextPathElementImplConstructor::s_hashTable,0};
-const ClassInfo SVGTextPositioningElementImpl::s_classInfo = {"KSVG::SVGTextPositioningElementImpl",0,&SVGTextPositioningElementImpl::s_hashTable,0};
+const ClassInfo SVGTextPathElementImpl::s_classInfo = {"KSVG::SVGTextPathElementImpl",nullptr,&SVGTextPathElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGTextPathElementImplConstructor::s_classInfo = {"KSVG::SVGTextPathElementImplConstructor",nullptr,&SVGTextPathElementImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGTextPositioningElementImpl::s_classInfo = {"KSVG::SVGTextPositioningElementImpl",nullptr,&SVGTextPositioningElementImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGTitleElementImpl::s_tagName = "title";
-const ClassInfo SVGTitleElementImpl::s_classInfo = {"KSVG::SVGTitleElementImpl",0,0,0};
-const ClassInfo SVGTransformImpl::s_classInfo = {"KSVG::SVGTransformImpl",0,&SVGTransformImpl::s_hashTable,0};
-const ClassInfo SVGTransformImplConstructor::s_classInfo = {"KSVG::SVGTransformImplConstructor",0,&SVGTransformImplConstructor::s_hashTable,0};
-const ClassInfo SVGTransformListImpl::s_classInfo = {"KSVG::SVGTransformListImpl",0,&SVGTransformListImpl::s_hashTable,0};
-const ClassInfo SVGTransformableImpl::s_classInfo = {"KSVG::SVGTransformableImpl",0,&SVGTransformableImpl::s_hashTable,0};
-const ClassInfo SVGUIEventImpl::s_classInfo = {"KSVG::SVGUIEventImpl",0,&SVGUIEventImpl::s_hashTable,0};
-const ClassInfo SVGURIReferenceImpl::s_classInfo = {"KSVG::SVGURIReferenceImpl",0,&SVGURIReferenceImpl::s_hashTable,0};
+const ClassInfo SVGTitleElementImpl::s_classInfo = {"KSVG::SVGTitleElementImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGTransformImpl::s_classInfo = {"KSVG::SVGTransformImpl",nullptr,&SVGTransformImpl::s_hashTable,nullptr};
+const ClassInfo SVGTransformImplConstructor::s_classInfo = {"KSVG::SVGTransformImplConstructor",nullptr,&SVGTransformImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGTransformListImpl::s_classInfo = {"KSVG::SVGTransformListImpl",nullptr,&SVGTransformListImpl::s_hashTable,nullptr};
+const ClassInfo SVGTransformableImpl::s_classInfo = {"KSVG::SVGTransformableImpl",nullptr,&SVGTransformableImpl::s_hashTable,nullptr};
+const ClassInfo SVGUIEventImpl::s_classInfo = {"KSVG::SVGUIEventImpl",nullptr,&SVGUIEventImpl::s_hashTable,nullptr};
+const ClassInfo SVGURIReferenceImpl::s_classInfo = {"KSVG::SVGURIReferenceImpl",nullptr,&SVGURIReferenceImpl::s_hashTable,nullptr};
 const DOM::DOMString SVGUseElementImpl::s_tagName = "use";
-const ClassInfo SVGUseElementImpl::s_classInfo = {"KSVG::SVGUseElementImpl",0,&SVGUseElementImpl::s_hashTable,0};
-const ClassInfo SVGVKernElementImpl::s_classInfo = {"KSVG::SVGVKernElementImpl",0,0,0};
+const ClassInfo SVGUseElementImpl::s_classInfo = {"KSVG::SVGUseElementImpl",nullptr,&SVGUseElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGVKernElementImpl::s_classInfo = {"KSVG::SVGVKernElementImpl",nullptr,nullptr,nullptr};
 const DOM::DOMString SVGViewElementImpl::s_tagName = "view";
-const ClassInfo SVGViewElementImpl::s_classInfo = {"KSVG::SVGViewElementImpl",0,&SVGViewElementImpl::s_hashTable,0};
-const ClassInfo SVGViewSpecImpl::s_classInfo = {"KSVG::SVGViewSpecImpl",0,0,0};
-const ClassInfo SVGZoomAndPanImpl::s_classInfo = {"KSVG::SVGZoomAndPanImpl",0,&SVGZoomAndPanImpl::s_hashTable,0};
-const ClassInfo SVGZoomAndPanImplConstructor::s_classInfo = {"KSVG::SVGZoomAndPanImplConstructor",0,&SVGZoomAndPanImplConstructor::s_hashTable,0};
-const ClassInfo SVGZoomEventImpl::s_classInfo = {"KSVG::SVGZoomEventImpl",0,&SVGZoomEventImpl::s_hashTable,0};
-const ClassInfo SharedString::s_classInfo = {"KSVG::SharedString",0,&SharedString::s_hashTable,0};
+const ClassInfo SVGViewElementImpl::s_classInfo = {"KSVG::SVGViewElementImpl",nullptr,&SVGViewElementImpl::s_hashTable,nullptr};
+const ClassInfo SVGViewSpecImpl::s_classInfo = {"KSVG::SVGViewSpecImpl",nullptr,nullptr,nullptr};
+const ClassInfo SVGZoomAndPanImpl::s_classInfo = {"KSVG::SVGZoomAndPanImpl",nullptr,&SVGZoomAndPanImpl::s_hashTable,nullptr};
+const ClassInfo SVGZoomAndPanImplConstructor::s_classInfo = {"KSVG::SVGZoomAndPanImplConstructor",nullptr,&SVGZoomAndPanImplConstructor::s_hashTable,nullptr};
+const ClassInfo SVGZoomEventImpl::s_classInfo = {"KSVG::SVGZoomEventImpl",nullptr,&SVGZoomEventImpl::s_hashTable,nullptr};
+const ClassInfo SharedString::s_classInfo = {"KSVG::SharedString",nullptr,&SharedString::s_hashTable,nullptr};
 
 bool SVGAElementImpl::hasProperty(ExecState *p1,const Identifier &p2) const
 {
@@ -566,7 +566,7 @@ SVGAngleImpl *SVGAngleImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGAngleImpl> *test = dynamic_cast<const KSVGBridge<SVGAngleImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGAngleImpl::getInParents(GET_METHOD_ARGS) const
@@ -1294,7 +1294,7 @@ SVGAnimationElementImpl *SVGAnimationElementImplProtoFunc::cast(const ObjectImp 
     if(test) return test->impl(); }
     { const KSVGBridge<SVGSetElementImpl> *test = dynamic_cast<const KSVGBridge<SVGSetElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGAnimationElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -1518,7 +1518,7 @@ SVGColorImpl *SVGColorImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGPaintImpl> *test = dynamic_cast<const KSVGBridge<SVGPaintImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGColorImpl::getInParents(GET_METHOD_ARGS) const
@@ -1772,7 +1772,7 @@ SVGDOMCharacterDataBridge *SVGDOMCharacterDataBridgeProtoFunc::cast(const Object
     if(test) return test->impl(); }
     { const KSVGBridge<SVGDOMTextBridge> *test = dynamic_cast<const KSVGBridge<SVGDOMTextBridge> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMCharacterDataBridge::getInParents(GET_METHOD_ARGS) const
@@ -1826,7 +1826,7 @@ SVGDOMDOMImplementationBridge *SVGDOMDOMImplementationBridgeProtoFunc::cast(cons
 {
     { const KSVGBridge<SVGDOMDOMImplementationBridge> *test = dynamic_cast<const KSVGBridge<SVGDOMDOMImplementationBridge> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMDOMImplementationBridge::getInParents(GET_METHOD_ARGS) const
@@ -2090,7 +2090,7 @@ SVGDOMElementBridge *SVGDOMElementBridgeProtoFunc::cast(const ObjectImp *p1) con
     if(test) return test->impl(); }
     { const KSVGBridge<SVGViewElementImpl> *test = dynamic_cast<const KSVGBridge<SVGViewElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMElementBridge::getInParents(GET_METHOD_ARGS) const
@@ -2332,7 +2332,7 @@ SVGDOMNodeBridge *KSVG::toNodeBridge(const ObjectImp *p1)
     if(test) return test->impl(); }
     { const KSVGBridge<SVGViewElementImpl> *test = dynamic_cast<const KSVGBridge<SVGViewElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMNodeBridge::getInParents(GET_METHOD_ARGS) const
@@ -2383,7 +2383,7 @@ SVGDOMNodeListBridge *SVGDOMNodeListBridgeProtoFunc::cast(const ObjectImp *p1) c
 {
     { const KSVGBridge<SVGDOMNodeListBridge> *test = dynamic_cast<const KSVGBridge<SVGDOMNodeListBridge> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMNodeListBridge::getInParents(GET_METHOD_ARGS) const
@@ -2424,7 +2424,7 @@ SVGDOMTextBridge *SVGDOMTextBridgeProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGDOMTextBridge> *test = dynamic_cast<const KSVGBridge<SVGDOMTextBridge> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDOMTextBridge::getInParents(GET_METHOD_ARGS) const
@@ -2622,7 +2622,7 @@ SVGDocumentImpl *SVGDocumentImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGDocumentImpl> *test = dynamic_cast<const KSVGBridge<SVGDocumentImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGDocumentImpl::getInParents(GET_METHOD_ARGS) const
@@ -2853,7 +2853,7 @@ SVGElementImpl *SVGElementImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGViewElementImpl> *test = dynamic_cast<const KSVGBridge<SVGViewElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -3001,7 +3001,7 @@ SVGEventImpl *SVGEventImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGZoomEventImpl> *test = dynamic_cast<const KSVGBridge<SVGZoomEventImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGEventImpl::getInParents(GET_METHOD_ARGS) const
@@ -4673,7 +4673,7 @@ SVGKeyEventImpl *SVGKeyEventImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGKeyEventImpl> *test = dynamic_cast<const KSVGBridge<SVGKeyEventImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGKeyEventImpl::getInParents(GET_METHOD_ARGS) const
@@ -4754,7 +4754,7 @@ SVGLengthImpl *SVGLengthImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGLengthImpl> *test = dynamic_cast<const KSVGBridge<SVGLengthImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGLengthImpl::getInParents(GET_METHOD_ARGS) const
@@ -4835,7 +4835,7 @@ SVGLengthListImpl *SVGLengthListImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGLengthListImpl> *test = dynamic_cast<const KSVGBridge<SVGLengthListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGLengthListImpl::getInParents(GET_METHOD_ARGS) const
@@ -5041,7 +5041,7 @@ SVGLocatableImpl *SVGLocatableImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGUseElementImpl> *test = dynamic_cast<const KSVGBridge<SVGUseElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGLocatableImpl::getInParents(GET_METHOD_ARGS) const
@@ -5130,7 +5130,7 @@ SVGMarkerElementImpl *SVGMarkerElementImplProtoFunc::cast(const ObjectImp *p1) c
 {
     { const KSVGBridge<SVGMarkerElementImpl> *test = dynamic_cast<const KSVGBridge<SVGMarkerElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGMarkerElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -5312,7 +5312,7 @@ SVGMatrixImpl *SVGMatrixImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGMatrixImpl> *test = dynamic_cast<const KSVGBridge<SVGMatrixImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGMatrixImpl::getInParents(GET_METHOD_ARGS) const
@@ -5434,7 +5434,7 @@ SVGMouseEventImpl *SVGMouseEventImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGMouseEventImpl> *test = dynamic_cast<const KSVGBridge<SVGMouseEventImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGMouseEventImpl::getInParents(GET_METHOD_ARGS) const
@@ -5538,7 +5538,7 @@ SVGNumberListImpl *SVGNumberListImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGNumberListImpl> *test = dynamic_cast<const KSVGBridge<SVGNumberListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGNumberListImpl::getInParents(GET_METHOD_ARGS) const
@@ -5645,7 +5645,7 @@ SVGPathElementImpl *SVGPathElementImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGPathElementImpl> *test = dynamic_cast<const KSVGBridge<SVGPathElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGPathElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -6469,7 +6469,7 @@ SVGPathSegListImpl *SVGPathSegListImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGPathSegListImpl> *test = dynamic_cast<const KSVGBridge<SVGPathSegListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGPathSegListImpl::getInParents(GET_METHOD_ARGS) const
@@ -6717,7 +6717,7 @@ SVGPointListImpl *SVGPointListImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGPointListImpl> *test = dynamic_cast<const KSVGBridge<SVGPointListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGPointListImpl::getInParents(GET_METHOD_ARGS) const
@@ -7147,7 +7147,7 @@ SVGSVGElementImpl *SVGSVGElementImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGSVGElementImpl> *test = dynamic_cast<const KSVGBridge<SVGSVGElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGSVGElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -7422,7 +7422,7 @@ SVGStringListImpl *SVGStringListImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGStringListImpl> *test = dynamic_cast<const KSVGBridge<SVGStringListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGStringListImpl::getInParents(GET_METHOD_ARGS) const
@@ -7544,7 +7544,7 @@ SVGStylableImpl *SVGStylableImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGUseElementImpl> *test = dynamic_cast<const KSVGBridge<SVGUseElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGStylableImpl::getInParents(GET_METHOD_ARGS) const
@@ -7930,7 +7930,7 @@ SVGTestsImpl *SVGTestsImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGUseElementImpl> *test = dynamic_cast<const KSVGBridge<SVGUseElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGTestsImpl::getInParents(GET_METHOD_ARGS) const
@@ -7998,7 +7998,7 @@ SVGTextContentElementImpl *SVGTextContentElementImplProtoFunc::cast(const Object
     if(test) return test->impl(); }
     { const KSVGBridge<SVGTextPositioningElementImpl> *test = dynamic_cast<const KSVGBridge<SVGTextPositioningElementImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGTextContentElementImpl::getInParents(GET_METHOD_ARGS) const
@@ -8323,7 +8323,7 @@ SVGTransformImpl *SVGTransformImplProtoFunc::cast(const ObjectImp *p1) const
 {
     { const KSVGBridge<SVGTransformImpl> *test = dynamic_cast<const KSVGBridge<SVGTransformImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGTransformImpl::getInParents(GET_METHOD_ARGS) const
@@ -8393,7 +8393,7 @@ SVGTransformListImpl *SVGTransformListImplProtoFunc::cast(const ObjectImp *p1) c
 {
     { const KSVGBridge<SVGTransformListImpl> *test = dynamic_cast<const KSVGBridge<SVGTransformListImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGTransformListImpl::getInParents(GET_METHOD_ARGS) const
@@ -8481,7 +8481,7 @@ SVGUIEventImpl *SVGUIEventImplProtoFunc::cast(const ObjectImp *p1) const
     if(test) return test->impl(); }
     { const KSVGBridge<SVGZoomEventImpl> *test = dynamic_cast<const KSVGBridge<SVGZoomEventImpl> * >(p1);
     if(test) return test->impl(); }
-    return 0;
+    return nullptr;
 }
 
 Value SVGUIEventImpl::getInParents(GET_METHOD_ARGS) const

@@ -78,12 +78,12 @@ SVGDocumentImpl::SVGDocumentImpl(bool anim, bool fit, SVGImageElementImpl *paren
 {
 	m_animations = anim;
 
-	m_reader = 0;
-	m_loader = 0;
-	m_canvas = 0;
-	m_rootElement = 0;
-	m_lastTarget = 0;
-	m_window = 0;
+	m_reader = nullptr;
+	m_loader = nullptr;
+	m_canvas = nullptr;
+	m_rootElement = nullptr;
+	m_lastTarget = nullptr;
+	m_window = nullptr;
 
 	m_elemDictHashSizeIndex = 0;
 	m_elemDict.resize(elemDictHashSizes[m_elemDictHashSizeIndex]);
@@ -117,7 +117,7 @@ SVGDocumentImpl::~SVGDocumentImpl()
 			killList.append(shape);
 	}
 
-	SVGShapeImpl *rend = 0;
+	SVGShapeImpl *rend = nullptr;
 	for(rend = killList.first(); rend; rend = killList.next())
 		delete rend;
 
@@ -276,7 +276,7 @@ void SVGDocumentImpl::parseSVG(TQXmlInputSource *inputSource, bool getURLMode)
 	KSVGReader::ParsingArgs args;
 	args.fit = m_fit;
 	args.getURLMode = getURLMode;
-	m_reader = new KSVGReader(this, 0, args);
+	m_reader = new KSVGReader(this, nullptr, args);
 	connect(m_reader, TQ_SIGNAL(finished(bool, const TQString &)), this, TQ_SLOT(slotFinishedParsing(bool, const TQString &)));
 	
 #if USE_VALGRIND
@@ -345,7 +345,7 @@ void SVGDocumentImpl::checkFinishedLoading()
 			// Only resort if we're the 'outermost' document, i.e. we're not an svg image
 			// inside another document. We could resort as each image finishes loading, but it
 			// slows down the parsing phase.
-			if(m_parentImage == 0 && m_canvas && m_rootElement)
+			if(!m_parentImage && m_canvas && m_rootElement)
 			{
 				m_canvas->setElementItemZIndexRecursive(m_rootElement, 0);
 				m_canvas->update();
@@ -380,7 +380,7 @@ void SVGDocumentImpl::attach(KSVG::KSVGCanvas *c)
 
 void SVGDocumentImpl::detach()
 {
-	m_canvas = 0;
+	m_canvas = nullptr;
 }
 
 KSVG::KSVGCanvas *SVGDocumentImpl::canvas() const
@@ -529,7 +529,7 @@ SVGElementImpl *SVGDocumentImpl::recursiveSearch(DOM::Node start, const DOM::DOM
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 /*
@@ -593,7 +593,7 @@ Value SVGDocumentImplProtoFunc::call(ExecState *exec, Object &thisObj, const Lis
 		case SVGDocumentImpl::CreateElement:
 		case SVGDocumentImpl::CreateElementNS:
 		{
-			SVGElementImpl *newElement = 0;
+			SVGElementImpl *newElement = nullptr;
 
 			if(id == SVGDocumentImpl::CreateElement)
 				newElement = obj->createElement(args[0].toString(exec).qstring(), static_cast<DOM::Document *>(obj)->createElement(args[0].toString(exec).string()), obj);
@@ -670,7 +670,7 @@ void SVGDocumentImpl::addToDocumentDict(DOM::NodeImpl *handle, SVGDocumentImpl *
 
 SVGElementImpl *SVGDocumentImpl::getElementByIdRecursive(SVGSVGElementImpl *start, const DOM::DOMString &elementId, bool dontSearch)
 {
-	SVGElementImpl *element = 0;
+	SVGElementImpl *element = nullptr;
 	
 	// #1 Look in passed SVGSVGElementImpl
 	if(start)
@@ -693,7 +693,7 @@ SVGElementImpl *SVGDocumentImpl::getElementByIdRecursive(SVGSVGElementImpl *star
 		TQPtrDictIterator<SVGDocumentImpl> it(m_documentDict);
 		for(; it.current(); ++it)
 		{
-			SVGElementImpl *temp = it.current()->getElementByIdRecursive(0, elementId, true);
+			SVGElementImpl *temp = it.current()->getElementByIdRecursive(nullptr, elementId, true);
 			if(temp)
 				return temp;
 		}

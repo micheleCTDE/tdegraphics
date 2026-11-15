@@ -27,14 +27,14 @@ using namespace KSVG;
 
 SVGElementInstanceImpl::SVGElementInstanceImpl()//FIXME : events::EventTarget()
 {
-	m_correspondingElement = 0;
-	m_correspondingUseElement = 0;
-	m_parentNode = 0;
-	m_childNodes = 0;
-	m_firstChild = 0;
-	m_lastChild = 0;
-	m_previousSibling = 0;
-	m_nextSibling = 0;
+	m_correspondingElement = nullptr;
+	m_correspondingUseElement = nullptr;
+	m_parentNode = nullptr;
+	m_childNodes = nullptr;
+	m_firstChild = nullptr;
+	m_lastChild = nullptr;
+	m_previousSibling = nullptr;
+	m_nextSibling = nullptr;
 }
 
 SVGElementInstanceImpl::~SVGElementInstanceImpl()

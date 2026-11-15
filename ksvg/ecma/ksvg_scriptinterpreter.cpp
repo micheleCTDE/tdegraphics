@@ -27,7 +27,7 @@ using namespace KJS;
 
 KSVGScriptInterpreter::KSVGScriptInterpreter(const Object &global, SVGDocumentImpl *doc) : Interpreter(global), m_document(doc)
 {
-	m_evt = 0;
+	m_evt = nullptr;
 	
 	m_attributeGetMode = false;
 	m_attributeSetMode = false;

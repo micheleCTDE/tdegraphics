@@ -27,7 +27,7 @@ using namespace KSVG;
 
 SVGBBoxTarget::SVGBBoxTarget()
 {
-	m_target = 0;
+	m_target = nullptr;
 }
 
 SVGBBoxTarget::~SVGBBoxTarget()

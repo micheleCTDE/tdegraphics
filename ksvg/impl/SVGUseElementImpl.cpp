@@ -62,7 +62,7 @@ SVGUseElementImpl::SVGUseElementImpl(DOM::ElementImpl *impl) : SVGShapeImpl(impl
 	m_height = new SVGAnimatedLengthImpl();
 	m_height->ref();
 
-	m_instanceRoot = 0;
+	m_instanceRoot = nullptr;
 }
 
 SVGUseElementImpl::~SVGUseElementImpl()
@@ -231,20 +231,20 @@ void SVGUseElementImpl::createItem(KSVGCanvas *c)
 		{
 			orig = ownerDoc()->getElementByIdRecursive(ownerSVGElement(), href()->baseVal());
 
-			if(orig == 0)
+			if(!orig)
 			{
 				// The document will try to create this item again once the parsing has finished.
 				ownerDoc()->addForwardReferencingUseElement(this);
 			}
 		}
 		
-		if(orig == 0)
+		if(!orig)
 			return;
 
 		setReferencedElement(orig);
 
 		// Create a parent, a <g>
-		SVGElementImpl *parent = 0;
+		SVGElementImpl *parent = nullptr;
 		DOM::Element impl = static_cast<DOM::Document *>(ownerDoc())->createElement("g");
 		parent = SVGDocumentImpl::createElement("g", impl, ownerDoc());
 		SVGElementImpl *clone = orig->cloneNode(true);
@@ -306,7 +306,7 @@ void SVGUseElementImpl::createItem(KSVGCanvas *c)
 		// Redirect local ecma event handlers to the correspondingElement
 		TQPtrListIterator<SVGRegisteredEventListener> it(eventListeners());
 		SVGRegisteredEventListener *eventListener;
-		while((eventListener = it.current()) != 0)
+		while((eventListener = it.current()) != nullptr)
 		{
 			++it;
 			clone->setEventListener(eventListener->id, eventListener->listener);
@@ -337,7 +337,7 @@ void SVGUseElementImpl::setupSubtree(SVGElementImpl *element, SVGSVGElementImpl 
 
 	SVGSVGElementImpl *thisSVG = dynamic_cast<SVGSVGElementImpl *>(element);
 
-	if(thisSVG != 0)
+	if(thisSVG)
 	{
 		ownerSVG = thisSVG;
 		viewport = element;
@@ -347,7 +347,7 @@ void SVGUseElementImpl::setupSubtree(SVGElementImpl *element, SVGSVGElementImpl 
 	for(; !child.isNull(); child = child.nextSibling())
 	{
 		SVGElementImpl *childElement = ownerDoc()->getElementFromHandle(child.handle());
-		if(childElement != 0)
+		if(childElement)
 			setupSubtree(childElement, ownerSVG, viewport);
 	}
 }

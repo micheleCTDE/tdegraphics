@@ -49,7 +49,7 @@ public:
 
 	// The local transformations concatenated together. 0 if
 	// there are no local transformations.
-	virtual const SVGMatrixImpl *localMatrix() { return 0; }
+	virtual const SVGMatrixImpl *localMatrix() { return nullptr; }
 
 	bool cachedScreenCTMIsValid() const { return m_cachedScreenCTMIsValid; }
 	void invalidateCachedMatrices() { m_cachedScreenCTMIsValid = false; }

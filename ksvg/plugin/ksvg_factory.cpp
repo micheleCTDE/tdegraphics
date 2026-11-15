@@ -40,8 +40,8 @@ extern "C"
 	}
 }
 
-TDEInstance *KSVGPluginFactory::s_instance = 0;
-TDEAboutData *KSVGPluginFactory::s_about = 0;
+TDEInstance *KSVGPluginFactory::s_instance = nullptr;
+TDEAboutData *KSVGPluginFactory::s_about = nullptr;
 
 KSVGPluginFactory::KSVGPluginFactory(TQObject *parent, const char *name) : KParts::Factory(parent, name)
 {
@@ -50,10 +50,10 @@ KSVGPluginFactory::KSVGPluginFactory(TQObject *parent, const char *name) : KPart
 KSVGPluginFactory::~KSVGPluginFactory()
 {
  	delete s_instance;
-	s_instance = 0;
+	s_instance = nullptr;
 	delete s_about;
 	
-	s_about = 0;
+	s_about = nullptr;
 }
 
 KParts::Part *KSVGPluginFactory::createPartObject(TQWidget *parentWidget, const char *wname, TQObject *parent, const char *name, const char *, const TQStringList &args)
@@ -79,11 +79,11 @@ TDEInstance *KSVGPluginFactory::instance()
 {
 	if(!s_instance)
 	{
-		s_about = new TDEAboutData("ksvg", I18N_NOOP("KSVG"), "0.1", "KSVG\nFreedom for veKtors",TDEAboutData::License_GPL_V2,"(c) 2001-2003, The KSVG Team",0,"http://svg.kde.org");
-		s_about->addAuthor("Rob Buis", 0, "buis@kde.org");
-		s_about->addAuthor("Nikolas Zimmermann", 0, "wildfox@kde.org");
-		s_about->addCredit("Adrian Page", 0);
-		s_about->addCredit("Andreas Streichardt", 0, "mop@spaceregents.de");
+		s_about = new TDEAboutData("ksvg", I18N_NOOP("KSVG"), "0.1", "KSVG\nFreedom for veKtors",TDEAboutData::License_GPL_V2,"(c) 2001-2003, The KSVG Team",nullptr,"http://svg.kde.org");
+		s_about->addAuthor("Rob Buis", nullptr, "buis@kde.org");
+		s_about->addAuthor("Nikolas Zimmermann", nullptr, "wildfox@kde.org");
+		s_about->addCredit("Adrian Page", nullptr);
+		s_about->addCredit("Andreas Streichardt", nullptr, "mop@spaceregents.de");
 		s_instance = new TDEInstance(s_about);
 	}
 	

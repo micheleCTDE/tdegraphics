@@ -395,7 +395,7 @@ namespace KSVG
 		class SVPElement
 		{
 		public:
-			SVPElement() { svp = 0; element = 0; } 
+			SVPElement() { svp = nullptr; element = nullptr; }
 			~SVPElement();
 
 			_ArtSVP *svp;
