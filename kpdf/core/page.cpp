@@ -25,7 +25,7 @@
 
 KPDFPage::KPDFPage( uint page, float w, float h, int r )
     : m_number( page ), m_rotation( r ), m_width( w ), m_height( h ),
-    m_bookmarked( false ), m_text( 0 ), m_transition( 0 )
+    m_bookmarked( false ), m_text( nullptr ), m_transition( nullptr )
 {
     setRotation( r );
 }
@@ -84,7 +84,7 @@ bool KPDFPage::hasPixmap( int id, int width, int height ) const
 
 bool KPDFPage::hasSearchPage() const
 {
-    return m_text != 0;
+    return m_text != nullptr;
 }
 
 bool KPDFPage::hasBookmark() const
@@ -121,14 +121,14 @@ bool KPDFPage::hasHighlights( int s_id ) const
 
 bool KPDFPage::hasTransition() const
 {
-    return m_transition != 0;
+    return m_transition != nullptr;
 }
 
 
 NormalizedRect * KPDFPage::findText( const TQString & text, bool strictCase, NormalizedRect * lastRect ) const
 {
     if ( text.isEmpty() )
-        return 0;
+        return nullptr;
 
     // create a xpf's Unicode (unsigned int) array for the given text
     const TQChar * str = text.unicode();
@@ -169,7 +169,7 @@ NormalizedRect * KPDFPage::findText( const TQString & text, bool strictCase, Nor
     // if the page was found, return a new normalizedRect
     if ( found )
         return new NormalizedRect( sLeft / m_width, sTop / m_height, sRight / m_width, sBottom / m_height );
-    return 0;
+    return nullptr;
 }
 
 const TQString KPDFPage::getText( const NormalizedRect & rect ) const
@@ -192,7 +192,7 @@ const ObjectRect * KPDFPage::hasObject( ObjectRect::ObjectType type, double x, d
     for ( ; it != end; ++it )
         if ( (*it)->contains( x, y ) )
             if ((*it)->objectType() == type) return *it;
-    return 0;
+    return nullptr;
 }
 
 const KPDFPageTransition * KPDFPage::getTransition() const

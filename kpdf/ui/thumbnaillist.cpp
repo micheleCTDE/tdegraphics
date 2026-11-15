@@ -65,7 +65,7 @@ class ThumbnailWidget : public TQWidget
 
 ThumbnailList::ThumbnailList( TQWidget *parent, KPDFDocument *document )
 	: TQScrollView( parent, "KPDF::Thumbnails", WNoAutoErase | WStaticContents ),
-	m_document( document ), m_selected( 0 ), m_delayTimer( 0 ), m_bookmarkOverlay( 0 )
+	m_document( document ), m_selected( nullptr ), m_delayTimer( nullptr ), m_bookmarkOverlay( nullptr )
 {
 	// set scrollbars
 	setHScrollBarMode( TQScrollView::AlwaysOff );
@@ -111,7 +111,7 @@ void ThumbnailList::notifySetup( const TQValueVector< KPDFPage * > & pages, bool
 		delete *tIt;
 	m_thumbnails.clear();
 	m_visibleThumbnails.clear();
-	m_selected = 0;
+	m_selected = nullptr;
 
 	if ( pages.count() < 1 )
 	{
@@ -171,7 +171,7 @@ void ThumbnailList::notifyViewportChanged( bool /*smoothMove*/ )
 	// deselect previous thumbnail
 	if ( m_selected )
 		m_selected->setSelected( false );
-	m_selected = 0;
+	m_selected = nullptr;
 
 	// select the page with viewport and ensure it's centered in the view
 	m_vectorIndex = 0;
@@ -305,7 +305,7 @@ void ThumbnailList::keyPressEvent( TQKeyEvent * keyEvent )
 	keyEvent->accept();
 	if ( m_selected )
 		m_selected->setSelected( false );
-	m_selected = 0;
+	m_selected = nullptr;
 	m_document->setViewportPage( nextPage );
 }
 
@@ -366,7 +366,7 @@ void ThumbnailList::viewportResizeEvent( TQResizeEvent * e )
 	if ( m_bookmarkOverlay )
 	{
 		delete m_bookmarkOverlay;
-		m_bookmarkOverlay = 0;
+		m_bookmarkOverlay = nullptr;
 	}
 
 	// update Thumbnails since width has changed or height has increased
@@ -432,7 +432,7 @@ void ThumbnailList::slotDelayTimeout()
     if ( expectedWidth > 10 )
         m_bookmarkOverlay = new TQPixmap( DesktopIcon( "attach", expectedWidth ) );
     else
-        m_bookmarkOverlay = 0;
+        m_bookmarkOverlay = nullptr;
 
     // request pixmaps
     slotRequestVisiblePixmaps();
@@ -453,7 +453,7 @@ void ThumbnailList::delayedRequestVisiblePixmaps( int delayMs )
 /** ThumbnailWidget implementation **/
 
 ThumbnailWidget::ThumbnailWidget( TQWidget * parent, const KPDFPage * kp, ThumbnailList * tl )
-    : TQWidget( parent, 0, WNoAutoErase ), m_tl( tl ), m_page( kp ),
+    : TQWidget( parent, nullptr, WNoAutoErase ), m_tl( tl ), m_page( kp ),
     m_selected( false ), m_pixmapWidth( 10 ), m_pixmapHeight( 10 )
 {
     m_labelNumber = m_page->number() + 1;

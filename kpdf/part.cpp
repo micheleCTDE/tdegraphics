@@ -115,7 +115,7 @@ unsigned int Part::m_count = 0;
 Part::Part(TQWidget *parentWidget, const char *widgetName,
            TQObject *parent, const char *name,
            const TQStringList & /*args*/ )
-	: DCOPObject("kpdf"), KParts::ReadOnlyPart(parent, name), m_showMenuBarAction(0), m_showFullScreenAction(0),
+	: DCOPObject("kpdf"), KParts::ReadOnlyPart(parent, name), m_showMenuBarAction(nullptr), m_showFullScreenAction(nullptr),
 	m_actionsSearched(false), m_searchStarted(false), m_printable(false)
 {
 	// connect the started signal to tell the job the mimetypes we like
@@ -135,7 +135,7 @@ Part::Part(TQWidget *parentWidget, const char *widgetName,
 	//if ( m_count ) TODO check if we need to insert these lines..
 	//	delete globalParams;
 	globalParams = new GlobalParams("");
-	globalParams->setupBaseFonts(NULL);
+	globalParams->setupBaseFonts(nullptr);
 	m_count++;
 
 	// we need an instance
@@ -394,7 +394,7 @@ TDEAboutData* Part::createAboutData()
 	// which the part's rc file is installed ('partrcdir' in the
 	// Makefile)
 	TDEAboutData* aboutData = new TDEAboutData("kpdfpart", I18N_NOOP("KPDF::Part"), "0.1");
-	aboutData->addAuthor("Wilco Greven", 0, "greven@kde.org");
+	aboutData->addAuthor("Wilco Greven", nullptr, "greven@kde.org");
 	return aboutData;
 }
 
@@ -622,7 +622,7 @@ void Part::slotDoFileDirty()
   {
     m_viewportDirty = m_document->viewport();
     m_dirtyToolboxIndex = m_toolBox->currentIndex();
-    m_wasPresentationOpen = ((PresentationWidget*)m_presentationWidget != 0);
+    m_wasPresentationOpen = ((PresentationWidget*)m_presentationWidget != nullptr);
     m_pageView->showText(i18n("Reloading the document..."), 0);
   }
 
@@ -724,7 +724,7 @@ void Part::saveSplitterSize()
 class KPDFGotoPageDialog : public KDialogBase
 {
 public:
-	KPDFGotoPageDialog(TQWidget *p, int current, int max) : KDialogBase(p, 0L, true, i18n("Go to Page"), Ok | Cancel, Ok) {
+	KPDFGotoPageDialog(TQWidget *p, int current, int max) : KDialogBase(p, nullptr, true, i18n("Go to Page"), Ok | Cancel, Ok) {
 		TQWidget *w = new TQWidget(this);
 		setMainWidget(w);
 
@@ -839,7 +839,7 @@ void Part::slotSaveFileAs()
         }
 
         if ( !TDEIO::NetAccess::file_copy( m_file, saveURL, -1, true ) )
-            KMessageBox::information( 0, i18n("File could not be saved in '%1'. Try to save it to another location.").arg( saveURL.prettyURL() ) );
+            KMessageBox::information( nullptr, i18n("File could not be saved in '%1'. Try to save it to another location.").arg( saveURL.prettyURL() ) );
     }
 }
 

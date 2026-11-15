@@ -36,7 +36,7 @@ TQ_OBJECT
         void slotExecuted(TQListViewItem *i);
 
     private:
-        void addChildren( const TQDomNode & parentNode, TDEListViewItem * parentItem = 0 );
+        void addChildren( const TQDomNode & parentNode, TDEListViewItem * parentItem = nullptr );
         DocumentViewport getViewport( const TQDomElement &e ) const;
         KPDFDocument *m_document;
 };

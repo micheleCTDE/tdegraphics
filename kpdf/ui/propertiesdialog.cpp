@@ -20,7 +20,7 @@
 #include "core/document.h"
 
 PropertiesDialog::PropertiesDialog(TQWidget *parent, KPDFDocument *doc)
-  : KDialogBase( Tabbed, i18n( "Unknown File" ), Ok, Ok, parent, 0, true, true )
+  : KDialogBase( Tabbed, i18n( "Unknown File" ), Ok, Ok, parent, nullptr, true, true )
 {
   // Properties
   TQFrame *page = addPage(i18n("Properties"));
@@ -71,7 +71,7 @@ PropertiesDialog::PropertiesDialog(TQWidget *parent, KPDFDocument *doc)
   }
 
   // Fonts
-  TQVBoxLayout *page2Layout = 0;
+  TQVBoxLayout *page2Layout = nullptr;
   if (doc->hasFonts())
   {
     TQFrame *page2 = addPage(i18n("Fonts"));

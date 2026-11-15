@@ -54,7 +54,7 @@ struct PresentationFrame
 
 PresentationWidget::PresentationWidget( TQWidget * parent, KPDFDocument * doc )
     : TQDialog( parent, "presentationWidget", true, WDestructiveClose | WStyle_NoBorder),
-    m_pressedLink( 0 ), m_handCursor( false ), m_document( doc ), m_frameIndex( -1 )
+    m_pressedLink( nullptr ), m_handCursor( false ), m_document( doc ), m_frameIndex( -1 )
 {
     // set look and geometry
     setBackgroundMode( TQt::NoBackground );
@@ -264,7 +264,7 @@ void PresentationWidget::mouseReleaseEvent( TQMouseEvent * e )
         const KPDFLink * link = getLink( e->x(), e->y() );
         if ( link == m_pressedLink )
             m_document->processLink( link );
-        m_pressedLink = 0;
+        m_pressedLink = nullptr;
     }
 }
 
@@ -376,7 +376,7 @@ const KPDFLink * PresentationWidget::getLink( int x, int y, TQRect * geometry ) 
     if ( geometry && !geometry->isNull() )
         geometry->setRect( 0, 0, -1, -1 );
     if ( m_frameIndex < 0 || m_frameIndex >= (int)m_frames.size() )
-        return 0;
+        return nullptr;
 
     // get frame, page and geometry
     const PresentationFrame * frame = m_frames[ m_frameIndex ];
@@ -389,12 +389,12 @@ const KPDFLink * PresentationWidget::getLink( int x, int y, TQRect * geometry ) 
 
     // no links outside the pages
     if ( nx < 0 || nx > 1 || ny < 0 || ny > 1 )
-        return 0;
+        return nullptr;
 
     // check if 1) there is an object and 2) it's a link
     const ObjectRect * object = page->hasObject( ObjectRect::Link, nx, ny );
     if ( !object )
-        return 0;
+        return nullptr;
 
     // compute link geometry if destination rect present
     if ( geometry )
@@ -417,7 +417,7 @@ void PresentationWidget::testCursorOnLink( int x, int y )
     if ( (link && !m_handCursor) || (!link && m_handCursor) )
     {
         // change cursor shape
-        m_handCursor = link != 0;
+        m_handCursor = link != nullptr;
         setCursor( m_handCursor ? KCursor::handCursor() : KCursor::arrowCursor());
 
         // set tooltip over link's rect
@@ -521,7 +521,7 @@ void PresentationWidget::generatePage()
 
     // start transition on pages that have one
     const KPDFPageTransition * transition = m_frameIndex != -1 ?
-        m_frames[ m_frameIndex ]->page->getTransition() : 0;
+        m_frames[ m_frameIndex ]->page->getTransition() : nullptr;
     if ( transition )
         initTransition( transition );
     else {

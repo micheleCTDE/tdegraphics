@@ -192,18 +192,18 @@ PageView::PageView( TQWidget *parent, KPDFDocument *document )
     d->mouseMidStartY = -1;
     d->mouseOnRect = false;
     d->typeAheadActive = false;
-    d->findTimeoutTimer = 0;
+    d->findTimeoutTimer = nullptr;
     d->viewportMoveActive = false;
-    d->viewportMoveTimer = 0;
+    d->viewportMoveTimer = nullptr;
     d->scrollIncrement = 0;
-    d->autoScrollTimer = 0;
-    d->delayResizeTimer = 0;
+    d->autoScrollTimer = nullptr;
+    d->delayResizeTimer = nullptr;
     d->dirtyLayout = false;
     d->blockViewport = false;
     d->blockPixmapsRequest = false;
     d->messageWindow = new PageViewMessage(this);
     d->tip = new PageViewTip( this );
-    d->aPrevAction = 0;
+    d->aPrevAction = nullptr;
 
     // widget setup: setup focus, accept drops and track mouse
     viewport()->setFocusProxy( this );
@@ -238,7 +238,7 @@ PageView::~PageView()
     for ( ; dIt != dEnd; ++dIt )
         delete *dIt;
     delete d->tip;
-    d->tip = 0;
+    d->tip = nullptr;
     d->document->removeObserver( this );
     delete d;
 }
@@ -381,7 +381,7 @@ void PageView::notifyViewportChanged( bool smoothMove )
 
     // find PageViewItem matching the viewport description
     const DocumentViewport & vp = d->document->viewport();
-    PageViewItem * item = 0;
+    PageViewItem * item = nullptr;
     TQValueVector< PageViewItem * >::iterator iIt = d->items.begin(), iEnd = d->items.end();
     for ( ; iIt != iEnd; ++iIt )
         if ( (*iIt)->pageNumber() == vp.pageNumber )
@@ -794,7 +794,7 @@ void PageView::keyPressEvent( TQKeyEvent * e )
             if ( d->aPrevAction )
             {
                 d->aPrevAction->activate();
-                d->aPrevAction = 0;
+                d->aPrevAction = nullptr;
             }
             break;
         case Key_Shift:
@@ -978,7 +978,7 @@ void PageView::contentsMouseReleaseEvent( TQMouseEvent * e )
     {
         // ..except for right Clicks (emitted even it viewport is empty)
         if ( e->button() == TQt::RightButton )
-            emit rightClick( 0, e->globalPos() );
+            emit rightClick( nullptr, e->globalPos() );
         return;
     }
 
@@ -1040,7 +1040,7 @@ void PageView::contentsMouseReleaseEvent( TQMouseEvent * e )
             {
                 // right click (if not within 5 px of the press point, the mode
                 // had been already changed to 'Selection' instead of 'Normal')
-                emit rightClick( pageItem ? pageItem->page() : 0, e->globalPos() );
+                emit rightClick( pageItem ? pageItem->page() : nullptr, e->globalPos() );
             }
             }break;
 
@@ -1083,7 +1083,7 @@ void PageView::contentsMouseReleaseEvent( TQMouseEvent * e )
             if (d->mouseSelectionRect.isNull() && rightButton) 
 	    {
 	    	 PageViewItem * pageItem = pickItemOnPoint( e->x(), e->y() );
-	    	 emit rightClick( pageItem ? pageItem->page() : 0, e->globalPos() );
+		 emit rightClick( pageItem ? pageItem->page() : nullptr, e->globalPos() );
 	    }
 	    
             // if a selection is defined, display a popup
@@ -1098,7 +1098,7 @@ void PageView::contentsMouseReleaseEvent( TQMouseEvent * e )
                 if ( d->aPrevAction )
                 {
                     d->aPrevAction->activate();
-                    d->aPrevAction = 0;
+                    d->aPrevAction = nullptr;
                 }
                 break;
             }
@@ -1232,7 +1232,7 @@ void PageView::contentsMouseReleaseEvent( TQMouseEvent * e )
             if ( d->aPrevAction )
             {
                 d->aPrevAction->activate();
-                d->aPrevAction = 0;
+                d->aPrevAction = nullptr;
             }
             }break;
 
@@ -1423,7 +1423,7 @@ void PageView::updateItemSize( PageViewItem * item, int colWidth, int rowHeight 
 
 PageViewItem * PageView::pickItemOnPoint( int x, int y )
 {
-    PageViewItem * item = 0;
+    PageViewItem * item = nullptr;
     TQValueList< PageViewItem * >::iterator iIt = d->visibleItems.begin(), iEnd = d->visibleItems.end();
     for ( ; iIt != iEnd; ++iIt )
     {
@@ -1512,7 +1512,7 @@ void PageView::updateZoom( ZoomMode newZoomMode )
     }
 
     float newFactor = d->zoomFactor;
-    TDEAction * checkedZoomAction = 0;
+    TDEAction * checkedZoomAction = nullptr;
     switch ( newZoomMode )
     {
         case ZoomFixed:{ //ZoomFixed case

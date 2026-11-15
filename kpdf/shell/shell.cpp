@@ -47,7 +47,7 @@
 using namespace KPDF;
 
 Shell::Shell()
-  : DCOPObject("KPDFShellDCOPIface"), KParts::MainWindow(0, "KPDF::Shell"),
+  : DCOPObject("KPDFShellDCOPIface"), KParts::MainWindow(nullptr, "KPDF::Shell"),
     m_menuBarWasShown(true),
     m_toolBarWasShown(true),
     m_shuttingDown(false),
@@ -61,7 +61,7 @@ Shell::Shell()
 }
 
 Shell::Shell(const KURL &url)
-  : DCOPObject("KPDFShellDCOPIface"), KParts::MainWindow(0, "KPDF::Shell"),
+  : DCOPObject("KPDFShellDCOPIface"), KParts::MainWindow(nullptr, "KPDF::Shell"),
     m_menuBarWasShown(true),
     m_toolBarWasShown(true),
     m_shuttingDown(false),

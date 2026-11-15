@@ -39,7 +39,7 @@
 
 KPDFOutputDev::KPDFOutputDev( SplashColor paperColor )
     : SplashOutputDev( splashModeRGB8, 4, false, paperColor ),
-    m_doc( 0 ), m_pixmap( 0 ), m_image( 0 )
+    m_doc( nullptr ), m_pixmap( nullptr ), m_image( nullptr )
 {
 }
 
@@ -69,14 +69,14 @@ void KPDFOutputDev::setParams( int width, int height, bool genL, bool genI, bool
 TQPixmap * KPDFOutputDev::takePixmap()
 {
     TQPixmap * pix = m_pixmap;
-    m_pixmap = 0;
+    m_pixmap = nullptr;
     return pix;
 }
 
 TQImage * KPDFOutputDev::takeImage()
 {
     TQImage * img = m_image;
-    m_image = 0;
+    m_image = nullptr;
     return img;
 }
 
@@ -138,7 +138,7 @@ void KPDFOutputDev::endPage()
 
     // destroy the shared descriptor and (###) unload underlying xpdf bitmap
     delete img;
-    SplashOutputDev::startPage( 0, NULL );
+    SplashOutputDev::startPage( 0, nullptr );
 }
 
 void KPDFOutputDev::processLink( Link * link, Catalog * catalog )
@@ -202,7 +202,7 @@ void KPDFOutputDev::drawImage( GfxState *state, Object *ref, Stream *str,
                    nr = (double)(left + width) / (double)m_pixmapWidth,
                    nb = (double)(top + height) / (double)m_pixmapHeight;
             // create the rect using normalized coords and set it of KPDFImage type
-            ObjectRect * rect = new ObjectRect( nl, nt, nr, nb, ObjectRect::Image, 0 );
+            ObjectRect * rect = new ObjectRect( nl, nt, nr, nb, ObjectRect::Image, nullptr );
             // add the ObjectRect to the vector container
             m_rects.push_back( rect );
         }
@@ -226,20 +226,20 @@ void KPDFOutputDev::clear()
     if ( m_pixmap )
     {
         delete m_pixmap;
-        m_pixmap = 0;
+        m_pixmap = nullptr;
     }
     // delete image
     if ( m_image )
     {
         delete m_image;
-        m_image = 0;
+        m_image = nullptr;
     }
 }
 
 KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
 // note: this function is called when processing a page, when the MUTEX is already LOCKED
 {
-    KPDFLink * link = NULL;
+    KPDFLink * link = nullptr;
     if ( a ) switch ( a->getKind() )
     {
         case actionGoTo:
@@ -264,7 +264,7 @@ KPDFLink * KPDFOutputDev::generateLink( LinkAction * a )
             {
             LinkLaunch * e = (LinkLaunch *)a;
             GString * p = e->getParams();
-            link = new KPDFLinkExecute( e->getFileName()->getCString(), p ? p->getCString() : 0 );
+            link = new KPDFLinkExecute( e->getFileName()->getCString(), p ? p->getCString() : nullptr );
             }
             break;
 

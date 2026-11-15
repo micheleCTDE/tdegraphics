@@ -69,8 +69,8 @@
  */
 
 PDFGenerator::PDFGenerator( KPDFDocument * doc )
-    : Generator( doc ), pdfdoc( 0 ), kpdfOutputDev( 0 ), ready( true ),
-    pixmapRequest( 0 ), docInfoDirty( true ), docSynopsisDirty( true )
+    : Generator( doc ), pdfdoc( nullptr ), kpdfOutputDev( nullptr ), ready( true ),
+    pixmapRequest( nullptr ), docInfoDirty( true ), docSynopsisDirty( true )
 {
     // generate kpdfOutputDev and cache page color
     reparseConfig();
@@ -105,12 +105,12 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
     }
 #endif
     // create PDFDoc for the given file
-    pdfdoc = new PDFDoc( new GString( TQFile::encodeName( filePath ) ), 0, 0 );
+    pdfdoc = new PDFDoc( new GString( TQFile::encodeName( filePath ) ), nullptr, nullptr );
 
     // if the file didn't open correctly it might be encrypted, so ask for a pass
     bool firstInput = true;
     bool triedWallet = false;
-    TDEWallet::Wallet * wallet = 0;
+    TDEWallet::Wallet * wallet = nullptr;
     int keep = 1;
     while ( !pdfdoc->isOk() && pdfdoc->getErrorCode() == errEncrypted )
     {
@@ -147,7 +147,7 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
             firstInput = false;
 
             // if the user presses cancel, abort opening
-            if ( KPasswordDialog::getPassword( password, prompt, wallet ? &keep : 0 ) != KPasswordDialog::Accepted )
+            if ( KPasswordDialog::getPassword( password, prompt, wallet ? &keep : nullptr ) != KPasswordDialog::Accepted )
             break;
         }
 
@@ -167,7 +167,7 @@ bool PDFGenerator::loadDocument( const TQString & filePath, TQValueVector<KPDFPa
     if ( !pdfdoc->isOk() )
     {
         delete pdfdoc;
-        pdfdoc = 0;
+        pdfdoc = nullptr;
         return false;
     }
 
@@ -237,15 +237,15 @@ const DocumentSynopsis * PDFGenerator::generateDocumentSynopsis()
         return &docSyn;
 
     if ( !pdfdoc )
-        return NULL;
+        return nullptr;
 
     Outline * outline = pdfdoc->getOutline();
     if ( !outline )
-        return NULL;
+        return nullptr;
 
     GList * items = outline->getItems();
     if ( !items || items->getLength() < 1 )
-        return NULL;
+        return nullptr;
 
     docLock.lock();
     docSyn = DocumentSynopsis();
@@ -342,7 +342,7 @@ void PDFGenerator::generatePixmap( PixmapRequest * request )
 void PDFGenerator::generateSyncTextPage( KPDFPage * page )
 {
     // build a TextPage...
-    TextOutputDev td(NULL, gTrue, gFalse, gFalse);
+    TextOutputDev td(nullptr, gTrue, gFalse, gFalse);
     docLock.lock();
     pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
     // ..and attach it to the page
@@ -379,7 +379,7 @@ void PDFGenerator::putFontInfo(TDEListView *list)
 
     docLock.lock();
 
-    fonts = NULL;
+    fonts = nullptr;
     fontsLen = fontsSize = 0;
     TQValueVector<Ref> visitedXObjects;
     for (pg = 1; pg <= pdfdoc->getNumPages(); ++pg)
@@ -624,7 +624,7 @@ void PDFGenerator::scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int 
     int i;
 
     // scan the fonts in this resource dictionary
-    gfxFontDict = NULL;
+    gfxFontDict = nullptr;
     resDict->lookupNF("Font", &obj1);
     if (obj1.isRef())
     {
@@ -638,7 +638,7 @@ void PDFGenerator::scanFonts(Dict *resDict, TDEListView *list, Ref **fonts, int 
     }
     else if (obj1.isDict())
     {
-        gfxFontDict = new GfxFontDict(pdfdoc->getXRef(), NULL, obj1.getDict());
+        gfxFontDict = new GfxFontDict(pdfdoc->getXRef(), nullptr, obj1.getDict());
     }
     if (gfxFontDict)
     {
@@ -1096,9 +1096,9 @@ PDFPixmapGeneratorThread::PDFPixmapGeneratorThread( PDFGenerator * gen )
     : d( new PPGThreadPrivate() )
 {
     d->generator = gen;
-    d->currentRequest = 0;
-    d->m_image = 0;
-    d->m_textPage = 0;
+    d->currentRequest = nullptr;
+    d->m_image = nullptr;
+    d->m_textPage = nullptr;
     d->m_rectsTaken = true;
 }
 
@@ -1157,20 +1157,20 @@ void PDFPixmapGeneratorThread::endGeneration()
     }
 #endif
     // reset internal members preparing for a new generation
-    d->currentRequest = 0;
+    d->currentRequest = nullptr;
 }
 
 TQImage * PDFPixmapGeneratorThread::takeImage() const
 {
     TQImage * img = d->m_image;
-    d->m_image = 0;
+    d->m_image = nullptr;
     return img;
 }
 
 TextPage * PDFPixmapGeneratorThread::takeTextPage() const
 {
     TextPage * tp = d->m_textPage;
-    d->m_textPage = 0;
+    d->m_textPage = nullptr;
     return tp;
 }
 
@@ -1224,7 +1224,7 @@ void PDFPixmapGeneratorThread::run()
 
     if ( genTextPage )
     {
-        TextOutputDev td(NULL, gTrue, gFalse, gFalse);
+        TextOutputDev td(nullptr, gTrue, gFalse, gFalse);
         d->generator->pdfdoc->displayPage( &td, page->number()+1, 72, 72, 0, false, true, false );
         // ..and attach it to the page
         d->m_textPage = td.takeText();
