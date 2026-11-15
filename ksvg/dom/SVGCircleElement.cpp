@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGCircleElement::SVGCircleElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGTransformable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGCircleElement::SVGCircleElement(const SVGCircleElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), impl(0)
+SVGCircleElement::SVGCircleElement(const SVGCircleElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -73,18 +73,18 @@ SVGCircleElement::~SVGCircleElement()
 
 SVGAnimatedLength SVGCircleElement::cx()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->cx());
 }
 
 SVGAnimatedLength SVGCircleElement::cy()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->cy());
 }
 
 SVGAnimatedLength SVGCircleElement::r()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->r());
 }

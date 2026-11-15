@@ -29,10 +29,10 @@ using namespace KSVG;
 
 SVGMarkerElement::SVGMarkerElement() : SVGElement(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGFitToViewBox()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGMarkerElement::SVGMarkerElement(const SVGMarkerElement &other) : SVGElement(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGFitToViewBox(other), impl(0)
+SVGMarkerElement::SVGMarkerElement(const SVGMarkerElement &other) : SVGElement(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGFitToViewBox(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -74,43 +74,43 @@ SVGMarkerElement::~SVGMarkerElement()
 
 SVGAnimatedLength SVGMarkerElement::refX() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->refX());
 }
 
 SVGAnimatedLength SVGMarkerElement::refY() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->refY());
 }
 
 SVGAnimatedEnumeration SVGMarkerElement::markerUnits() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->markerUnits());
 }
 
 SVGAnimatedLength SVGMarkerElement::markerWidth() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->markerWidth());
 }
 
 SVGAnimatedLength SVGMarkerElement::markerHeight() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->markerHeight());
 }
 
 SVGAnimatedEnumeration SVGMarkerElement::orientType() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->orientType());
 }
 
 SVGAnimatedAngle SVGMarkerElement::orientAngle() const
 {
-	if(!impl) return SVGAnimatedAngle(0);
+	if(!impl) return SVGAnimatedAngle(nullptr);
 	return SVGAnimatedAngle(impl->orientAngle());
 }
 

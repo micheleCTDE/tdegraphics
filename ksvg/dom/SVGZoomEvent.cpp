@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGZoomEvent::SVGZoomEvent() : DOM::UIEvent()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGZoomEvent::SVGZoomEvent(const SVGZoomEvent &other) : DOM::UIEvent(other), impl(0)
+SVGZoomEvent::SVGZoomEvent(const SVGZoomEvent &other) : DOM::UIEvent(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -68,7 +68,7 @@ SVGZoomEvent::~SVGZoomEvent()
 
 SVGRect SVGZoomEvent::zoomRectScreen() const
 {
-	if(!impl) return SVGRect(0);
+	if(!impl) return SVGRect(nullptr);
 	return SVGRect(impl->zoomRectScreen());
 }
 
@@ -80,7 +80,7 @@ float SVGZoomEvent::previousScale() const
 
 SVGPoint SVGZoomEvent::previousTranslate() const
 {
-	if(!impl) return SVGPoint(0);
+	if(!impl) return SVGPoint(nullptr);
 	return SVGPoint(impl->previousTranslate());
 }
 
@@ -92,6 +92,6 @@ float SVGZoomEvent::newScale() const
 
 SVGPoint SVGZoomEvent::newTranslate() const
 {
-	if(!impl) return SVGPoint(0);
+	if(!impl) return SVGPoint(nullptr);
 	return SVGPoint(impl->newTranslate());
 }

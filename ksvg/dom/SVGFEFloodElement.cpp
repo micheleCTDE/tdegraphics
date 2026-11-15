@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFEFloodElement::SVGFEFloodElement() : SVGElement(), SVGStylable(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEFloodElement::SVGFEFloodElement(const SVGFEFloodElement &other) : SVGElement(other), SVGStylable(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEFloodElement::SVGFEFloodElement(const SVGFEFloodElement &other) : SVGElement(other), SVGStylable(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -69,6 +69,6 @@ SVGFEFloodElement::~SVGFEFloodElement()
 
 SVGAnimatedString SVGFEFloodElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }

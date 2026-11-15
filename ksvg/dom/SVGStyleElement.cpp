@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGStyleElement::SVGStyleElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGStyleElement::SVGStyleElement(const SVGStyleElement &other) : SVGElement(other), impl(0)
+SVGStyleElement::SVGStyleElement(const SVGStyleElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

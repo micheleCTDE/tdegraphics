@@ -27,11 +27,11 @@ using namespace KSVG;
 
 SVGTextPathElement::SVGTextPathElement() : SVGTextContentElement(), SVGURIReference()
 {
-	impl = new SVGTextPathElementImpl(0);
+	impl = new SVGTextPathElementImpl(nullptr);
 	impl->ref();
 }
 
-SVGTextPathElement::SVGTextPathElement(const SVGTextPathElement &other) : SVGTextContentElement(other), SVGURIReference(other), impl(0)
+SVGTextPathElement::SVGTextPathElement(const SVGTextPathElement &other) : SVGTextContentElement(other), SVGURIReference(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,18 +70,18 @@ SVGTextPathElement::~SVGTextPathElement()
 
 SVGAnimatedLength SVGTextPathElement::startOffset() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->startOffset());
 }
 
 SVGAnimatedEnumeration SVGTextPathElement::method() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->method());
 }
 
 SVGAnimatedEnumeration SVGTextPathElement::spacing() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->spacing());
 }

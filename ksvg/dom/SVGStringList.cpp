@@ -30,7 +30,7 @@ SVGStringList::SVGStringList()
 	impl->ref();
 }
 
-SVGStringList::SVGStringList(const SVGStringList &other) : impl(0)
+SVGStringList::SVGStringList(const SVGStringList &other) : impl(nullptr)
 {
 	(*this) = other;
 }

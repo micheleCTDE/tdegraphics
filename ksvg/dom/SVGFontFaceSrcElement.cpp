@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGFontFaceSrcElement::SVGFontFaceSrcElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFontFaceSrcElement::SVGFontFaceSrcElement(const SVGFontFaceSrcElement &other) : SVGElement(other), impl(0)
+SVGFontFaceSrcElement::SVGFontFaceSrcElement(const SVGFontFaceSrcElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

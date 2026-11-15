@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGHKernElement::SVGHKernElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGHKernElement::SVGHKernElement(const SVGHKernElement &other) : SVGElement(other), impl(0)
+SVGHKernElement::SVGHKernElement(const SVGHKernElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

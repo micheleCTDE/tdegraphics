@@ -30,7 +30,7 @@ SVGAnimatedPathData::SVGAnimatedPathData()
 	impl->ref();
 }
 
-SVGAnimatedPathData::SVGAnimatedPathData(const SVGAnimatedPathData &other) : impl(0)
+SVGAnimatedPathData::SVGAnimatedPathData(const SVGAnimatedPathData &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,24 +66,24 @@ SVGAnimatedPathData::~SVGAnimatedPathData()
 
 SVGPathSegList SVGAnimatedPathData::pathSegList() const
 {
-	if(!impl) return SVGPathSegList(0);
+	if(!impl) return SVGPathSegList(nullptr);
 	return SVGPathSegList(impl->pathSegList());
 }
 
 SVGPathSegList SVGAnimatedPathData::normalizedPathSegList() const
 {
-	if(!impl) return SVGPathSegList(0);
+	if(!impl) return SVGPathSegList(nullptr);
 	return SVGPathSegList(impl->normalizedPathSegList());
 }
 
 SVGPathSegList SVGAnimatedPathData::animatedPathSegList() const
 {
-	if(!impl) return SVGPathSegList(0);
+	if(!impl) return SVGPathSegList(nullptr);
 	return SVGPathSegList(impl->animatedPathSegList());
 }
 
 SVGPathSegList SVGAnimatedPathData::animatedNormalizedPathSegList() const
 {
-	if(!impl) return SVGPathSegList(0);
+	if(!impl) return SVGPathSegList(nullptr);
 	return SVGPathSegList(impl->animatedNormalizedPathSegList());
 }

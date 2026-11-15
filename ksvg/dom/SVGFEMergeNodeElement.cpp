@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFEMergeNodeElement::SVGFEMergeNodeElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEMergeNodeElement::SVGFEMergeNodeElement(const SVGFEMergeNodeElement &other) : SVGElement(other), impl(0)
+SVGFEMergeNodeElement::SVGFEMergeNodeElement(const SVGFEMergeNodeElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,6 +67,6 @@ SVGFEMergeNodeElement::~SVGFEMergeNodeElement()
 
 SVGAnimatedString SVGFEMergeNodeElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }

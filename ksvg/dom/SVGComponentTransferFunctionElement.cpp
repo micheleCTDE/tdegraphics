@@ -28,10 +28,10 @@ using namespace KSVG;
 
 SVGComponentTransferFunctionElement::SVGComponentTransferFunctionElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGComponentTransferFunctionElement::SVGComponentTransferFunctionElement(const SVGComponentTransferFunctionElement &other) : SVGElement(other), impl(0)
+SVGComponentTransferFunctionElement::SVGComponentTransferFunctionElement(const SVGComponentTransferFunctionElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -69,42 +69,42 @@ SVGComponentTransferFunctionElement::~SVGComponentTransferFunctionElement()
 
 SVGAnimatedEnumeration SVGComponentTransferFunctionElement::type() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->type());
 }
 
 SVGAnimatedNumberList SVGComponentTransferFunctionElement::tableValues() const
 {
-	if(!impl) return SVGAnimatedNumberList(0);
+	if(!impl) return SVGAnimatedNumberList(nullptr);
 	return SVGAnimatedNumberList(impl->tableValues());
 }
 
 SVGAnimatedNumber SVGComponentTransferFunctionElement::slope() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->slope());
 }
 
 SVGAnimatedNumber SVGComponentTransferFunctionElement::intercept() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->intercept());
 }
 
 SVGAnimatedNumber SVGComponentTransferFunctionElement::amplitude() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->amplitude());
 }
 
 SVGAnimatedNumber SVGComponentTransferFunctionElement::exponent() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->exponent());
 }
 
 SVGAnimatedNumber SVGComponentTransferFunctionElement::offset() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->offset());
 }

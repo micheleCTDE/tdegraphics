@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFEComponentTransferElement::SVGFEComponentTransferElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEComponentTransferElement::SVGFEComponentTransferElement(const SVGFEComponentTransferElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEComponentTransferElement::SVGFEComponentTransferElement(const SVGFEComponentTransferElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -68,6 +68,6 @@ SVGFEComponentTransferElement::~SVGFEComponentTransferElement()
 
 SVGAnimatedString SVGFEComponentTransferElement::in1() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->in1());
 }

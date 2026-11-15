@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGCursorElement::SVGCursorElement() : SVGElement(), SVGURIReference(), SVGTests(), SVGExternalResourcesRequired()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGCursorElement::SVGCursorElement(const SVGCursorElement &other) : SVGElement(other), SVGURIReference(other), SVGTests(other), SVGExternalResourcesRequired(other), impl(0)
+SVGCursorElement::SVGCursorElement(const SVGCursorElement &other) : SVGElement(other), SVGURIReference(other), SVGTests(other), SVGExternalResourcesRequired(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,12 +70,12 @@ SVGCursorElement::~SVGCursorElement()
 
 SVGAnimatedLength SVGCursorElement::x() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x());
 }
 
 SVGAnimatedLength SVGCursorElement::y() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y());
 }

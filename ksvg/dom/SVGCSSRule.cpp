@@ -29,7 +29,7 @@ SVGCSSRule::SVGCSSRule() //: css::CSSRule()
 	impl->ref();
 }
 
-SVGCSSRule::SVGCSSRule(const SVGCSSRule &other) : /*css::CSSRule(),*/ impl(0)
+SVGCSSRule::SVGCSSRule(const SVGCSSRule &other) : /*css::CSSRule(),*/ impl(nullptr)
 {
 	(*this) = other;
 }

@@ -27,10 +27,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGExternalResourcesRequired::SVGExternalResourcesRequired()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGExternalResourcesRequired::SVGExternalResourcesRequired(const SVGExternalResourcesRequired &other) : impl(0)
+SVGExternalResourcesRequired::SVGExternalResourcesRequired(const SVGExternalResourcesRequired &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -58,6 +58,6 @@ SVGExternalResourcesRequired::~SVGExternalResourcesRequired()
 
 SVGAnimatedBoolean SVGExternalResourcesRequired::externalResourcesRequired() const
 {
-	if(!impl) return SVGAnimatedBoolean(0);
+	if(!impl) return SVGAnimatedBoolean(nullptr);
 	return SVGAnimatedBoolean(impl->externalResourcesRequired());
 }

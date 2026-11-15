@@ -31,7 +31,7 @@ SVGLength::SVGLength()
 	impl->ref();
 }
 
-SVGLength::SVGLength(const SVGLength &other) : impl(0)
+SVGLength::SVGLength(const SVGLength &other) : impl(nullptr)
 {
 	(*this) = other;
 }

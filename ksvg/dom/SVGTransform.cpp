@@ -30,7 +30,7 @@ SVGTransform::SVGTransform()
 	impl->ref();
 }
 
-SVGTransform::SVGTransform(const SVGTransform &other) : impl(0)
+SVGTransform::SVGTransform(const SVGTransform &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -70,7 +70,7 @@ unsigned short SVGTransform::type() const
 
 SVGMatrix SVGTransform::matrix() const
 {
-	if(!impl) return SVGMatrix(0);
+	if(!impl) return SVGMatrix(nullptr);
 	return SVGMatrix(impl->matrix());
 }
 

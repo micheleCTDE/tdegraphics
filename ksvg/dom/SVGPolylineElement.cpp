@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGPolylineElement::SVGPolylineElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGTransformable(), SVGAnimatedPoints()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGPolylineElement::SVGPolylineElement(const SVGPolylineElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGAnimatedPoints(other), impl(0)
+SVGPolylineElement::SVGPolylineElement(const SVGPolylineElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGAnimatedPoints(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -74,12 +74,12 @@ SVGPolylineElement::~SVGPolylineElement()
 
 SVGPointList SVGPolylineElement::points()
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->points());
 }
 
 SVGPointList SVGPolylineElement::animatedPoints()
 {
-	if(!impl) return SVGPointList(0);
+	if(!impl) return SVGPointList(nullptr);
 	return SVGPointList(impl->animatedPoints());
 }

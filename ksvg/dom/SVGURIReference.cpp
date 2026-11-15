@@ -56,6 +56,6 @@ SVGURIReference::~SVGURIReference()
 
 SVGAnimatedString SVGURIReference::href() const
 {
-	if(!impl) return SVGAnimatedString(0);
+	if(!impl) return SVGAnimatedString(nullptr);
 	return SVGAnimatedString(impl->href());
 }

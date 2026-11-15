@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGMissingGlyphElement::SVGMissingGlyphElement() : SVGElement(), SVGStylable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGMissingGlyphElement::SVGMissingGlyphElement(const SVGMissingGlyphElement &other) : SVGElement(other), SVGStylable(other), impl(0)
+SVGMissingGlyphElement::SVGMissingGlyphElement(const SVGMissingGlyphElement &other) : SVGElement(other), SVGStylable(other), impl(nullptr)
 {
 	(*this) = other;
 }

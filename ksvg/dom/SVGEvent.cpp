@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGEvent::SVGEvent() : DOM::Event()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGEvent::SVGEvent(const SVGEvent &other) : DOM::Event(other), impl(0)
+SVGEvent::SVGEvent(const SVGEvent &other) : DOM::Event(other), impl(nullptr)
 {
 	(*this) = other;
 }

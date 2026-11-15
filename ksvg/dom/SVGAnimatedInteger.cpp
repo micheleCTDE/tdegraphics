@@ -29,7 +29,7 @@ SVGAnimatedInteger::SVGAnimatedInteger()
 	impl->ref();
 }
 
-SVGAnimatedInteger::SVGAnimatedInteger(const SVGAnimatedInteger &other) : impl(0)
+SVGAnimatedInteger::SVGAnimatedInteger(const SVGAnimatedInteger &other) : impl(nullptr)
 {
 	(*this) = other;
 }

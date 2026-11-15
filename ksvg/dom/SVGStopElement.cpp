@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGStopElement::SVGStopElement() : SVGElement(), SVGStylable()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGStopElement::SVGStopElement(const SVGStopElement &other) : SVGElement(other), SVGStylable(other), impl(0)
+SVGStopElement::SVGStopElement(const SVGStopElement &other) : SVGElement(other), SVGStylable(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -68,6 +68,6 @@ SVGStopElement::~SVGStopElement()
 
 SVGAnimatedNumber SVGStopElement::offset() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->offset());
 }

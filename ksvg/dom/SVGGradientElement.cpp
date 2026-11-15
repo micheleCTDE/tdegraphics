@@ -27,10 +27,10 @@ using namespace KSVG;
 
 SVGGradientElement::SVGGradientElement() : SVGElement(), SVGURIReference(), SVGExternalResourcesRequired(), SVGStylable(), SVGUnitTypes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGGradientElement::SVGGradientElement(const SVGGradientElement &other) : SVGElement(other), SVGURIReference(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGUnitTypes(other), impl(0)
+SVGGradientElement::SVGGradientElement(const SVGGradientElement &other) : SVGElement(other), SVGURIReference(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGUnitTypes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -61,18 +61,18 @@ SVGGradientElement::~SVGGradientElement()
 
 SVGAnimatedEnumeration SVGGradientElement::gradientUnits() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->gradientUnits());
 }
 
 SVGAnimatedTransformList SVGGradientElement::gradientTransform() const
 {
-	if(!impl) return SVGAnimatedTransformList(0);
+	if(!impl) return SVGAnimatedTransformList(nullptr);
 	return SVGAnimatedTransformList(impl->gradientTransform());
 }
 
 SVGAnimatedEnumeration SVGGradientElement::spreadMethod() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->spreadMethod());
 }

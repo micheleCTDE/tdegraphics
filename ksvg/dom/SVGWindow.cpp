@@ -30,7 +30,7 @@ SVGWindow::SVGWindow()
 	impl->ref();
 }
 
-SVGWindow::SVGWindow(const SVGWindow &other) : impl(0)
+SVGWindow::SVGWindow(const SVGWindow &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -72,7 +72,7 @@ SVGWindow::~SVGWindow()
 
 SVGDocument SVGWindow::document() const
 {
-	if(!impl) return SVGDocument(0); // FIXME
+	if(!impl) return SVGDocument(nullptr); // FIXME
 	return impl->document();
 }
 

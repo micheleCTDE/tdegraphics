@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGMetadataElement::SVGMetadataElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGMetadataElement::SVGMetadataElement(const SVGMetadataElement &other) : SVGElement(other), impl(0)
+SVGMetadataElement::SVGMetadataElement(const SVGMetadataElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }

@@ -29,7 +29,7 @@ SVGAnimatedString::SVGAnimatedString()
 	impl->ref();
 }
 
-SVGAnimatedString::SVGAnimatedString(const SVGAnimatedString &other) : impl(0)
+SVGAnimatedString::SVGAnimatedString(const SVGAnimatedString &other) : impl(nullptr)
 {
 	(*this) = other;
 }

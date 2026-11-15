@@ -30,7 +30,7 @@ SVGNumberList::SVGNumberList()
 	impl->ref();
 }
 
-SVGNumberList::SVGNumberList(const SVGNumberList &other) : impl(0)
+SVGNumberList::SVGNumberList(const SVGNumberList &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -78,36 +78,36 @@ void SVGNumberList::clear()
 
 SVGNumber *SVGNumberList::initialize(SVGNumber *newItem)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->initialize(newItem->handle()));
 }
 
 SVGNumber *SVGNumberList::getItem(unsigned long index)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->getItem(index));
 }
 
 SVGNumber *SVGNumberList::insertItemBefore(SVGNumber *newItem, unsigned long index)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->insertItemBefore(newItem->handle(), index));
 }
 
 SVGNumber *SVGNumberList::replaceItem(SVGNumber *newItem, unsigned long index)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->replaceItem(newItem->handle(), index));
 }
 
 SVGNumber *SVGNumberList::removeItem(unsigned long index)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->removeItem(index));
 }
 
 SVGNumber *SVGNumberList::appendItem(SVGNumber *newItem)
 {
-	if(!impl) return new SVGNumber(0);
+	if(!impl) return new SVGNumber(nullptr);
 	return new SVGNumber(impl->appendItem(newItem->handle()));
 }

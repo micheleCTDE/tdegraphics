@@ -28,10 +28,10 @@ using namespace KSVG;
 
 SVGImageElement::SVGImageElement() : SVGElement(), SVGTests(), SVGLangSpace(), SVGExternalResourcesRequired(), SVGStylable(), SVGTransformable(), SVGURIReference()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGImageElement::SVGImageElement(const SVGImageElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGURIReference(other), impl(0)
+SVGImageElement::SVGImageElement(const SVGImageElement &other) : SVGElement(other), SVGTests(other), SVGLangSpace(other), SVGExternalResourcesRequired(other), SVGStylable(other), SVGTransformable(other), SVGURIReference(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -75,30 +75,30 @@ SVGImageElement::~SVGImageElement()
 
 SVGAnimatedLength SVGImageElement::x()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x());
 }
 
 SVGAnimatedLength SVGImageElement::y()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y());
 }
 
 SVGAnimatedLength SVGImageElement::width()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->width());
 }
 
 SVGAnimatedLength SVGImageElement::height()
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->height());
 }
 
 SVGAnimatedPreserveAspectRatio SVGImageElement::preserveAspectRatio() const
 {
-	if(!impl) return SVGAnimatedPreserveAspectRatio(0);
+	if(!impl) return SVGAnimatedPreserveAspectRatio(nullptr);
 	return SVGAnimatedPreserveAspectRatio(impl->preserveAspectRatio());
 }

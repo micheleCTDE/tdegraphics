@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGLinearGradientElement::SVGLinearGradientElement() : SVGGradientElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGLinearGradientElement::SVGLinearGradientElement(const SVGLinearGradientElement &other) : SVGGradientElement(other), impl(0)
+SVGLinearGradientElement::SVGLinearGradientElement(const SVGLinearGradientElement &other) : SVGGradientElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,24 +67,24 @@ SVGLinearGradientElement::~SVGLinearGradientElement()
 
 SVGAnimatedLength SVGLinearGradientElement::x1() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x1());
 }
 
 SVGAnimatedLength SVGLinearGradientElement::y1() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y1());
 }
 
 SVGAnimatedLength SVGLinearGradientElement::x2() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->x2());
 }
 
 SVGAnimatedLength SVGLinearGradientElement::y2() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->y2());
 }

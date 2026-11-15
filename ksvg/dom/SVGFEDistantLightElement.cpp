@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFEDistantLightElement::SVGFEDistantLightElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEDistantLightElement::SVGFEDistantLightElement(const SVGFEDistantLightElement &other) : SVGElement(other), impl(0)
+SVGFEDistantLightElement::SVGFEDistantLightElement(const SVGFEDistantLightElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,12 +67,12 @@ SVGFEDistantLightElement::~SVGFEDistantLightElement()
 
 SVGAnimatedNumber SVGFEDistantLightElement::azimuth() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->azimuth());
 }
 
 SVGAnimatedNumber SVGFEDistantLightElement::elevation() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->elevation());
 }

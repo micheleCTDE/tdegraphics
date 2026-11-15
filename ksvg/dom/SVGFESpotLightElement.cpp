@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFESpotLightElement::SVGFESpotLightElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFESpotLightElement::SVGFESpotLightElement(const SVGFESpotLightElement &other) : SVGElement(other), impl(0)
+SVGFESpotLightElement::SVGFESpotLightElement(const SVGFESpotLightElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,48 +67,48 @@ SVGFESpotLightElement::~SVGFESpotLightElement()
 
 SVGAnimatedNumber SVGFESpotLightElement::x() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->x());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::y() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->y());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::z() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->z());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::pointsAtX() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->pointsAtX());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::pointsAtY() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->pointsAtY());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::pointsAtZ() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->pointsAtZ());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::specularExponent() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->specularExponent());
 }
 
 SVGAnimatedNumber SVGFESpotLightElement::limitingConeAngle() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->limitingConeAngle());
 }

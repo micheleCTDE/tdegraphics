@@ -30,7 +30,7 @@ using namespace KSVG;
 
 SVGTextPositioningElement::SVGTextPositioningElement() : SVGTextContentElement()
 {
-	impl = new SVGTextPositioningElementImpl(0);
+	impl = new SVGTextPositioningElementImpl(nullptr);
 }
 
 SVGTextPositioningElement::SVGTextPositioningElement(const SVGTextPositioningElement &other) : SVGTextContentElement(other)

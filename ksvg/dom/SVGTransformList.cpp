@@ -80,48 +80,48 @@ void SVGTransformList::clear()
 
 SVGTransform *SVGTransformList::initialize(SVGTransform *newItem)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->initialize(newItem->handle()));
 }
 
 SVGTransform *SVGTransformList::getItem(unsigned long index)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->getItem(index));
 }
 
 SVGTransform *SVGTransformList::insertItemBefore(SVGTransform *newItem, unsigned long index)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->insertItemBefore(newItem->handle(), index));
 }
 
 SVGTransform *SVGTransformList::replaceItem(SVGTransform *newItem, unsigned long index)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->replaceItem(newItem->handle(), index));
 }
 
 SVGTransform *SVGTransformList::removeItem(unsigned long index)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->removeItem(index));
 }
 
 SVGTransform *SVGTransformList::appendItem(SVGTransform *newItem)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(impl->appendItem(newItem->handle()));
 }
 
 SVGTransform *SVGTransformList::createSVGTransformFromMatrix(SVGMatrix &matrix)
 {
-	if(!impl) return new SVGTransform(0);
+	if(!impl) return new SVGTransform(nullptr);
 	return new SVGTransform(SVGSVGElementImpl::createSVGTransformFromMatrix(matrix.handle()));
 }
 
 SVGTransform *SVGTransformList::consolidate()
 {
-	if(!impl || impl->numberOfItems()==0) return 0;
+	if(!impl || impl->numberOfItems()==0) return nullptr;
 	return new SVGTransform(impl->consolidate());
 }

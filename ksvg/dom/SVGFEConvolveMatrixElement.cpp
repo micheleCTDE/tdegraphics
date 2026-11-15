@@ -31,10 +31,10 @@ using namespace KSVG;
 
 SVGFEConvolveMatrixElement::SVGFEConvolveMatrixElement() : SVGElement(), SVGFilterPrimitiveStandardAttributes()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEConvolveMatrixElement::SVGFEConvolveMatrixElement(const SVGFEConvolveMatrixElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(0)
+SVGFEConvolveMatrixElement::SVGFEConvolveMatrixElement(const SVGFEConvolveMatrixElement &other) : SVGElement(other), SVGFilterPrimitiveStandardAttributes(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -73,66 +73,66 @@ SVGFEConvolveMatrixElement::~SVGFEConvolveMatrixElement()
 
 SVGAnimatedInteger SVGFEConvolveMatrixElement::orderX() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->orderX());
 }
 
 SVGAnimatedInteger SVGFEConvolveMatrixElement::orderY() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->orderY());
 }
 
 SVGAnimatedNumberList SVGFEConvolveMatrixElement::kernelMatrix() const
 {
-	if(!impl) return SVGAnimatedNumberList(0);
+	if(!impl) return SVGAnimatedNumberList(nullptr);
 	return SVGAnimatedNumberList(impl->kernelMatrix());
 }
 
 SVGAnimatedNumber SVGFEConvolveMatrixElement::divisor() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->divisor());
 }
 
 SVGAnimatedNumber SVGFEConvolveMatrixElement::bias() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->bias());
 }
 
 SVGAnimatedInteger SVGFEConvolveMatrixElement::targetX() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->targetX());
 }
 
 SVGAnimatedInteger SVGFEConvolveMatrixElement::targetY() const
 {
-	if(!impl) return SVGAnimatedInteger(0);
+	if(!impl) return SVGAnimatedInteger(nullptr);
 	return SVGAnimatedInteger(impl->targetY());
 }
 
 SVGAnimatedEnumeration SVGFEConvolveMatrixElement::edgeMode() const
 {
-	if(!impl) return SVGAnimatedEnumeration(0);
+	if(!impl) return SVGAnimatedEnumeration(nullptr);
 	return SVGAnimatedEnumeration(impl->edgeMode());
 }
 
 SVGAnimatedLength SVGFEConvolveMatrixElement::kernelUnitLengthX() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->kernelUnitLengthX());
 }
 
 SVGAnimatedLength SVGFEConvolveMatrixElement::kernelUnitLengthY() const
 {
-	if(!impl) return SVGAnimatedLength(0);
+	if(!impl) return SVGAnimatedLength(nullptr);
 	return SVGAnimatedLength(impl->kernelUnitLengthY());
 }
 
 SVGAnimatedBoolean SVGFEConvolveMatrixElement::preserveAlpha() const
 {
-	if(!impl) return SVGAnimatedBoolean(0);
+	if(!impl) return SVGAnimatedBoolean(nullptr);
 	return SVGAnimatedBoolean(impl->preserveAlpha());
 }

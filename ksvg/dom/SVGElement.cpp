@@ -27,10 +27,10 @@ using namespace KSVG;
 // There is no way to create a SVGElement this way! Use SVGDocument.
 SVGElement::SVGElement() : DOM::Element()
 {
-	impl = 0; // new SVGElementImpl(ownerDocument().createElement().handle());
+	impl = nullptr; // new SVGElementImpl(ownerDocument().createElement().handle());
 }
 
-SVGElement::SVGElement(const SVGElement &other) : DOM::Element(other), impl(0)
+SVGElement::SVGElement(const SVGElement &other) : DOM::Element(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -93,13 +93,13 @@ DOM::DOMString SVGElement::xmlbase()
 
 SVGSVGElement SVGElement::ownerSVGElement()
 {
-	if(!impl) return SVGSVGElement(0);
+	if(!impl) return SVGSVGElement(nullptr);
 	return impl->ownerSVGElement();
 }
 
 SVGElement SVGElement::viewportElement()
 {
-	if(!impl) return SVGElement(0);
+	if(!impl) return SVGElement(nullptr);
 	return impl->viewportElement();
 }
 

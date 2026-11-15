@@ -26,10 +26,10 @@ using namespace KSVG;
 // This class can't be constructed seperately.
 SVGLangSpace::SVGLangSpace()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGLangSpace::SVGLangSpace(const SVGLangSpace &other) : impl(0)
+SVGLangSpace::SVGLangSpace(const SVGLangSpace &other) : impl(nullptr)
 {
 	(*this) = other;
 }

@@ -25,10 +25,10 @@ using namespace KSVG;
 
 SVGTRefElement::SVGTRefElement() : SVGTextPositioningElement(), SVGURIReference()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGTRefElement::SVGTRefElement(const SVGTRefElement &other) : SVGTextPositioningElement(other), SVGURIReference(other), impl(0)
+SVGTRefElement::SVGTRefElement(const SVGTRefElement &other) : SVGTextPositioningElement(other), SVGURIReference(other), impl(nullptr)
 {
 	(*this) = other;
 }

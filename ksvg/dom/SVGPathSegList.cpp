@@ -77,36 +77,36 @@ void SVGPathSegList::clear()
 
 SVGPathSeg *SVGPathSegList::initialize(SVGPathSeg *newItem)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->initialize(newItem->handle()));
 }
 
 SVGPathSeg *SVGPathSegList::getItem(unsigned long index)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->getItem(index));
 }
 
 SVGPathSeg *SVGPathSegList::insertItemBefore(SVGPathSeg *newItem, unsigned long index)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->insertItemBefore(newItem->handle(), index));
 }
 
 SVGPathSeg *SVGPathSegList::replaceItem(SVGPathSeg *newItem, unsigned long index)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->replaceItem(newItem->handle(), index));
 }
 
 SVGPathSeg *SVGPathSegList::removeItem(unsigned long index)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->removeItem(index));
 }
 
 SVGPathSeg *SVGPathSegList::appendItem(SVGPathSeg *newItem)
 {
-	if(!impl) return new SVGPathSeg(0);
+	if(!impl) return new SVGPathSeg(nullptr);
 	return new SVGPathSeg(impl->appendItem(newItem->handle()));
 }

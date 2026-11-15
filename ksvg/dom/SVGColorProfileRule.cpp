@@ -30,7 +30,7 @@ SVGColorProfileRule::SVGColorProfileRule() : SVGCSSRule()
 	impl->ref();
 }
 
-SVGColorProfileRule::SVGColorProfileRule(const SVGColorProfileRule &other) : SVGCSSRule(), impl(0)
+SVGColorProfileRule::SVGColorProfileRule(const SVGColorProfileRule &other) : SVGCSSRule(), impl(nullptr)
 {
 	(*this) = other;
 }

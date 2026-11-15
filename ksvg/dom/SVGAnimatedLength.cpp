@@ -30,7 +30,7 @@ SVGAnimatedLength::SVGAnimatedLength()
 	impl->ref();
 }
 
-SVGAnimatedLength::SVGAnimatedLength(const SVGAnimatedLength &other) : impl(0)
+SVGAnimatedLength::SVGAnimatedLength(const SVGAnimatedLength &other) : impl(nullptr)
 {
 	(*this) = other;
 }
@@ -66,12 +66,12 @@ SVGAnimatedLength::~SVGAnimatedLength()
 
 SVGLength SVGAnimatedLength::baseVal() const
 {
-	if(!impl) return SVGLength(0);
+	if(!impl) return SVGLength(nullptr);
 		return SVGLength(impl->baseVal());
 }
 
 SVGLength SVGAnimatedLength::animVal() const
 {
-	if(!impl) return SVGLength(0);
+	if(!impl) return SVGLength(nullptr);
 		return SVGLength(impl->animVal());
 }

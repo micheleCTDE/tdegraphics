@@ -26,10 +26,10 @@ using namespace KSVG;
 
 SVGFEPointLightElement::SVGFEPointLightElement() : SVGElement()
 {
-	impl = 0;
+	impl = nullptr;
 }
 
-SVGFEPointLightElement::SVGFEPointLightElement(const SVGFEPointLightElement &other) : SVGElement(other), impl(0)
+SVGFEPointLightElement::SVGFEPointLightElement(const SVGFEPointLightElement &other) : SVGElement(other), impl(nullptr)
 {
 	(*this) = other;
 }
@@ -67,18 +67,18 @@ SVGFEPointLightElement::~SVGFEPointLightElement()
 
 SVGAnimatedNumber SVGFEPointLightElement::x() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->x());
 }
 
 SVGAnimatedNumber SVGFEPointLightElement::y() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->y());
 }
 
 SVGAnimatedNumber SVGFEPointLightElement::z() const
 {
-	if(!impl) return SVGAnimatedNumber(0);
+	if(!impl) return SVGAnimatedNumber(nullptr);
 	return SVGAnimatedNumber(impl->z());
 }
