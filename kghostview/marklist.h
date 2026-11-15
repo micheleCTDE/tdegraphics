@@ -58,7 +58,7 @@ class MarkList: public TQTable
   
 
 public:
-    MarkList( TQWidget* parent = 0, const char* name = 0, KGVMiniWidget* = 0 );
+    MarkList( TQWidget* parent = nullptr, const char* name = nullptr, KGVMiniWidget* = nullptr );
 
     TQValueList<int> markList() const;
     void insertItem( const TQString& text, int index = -1,

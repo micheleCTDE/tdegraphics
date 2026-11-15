@@ -37,7 +37,7 @@ KDSCErrorThreshold::KDSCErrorThreshold( int threshold,
 
 KDSCErrorHandler::Response KDSCErrorThreshold::error( const KDSCError& err )
 {
-    if( _errorHandler != 0 && err.severity() >= _threshold )
+    if( _errorHandler && err.severity() >= _threshold )
 	return _errorHandler->error( err );
     else
 	// Cancel is the default handling strategy for dsc_error_fn, so 

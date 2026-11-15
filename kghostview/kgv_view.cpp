@@ -79,8 +79,8 @@ KGVPart::KGVPart( TQWidget* parentWidget, const char*,
                   const TQStringList &args ) :
     KParts::ReadOnlyPart( parent, name ),
     _fitTimer( new TQTimer( this ) ),
-    _job( 0 ),
-    _mimetypeScanner( 0 ),
+    _job( nullptr ),
+    _mimetypeScanner( nullptr ),
     _dirtyHandler( new TQTimer( this ) ),
     _isGuiInitialized( false ),
     _isFileDirty( false ),
@@ -222,9 +222,9 @@ KGVPart::KGVPart( TQWidget* parentWidget, const char*,
     // TODO -- disable entry if there aren't any page names
 
     //-- View Menu ----------------------------------------------------------
-    _selectOrientation = new TDESelectAction( i18n( "&Orientation" ), 0, 0, 0,
+    _selectOrientation = new TDESelectAction( i18n( "&Orientation" ), 0, nullptr, nullptr,
                                     actionCollection(), "orientation_menu" );
-    _selectMedia       = new TDESelectAction( i18n( "Paper &Size" ), 0, 0, 0,
+    _selectMedia       = new TDESelectAction( i18n( "Paper &Size" ), 0, nullptr, nullptr,
                                     actionCollection(), "media_menu" );
 
     _flick = new TDEToggleAction( i18n( "No &Flicker" ), 0,
@@ -400,10 +400,10 @@ TDEAboutData* KGVPart::createAboutData()
                       "espen@kde.org" );
     about->addCredit( "Russell Lang of Ghostgum Software Pty Ltd",
 		      I18N_NOOP( "for contributing GSView's DSC parser." ),
-                      0,
+                      nullptr,
                       "http://www.ghostgum.com.au/" );
     about->addCredit( "The Ghostscript authors",
-                      0, 0,
+                      nullptr, nullptr,
 		      "http://www.cs.wisc.edu/~ghost/" );
     return about;
 }
@@ -420,9 +420,9 @@ bool KGVPart::closeURL()
     if ( _job )
     {
 	_job -> kill();
-	_job = 0;
+	_job = nullptr;
     }
-    if( _mimetypeScanner != 0 )
+    if( _mimetypeScanner )
 	_mimetypeScanner->abort();
     if( !m_file.isEmpty() )
         _fileWatcher->removeFile( m_file );
@@ -671,7 +671,7 @@ void KGVPart::openURLContinue()
     kdDebug(4500) << "KGVPart::openURLContinue()" << endl;
     if( m_url.isLocalFile() )
     {
-	emit started( 0 );
+	emit started( nullptr );
 	m_file = m_url.path();
 	document()->openFile( m_file, _mimetype );
     }
@@ -787,14 +787,14 @@ void KGVPart::slotMimetypeFinished( const TQString& type )
 	emit canceled( TQString() );
     else
 	openURLContinue();
-    _mimetypeScanner = 0;
+    _mimetypeScanner = nullptr;
 }
 
 void KGVPart::slotMimetypeError()
 {
     kdDebug(4500) << "KGVPart::slotMimetypeError()" << endl;
-    _mimetypeScanner = 0;
-    emit started( 0 );
+    _mimetypeScanner = nullptr;
+    emit started( nullptr );
     //kapp->processEvents();
     emit canceled( TQString() );
 }
@@ -805,7 +805,7 @@ void KGVPart::slotJobFinished( TDEIO::Job* job )
 
     kdDebug(4500) << "KGVPart::slotJobFinished" << endl;
 
-    _job = 0;
+    _job = nullptr;
 
     _tmpFile.close();
 
@@ -926,7 +926,7 @@ void KGVPart::slotFitToScreen()
 {
     kdDebug(4500) << "KGVPart::slotFitToScreen()" << endl;
     if ( _fitTimer->isActive() ) {
-	disconnect( _fitTimer, TQ_SIGNAL( timeout() ), this, 0 );
+	disconnect( _fitTimer, TQ_SIGNAL( timeout() ), this, nullptr );
 	connect( _fitTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( slotDoFitToScreen() ) );
     }
     else slotDoFitToScreen();
@@ -1010,7 +1010,7 @@ void KGVRun::foundMimeType( const TQString& mimetype )
     {
 	TDEIO::TransferJob *job = static_cast< TDEIO::TransferJob* >( m_job );
 	job->putOnHold();
-	m_job = 0;
+	m_job = nullptr;
     }
 
     _mimetype = mimetype;

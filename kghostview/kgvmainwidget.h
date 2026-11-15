@@ -29,7 +29,7 @@ class KGVMainWidget : public TQWidget
   
     
 public:
-    KGVMainWidget( TQWidget* parent = 0, const char* name = 0 );
+    KGVMainWidget( TQWidget* parent = nullptr, const char* name = nullptr );
 
 signals:
     void spacePressed();

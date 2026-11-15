@@ -49,7 +49,7 @@ class KPSWidget : public TQWidget
   
 
 public:
-    KPSWidget( TQWidget* parent = 0, const char* name = 0 );
+    KPSWidget( TQWidget* parent = nullptr, const char* name = nullptr );
     ~KPSWidget();
 
     /**

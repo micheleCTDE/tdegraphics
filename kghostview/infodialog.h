@@ -30,7 +30,7 @@ class InfoDialog : public KDialogBase
   
 
   public:
-    InfoDialog( TQWidget *parent=0, const char *name=0, bool modal=true );
+    InfoDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
     void setup( const TQString &fileName, const TQString &documentTitle,
 		const TQString &publicationDate );
 

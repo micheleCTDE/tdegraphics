@@ -41,7 +41,7 @@ class KGVMiniWidget : public TQObject
   
 
 public:
-    KGVMiniWidget( KGVPart* part, const char* name = 0 );
+    KGVMiniWidget( KGVPart* part, const char* name = nullptr );
 
     void setDocument( KGVDocument* document );
 
@@ -143,7 +143,7 @@ private:
     void setMagnification( double );
 
     KDSC* const dsc() const
-    { return _document ? _document->dsc() : 0; }
+    { return _document ? _document->dsc() : nullptr; }
     FILE* psFile() 
     { return document()->psFile(); }
     KGVDocument* const document() const 

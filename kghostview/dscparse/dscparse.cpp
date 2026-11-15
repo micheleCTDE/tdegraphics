@@ -152,55 +152,55 @@ dsc_private const int dsc_severity[] = {
 
 const CDSCMEDIA dsc_known_media[CDSC_KNOWN_MEDIA] = {
     /* These sizes taken from Ghostscript gs_statd.ps */
-    {"11x17", 792, 1224, 0, NULL, NULL, NULL},
-    {"A0", 2380, 3368, 0, NULL, NULL, NULL},
-    {"A1", 1684, 2380, 0, NULL, NULL, NULL}, 
-    {"A2", 1190, 1684, 0, NULL, NULL, NULL}, 
-    {"A3", 842, 1190, 0, NULL, NULL, NULL},
-    {"A4", 595, 842, 0, NULL, NULL, NULL},
-    {"A5", 421, 595, 0, NULL, NULL, NULL},
-    {"A6", 297, 421, 0, NULL, NULL, NULL}, 
-    {"A7", 210, 297, 0, NULL, NULL, NULL}, 
-    {"A8", 148, 210, 0, NULL, NULL, NULL}, 
-    {"A9", 105, 148, 0, NULL, NULL, NULL}, 
-    {"A10", 74, 105, 0, NULL, NULL, NULL}, 
-    {"B0", 2836, 4008, 0, NULL, NULL, NULL}, 
-    {"B1", 2004, 2836, 0, NULL, NULL, NULL}, 
-    {"B2", 1418, 2004, 0, NULL, NULL, NULL}, 
-    {"B3", 1002, 1418, 0, NULL, NULL, NULL}, 
-    {"B4", 709, 1002, 0, NULL, NULL, NULL}, /* ISO, but not Adobe standard */
-    {"B5", 501, 709, 0, NULL, NULL, NULL},  /* ISO, but not Adobe standard */
-    {"B6", 354, 501, 0, NULL, NULL, NULL}, 
-    {"C0", 2600, 3677, 0, NULL, NULL, NULL}, 
-    {"C1", 1837, 2600, 0, NULL, NULL, NULL},  
-    {"C2", 1298, 1837, 0, NULL, NULL, NULL}, 
-    {"C3", 918, 1298, 0, NULL, NULL, NULL}, 
-    {"C4", 649, 918, 0, NULL, NULL, NULL}, 
-    {"C5", 459, 649, 0, NULL, NULL, NULL}, 
-    {"C6", 323, 459, 0, NULL, NULL, NULL}, 
-    {"Ledger", 1224, 792, 0, NULL, NULL, NULL},
-    {"Legal", 612, 1008, 0, NULL, NULL, NULL},
-    {"Letter", 612, 792, 0, NULL, NULL, NULL},
-    {"Note", 612, 792, 0, NULL, NULL, NULL},
+    {"11x17", 792, 1224, 0, nullptr, nullptr, nullptr},
+    {"A0", 2380, 3368, 0, nullptr, nullptr, nullptr},
+    {"A1", 1684, 2380, 0, nullptr, nullptr, nullptr},
+    {"A2", 1190, 1684, 0, nullptr, nullptr, nullptr},
+    {"A3", 842, 1190, 0, nullptr, nullptr, nullptr},
+    {"A4", 595, 842, 0, nullptr, nullptr, nullptr},
+    {"A5", 421, 595, 0, nullptr, nullptr, nullptr},
+    {"A6", 297, 421, 0, nullptr, nullptr, nullptr},
+    {"A7", 210, 297, 0, nullptr, nullptr, nullptr},
+    {"A8", 148, 210, 0, nullptr, nullptr, nullptr},
+    {"A9", 105, 148, 0, nullptr, nullptr, nullptr},
+    {"A10", 74, 105, 0, nullptr, nullptr, nullptr},
+    {"B0", 2836, 4008, 0, nullptr, nullptr, nullptr},
+    {"B1", 2004, 2836, 0, nullptr, nullptr, nullptr},
+    {"B2", 1418, 2004, 0, nullptr, nullptr, nullptr},
+    {"B3", 1002, 1418, 0, nullptr, nullptr, nullptr},
+    {"B4", 709, 1002, 0, nullptr, nullptr, nullptr}, /* ISO, but not Adobe standard */
+    {"B5", 501, 709, 0, nullptr, nullptr, nullptr},  /* ISO, but not Adobe standard */
+    {"B6", 354, 501, 0, nullptr, nullptr, nullptr},
+    {"C0", 2600, 3677, 0, nullptr, nullptr, nullptr},
+    {"C1", 1837, 2600, 0, nullptr, nullptr, nullptr},
+    {"C2", 1298, 1837, 0, nullptr, nullptr, nullptr},
+    {"C3", 918, 1298, 0, nullptr, nullptr, nullptr},
+    {"C4", 649, 918, 0, nullptr, nullptr, nullptr},
+    {"C5", 459, 649, 0, nullptr, nullptr, nullptr},
+    {"C6", 323, 459, 0, nullptr, nullptr, nullptr},
+    {"Ledger", 1224, 792, 0, nullptr, nullptr, nullptr},
+    {"Legal", 612, 1008, 0, nullptr, nullptr, nullptr},
+    {"Letter", 612, 792, 0, nullptr, nullptr, nullptr},
+    {"Note", 612, 792, 0, nullptr, nullptr, nullptr},
 // ISO and JIS B sizes are different....
-    {"jisb0", 2916, 4128, 0, NULL, NULL, NULL},
-    {"jisb1", 2064, 2916, 0, NULL, NULL, NULL}, 
-    {"jisb2", 1458, 2064, 0, NULL, NULL, NULL}, 
-    {"jisb3", 1032, 1458, 0, NULL, NULL, NULL}, 
-    {"jisb4", 729, 1032, 0, NULL, NULL, NULL}, 
-    {"jisb5", 516, 729, 0, NULL, NULL, NULL}, 
-    {"jisb6", 363, 516, 0, NULL, NULL, NULL}, 
+    {"jisb0", 2916, 4128, 0, nullptr, nullptr, nullptr},
+    {"jisb1", 2064, 2916, 0, nullptr, nullptr, nullptr},
+    {"jisb2", 1458, 2064, 0, nullptr, nullptr, nullptr},
+    {"jisb3", 1032, 1458, 0, nullptr, nullptr, nullptr},
+    {"jisb4", 729, 1032, 0, nullptr, nullptr, nullptr},
+    {"jisb5", 516, 729, 0, nullptr, nullptr, nullptr},
+    {"jisb6", 363, 516, 0, nullptr, nullptr, nullptr},
 // U.S. CAD standard paper sizes
-    {"archE", 2592, 3456, 0, NULL, NULL, NULL}, 
-    {"archD", 1728, 2592, 0, NULL, NULL, NULL}, 
-    {"archC", 1296, 1728, 0, NULL, NULL, NULL}, 
-    {"archB", 864, 1296, 0, NULL, NULL, NULL}, 
-    {"archA", 648, 864, 0, NULL, NULL, NULL}, 
+    {"archE", 2592, 3456, 0, nullptr, nullptr, nullptr},
+    {"archD", 1728, 2592, 0, nullptr, nullptr, nullptr},
+    {"archC", 1296, 1728, 0, nullptr, nullptr, nullptr},
+    {"archB", 864, 1296, 0, nullptr, nullptr, nullptr},
+    {"archA", 648, 864, 0, nullptr, nullptr, nullptr},
 // Other paper sizes
-    {"flsa", 612, 936, 0, NULL, NULL, NULL}, /* U.S. foolscap */
-    {"flse", 612, 936, 0, NULL, NULL, NULL}, /* European foolscap */
-    {"halfletter", 396, 612, 0, NULL, NULL, NULL}, 
-    {NULL, 0, 0, 0, NULL, NULL, NULL}
+    {"flsa", 612, 936, 0, nullptr, nullptr, nullptr}, /* U.S. foolscap */
+    {"flse", 612, 936, 0, nullptr, nullptr, nullptr}, /* European foolscap */
+    {"halfletter", 396, 612, 0, nullptr, nullptr, nullptr},
+    {nullptr, 0, 0, 0, nullptr, nullptr, nullptr}
 };
 
 /* parser state */
@@ -242,8 +242,8 @@ CDSC *
 dsc_init(void *caller_data)
 {
     CDSC *dsc = (CDSC *)malloc(sizeof(CDSC));
-    if (dsc == NULL)
-	return NULL;
+    if (!dsc)
+	return nullptr;
     memset(dsc, 0, sizeof(CDSC));
     dsc->caller_data = caller_data;
 
@@ -259,8 +259,8 @@ dsc_init_with_alloc(
     void *closure_data)
 {
     CDSC *dsc = (CDSC *)memalloc(sizeof(CDSC), closure_data);
-    if (dsc == NULL)
-	return NULL;
+    if (!dsc)
+	return nullptr;
     memset(dsc, 0, sizeof(CDSC));
     dsc->caller_data = caller_data;
 
@@ -277,7 +277,7 @@ dsc_init_with_alloc(
 void 
 dsc_free(CDSC *dsc)
 {
-    if (dsc == NULL)
+    if (!dsc)
 	return;
     dsc_reset(dsc);
     dsc_memfree(dsc, dsc);
@@ -306,7 +306,7 @@ dsc_scan_data(CDSC *dsc, const char *data, int length)
     int bytes_read;
     int code = 0;
 
-    if (dsc == NULL)
+    if (!dsc)
 	return CDSC_ERROR;
 
     if (dsc->id == CDSC_NOTDSC)
@@ -446,7 +446,7 @@ dsc_fixup(CDSC *dsc)
 	return 0;
 
     /* flush last partial line */
-    dsc_scan_data(dsc, NULL, 0);
+    dsc_scan_data(dsc, nullptr, 0);
 
     /* Fix DSC error: code between %%EndSetup and %%Page */
     if (dsc->page_count && (dsc->page[0].begin != dsc->endsetup)
@@ -487,7 +487,7 @@ dsc_fixup(CDSC *dsc)
 
     /* Warnings and Errors that we can now identify */
     if ((dsc->page_count != dsc->page_pages)) {
-	int rc = dsc_error(dsc, CDSC_MESSAGE_PAGES_WRONG, NULL, 0);
+	int rc = dsc_error(dsc, CDSC_MESSAGE_PAGES_WRONG, nullptr, 0);
 	switch (rc) {
 	    case CDSC_RESPONSE_OK:
 		/* adjust incorrect page count */
@@ -500,9 +500,9 @@ dsc_fixup(CDSC *dsc)
 	}
     }
 
-    if (dsc->epsf && (dsc->bbox == (CDSCBBOX *)NULL)) {
+    if (dsc->epsf && !dsc->bbox) {
 	/* EPS files MUST include a BoundingBox */
-	int rc = dsc_error(dsc, CDSC_MESSAGE_EPS_NO_BBOX, NULL, 0);
+	int rc = dsc_error(dsc, CDSC_MESSAGE_EPS_NO_BBOX, nullptr, 0);
 	switch (rc) {
 	    case CDSC_RESPONSE_OK:
 		/* Assume that it is EPS */
@@ -516,7 +516,7 @@ dsc_fixup(CDSC *dsc)
     }
 
     if (dsc->epsf && ((dsc->page_count > 1) || (dsc->page_pages > 1))) {
-	int rc = dsc_error(dsc, CDSC_MESSAGE_EPS_PAGES, NULL, 0);
+	int rc = dsc_error(dsc, CDSC_MESSAGE_EPS_PAGES, nullptr, 0);
 	switch (rc) {
 	    case CDSC_RESPONSE_OK:
 		/* Is an EPS file */
@@ -530,14 +530,14 @@ dsc_fixup(CDSC *dsc)
 	}
     }
 
-    if ((dsc->media_count == 1) && (dsc->page_media == NULL)) {
+    if (dsc->media_count == 1 && !dsc->page_media) {
 	/* if one only media was specified, and default page media */
 	/* was not specified, assume that default is the only media. */
 	dsc->page_media = dsc->media[0];
     }
 
-    if ((dsc->media_count != 0) && (dsc->page_media == NULL)) {
-	int rc = dsc_error(dsc, CDSC_MESSAGE_NO_MEDIA, NULL, 0);
+    if (dsc->media_count != 0 && !dsc->page_media) {
+	int rc = dsc_error(dsc, CDSC_MESSAGE_NO_MEDIA, nullptr, 0);
 	switch (rc) {
 	    case CDSC_RESPONSE_OK:
 		/* default media is first listed */
@@ -555,8 +555,7 @@ dsc_fixup(CDSC *dsc)
     for (i=0; i<dsc->page_count; i++) {
 	if (strlen(dsc->page[i].label) == 0) {
 	    sprintf(buf, "%d", i+1);
-	    if ((dsc->page[i].label = dsc_alloc_string(dsc, buf, strlen(buf))) 
-		== (char *)NULL)
+	    if (!(dsc->page[i].label = dsc_alloc_string(dsc, buf, strlen(buf))))
 		return CDSC_ERROR;	/* no memory */
 	}
     }
@@ -596,15 +595,15 @@ dsc_add_page(CDSC *dsc, int ordinal, char *label)
     dsc->page[dsc->page_count].begin = 0;
     dsc->page[dsc->page_count].end = 0;
     dsc->page[dsc->page_count].orientation = CDSC_ORIENT_UNKNOWN;
-    dsc->page[dsc->page_count].media = NULL;
-    dsc->page[dsc->page_count].bbox = NULL;
-    dsc->page[dsc->page_count].viewing_orientation = NULL;
+    dsc->page[dsc->page_count].media = nullptr;
+    dsc->page[dsc->page_count].bbox = nullptr;
+    dsc->page[dsc->page_count].viewing_orientation = nullptr;
 
     dsc->page_count++;
     if (dsc->page_count >= dsc->page_chunk_length) {
 	CDSCPAGE *new_page = (CDSCPAGE *)dsc_memalloc(dsc, 
 	    (CDSC_PAGE_CHUNK+dsc->page_count) * sizeof(CDSCPAGE));
-	if (new_page == NULL)
+	if (!new_page)
 	    return CDSC_ERROR;	/* out of memory */
 	memcpy(new_page, dsc->page, 
 	    dsc->page_count * sizeof(CDSCPAGE));
@@ -626,9 +625,9 @@ dsc_add_media(CDSC *dsc, CDSCMEDIA *media)
     /* extend media array  */
     newmedia_array = (CDSCMEDIA **)dsc_memalloc(dsc, 
 	(dsc->media_count + 1) * sizeof(CDSCMEDIA *));
-    if (newmedia_array == NULL)
+    if (!newmedia_array)
 	return CDSC_ERROR;	/* out of memory */
-    if (dsc->media != NULL) {
+    if (dsc->media) {
 	memcpy(newmedia_array, dsc->media, 
 	    dsc->media_count * sizeof(CDSCMEDIA *));
 	dsc_memfree(dsc, dsc->media);
@@ -638,22 +637,22 @@ dsc_add_media(CDSC *dsc, CDSCMEDIA *media)
     /* allocate new media */
     newmedia = dsc->media[dsc->media_count] =
 	(CDSCMEDIA *)dsc_memalloc(dsc, sizeof(CDSCMEDIA));
-    if (newmedia == NULL)
+    if (!newmedia)
 	return CDSC_ERROR;	/* out of memory */
-    newmedia->name = NULL;
+    newmedia->name = nullptr;
     newmedia->width = 595.0;
     newmedia->height = 842.0;
     newmedia->weight = 80.0;
-    newmedia->colour = NULL;
-    newmedia->type = NULL;
-    newmedia->mediabox = NULL;
+    newmedia->colour = nullptr;
+    newmedia->type = nullptr;
+    newmedia->mediabox = nullptr;
 
     dsc->media_count++;
 
     if (media->name) {
 	newmedia->name = dsc_alloc_string(dsc, media->name,
 	    strlen(media->name));
-	if (newmedia->name == NULL)
+	if (!newmedia->name)
 	    return CDSC_ERROR;	/* no memory */
     }
     newmedia->width = media->width;
@@ -662,20 +661,20 @@ dsc_add_media(CDSC *dsc, CDSCMEDIA *media)
     if (media->colour) {
 	newmedia->colour = dsc_alloc_string(dsc, media->colour, 
 	    strlen(media->colour));
-        if (newmedia->colour == NULL)
+        if (!newmedia->colour)
 	    return CDSC_ERROR;	/* no memory */
     }
     if (media->type) {
 	newmedia->type = dsc_alloc_string(dsc, media->type, 
 	    strlen(media->type));
-	if (newmedia->type == NULL)
+	if (!newmedia->type)
 	    return CDSC_ERROR;	/* no memory */
     }
-    newmedia->mediabox = NULL;
+    newmedia->mediabox = nullptr;
 
     if (media->mediabox) {
 	newmedia->mediabox = (CDSCBBOX *)dsc_memalloc(dsc, sizeof(CDSCBBOX));
-	if (newmedia->mediabox == NULL)
+	if (!newmedia->mediabox)
 	    return CDSC_ERROR;	/* no memory */
 	*newmedia->mediabox = *media->mediabox;
     }
@@ -692,10 +691,10 @@ dsc_set_page_bbox(CDSC *dsc, unsigned int page_number,
     if (page_number >= dsc->page_count)
 	return CDSC_ERROR;
     bbox = dsc->page[page_number].bbox;
-    if (bbox == NULL)
+    if (!bbox)
 	dsc->page[page_number].bbox = bbox = 
 	    (CDSCBBOX *)dsc_memalloc(dsc, sizeof(CDSCBBOX));
-    if (bbox == NULL)
+    if (!bbox)
 	return CDSC_ERROR;
     bbox->llx = llx;
     bbox->lly = lly;
@@ -733,29 +732,29 @@ dsc_init2(CDSC *dsc)
     dsc_reset(dsc);
 
     dsc->string_head = (CDSCSTRING *)dsc_memalloc(dsc, sizeof(CDSCSTRING));
-    if (dsc->string_head == NULL) {
+    if (!dsc->string_head) {
 	dsc_free(dsc);
-	return NULL;	/* no memory */
+	return nullptr;	/* no memory */
     }
     dsc->string = dsc->string_head;
-    dsc->string->next = NULL;
+    dsc->string->next = nullptr;
     dsc->string->data = (char *)dsc_memalloc(dsc, CDSC_STRING_CHUNK);
-    if (dsc->string->data == NULL) {
+    if (!dsc->string->data) {
 	dsc_free(dsc);
-	return NULL;	/* no memory */
+	return nullptr;	/* no memory */
     }
     dsc->string->index = 0;
     dsc->string->length = CDSC_STRING_CHUNK;
 	
     dsc->page = (CDSCPAGE *)dsc_memalloc(dsc, CDSC_PAGE_CHUNK * sizeof(CDSCPAGE));
-    if (dsc->page == NULL) {
+    if (!dsc->page) {
 	dsc_free(dsc);
-	return NULL;	/* no memory */
+	return nullptr;	/* no memory */
     }
     dsc->page_chunk_length = CDSC_PAGE_CHUNK;
     dsc->page_count = 0;
 	
-    dsc->line = NULL;
+    dsc->line = nullptr;
     dsc->data_length = 0;
     dsc->data_index = dsc->data_length;
 
@@ -775,7 +774,7 @@ dsc_reset(CDSC *dsc)
     dsc->pdf = FALSE;
     dsc->epsf = FALSE;
     dsc->preview = CDSC_NOPREVIEW;
-    dsc->dsc_version = NULL;	/* stored in dsc->string */
+    dsc->dsc_version = nullptr;	/* stored in dsc->string */
     dsc->language_level = 0;
     dsc->document_data = CDSC_DATA_UNKNOWN;
     dsc->begincomments = 0;
@@ -802,7 +801,7 @@ dsc_reset(CDSC *dsc)
     }
     if (dsc->page)
 	dsc_memfree(dsc, dsc->page);
-    dsc->page = NULL;
+    dsc->page = nullptr;
 	
     dsc->page_count = 0;
     dsc->page_pages = 0;
@@ -810,7 +809,7 @@ dsc_reset(CDSC *dsc)
     dsc->page_orientation = CDSC_ORIENT_UNKNOWN;
     if (dsc->viewing_orientation)
 	dsc_memfree(dsc, dsc->viewing_orientation);
-    dsc->viewing_orientation = NULL;
+    dsc->viewing_orientation = nullptr;
 	
     if (dsc->media) {
 	for (i=0; i<dsc->media_count; i++) {
@@ -823,26 +822,26 @@ dsc_reset(CDSC *dsc)
 	dsc_memfree(dsc, dsc->media);
     }
     dsc->media_count = 0;
-    dsc->media = NULL;
+    dsc->media = nullptr;
 
     /* page_media is pointer to an element of media or dsc_known_media */
     /* do not free it. */
-    dsc->page_media = NULL;
+    dsc->page_media = nullptr;
 
     if (dsc->bbox)
 	dsc_memfree(dsc, dsc->bbox);
-    dsc->bbox = NULL;
+    dsc->bbox = nullptr;
     if (dsc->page_bbox)
 	dsc_memfree(dsc, dsc->page_bbox);
-    dsc->page_bbox = NULL;
+    dsc->page_bbox = nullptr;
     if (dsc->doseps)
 	dsc_memfree(dsc, dsc->doseps);
-    dsc->doseps = NULL;
+    dsc->doseps = nullptr;
 	
-    dsc->dsc_title = NULL;
-    dsc->dsc_creator = NULL;
-    dsc->dsc_date = NULL;
-    dsc->dsc_for = NULL;
+    dsc->dsc_title = nullptr;
+    dsc->dsc_creator = nullptr;
+    dsc->dsc_date = nullptr;
+    dsc->dsc_for = nullptr;
 	
 
     dsc->max_error = DSC_MAX_ERROR;
@@ -870,7 +869,7 @@ dsc_reset(CDSC *dsc)
 
     dsc->eof = 0;
 	
-    dsc->line = 0;
+    dsc->line = nullptr;
     dsc->line_length = 0;
     dsc->eol = 0;
     dsc->last_cr = FALSE;
@@ -879,25 +878,25 @@ dsc_reset(CDSC *dsc)
     memset(dsc->last_line, 0, sizeof(dsc->last_line));
 
     dsc->string = dsc->string_head;
-    while (dsc->string != (CDSCSTRING *)NULL) {
+    while (dsc->string) {
 	if (dsc->string->data)
 	    dsc_memfree(dsc, dsc->string->data);
 	dsc->string_head = dsc->string;
 	dsc->string = dsc->string->next;
 	dsc_memfree(dsc, dsc->string_head);
     }
-    dsc->string_head = NULL;
-    dsc->string = NULL;
+    dsc->string_head = nullptr;
+    dsc->string = nullptr;
 
     /* don't touch caller functions */
 
     /* public data */
     if (dsc->hires_bbox)
 	dsc_memfree(dsc, dsc->hires_bbox);
-    dsc->hires_bbox = NULL;
+    dsc->hires_bbox = nullptr;
     if (dsc->crop_box)
 	dsc_memfree(dsc, dsc->crop_box);
-    dsc->crop_box = NULL;
+    dsc->crop_box = nullptr;
 }
 
 /* 
@@ -923,7 +922,7 @@ dsc_private int
 dsc_read_line(CDSC *dsc)
 {
     char *p, *last;
-    dsc->line = NULL;
+    dsc->line = nullptr;
 
     if (dsc->eof) {
 	/* return all that remains, even if line incomplete */
@@ -1023,12 +1022,12 @@ dsc_read_line(CDSC *dsc)
             memcpy(begindata, dsc->line, num);
             begindata[num] = '\0';
 	    numberof = strtok(begindata+12, " \r\n");
-	    strtok(NULL, " \r\n");	/* dump type */
-	    bytesorlines = strtok(NULL, " \r\n");
-	    if (bytesorlines == NULL)
+	    strtok(nullptr, " \r\n");	/* dump type */
+	    bytesorlines = strtok(nullptr, " \r\n");
+	    if (!bytesorlines)
 		bytesorlines = "Bytes";
 	   
-	    if ( (numberof == NULL) || (bytesorlines == NULL) ) {
+	    if (!numberof || !bytesorlines) {
 		/* invalid usage of %%BeginData */
 		/* ignore that we ever saw it */
 		int rc = dsc_error(dsc, CDSC_MESSAGE_INCORRECT_USAGE, 
@@ -1161,7 +1160,7 @@ dsc_private int
 dsc_read_doseps(CDSC *dsc)
 {
     unsigned char *line = (unsigned char *)dsc->line;
-    if ((dsc->doseps = (CDSCDOSEPS *)dsc_memalloc(dsc, sizeof(CDSCDOSEPS))) == NULL)
+    if (!(dsc->doseps = (CDSCDOSEPS *)dsc_memalloc(dsc, sizeof(CDSCDOSEPS))))
 	return CDSC_ERROR;	/* no memory */
 	
     dsc->doseps->ps_begin = dsc_get_dword(line+4);
@@ -1290,7 +1289,7 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
     float fllx, flly, furx, fury;
     char *p;
     /* Process first %%BoundingBox: in comments, and last in trailer */
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_comments)) {
+    if (*pbbox && dsc->scan_section == scan_comments) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_COMMENT, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1301,7 +1300,7 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_pages)) {
+    if (*pbbox && dsc->scan_section == scan_pages) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_COMMENT, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1312,7 +1311,7 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_trailer)) {
+    if (*pbbox && dsc->scan_section == scan_trailer) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_TRAILER, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1323,9 +1322,9 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if (*pbbox != NULL) {
+    if (*pbbox) {
 	dsc_memfree(dsc, *pbbox);
-	*pbbox = NULL;
+	*pbbox = nullptr;
     }
 
     /* should only process first %%BoundingBox: */
@@ -1368,7 +1367,7 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
 	    ury = dsc_get_int(dsc->line+n, dsc->line_length-n, &i);
 	if (i) {
 	    *pbbox = (CDSCBBOX *)dsc_memalloc(dsc, sizeof(CDSCBBOX));
-	    if (*pbbox == NULL)
+	    if (!*pbbox)
 		return CDSC_ERROR;	/* no memory */
 	    (*pbbox)->llx = llx;
 	    (*pbbox)->lly = lly;
@@ -1395,7 +1394,7 @@ dsc_parse_bounding_box(CDSC *dsc, CDSCBBOX** pbbox, int offset)
 		    fury = dsc_get_real(dsc->line+n, dsc->line_length-n, &i);
 		if (i) {
 		    *pbbox = (CDSCBBOX *)dsc_memalloc(dsc, sizeof(CDSCBBOX));
-		    if (*pbbox == NULL)
+		    if (!*pbbox)
 			return CDSC_ERROR;	/* no memory */
 			(*pbbox)->llx = (int)fllx;
 			(*pbbox)->lly = (int)flly;
@@ -1422,7 +1421,7 @@ dsc_parse_float_bounding_box(CDSC *dsc, CDSCFBBOX** pbbox, int offset)
     /* Process first %%HiResBoundingBox: or %%CropBox: in comments, 
      * and last in trailer.
      */
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_comments)) {
+    if (*pbbox && dsc->scan_section == scan_comments) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_COMMENT, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1433,7 +1432,7 @@ dsc_parse_float_bounding_box(CDSC *dsc, CDSCFBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_pages)) {
+    if (*pbbox && dsc->scan_section == scan_pages) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_COMMENT, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1444,7 +1443,7 @@ dsc_parse_float_bounding_box(CDSC *dsc, CDSCFBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if ((*pbbox != NULL) && (dsc->scan_section == scan_trailer)) {
+    if (*pbbox && dsc->scan_section == scan_trailer) {
 	int rc = dsc_error(dsc, CDSC_MESSAGE_DUP_TRAILER, dsc->line, 
 		dsc->line_length);
 	switch (rc) {
@@ -1455,9 +1454,9 @@ dsc_parse_float_bounding_box(CDSC *dsc, CDSCFBBOX** pbbox, int offset)
 		return CDSC_NOTDSC;
 	}
     }
-    if (*pbbox != NULL) {
+    if (*pbbox) {
 	dsc_memfree(dsc, *pbbox);
-	*pbbox = NULL;
+	*pbbox = nullptr;
     }
 
     /* should only process first %%BoundingBox: */
@@ -1500,7 +1499,7 @@ dsc_parse_float_bounding_box(CDSC *dsc, CDSCFBBOX** pbbox, int offset)
 	    fury = dsc_get_real(dsc->line+n, dsc->line_length-n, &i);
 	if (i) {
 	    *pbbox = (CDSCFBBOX *)dsc_memalloc(dsc, sizeof(CDSCFBBOX));
-	    if (*pbbox == NULL)
+	    if (!*pbbox)
 		return CDSC_ERROR;	/* no memory */
 	    (*pbbox)->fllx = fllx;
 	    (*pbbox)->flly = flly;
@@ -1647,7 +1646,7 @@ dsc_parse_media(CDSC *dsc, const CDSCMEDIA **page_media)
     unsigned int i;
 
     if (dsc_copy_string(media_name, sizeof(media_name)-1,
-	dsc->line+n, dsc->line_length-n, NULL)) {
+	dsc->line+n, dsc->line_length-n, nullptr)) {
 	for (i=0; i<dsc->media_count; i++) {
 	    if (dsc->media[i]->name && 
 		(dsc_stricmp(media_name, dsc->media[i]->name) == 0)) {
@@ -1689,9 +1688,9 @@ dsc_parse_document_media(CDSC *dsc)
 	char name[MAXSTR];
 	char colour[MAXSTR];
 	char type[MAXSTR];
-	lmedia.name = lmedia.colour = lmedia.type = (char *)NULL;
+	lmedia.name = lmedia.colour = lmedia.type = (char *)nullptr;
 	lmedia.width = lmedia.height = lmedia.weight = 0;
-	lmedia.mediabox = (CDSCBBOX *)NULL;
+	lmedia.mediabox = (CDSCBBOX *)nullptr;
 	lmedia.name = dsc_copy_string(name, sizeof(name)-1,
 		dsc->line+n, dsc->line_length-n, &i);
 	n+=i;
@@ -1731,9 +1730,9 @@ dsc_parse_viewing_orientation(CDSC *dsc, CDSCCTM **pctm)
     CDSCCTM ctm;
     unsigned int i, n;
 
-    if (*pctm != NULL) {
+    if (*pctm) {
 	dsc_memfree(dsc, *pctm);
-	*pctm = NULL;
+	*pctm = nullptr;
     }
 
     n = IS_DSC(dsc->line, "%%+") ? 3 : 21;  /* %%ViewingQt::Orientation: */
@@ -1756,7 +1755,7 @@ dsc_parse_viewing_orientation(CDSC *dsc, CDSCCTM **pctm)
     }
     else {
 	*pctm = (CDSCCTM *)dsc_memalloc(dsc, sizeof(CDSCCTM));
-	if (*pctm == NULL)
+	if (!*pctm)
 	    return CDSC_ERROR;	/* no memory */
 	**pctm = ctm;
     }
@@ -1884,7 +1883,7 @@ dsc_scan_type(CDSC *dsc)
     if (COMPARE(dsc->line, "%!PS-Adobe")) {
 	dsc->dsc = TRUE;
 	dsc->begincomments = DSC_START(dsc);
-	if (dsc->dsc_version == NULL)
+	if (!dsc->dsc_version)
 	    return CDSC_ERROR;	/* no memory */
 	p = (unsigned char *)dsc->line + 14;
 	while (IS_WHITE(*p))
@@ -1972,25 +1971,25 @@ dsc_scan_comments(CDSC *dsc)
     else if (IS_DSC(line, "%%Creator:")) {
 	dsc->id = CDSC_CREATOR;
 	dsc->dsc_creator = dsc_add_line(dsc, dsc->line+10, dsc->line_length-10);
-	if (dsc->dsc_creator==NULL)
+	if (!dsc->dsc_creator)
 	    return CDSC_ERROR;
     }
     else if (IS_DSC(line, "%%CreationDate:")) {
 	dsc->id = CDSC_CREATIONDATE;
 	dsc->dsc_date = dsc_add_line(dsc, dsc->line+15, dsc->line_length-15);
-	if (dsc->dsc_date==NULL)
+	if (!dsc->dsc_date)
 	    return CDSC_ERROR;
     }
     else if (IS_DSC(line, "%%Title:")) {
 	dsc->id = CDSC_TITLE;
 	dsc->dsc_title = dsc_add_line(dsc, dsc->line+8, dsc->line_length-8);
-	if (dsc->dsc_title==NULL)
+	if (!dsc->dsc_title)
 	    return CDSC_ERROR;
     }
     else if (IS_DSC(line, "%%For:")) {
 	dsc->id = CDSC_FOR;
 	dsc->dsc_for = dsc_add_line(dsc, dsc->line+6, dsc->line_length-6);
-	if (dsc->dsc_for==NULL)
+	if (!dsc->dsc_for)
 	    return CDSC_ERROR;
     }
     else if (IS_DSC(line, "%%LanguageLevel:")) {
@@ -2062,9 +2061,9 @@ dsc_scan_comments(CDSC *dsc)
 		    lmedia.width = 595.0;
 		    lmedia.height = 842.0;
 		    lmedia.weight = 80.0;
-		    lmedia.colour = NULL;
-		    lmedia.type = NULL;
-		    lmedia.mediabox = NULL;
+		    lmedia.colour = nullptr;
+		    lmedia.type = nullptr;
+		    lmedia.mediabox = nullptr;
 		    if (dsc_add_media(dsc, &lmedia))
 			return CDSC_ERROR;
 		}
@@ -2100,13 +2099,13 @@ dsc_scan_comments(CDSC *dsc)
 		if (count >= dsc->media_count) {
 		    /* set some default values */
 		    CDSCMEDIA lmedia;
-		    lmedia.name = NULL;
+		    lmedia.name = nullptr;
 		    lmedia.width = 595.0;
 		    lmedia.height = 842.0;
 		    lmedia.weight = 80.0;
-		    lmedia.colour = NULL;
+		    lmedia.colour = nullptr;
 		    lmedia.type = p;
-		    lmedia.mediabox = NULL;
+		    lmedia.mediabox = nullptr;
 		    if (dsc_add_media(dsc, &lmedia))
 			return CDSC_ERROR;
 		}
@@ -2133,13 +2132,13 @@ dsc_scan_comments(CDSC *dsc)
 		if (count >= dsc->media_count) {
 		    /* set some default values */
 		    CDSCMEDIA lmedia;
-		    lmedia.name = NULL;
+		    lmedia.name = nullptr;
 		    lmedia.width = 595.0;
 		    lmedia.height = 842.0;
 		    lmedia.weight = 80.0;
 		    lmedia.colour = p;
-		    lmedia.type = NULL;
-		    lmedia.mediabox = NULL;
+		    lmedia.type = nullptr;
+		    lmedia.mediabox = nullptr;
 		    if (dsc_add_media(dsc, &lmedia))
 			return CDSC_ERROR;
 		}
@@ -2164,13 +2163,13 @@ dsc_scan_comments(CDSC *dsc)
 		if (count >= dsc->media_count) {
 		    /* set some default values */
 		    CDSCMEDIA lmedia;
-		    lmedia.name = NULL;
+		    lmedia.name = nullptr;
 		    lmedia.width = 595.0;
 		    lmedia.height = 842.0;
 		    lmedia.weight = w;
-		    lmedia.colour = NULL;
-		    lmedia.type = NULL;
-		    lmedia.mediabox = NULL;
+		    lmedia.colour = nullptr;
+		    lmedia.type = nullptr;
+		    lmedia.mediabox = nullptr;
 		    if (dsc_add_media(dsc, &lmedia))
 			return CDSC_ERROR;
 		}
@@ -2608,7 +2607,7 @@ dsc_scan_setup(CDSC *dsc)
 	buf[0] = '\0';
 	dsc->id = CDSC_PAPERSIZE;
 	dsc_copy_string(buf, sizeof(buf)-1, dsc->line+n, dsc->line_length-n, 
-		NULL);
+		nullptr);
  	for (i=0; i<(int)dsc->media_count; i++) {
 	    if (dsc->media[i] && dsc->media[i]->name && 
 		(dsc_stricmp(buf, dsc->media[i]->name)==0)) {
@@ -2628,7 +2627,7 @@ dsc_scan_setup(CDSC *dsc)
 		}
 		m++;
 	    }
-	    if (m->name == NULL)
+	    if (!m->name)
 		dsc_unknown(dsc);
 	}
     }
@@ -2825,7 +2824,7 @@ dsc_scan_page(CDSC *dsc)
 	char buf[MAXSTR];
 	buf[0] = '\0';
 	dsc_copy_string(buf, sizeof(buf)-1, dsc->line+n, 
-	    dsc->line_length-n, NULL);
+	    dsc->line_length-n, nullptr);
  	for (i=0; i<(int)dsc->media_count; i++) {
 	    if (dsc->media[i] && dsc->media[i]->name && 
 		(dsc_stricmp(buf, dsc->media[i]->name)==0)) {
@@ -2845,7 +2844,7 @@ dsc_scan_page(CDSC *dsc)
 		}
 		m++;
 	    }
-	    if (m->name == NULL)
+	    if (!m->name)
 		dsc_unknown(dsc);
 	}
     }
@@ -3111,16 +3110,16 @@ dsc_private char *
 dsc_alloc_string(CDSC *dsc, const char *str, int len)
 {
     char *p;
-    if (dsc->string_head == NULL) {
+    if (!dsc->string_head) {
 	dsc->string_head = (CDSCSTRING *)dsc_memalloc(dsc, sizeof(CDSCSTRING));
-	if (dsc->string_head == NULL)
-	    return NULL;	/* no memory */
+	if (!dsc->string_head)
+	    return nullptr;	/* no memory */
 	dsc->string = dsc->string_head;
-	dsc->string->next = NULL;
+	dsc->string->next = nullptr;
 	dsc->string->data = (char *)dsc_memalloc(dsc, CDSC_STRING_CHUNK);
-	if (dsc->string->data == NULL) {
+	if (!dsc->string->data) {
 	    dsc_reset(dsc);
-	    return NULL;	/* no memory */
+	    return nullptr;	/* no memory */
 	}
 	dsc->string->index = 0;
 	dsc->string->length = CDSC_STRING_CHUNK;
@@ -3128,25 +3127,25 @@ dsc_alloc_string(CDSC *dsc, const char *str, int len)
     if ( dsc->string->index + len + 1 > dsc->string->length) {
 	/* allocate another string block */
 	CDSCSTRING *newstring = (CDSCSTRING *)dsc_memalloc(dsc, sizeof(CDSCSTRING));
-	if (newstring == NULL) {
+	if (!newstring) {
 	    dsc_debug_print(dsc, "Out of memory\n");
-	    return NULL;
+	    return nullptr;
 	}
-        newstring->next = NULL;
+        newstring->next = nullptr;
 	newstring->length = 0;
 	newstring->index = 0;
 	newstring->data = (char *)dsc_memalloc(dsc, CDSC_STRING_CHUNK);
-	if (newstring->data == NULL) {
+	if (!newstring->data) {
 	    dsc_memfree(dsc, newstring);
 	    dsc_debug_print(dsc, "Out of memory\n");
-	    return NULL;	/* no memory */
+	    return nullptr;	/* no memory */
 	}
 	newstring->length = CDSC_STRING_CHUNK;
 	dsc->string->next = newstring;
 	dsc->string = newstring;
     }
     if ( dsc->string->index + len + 1 > dsc->string->length)
-	return NULL;	/* failed */
+	return nullptr;	/* failed */
     p = dsc->string->data + dsc->string->index;
     memcpy(p, str, len);
     *(p+len) = '\0';
@@ -3165,8 +3164,8 @@ dsc_add_line(CDSC *dsc, const char *line, unsigned int len)
 	line++;
     }
     newline = dsc_alloc_string(dsc, line, len);
-    if (newline == NULL)
-	return NULL;
+    if (!newline)
+	return nullptr;
 
     for (i=0; i<len; i++) {
 	if (newline[i] == '\r') {
@@ -3273,7 +3272,7 @@ dsc_copy_string(char *str, unsigned int slen, char *line,
 	newlength++;
     }
     str[newlength] = '\0';
-    if (offset != (unsigned int *)NULL)
+    if (offset)
         *offset = i;
     return str;
 }
@@ -3299,7 +3298,7 @@ dsc_get_int(const char *line, unsigned int len, unsigned int *offset)
     while ((i<len) && IS_WHITE(line[i]))
 	i++;	/* skip trailing spaces */
     newline[newlength] = '\0';
-    if (offset != (unsigned int *)NULL)
+    if (offset)
         *offset = i;
     return atoi(newline);
 }
@@ -3328,7 +3327,7 @@ dsc_get_real(const char *line, unsigned int len, unsigned int *offset)
 
     newline[newlength] = '\0';
 
-    if (offset != (unsigned int *)NULL)
+    if (offset)
         *offset = i;
     return (float)atof(newline);
 }
@@ -3358,7 +3357,7 @@ dsc_parse_page(CDSC *dsc)
 
     p = dsc->line + 7;
     pl = dsc_copy_string(page_label, sizeof(page_label)-1, p, dsc->line_length-7, &i);
-    if (pl == NULL)
+    if (!pl)
 	return CDSC_ERROR;
     p += i;
     page_ordinal = atoi(p);
@@ -3385,7 +3384,7 @@ dsc_parse_page(CDSC *dsc)
     dsc->page[page_number].begin = DSC_START(dsc);
     dsc->page[page_number].end = DSC_START(dsc);
 
-    if (dsc->page[page_number].label == NULL)
+    if (!dsc->page[page_number].label)
 	return CDSC_ERROR;	/* no memory */
 	
     return CDSC_OK;
