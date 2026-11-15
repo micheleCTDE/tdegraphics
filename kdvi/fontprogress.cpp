@@ -52,7 +52,7 @@ fontProgressDialog::fontProgressDialog(const TQString& helpIndex, const TQString
     TQWhatsThis::add( ProgressBar1, whatsThis );
     TQToolTip::add( ProgressBar1, ttip );
   } else 
-    ProgressBar1 = NULL;
+    ProgressBar1 = nullptr;
   
   TextLabel2   = new TQLabel( "", page, "TextLabel2" );
   TextLabel2->setAlignment( int( TQLabel::AlignCenter ) );
@@ -60,7 +60,7 @@ fontProgressDialog::fontProgressDialog(const TQString& helpIndex, const TQString
   TQToolTip::add( TextLabel2, ttip );
 
   progress = 0;
-  procIO = 0;
+  procIO = nullptr;
   tqApp->connect(this, TQ_SIGNAL(finished()), this, TQ_SLOT(killProcIO()));
 }
 
@@ -77,7 +77,7 @@ fontProgressDialog::~fontProgressDialog()
 
 void fontProgressDialog::increaseNumSteps(const TQString& explanation)
 {
-  if (ProgressBar1 != 0)
+  if (ProgressBar1)
     ProgressBar1->setProgress(progress++);
   TextLabel2->setText( explanation );
 }
@@ -86,7 +86,7 @@ void fontProgressDialog::increaseNumSteps(const TQString& explanation)
 void fontProgressDialog::setTotalSteps(int steps, TDEProcIO *proc)
 {
   procIO = proc;
-  if (ProgressBar1 != 0) {
+  if (ProgressBar1) {
     ProgressBar1->setTotalSteps(steps);
     ProgressBar1->setProgress(0);
   }

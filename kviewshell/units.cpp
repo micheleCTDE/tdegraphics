@@ -47,7 +47,7 @@ unitOfDistance distanceUnitTable[] = {
   {25.4*0.178, "cc"},     // cicero points = 0.178 inches
   {25.4*0.178, "cicero"},
 
-  {0.0, 0},
+  {0.0, nullptr},
 };
 
 
@@ -63,7 +63,7 @@ float distance::convertToMM(const TQString &distance, bool *ok)
   // Check for various known units, and store the beginning position
   // of the unit in 'unitPos', so that distance[0..unitPos] will hold
   // the value. Store the number of mm per unit in 'MMperUnit'.
-  for(int i=0; MMperUnit==0.0 && distanceUnitTable[i].name != 0; i++) {
+  for(int i=0; MMperUnit==0.0 && distanceUnitTable[i].name; i++) {
     unitPos = distance.findRev(distanceUnitTable[i].name);
     if (unitPos != -1)
       MMperUnit = distanceUnitTable[i].mmPerUnit;

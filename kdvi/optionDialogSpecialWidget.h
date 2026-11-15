@@ -17,7 +17,7 @@ class optionDialogSpecialWidget : public optionDialogSpecialWidget_base
   
     
  public:
-  optionDialogSpecialWidget( TQWidget* parent = 0, const char* name = 0, WFlags fl = 0 );
+  optionDialogSpecialWidget( TQWidget* parent = nullptr, const char* name = nullptr, WFlags fl = 0 );
   ~optionDialogSpecialWidget();
   
  public slots:

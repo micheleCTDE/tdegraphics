@@ -28,7 +28,7 @@
 #include "renderedDocumentPagePixmap.h"
 
 RenderedDocumentPagePixmap::RenderedDocumentPagePixmap()
-  : _accessiblePixmap(0), dirty(true)
+  : _accessiblePixmap(nullptr), dirty(true)
 {
 }
 
@@ -42,7 +42,7 @@ TQPainter* RenderedDocumentPagePixmap::getPainter()
 {
   if (paintingActive()) {
     kdError(1223) << "RenderedDocumentPagePixmap::getPainter() called when painting was active" << endl;
-    return 0;
+    return nullptr;
   } else
     return new TQPainter(this);
 }

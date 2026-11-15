@@ -39,7 +39,7 @@ pageSizeDialog::pageSizeDialog( TQWidget *parent, pageSize *userPrefdPageSize, c
 
 void pageSizeDialog::slotOk()
 {
-  if (userPreferredPageSize != 0)
+  if (userPreferredPageSize)
     *userPreferredPageSize = pageSizeW->pageSizeData();
   accept();
 }
@@ -47,14 +47,14 @@ void pageSizeDialog::slotOk()
 
 void pageSizeDialog::slotApply()
 {
-  if (userPreferredPageSize != 0)
+  if (userPreferredPageSize)
     *userPreferredPageSize = pageSizeW->pageSizeData();
 }
 
 
 void pageSizeDialog::setPageSize(const TQString& name)
 {
-  if (pageSizeW == 0)
+  if (!pageSizeW)
     return;
   pageSizeW->setPageSize(name);
 }

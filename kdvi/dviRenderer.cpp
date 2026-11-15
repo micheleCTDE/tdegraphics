@@ -75,7 +75,7 @@ dviRenderer::dviRenderer(TQWidget *par)
 #endif
 
   // initialize the dvi machinery
-  dviFile                = 0;
+  dviFile                = nullptr;
 
   connect(&font_pool, TQ_SIGNAL( setStatusBarText( const TQString& ) ), this, TQ_SIGNAL( setStatusBarText( const TQString& ) ) );
 
@@ -86,17 +86,17 @@ dviRenderer::dviRenderer(TQWidget *par)
 
   connect( &clearStatusBarTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(clearStatusBar()) );
 
-  currentlyDrawnPage = 0;
+  currentlyDrawnPage = nullptr;
   editorCommand         = "";
 
-  PostScriptOutPutString = NULL;
-  HTML_href              = NULL;
+  PostScriptOutPutString = nullptr;
+  HTML_href              = nullptr;
   _postscript            = 0;
 
   // Storage used for dvips and friends, i.e. for the "export" functions.
-  proc                   = 0;
-  progress               = 0;
-  export_printer         = 0;
+  proc                   = nullptr;
+  progress               = nullptr;
+  export_printer         = nullptr;
   export_fileName        = "";
   export_tmpFileName     = "";
   export_errorString     = "";
@@ -121,7 +121,7 @@ dviRenderer::~dviRenderer()
   delete dviFile;
   // Don't delete the export printer. This is owned by the
   // kdvi_multipage.
-  export_printer = 0;
+  export_printer = nullptr;
 }
 
 
@@ -154,7 +154,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
 #endif
   
   // Paranoid safety checks
-  if (page == 0) {
+  if (!page) {
     kdError(4300) << "dviRenderer::drawPage(documentPage *) called with argument == 0" << endl; 
     return;
   }
@@ -164,7 +164,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
   }
 
   mutex.lock();
-  if ( dviFile == 0 ) {
+  if ( !dviFile ) {
     kdError(4300) << "dviRenderer::drawPage(documentPage *) called, but no dviFile class allocated." << endl;
     page->clear();
     mutex.unlock();
@@ -176,7 +176,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
     mutex.unlock();
     return;
   }
-  if ( dviFile->dvi_Data() == 0 ) {
+  if ( !dviFile->dvi_Data() ) {
     kdError(4300) << "dviRenderer::drawPage(documentPage *) called, but no dviFile is loaded yet." << endl;
     page->clear();
     mutex.unlock();
@@ -197,7 +197,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
 
   TQApplication::setOverrideCursor( waitCursor );
   foreGroundPainter = page->getPainter();
-  if (foreGroundPainter != 0) {
+  if (foreGroundPainter) {
     errorMsg = TQString();
     draw_page();
     page->returnPainter(foreGroundPainter);
@@ -211,7 +211,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
 				    "likely this means that the DVI file is broken.</qt>"),
 			       errorMsg, i18n("DVI File Error"));
     errorMsg = TQString();
-    currentlyDrawnPage = 0;
+    currentlyDrawnPage = nullptr;
     mutex.unlock();
     return;
   }
@@ -229,7 +229,7 @@ void dviRenderer::drawPage(double resolution, RenderedDocumentPage *page)
     }
   }
   
-  currentlyDrawnPage = 0;
+  currentlyDrawnPage = nullptr;
   mutex.unlock();
 }
 
@@ -330,11 +330,11 @@ void dviRenderer::embedPostScript()
       command_pointer = dviFile->dvi_Data() + dviFile->page_offset[current_page];
       end_pointer     = dviFile->dvi_Data() + dviFile->page_offset[current_page+1];
     } else
-      command_pointer = end_pointer = 0;
+      command_pointer = end_pointer = nullptr;
 
     memset((char *) &currinf.data, 0, sizeof(currinf.data));
     currinf.fonttable = &(dviFile->tn_table);
-    currinf._virtual  = NULL;
+    currinf._virtual  = nullptr;
     prescan(&dviRenderer::prescan_embedPS);
   }
 
@@ -364,11 +364,11 @@ void dviRenderer::embedPostScript()
       command_pointer = dviFile->dvi_Data() + dviFile->page_offset[current_page];
       end_pointer     = dviFile->dvi_Data() + dviFile->page_offset[current_page+1];
     } else
-      command_pointer = end_pointer = 0;
+      command_pointer = end_pointer = nullptr;
 
     memset((char *) &currinf.data, 0, sizeof(currinf.data));
     currinf.fonttable = &(dviFile->tn_table);
-    currinf._virtual  = NULL;
+    currinf._virtual  = nullptr;
 
     prescan(&dviRenderer::prescan_parseSpecials);
 
@@ -376,7 +376,7 @@ void dviRenderer::embedPostScript()
       PS_interface->setPostScript(current_page, *PostScriptOutPutString);
     delete PostScriptOutPutString;
   }
-  PostScriptOutPutString = NULL;
+  PostScriptOutPutString = nullptr;
 
 
 #ifdef PERFORMANCE_MEASUREMENT
@@ -426,9 +426,9 @@ bool dviRenderer::setFile(const TQString &fname, const KURL &base)
   // the dvifile and the pixmap.
   if (fname.isEmpty()) {
     // Delete DVI file
-    info->setDVIData(0);
+    info->setDVIData(nullptr);
     delete dviFile;
-    dviFile = 0;
+    dviFile = nullptr;
     return true;
   }
   
@@ -469,12 +469,12 @@ bool dviRenderer::setFile(const TQString &fname, const KURL &base)
   TQApplication::setOverrideCursor( waitCursor );
   dvifile *dviFile_new = new dvifile(filename, &font_pool);
   
-  if ((dviFile == 0) || (dviFile->filename != filename))
+  if (!dviFile || dviFile->filename != filename)
     dviFile_new->sourceSpecialMarker = true;
   else
     dviFile_new->sourceSpecialMarker = false;
   
-  if ((dviFile_new->dvi_Data() == NULL)||(dviFile_new->errorMsg.isEmpty() != true)) {
+  if (!dviFile_new->dvi_Data() || (dviFile_new->errorMsg.isEmpty() != true)) {
     TQApplication::restoreOverrideCursor();
     if (dviFile_new->errorMsg.isEmpty() != true)
       KMessageBox::detailedError(parentWidget,
@@ -525,7 +525,7 @@ bool dviRenderer::setFile(const TQString &fname, const KURL &base)
   font_pool.locateFonts();
   
   // Update the list of fonts in the info window
-  if (info != 0)
+  if (info)
     info->setFontInfo(&font_pool);
   
   // We should pre-scan the document now (to extract embedded,
@@ -548,18 +548,18 @@ bool dviRenderer::setFile(const TQString &fname, const KURL &base)
       command_pointer = dviFile->dvi_Data() + dviFile->page_offset[current_page];
       end_pointer     = dviFile->dvi_Data() + dviFile->page_offset[current_page+1];
     } else
-      command_pointer = end_pointer = 0;
+      command_pointer = end_pointer = nullptr;
     
     memset((char *) &currinf.data, 0, sizeof(currinf.data));
     currinf.fonttable = &(dviFile->tn_table);
-    currinf._virtual  = NULL;
+    currinf._virtual  = nullptr;
     prescan(&dviRenderer::prescan_parseSpecials);
     
     if (!PostScriptOutPutString->isEmpty())
       PS_interface->setPostScript(current_page, *PostScriptOutPutString);
     delete PostScriptOutPutString;
   }
-  PostScriptOutPutString = NULL;
+  PostScriptOutPutString = nullptr;
   
   // Generate the list of bookmarks
   bookmarks.clear();
@@ -588,7 +588,7 @@ bool dviRenderer::setFile(const TQString &fname, const KURL &base)
   
   
   pageSizes.resize(0);
-  if (dviFile->suggestedPageSize != 0) {
+  if (dviFile->suggestedPageSize) {
     // Fill the vector pageSizes with total_pages identical entries
     pageSizes.resize(dviFile->total_pages, *(dviFile->suggestedPageSize));
   }
@@ -606,7 +606,7 @@ Anchor dviRenderer::parseReference(const TQString &reference)
   kdError(4300) << "dviRenderer::parseReference( " << reference << " ) called" << endl;
 #endif
 
-  if (dviFile == 0) {
+  if (!dviFile) {
     mutex.unlock();
     return Anchor();
   }    
@@ -766,15 +766,15 @@ void dviRenderer::handleSRCLink(const TQString &linkText, TQMouseEvent *e, Docum
   // want to mix the output of several programs, we will
   // henceforth dimiss the output of the older programm. "If it
   // hasn't failed until now, we don't care."
-  if (proc != 0) {
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), 0, 0);
-    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), 0, 0);
-    proc = 0;
+  if (proc) {
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)), nullptr, nullptr);
+    tqApp->disconnect(proc, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)), nullptr, nullptr);
+    proc = nullptr;
   }
   
   // Set up a shell process with the editor command.
   proc = new KShellProcess();
-  if (proc == 0) {
+  if (!proc) {
     kdError(4300) << "Could not allocate ShellProcess for the editor command." << endl;
     return;
   }
@@ -822,15 +822,15 @@ TQString dviRenderer::PDFencodingToTQString(const TQString& _pdfstring)
   int pos;
   TQRegExp rx( "(\\\\)(\\d\\d\\d)" );  // matches "\xyz" where x,y,z are numbers
   while((pos = rx.search( pdfstring )) != -1) {
-    pdfstring = pdfstring.replace(pos, 4, TQChar(rx.cap(2).toInt(0,8)));
+    pdfstring = pdfstring.replace(pos, 4, TQChar(rx.cap(2).toInt(nullptr,8)));
   }
   rx.setPattern( "(\\\\)(\\d\\d)" );  // matches "\xy" where x,y are numbers
   while((pos = rx.search( pdfstring )) != -1) {
-    pdfstring = pdfstring.replace(pos, 3, TQChar(rx.cap(2).toInt(0,8)));
+    pdfstring = pdfstring.replace(pos, 3, TQChar(rx.cap(2).toInt(nullptr,8)));
   }
   rx.setPattern( "(\\\\)(\\d)" );  // matches "\x" where x is a number
   while((pos = rx.search( pdfstring )) != -1) {
-    pdfstring = pdfstring.replace(pos, 4, TQChar(rx.cap(2).toInt(0,8)));
+    pdfstring = pdfstring.replace(pos, 4, TQChar(rx.cap(2).toInt(nullptr,8)));
   }
   return pdfstring;
 }

@@ -17,7 +17,7 @@ class optionDialogFontsWidget : public optionDialogFontsWidget_base
   
     
  public:
-  optionDialogFontsWidget( TQWidget* parent = 0, const char* name = 0, WFlags fl = 0 );
+  optionDialogFontsWidget( TQWidget* parent = nullptr, const char* name = nullptr, WFlags fl = 0 );
   ~optionDialogFontsWidget();
 };
 

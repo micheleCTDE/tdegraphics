@@ -61,7 +61,7 @@ void History::add(TQ_UINT32 page, TQ_UINT32 ypos)
 HistoryItem* History::forward()
 {
   if (historyList.empty() || currentItem == historyList.fromLast())
-    return 0;
+    return nullptr;
     
     currentItem++;
   emit backItem(true);
@@ -72,7 +72,7 @@ HistoryItem* History::forward()
 HistoryItem* History::back()
 {
   if (historyList.empty() || currentItem == historyList.begin())
-    return 0;
+    return nullptr;
   
     currentItem--;
   emit backItem(currentItem != historyList.begin());

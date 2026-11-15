@@ -39,7 +39,7 @@ static pageSizeItem staticList[] = { {"DIN A0",    841.0, 1189.0, "mm"},
 				     {"DIN B5",    176.0, 250.0, "mm"},
 				     {"US Letter", 215.9, 279.4, "in"}, 
 				     {"US Legal",  215.9, 355.6, "in"},
-				     {0,  0.0, 0.0, 0} // marks the end of the list.
+				     {nullptr,  0.0, 0.0, nullptr} // marks the end of the list.
 };
 
 
@@ -65,7 +65,7 @@ bool pageSize::setPageSize(const TQString& name)
 {
   // See if we can recognize the string
   TQString currentName;
-  for(int i=0; staticList[i].name != 0; i++) {
+  for(int i=0; staticList[i].name; i++) {
     currentName = staticList[i].name;
     if (currentName == name) {
       currentSize = i;  
@@ -251,7 +251,7 @@ TQStringList pageSize::pageSizeNames()
 {
   TQStringList names;
   
-  for(int i=0; staticList[i].name != 0; i++) 
+  for(int i=0; staticList[i].name; i++)
     names << staticList[i].name;
 
   return names;
@@ -310,7 +310,7 @@ TQString pageSize::serialize() const
 
 void pageSize::reconstructCurrentSize()
 {
-  for(int i=0; staticList[i].name != 0; i++) {
+  for(int i=0; staticList[i].name; i++) {
     if ((fabs(staticList[i].width - pageWidth.getLength_in_mm()) <= 2) && (fabs(staticList[i].height - pageHeight.getLength_in_mm()) <= 2)) {
       currentSize = i;
       pageWidth.setLength_in_mm(staticList[currentSize].width);

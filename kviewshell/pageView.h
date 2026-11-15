@@ -39,7 +39,7 @@ class PageView : public TQScrollView
   
 
 public:
-    PageView( TQWidget* parent = 0, const char* name = 0 );
+    PageView( TQWidget* parent = nullptr, const char* name = nullptr );
     ~PageView() {}
 
     void addChild( TQPtrVector<DocumentWidget> *wdgList );
@@ -71,7 +71,7 @@ public:
     widgets. The number i returned always satisfies 1 <= i <= nrCols,
     where nrCols is the private variable of the same nane.
     */
-    TQ_UINT8 getNrColumns() const { return  (widgetList==0) ? 1 : TQMIN(nrCols, TQMAX(1, widgetList->size())); }
+    TQ_UINT8 getNrColumns() const { return  !widgetList ? 1 : TQMIN(nrCols, TQMAX(1, widgetList->size())); }
 
     TQ_UINT8 getNrRows() const { return nrRows; }
     bool isContinuous() const { return continuousViewmode; }

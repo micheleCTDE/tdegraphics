@@ -33,19 +33,19 @@ KPrintDialogPage_DJVUPageOptions::KPrintDialogPage_DJVUPageOptions( TQWidget *pa
 {
   setTitle( i18n("Page Size & Placement") );
 
-  kprintDialogPage_pageoptions_baseLayout = 0;
-  checkBox_rotate = 0;
-  checkBox_fitpage = 0;
+  kprintDialogPage_pageoptions_baseLayout = nullptr;
+  checkBox_rotate = nullptr;
+  checkBox_fitpage = nullptr;
 
 
   kprintDialogPage_pageoptions_baseLayout = new TQVBoxLayout( this, 11, 6, "kprintDialogPage_pageoptions_baseLayout");
-  if (kprintDialogPage_pageoptions_baseLayout == 0) {
+  if (!kprintDialogPage_pageoptions_baseLayout) {
     kdError(1223) << "KPrintDialogPage_DJVUPageOptions::KPrintDialogPage_DJVUPageOptions() cannot create layout" << endl;
     return;
   }
 
   checkBox_rotate = new TQCheckBox( this, "checkBox_rotate" );
-  if (checkBox_rotate != 0) {
+  if (checkBox_rotate) {
     checkBox_rotate->setText( i18n( "Automatically choose landscape or portrait orientation" ) );
     TQToolTip::add( checkBox_rotate, i18n( "If this option is enabled, some pages might be rotated to better fit the paper size." ) );
     TQWhatsThis::add( checkBox_rotate, i18n( "<qt><p>If this option is enabled, landscape or portrait orientation are automatically chosen on a "
@@ -58,7 +58,7 @@ KPrintDialogPage_DJVUPageOptions::KPrintDialogPage_DJVUPageOptions( TQWidget *pa
   }
 
   checkBox_fitpage = new TQCheckBox( this, "checkBox_shrink" );
-  if (checkBox_fitpage != 0) {
+  if (checkBox_fitpage) {
     checkBox_fitpage->setText( i18n( "Scale pages to fit paper size" ) );
     TQToolTip::add( checkBox_fitpage, i18n( "If this option is enabled, all pages will be scaled to optimally fit the printer's paper size." ) );
     TQWhatsThis::add( checkBox_fitpage, i18n( "<qt><p>If this option is enabled, all pages will be scaled to optimally fit the printer's "
@@ -82,13 +82,13 @@ void KPrintDialogPage_DJVUPageOptions::getOptions( TQMap<TQString,TQString>& opt
   // The default values are also coded into setOptions() and
   // tdemultipage::print(..).
 
-  if (checkBox_rotate != 0)
+  if (checkBox_rotate)
     if (checkBox_rotate->isChecked())
       opts[ "kde-kviewshell-rotatepage" ] = "true";
     else
       opts[ "kde-kviewshell-rotatepage" ] = "false";
 
-  if (checkBox_fitpage != 0)
+  if (checkBox_fitpage)
     if (checkBox_fitpage->isChecked())
       opts[ "kde-kdjvu-fitpage" ] = "true";
     else
@@ -103,12 +103,12 @@ void KPrintDialogPage_DJVUPageOptions::setOptions( const TQMap<TQString,TQString
 
   // same for rotation
   TQString op = opts[ "kde-kviewshell-rotatepage" ];
-  if (checkBox_rotate != 0)
+  if (checkBox_rotate)
     checkBox_rotate->setChecked( op != "false" );
 
   // Sets the fitpage option. By default, this option is not checked
   op = opts[ "kde-kdjvu-fitpage" ];
-  if (checkBox_fitpage != 0)
+  if (checkBox_fitpage)
     checkBox_fitpage->setChecked( op == "true" );
 }
 

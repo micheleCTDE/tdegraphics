@@ -60,7 +60,7 @@ void infoDialog::setDVIData(dvifile *dviFile)
 {
   TQString text = "";
 
-  if (dviFile == NULL)
+  if (!dviFile)
     text = i18n("There is no DVI file loaded at the moment.");
   else {
     text.append("<table WIDTH=\"100%\" NOSAVE >");

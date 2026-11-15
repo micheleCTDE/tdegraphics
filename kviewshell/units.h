@@ -28,7 +28,7 @@ class distance {
   // although the string is malformed.
   //
   // It is fine to set ok to 0.
-  static float convertToMM(const TQString &distance, bool *ok=0);
+  static float convertToMM(const TQString &distance, bool *ok=nullptr);
 };
 
 #endif

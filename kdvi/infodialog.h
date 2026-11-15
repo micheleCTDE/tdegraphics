@@ -22,7 +22,7 @@ class infoDialog : public KDialogBase
   
 
 public:
-    infoDialog( TQWidget* parent = 0 );
+    infoDialog( TQWidget* parent = nullptr );
 
     /** This method is used to set the data coming from the DVI
         file. Note that 0 is a permissible argument, that just means:

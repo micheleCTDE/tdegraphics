@@ -25,20 +25,20 @@ KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions( TQWidget *parent, co
 {
   setTitle( i18n("Page Size & Placement") );
 
-  kprintDialogPage_pageoptions_baseLayout = 0;
-  checkBox_center = 0;
-  checkBox_rotate = 0;
-  checkBox_shrink = 0;
-  checkBox_expand = 0;
+  kprintDialogPage_pageoptions_baseLayout = nullptr;
+  checkBox_center = nullptr;
+  checkBox_rotate = nullptr;
+  checkBox_shrink = nullptr;
+  checkBox_expand = nullptr;
 
   kprintDialogPage_pageoptions_baseLayout = new TQVBoxLayout( this, 11, 6, "kprintDialogPage_pageoptions_baseLayout"); 
-  if (kprintDialogPage_pageoptions_baseLayout == 0) {
+  if (!kprintDialogPage_pageoptions_baseLayout) {
     kdError(1223) << "KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions() cannot create layout" << endl;
     return;
   }
     
   checkBox_center = new TQCheckBox( this, "checkBox_center" );
-  if (checkBox_center != 0) {
+  if (checkBox_center) {
     checkBox_center->setText( i18n( "Center the page on paper" ) );
     TQToolTip::add( checkBox_center, i18n( "If this option is enabled, the pages are centered on the paper." ) );
     TQWhatsThis::add( checkBox_center, i18n( "<qt><p>If this option is enabled, the pages will be printed centered on the paper; this makes "
@@ -48,7 +48,7 @@ KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions( TQWidget *parent, co
   }
 
   checkBox_rotate = new TQCheckBox( this, "checkBox_rotate" );
-  if (checkBox_rotate != 0) {
+  if (checkBox_rotate) {
     checkBox_rotate->setText( i18n( "Automatically choose landscape or portrait orientation" ) );
     TQToolTip::add( checkBox_rotate, i18n( "If this option is enabled, some pages might be rotated to better fit the paper size." ) );
     TQWhatsThis::add( checkBox_rotate, i18n( "<qt><p>If this option is enabled, landscape or portrait orientation are automatically chosen on a "
@@ -61,7 +61,7 @@ KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions( TQWidget *parent, co
   }
   
   TQFrame *line = new TQFrame( this, "line1" );
-  if (line != 0) {
+  if (line) {
     line->setFrameShape( TQFrame::HLine );
     line->setFrameShadow( TQFrame::Sunken );
     line->setFrameShape( TQFrame::HLine );
@@ -69,7 +69,7 @@ KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions( TQWidget *parent, co
   }
   
   checkBox_shrink = new TQCheckBox( this, "checkBox_shrink" );
-  if (checkBox_shrink != 0) {
+  if (checkBox_shrink) {
     checkBox_shrink->setText( i18n( "Shrink oversized pages to fit paper size" ) );
     TQToolTip::add( checkBox_shrink, i18n( "If this option is enabled, large pages that would not fit the printer's paper size will be shrunk." ) );
     TQWhatsThis::add( checkBox_shrink, i18n( "<qt><p>If this option is enabled, large pages that would not fit the printer's paper size will be "
@@ -80,7 +80,7 @@ KPrintDialogPage_PageOptions::KPrintDialogPage_PageOptions( TQWidget *parent, co
   }
     
   checkBox_expand = new TQCheckBox( this, "checkBox_expand" );
-  if (checkBox_expand != 0) {
+  if (checkBox_expand) {
     checkBox_expand->setText( i18n( "Expand small pages to fit paper size" ) );
     TQToolTip::add( checkBox_expand, i18n( "If this option is enabled, small pages will be enlarged so that they fit the printer's paper size." ) );
     TQWhatsThis::add( checkBox_expand, i18n( "<qt><p>If this option is enabled, small pages will be enlarged so that they fit the printer's "
@@ -104,28 +104,28 @@ void KPrintDialogPage_PageOptions::getOptions( TQMap<TQString,TQString>& opts, b
   // not. Warning: The default values are also coded into setOptions()
   // and tdemultipage::print(..).
   
-  if (checkBox_center != 0)
+  if (checkBox_center)
     if ( incldef || !checkBox_center->isChecked() )
       if (checkBox_center->isChecked())
 	opts[ "kde-kviewshell-centerpage" ] = "true";
       else
 	opts[ "kde-kviewshell-centerpage" ] = "false";
 
-  if (checkBox_rotate != 0)
+  if (checkBox_rotate)
     if ( incldef || !checkBox_rotate->isChecked() )
       if (checkBox_rotate->isChecked())
 	opts[ "kde-kviewshell-rotatepage" ] = "true";
       else
 	opts[ "kde-kviewshell-rotatepage" ] = "false";
   
-  if (checkBox_shrink != 0)
+  if (checkBox_shrink)
     if ( incldef || checkBox_shrink->isChecked() )
       if (checkBox_shrink->isChecked())
 	opts[ "kde-kviewshell-shrinkpage" ] = "true";
       else
 	opts[ "kde-kviewshell-shrinkpage" ] = "false";
   
-  if (checkBox_expand != 0)
+  if (checkBox_expand)
     if ( incldef || checkBox_expand->isChecked() )  
       if (checkBox_expand->isChecked())
 	opts[ "kde-kviewshell-expandpage" ] = "true";
@@ -140,22 +140,22 @@ void KPrintDialogPage_PageOptions::setOptions( const TQMap<TQString,TQString>& o
   // checked. Warning: All default values are also coded into
   // getOptions() and tdemultipage::print(..).
   TQString op = opts[ "kde-kviewshell-centerpage" ];
-  if (checkBox_center != 0)
+  if (checkBox_center)
     checkBox_center->setChecked( op != "false" );
 
   // same for rotation
   op = opts[ "kde-kviewshell-rotatepage" ];
-  if (checkBox_rotate != 0)
+  if (checkBox_rotate)
     checkBox_rotate->setChecked( op != "false" );
   
   // Sets the shrink option. By default, this option is not checked
   op = opts[ "kde-kviewshell-shrinkpage" ];
-  if (checkBox_shrink != 0)
+  if (checkBox_shrink)
     checkBox_shrink->setChecked( op == "true" );
   
   // Sets the expand option. By default, this option is not checked
   op = opts[ "kde-kviewshell-expandpage" ];
-  if (checkBox_expand != 0)
+  if (checkBox_expand)
     checkBox_expand->setChecked( op == "true" );
 }
 

@@ -36,7 +36,7 @@ class SearchWidget : public TQWidget
   
 
 public:
-  SearchWidget(TQWidget* parent = 0, const char* name = 0, WFlags fl = 0);
+  SearchWidget(TQWidget* parent = nullptr, const char* name = nullptr, WFlags fl = 0);
   ~SearchWidget();
 
   TQString getText() const;

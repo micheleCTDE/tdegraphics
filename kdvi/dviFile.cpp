@@ -74,7 +74,7 @@ dvifile::dvifile(const dvifile *old, fontPool *fp)
   errorMsg     = TQString();
   errorCounter = 0;
   page_offset  = 0;
-  suggestedPageSize = 0;
+  suggestedPageSize = nullptr;
   numberOfExternalPSFiles = 0;
   numberOfExternalNONPSFiles = 0;
   sourceSpecialMarker = old->sourceSpecialMarker;
@@ -84,7 +84,7 @@ dvifile::dvifile(const dvifile *old, fontPool *fp)
   filename = old->filename;
   size_of_file = old->size_of_file;
   end_pointer = dvi_Data()+size_of_file; 
-  if (dvi_Data() == 0) {
+  if (!dvi_Data()) {
     kdError(4300) << "Not enough memory to copy the DVI-file." << endl;
     return;
   }
@@ -205,7 +205,7 @@ void dvifile::read_postamble()
     // shall be enlarged by the following factor before it is used.
     double enlargement_factor = (double(scale) * double(_magnification))/(double(design) * 1000.0);
     
-    if (font_pool != 0) {
+    if (font_pool) {
       TeXFontDefinition *fontp = font_pool->appendx(fontname, checksum, scale, enlargement_factor);
       
       // Insert font in dictionary and make sure the dictionary is big
@@ -228,7 +228,7 @@ void dvifile::read_postamble()
 
   // Now we remove all those fonts from the memory which are no longer
   // in use.
-  if (font_pool != 0)
+  if (font_pool)
     font_pool->release_fonts();
 }
 
@@ -276,7 +276,7 @@ dvifile::dvifile(const TQString& fname, fontPool* pool)
   errorMsg     = TQString();
   errorCounter = 0;
   page_offset  = 0;
-  suggestedPageSize = 0;
+  suggestedPageSize = nullptr;
   numberOfExternalPSFiles = 0;
   numberOfExternalNONPSFiles = 0;
   font_pool    = pool;
@@ -290,7 +290,7 @@ dvifile::dvifile(const TQString& fname, fontPool* pool)
   // Sets the end pointer for the bigEndianByteReader so that the
   // whole memory buffer is readable
   end_pointer = dvi_Data()+size_of_file; 
-  if (dvi_Data() == 0) {
+  if (!dvi_Data()) {
     kdError() << i18n("Not enough memory to load the DVI-file.");
     return;
   }
@@ -323,9 +323,9 @@ dvifile::~dvifile()
   for ( it = convertedFiles.begin(); it != convertedFiles.end(); ++it ) 
     TQFile::remove(it.data());
 
-  if (suggestedPageSize != 0)
+  if (suggestedPageSize)
     delete suggestedPageSize;
-  if (font_pool != 0)
+  if (font_pool)
     font_pool->mark_fonts_as_unused();
 }
 
@@ -393,7 +393,7 @@ TQString dvifile::convertPDFtoPS(const TQString &PDFFilename)
 
 bool dvifile::saveAs(const TQString &filename)
 {
-  if (dvi_Data() == 0)
+  if (!dvi_Data())
     return false;
 
   TQFile out(filename);

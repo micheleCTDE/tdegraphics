@@ -58,12 +58,12 @@ K_EXPORT_COMPONENT_FACTORY(kviewerpart, KViewPartFactory)
 
 KViewPart::KViewPart(TQWidget *parentWidget, const char *widgetName, TQObject *parent,
                      const char *name, const TQStringList& args)
-  : KViewPart_Iface(parent, name), showSidebar(0), saveAction(0), partManager(0),
-    multiPageLibrary(TQString()), aboutDialog(0)
+  : KViewPart_Iface(parent, name), showSidebar(nullptr), saveAction(nullptr), partManager(nullptr),
+    multiPageLibrary(TQString()), aboutDialog(nullptr)
 {
   TDEGlobal::locale()->insertCatalogue("kviewshell");
 
-  tmpUnzipped = 0L;
+  tmpUnzipped = nullptr;
   pageChangeIsConnected = false;
   setInstance(KViewPartFactory::instance());
 
@@ -193,8 +193,8 @@ KViewPart::KViewPart(TQWidget *parentWidget, const char *widgetName, TQObject *p
   showSidebar = new TDEToggleAction (i18n("Show &Sidebar"), "show_side_panel", 0, this,
                                    TQ_SLOT(slotShowSidebar()), actionCollection(), "show_sidebar");
   showSidebar->setCheckedState(i18n("Hide &Sidebar"));
-  watchAct = new TDEToggleAction(i18n("&Watch File"), 0, 0, 0, actionCollection(), "watch_file");
-  scrollbarHandling = new TDEToggleAction (i18n("Show Scrollbars"), 0, 0, 0, actionCollection(), "scrollbarHandling");
+  watchAct = new TDEToggleAction(i18n("&Watch File"), 0, nullptr, nullptr, actionCollection(), "watch_file");
+  scrollbarHandling = new TDEToggleAction (i18n("Show Scrollbars"), 0, nullptr, nullptr, actionCollection(), "scrollbarHandling");
   scrollbarHandling->setCheckedState(i18n("Hide Scrollbars"));
 
   // View modes
@@ -203,19 +203,19 @@ KViewPart::KViewPart(TQWidget *parentWidget, const char *widgetName, TQObject *p
   viewModes.append(i18n("Continuous"));
   viewModes.append(i18n("Continuous - Facing"));
   viewModes.append(i18n("Overview"));
-  viewModeAction = new TDESelectAction (i18n("View Mode"), 0, 0, 0, actionCollection(), "viewmode");
+  viewModeAction = new TDESelectAction (i18n("View Mode"), 0, nullptr, nullptr, actionCollection(), "viewmode");
   viewModeAction->setItems(viewModes);
 
   // Orientation menu
   TQStringList orientations;
   orientations.append(i18n("Portrait"));
   orientations.append(i18n("Landscape"));
-  orientation = new TDESelectAction (i18n("Preferred &Orientation"), 0, 0, 0, actionCollection(), "view_orientation");
+  orientation = new TDESelectAction (i18n("Preferred &Orientation"), 0, nullptr, nullptr, actionCollection(), "view_orientation");
   orientation->setItems(orientations);
   connect(orientation, TQ_SIGNAL(activated (int)), &userRequestedPaperSize, TQ_SLOT(setOrientation(int)));
 
   // Zoom Menu
-  zoom_action = new TDESelectAction (i18n("&Zoom"), 0, 0, 0, actionCollection(), "view_zoom");
+  zoom_action = new TDESelectAction (i18n("&Zoom"), 0, nullptr, nullptr, actionCollection(), "view_zoom");
   zoom_action->setEditable(true);
   zoom_action->setItems(_zoomVal.zoomNames());
 
@@ -227,7 +227,7 @@ KViewPart::KViewPart(TQWidget *parentWidget, const char *widgetName, TQObject *p
   emit(zoomChanged("100%"));
 
   // Paper Size Menu
-  media = new TDESelectAction (i18n("Preferred Paper &Size"), 0, 0, 0, actionCollection(), "view_media");
+  media = new TDESelectAction (i18n("Preferred Paper &Size"), 0, nullptr, nullptr, actionCollection(), "view_media");
   TQStringList items = userRequestedPaperSize.pageSizeNames();
   items.prepend(i18n("Custom Size..."));
   media->setItems(items);
@@ -326,7 +326,7 @@ KViewPart::KViewPart(TQWidget *parentWidget, const char *widgetName, TQObject *p
 
   // The page size dialog is constructed on first usage -- saves some
   // memory when not used.
-  _pageSizeDialog = 0;
+  _pageSizeDialog = nullptr;
 
   checkActions();
   viewModeAction->setCurrentItem(KVSPrefs::viewMode());
@@ -343,11 +343,11 @@ KViewPart::~KViewPart()
   // Without the next two lines, konqueror crashes when it is quit
   // while displaying a DVI file. I don't really understand
   // why... --Stefan.
-  if (manager() != 0)
+  if (manager())
     manager()->removePart(this);
 
   // Delete the partManager;
-  setManager(0);
+  setManager(nullptr);
   delete partManager;
 
   delete multiPage;
@@ -452,7 +452,7 @@ void KViewPart::saveDocumentRestoreInfo(TDEConfig* config)
 void KViewPart::slotFileOpen()
 {
   if ((!multiPage.isNull()) && (multiPage->isModified() == true)) {
-    int ans = KMessageBox::warningContinueCancel( 0,
+    int ans = KMessageBox::warningContinueCancel( nullptr,
 					 i18n("Your document has been modified. Do you really want to open another document?"),
 					 i18n("Warning - Document Was Modified"),KStdGuiItem::open());
     if (ans == KMessageBox::Cancel)
@@ -493,7 +493,7 @@ TQStringList KViewPart::supportedMimeTypes()
   // uncompress them on the fly.
 
   // Check if this version of TDE supports bzip2
-  bool bzip2Available = (KFilterBase::findFilterByMimeType( "application/x-bzip2" ) != 0L);
+  bool bzip2Available = (KFilterBase::findFilterByMimeType( "application/x-bzip2" ) != nullptr);
 
   supportedMimeTypes << "application/x-gzip";
 
@@ -547,7 +547,7 @@ TQStringList KViewPart::fileFormats() const
   // for bzip2 is compiled into TDE.
 
   // Check if this version of TDE supports bzip2
-  bool bzip2Available = (KFilterBase::findFilterByMimeType( "application/x-bzip2" ) != 0L);
+  bool bzip2Available = (KFilterBase::findFilterByMimeType( "application/x-bzip2" ) != nullptr);
 
   TQStringList compressedPattern;
 
@@ -662,11 +662,11 @@ bool KViewPart::openFile()
       ( mimetype->parentMimeType() == "application/x-bzip2" ))
   {
     // The file is compressed. Make a temporary file, and store an uncompressed version there...
-    if (tmpUnzipped != 0L)  // Delete old temporary file
+    if (tmpUnzipped)  // Delete old temporary file
       delete tmpUnzipped;
 
     tmpUnzipped = new KTempFile;
-    if (tmpUnzipped == 0L)
+    if (!tmpUnzipped)
     {
       KMessageBox::error(mainWidget, i18n("<qt><strong>File Error!</strong> Could not create "
                          "temporary file.</qt>"));
@@ -690,7 +690,7 @@ bool KViewPart::openFile()
       filterDev = KFilterDev::deviceForFile(m_file, mimetype->parentMimeType());
     else
       filterDev = KFilterDev::deviceForFile(m_file);
-    if (filterDev == 0L)
+    if (!filterDev)
     {
       emit setWindowCaption(TQString());
       emit setStatusBarText(TQString());
@@ -710,7 +710,7 @@ bool KViewPart::openFile()
       return false;
     }
 
-    KProgressDialog* prog = new KProgressDialog(0L, "uncompress-progress",
+    KProgressDialog* prog = new KProgressDialog(nullptr, "uncompress-progress",
         i18n("Uncompressing..."),
         i18n("<qt>Uncompressing the file <nobr><strong>%1</strong></nobr>. Please wait.</qt>").arg(m_file));
 
@@ -925,7 +925,7 @@ bool KViewPart::closeURL_ask()
     return false;
 
   if (multiPage->isModified() == true) {
-    int ans = KMessageBox::warningContinueCancel( 0,
+    int ans = KMessageBox::warningContinueCancel( nullptr,
 					 i18n("Your document has been modified. Do you really want to close it?"),
 					 i18n("Document Was Modified"), KStdGuiItem::close());
     if (ans == KMessageBox::Cancel)
@@ -970,9 +970,9 @@ void KViewPart::slotMedia(int id)
   // member, if the user clicks ok/accept. The signal/slot mechanism
   // will then make sure that the necessary updates in the GUI are
   // done.
-  if (_pageSizeDialog == 0) {
+  if (!_pageSizeDialog) {
     _pageSizeDialog = new pageSizeDialog(mainWidget, &userRequestedPaperSize);
-    if (_pageSizeDialog == 0) {
+    if (!_pageSizeDialog) {
       kdError(1223) << "Could not construct the page size dialog!" << endl;
       return;
     }
@@ -1414,7 +1414,7 @@ TDEAboutData* KViewPart::createAboutData()
 
 void KViewPart::aboutKViewShell()
 {
-  if (aboutDialog == 0)
+  if (!aboutDialog)
   {
     // Create Dialog
     aboutDialog = new TDEAboutDialog(mainWidget, "about_kviewshell");

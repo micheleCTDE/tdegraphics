@@ -47,7 +47,7 @@
 namespace {
 
 /** Holds the icon used as a overlay on pages which are not drawn yet. */
-TQPixmap* waitIcon = 0;
+TQPixmap* waitIcon = nullptr;
 
 } // namespace anon
 
@@ -171,7 +171,7 @@ MarkListWidget::MarkListWidget(TQWidget* _parent, MarkList* _markList, const Pag
 {
   TQBoxLayout* layout = new TQVBoxLayout(this, margin);
 
-  thumbnailWidget = 0;
+  thumbnailWidget = nullptr;
   if (showThumbnail)
   {
     thumbnailWidget = new ThumbnailWidget(this, pageNumber, pageCache);
@@ -273,7 +273,7 @@ void MarkListWidget::mousePressEvent(TQMouseEvent* e)
 
 
 MarkList::MarkList(TQWidget* parent, const char* name)
-  : TQScrollView(parent, name), clickedThumbnail(0), showThumbnails(true), contextMenu(0)
+  : TQScrollView(parent, name), clickedThumbnail(0), showThumbnails(true), contextMenu(nullptr)
 {
   currentPage = PageNumber::invalidPage;
   widgetList.setAutoDelete(true);
@@ -555,7 +555,7 @@ void MarkList::repaintThumbnails()
 
 void MarkList::showPopupMenu(const PageNumber& pageNumber, const TQPoint& position)
 {
-  if (contextMenu == 0)
+  if (!contextMenu)
   {
     // Initialize Contextmenu
     contextMenu = new TDEPopupMenu(this, "markListContext");

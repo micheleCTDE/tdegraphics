@@ -88,9 +88,9 @@ TeXFont_PK::TeXFont_PK(TeXFontDefinition *parent)
 #endif
 
   for(unsigned int i=0; i<TeXFontDefinition::max_num_of_chars_in_font; i++)
-    characterBitmaps[i] = 0;
+    characterBitmaps[i] = nullptr;
   file = fopen(TQFile::encodeName(parent->filename), "r");
-  if (file == 0) 
+  if (!file)
     kdError(4300) << i18n("Cannot open font file %1.").arg(parent->filename) << endl;
 #ifdef DEBUG_PK
   else
@@ -109,9 +109,9 @@ TeXFont_PK::~TeXFont_PK()
 {
   //@@@ Release bitmaps
 
-  if (file != 0) {
+  if (file) {
     fclose(file);
-    file = 0;
+    file = nullptr;
   }
 }
 
@@ -132,7 +132,7 @@ glyph* TeXFont_PK::getGlyph(TQ_UINT16 ch, bool generateCharacterPixmap, const TQ
   struct glyph *g = glyphtable+ch;
 
   // Check if the glyph is loaded. If not, load it now.
-  if (characterBitmaps[ch] == 0) {
+  if (!characterBitmaps[ch]) {
     // If the character is not defined in the PK file, mark the
     // character as missing, and print an error message
     if (g->addr == 0) {
@@ -151,7 +151,7 @@ glyph* TeXFont_PK::getGlyph(TQ_UINT16 ch, bool generateCharacterPixmap, const TQ
     read_PK_char(ch);
     // Check if the character could be loaded. If not, mark the
     // character as 'missing', and return a pointer.
-    if (characterBitmaps[ch]->bits == 0) {
+    if (!characterBitmaps[ch]->bits) {
       g->addr = -1;
       return g;
     }
@@ -502,7 +502,7 @@ void TeXFont_PK::read_PK_char(unsigned int ch)
   kdDebug(4300) << "loading pk char " << ch << ", char type " << n << endl;
 #endif
 
-  if (characterBitmaps[ch] == 0)
+  if (!characterBitmaps[ch])
     characterBitmaps[ch] = new bitmap();
   
   /*
@@ -726,7 +726,7 @@ void TeXFont_PK::read_PK_index()
   kdDebug(4300) << "TeXFont_PK::read_PK_index() called" << endl;
 #endif
 
-  if (file == 0) {
+  if (!file) {
     kdError(4300) << "TeXFont_PK::read_PK_index(): file == 0" << endl;
     return;
   }

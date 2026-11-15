@@ -34,7 +34,7 @@ class fontProgressDialog : public KDialogBase
 
 public:
     fontProgressDialog( const TQString& helpIndex, const TQString& label, const TQString& abortTip, const TQString& whatsThis, const TQString& ttip,
-			TQWidget* parent = 0, const TQString &name = 0, bool progressbar=true );
+			TQWidget* parent = nullptr, const TQString &name = nullptr, bool progressbar=true );
     ~fontProgressDialog();
     
     /** The number of steps already done is increased, the text received
@@ -45,7 +45,7 @@ public:
 	non-zero, the associated process will be killed when the "abort"
 	button is pressed. The FontProgress uses a TQGuarderPtr
 	internally, so it is save to delete the TDEProcIO anytime. */
-    void setTotalSteps(int, TDEProcIO *proc=0);
+    void setTotalSteps(int, TDEProcIO *proc=nullptr);
     
    TQLabel* TextLabel2;
 

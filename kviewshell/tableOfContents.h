@@ -60,7 +60,7 @@ signals:
   void gotoPage(const Anchor&);
 
 private:
-  void addItems(const TQPtrList<Bookmark>& bookmarks, TocItem* parent = 0);
+  void addItems(const TQPtrList<Bookmark>& bookmarks, TocItem* parent = nullptr);
 
 private slots:
   void itemClicked(TQListViewItem*);

@@ -34,7 +34,7 @@ class kprintDialogPage_DJVUconversionoptions_basewidget;
 class KPrintDialogPage_DJVUConversionOptions : public KPrintDialogPage
 {
  public:
-  KPrintDialogPage_DJVUConversionOptions( TQWidget *parent = 0, const char *name = 0 );
+  KPrintDialogPage_DJVUConversionOptions( TQWidget *parent = nullptr, const char *name = nullptr );
   
   void getOptions( TQMap<TQString,TQString>& opts, bool incldef = false );
   void setOptions( const TQMap<TQString,TQString>& opts );
