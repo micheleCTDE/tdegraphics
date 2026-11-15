@@ -401,7 +401,7 @@ struct stat  statbuf;
    * NB: I hate these stupid string functions in C... the buffer length is too
    * hard to manage...
    */
-  outfile = NULL;
+  outfile = nullptr;
   temp_filename_length = strlen( original_filename) + 4;
   temp_filename = (char *)calloc( temp_filename_length, 1 );
   for( i=0; i<10; i++ ) {
@@ -421,7 +421,7 @@ struct stat  statbuf;
   /*
    * Let's rock and roll! 
    */
-  if ((infile = fopen(original_filename, READ_BINARY)) == NULL) {
+  if (!(infile = fopen(original_filename, READ_BINARY))) {
     fprintf(stderr, "can't open input file %s\n", original_filename);
     free(temp_filename);
     return(ERROR_NOT_A_JPEG);
@@ -499,7 +499,7 @@ main (int argc, char **argv)
 
     /* Process command line arguments... */
     progname = argv[0];
-    if (progname == NULL || progname[0] == 0)
+    if (!progname || progname[0] == 0)
         progname = "writejpgcomment";  /* in case C library doesn't provide it */
     if( argc != 3) {
         fprintf(stderr, "Usage: %s <filename> \"<comment>\"\nOverwrites the comment in a image file with the given comment.\n", progname);
@@ -510,7 +510,7 @@ main (int argc, char **argv)
 
 
     /* Check if file is readable... */
-    if ((fp = fopen(filename, READ_BINARY)) == NULL) {
+    if (!(fp = fopen(filename, READ_BINARY))) {
       fprintf(stderr, "Error: Can't open file %s\n", filename);
       fclose(fp);
       return(5);

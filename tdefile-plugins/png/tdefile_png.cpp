@@ -96,8 +96,8 @@ KPngPlugin::KPngPlugin(TQObject *parent, const char *name,
     // set up our mime type
     KFileMimeTypeInfo* info = addMimeTypeInfo( "image/png" );
 
-    KFileMimeTypeInfo::GroupInfo* group = 0;
-    KFileMimeTypeInfo::ItemInfo* item = 0;
+    KFileMimeTypeInfo::GroupInfo* group = nullptr;
+    KFileMimeTypeInfo::ItemInfo* item = nullptr;
 
     // comment group
     group = addGroupInfo(info, "Comment", i18n("Comment"));

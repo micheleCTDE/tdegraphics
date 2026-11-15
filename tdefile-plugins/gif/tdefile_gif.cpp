@@ -50,7 +50,7 @@ KGifPlugin::KGifPlugin(TQObject *parent, const char *name,
 
     KFileMimeTypeInfo* info = addMimeTypeInfo( "image/gif" );
 
-    KFileMimeTypeInfo::GroupInfo* group = 0L;
+    KFileMimeTypeInfo::GroupInfo* group = nullptr;
 
     group = addGroupInfo(info, "General", i18n("General"));
 

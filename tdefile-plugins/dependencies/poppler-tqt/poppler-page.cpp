@@ -109,7 +109,7 @@ TQImage Page::renderToImage(double xres, double yres, bool doLinks) const
   TQImage img( dataPtr, bw, bh, 32, 0, 0, TQImage::IgnoreEndian );
   img = img.copy();
   // unload underlying xpdf bitmap
-  output_dev->startPage( 0, NULL );
+  output_dev->startPage( 0, nullptr );
 
   return img;
 #else
@@ -311,7 +311,7 @@ TQValueList<Link*> Page::links() const
 
     if (!xpdfLink->isOk()) continue;
 
-    Link *popplerLink = NULL;
+    Link *popplerLink = nullptr;
     ::LinkAction *a = xpdfLink->getAction();
     if ( a )
     {

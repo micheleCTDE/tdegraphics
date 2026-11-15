@@ -155,7 +155,7 @@ TQValidator* KJpegPlugin::createValidator(const KFileMetaInfoItem& /*item*/,
 //     if (item.isEditable())
 //         return new TQRegExpValidator(TQRegExp(".*"), parent, name);
 //     else
-    return 0L;
+    return nullptr;
 }
 
 bool KJpegPlugin::writeInfo( const KFileMetaInfo& info ) const

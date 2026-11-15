@@ -154,7 +154,7 @@ void DocumentData::addTocChildren( TQDomDocument * docSyn, TQDomNode * parent, O
             }
             else if ( destination && destination->isOk() )
             {
-                LinkDestinationData ldd(destination, NULL, this);
+                LinkDestinationData ldd(destination, nullptr, this);
                 item.setAttribute( "Destination", LinkDestination(ldd).toString() );
             }
             if ( a->getKind() == actionGoToR )

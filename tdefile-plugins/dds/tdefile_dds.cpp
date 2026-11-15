@@ -187,7 +187,7 @@ KDdsPlugin::KDdsPlugin(TQObject *parent, const char *name, const TQStringList &a
 {
     KFileMimeTypeInfo * info = addMimeTypeInfo( "image/x-dds" );
 
-    KFileMimeTypeInfo::GroupInfo * group = 0L;
+    KFileMimeTypeInfo::GroupInfo * group = nullptr;
 
     group = addGroupInfo(info, "Technical", i18n("Technical Details"));
 

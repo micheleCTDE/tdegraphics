@@ -77,7 +77,7 @@ class OutlineItem;
 #define OUTLINE_ITEMS_LENGTH(goo) goo->getLength()
 #define FONTS_LIST_TYPE GooList*
 #define FONTS_LIST_LENGTH(goo) goo->getLength()
-#define FONTS_LIST_IS_EMPTY(goo) (goo == NULL || goo->getLength() == 0)
+#define FONTS_LIST_IS_EMPTY(goo) (goo == nullptr || goo->getLength() == 0)
 #define FONTS_LIST_GET(goo, i) (::FontInfo*)goo->get(i)
 #define FIND_PAGE_ARGS(ref)	ref.num, ref.gen
 #endif

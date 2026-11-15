@@ -44,8 +44,8 @@ void KPnmPlugin::makeMimeTypeInfo(const TQString& mimetype)
 {
 	KFileMimeTypeInfo* info = addMimeTypeInfo( mimetype );
 
-	KFileMimeTypeInfo::GroupInfo* group = 0;
-	KFileMimeTypeInfo::ItemInfo* item = 0;
+	KFileMimeTypeInfo::GroupInfo* group = nullptr;
+	KFileMimeTypeInfo::ItemInfo* item = nullptr;
 
 	group = addGroupInfo(info, "General", i18n("General"));
 

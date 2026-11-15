@@ -53,7 +53,7 @@ Document *Document::load(const TQString &filePath)
 # if (POPPLER_VERSION_C >= 22003000)
   DocumentData *doc = new DocumentData(std::make_unique<GooString>(TQFile::encodeName(filePath)), {});
 # else
-  DocumentData *doc = new DocumentData(new GooString(TQFile::encodeName(filePath)), NULL);
+  DocumentData *doc = new DocumentData(new GooString(TQFile::encodeName(filePath)), nullptr);
 # endif
   Document *pdoc;
   if (doc->doc.isOk() || doc->doc.getErrorCode() == errEncrypted) {
@@ -66,7 +66,7 @@ Document *Document::load(const TQString &filePath)
     return pdoc;
   }
   else
-    return NULL;
+    return nullptr;
 }
 
 Document::Document(DocumentData *dataA)
@@ -147,7 +147,7 @@ bool Document::scanForFonts( int numPages, TQValueList<FontInfo> *fontList ) con
   FONTS_LIST_TYPE items = data->m_fontInfoScanner->scan( numPages );
 
 #if (POPPLER_VERSION_C < 82000)
-  if ( NULL == items )
+  if ( !items )
     return false;
 #endif
 #if (POPPLER_VERSION_C < 76000)
@@ -192,7 +192,7 @@ TQString Document::getInfo( const TQString & type ) const
   // [Albert] Code adapted from pdfinfo.cpp on xpdf
   Object info;
   if ( data->locked )
-    return NULL;
+    return nullptr;
 
 # if (POPPLER_VERSION_C >= 58000)
   info = data->doc.getDocInfo();
@@ -200,7 +200,7 @@ TQString Document::getInfo( const TQString & type ) const
   data->doc.getDocInfo( &info );
 # endif
   if ( !info.isDict() )
-    return NULL;
+    return nullptr;
 
   TQString result;
   Object obj;
@@ -266,7 +266,7 @@ TQString Document::getInfo( const TQString & type ) const
   obj.free();
   info.free();
 # endif
-  return NULL;
+  return nullptr;
 }
 
 /* borrowed from kpdf */
@@ -378,11 +378,11 @@ TQDomDocument *Document::toc() const
 {
   Outline * outline = data->doc.getOutline();
   if ( !outline )
-    return NULL;
+    return nullptr;
 
   OUTLINE_ITEMS_TYPE * items = outline->getItems();
   if ( !items || OUTLINE_ITEMS_LENGTH(items) < 1 )
-    return NULL;
+    return nullptr;
 
   TQDomDocument *toc = new TQDomDocument();
   if ( OUTLINE_ITEMS_LENGTH(items) > 0 )
@@ -394,7 +394,7 @@ TQDomDocument *Document::toc() const
 LinkDestination *Document::linkDestination( const TQString &name )
 {
   GooString * namedDest = TQStringToGooString( name );
-  LinkDestinationData ldd(NULL, namedDest, data);
+  LinkDestinationData ldd(nullptr, namedDest, data);
   LinkDestination *ld = new LinkDestination(ldd);
   delete namedDest;
   return ld;
@@ -413,13 +413,13 @@ bool Document::print(const TQString &file, TQValueList<int> pageList, double hDP
   for (it = pageList.begin();  it != pageList.end();  ++it ) {
 	pages.push_back(*it);
   }
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), NULL, pages, psModePS, paperWidth, paperHeight);
+  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), nullptr, pages, psModePS, paperWidth, paperHeight);
 #elif (POPPLER_VERSION_C >= 20000)
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
+  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), nullptr, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
 #elif (POPPLER_VERSION_C >= 16000)
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), data->doc.getXRef(), data->doc.getCatalog(), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
+  PSOutputDev *psOut = new PSOutputDev(file.latin1(), &(data->doc), data->doc.getXRef(), data->doc.getCatalog(), nullptr, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
 #else
-  PSOutputDev *psOut = new PSOutputDev(file.latin1(), data->doc.getXRef(), data->doc.getCatalog(), NULL, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
+  PSOutputDev *psOut = new PSOutputDev(file.latin1(), data->doc.getXRef(), data->doc.getCatalog(), nullptr, 1, data->doc.getNumPages(), psModePS, paperWidth, paperHeight);
 #endif
 
   if (psOut->isOk()) {
