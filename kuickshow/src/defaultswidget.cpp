@@ -34,7 +34,7 @@
 DefaultsWidget::DefaultsWidget( TQWidget *parent, const char *name)
   : TQWidget( parent, name )
 {
-  imFiltered = 0L;
+  imFiltered = nullptr;
 
   cbEnableMods = new TQCheckBox( i18n("Apply default image modifications"), this );
   connect( cbEnableMods, TQ_SIGNAL( toggled(bool) ), TQ_SLOT( enableWidgets(bool) ));
@@ -95,10 +95,10 @@ DefaultsWidget::DefaultsWidget( TQWidget *parent, const char *name)
   gbPreview->setAlignment( AlignCenter );
 
   lbImOrig = new TQLabel( i18n("Original"), gbPreview );
-  imOrig = new ImlibWidget( 0L, gbPreview, "original image" );
+  imOrig = new ImlibWidget( nullptr, gbPreview, "original image" );
 
   lbImFiltered = new TQLabel( i18n("Modified"), gbPreview );
-  imFiltered = new ImlibWidget( 0L, gbPreview, "" );
+  imFiltered = new ImlibWidget( nullptr, gbPreview, "" );
   connect( imFiltered, TQ_SIGNAL( destroyed() ), TQ_SLOT( slotNoImage() ));
 
   ////
@@ -173,9 +173,9 @@ DefaultsWidget::DefaultsWidget( TQWidget *parent, const char *name)
 
   TQString filename = locate( "data", "kuickshow/pics/calibrate.png" );
   if ( !imOrig->loadImage( filename ) )
-    imOrig = 0L; // FIXME - display some errormessage!
+    imOrig = nullptr; // FIXME - display some errormessage!
   if ( !imFiltered->loadImage( filename ) )
-    imFiltered = 0L; // FIXME - display some errormessage!
+    imFiltered = nullptr; // FIXME - display some errormessage!
 
   loadSettings( *kdata );
 

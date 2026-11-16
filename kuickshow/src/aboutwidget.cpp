@@ -66,12 +66,12 @@ AboutWidget::AboutWidget( TQWidget *parent, const char *name )
     TQLabel *copy = new TQLabel("(C) 1998-2006", gBox);
     copy->setAlignment( AlignCenter );
 
-    ImlibWidget *im = new ImlibWidget( 0L, gBox, "KuickShow Logo" );
+    ImlibWidget *im = new ImlibWidget( nullptr, gBox, "KuickShow Logo" );
     if ( im->loadImage( file ) )
 	im->setFixedSize( im->width(), im->height() );
     else {
 	delete im;
-	im = 0L;
+	im = nullptr;
 	tqWarning( "KuickShow: about-image not found/unreadable." );
     }
 }

@@ -36,8 +36,8 @@ class KuickConfigDialog : public KDialogBase
   
 
 public:
-    KuickConfigDialog( TDEActionCollection *coll, TQWidget *parent=0,
-		       const char *name=0, bool modal=true);
+    KuickConfigDialog( TDEActionCollection *coll, TQWidget *parent=nullptr,
+		       const char *name=nullptr, bool modal=true);
     ~KuickConfigDialog();
 
     void 		applyConfig();

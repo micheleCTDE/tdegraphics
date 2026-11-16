@@ -41,7 +41,7 @@ class ImageWindow : public ImlibWidget
   
 
 public:
-  ImageWindow( ImData *_idata=0, TQWidget *parent=0, const char *name=0 );
+  ImageWindow( ImData *_idata=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
   bool 		showNextImage( KuickFile * file, bool forceReload = false );
   bool 		showNextImage( const KURL& url, bool forceReload = false );

@@ -31,7 +31,7 @@ class FileFinder : public KLineEdit
   
 
 public:
-    FileFinder( TQWidget *parent=0, const char *name=0 );
+    FileFinder( TQWidget *parent=nullptr, const char *name=nullptr );
     ~FileFinder();
 
     KURLCompletion *completion() {

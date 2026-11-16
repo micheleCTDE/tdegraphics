@@ -71,7 +71,7 @@ class ImlibWidget : public TQWidget
   
 public:
 
-  ImlibWidget( ImData *_idata=0, TQWidget *parent=0, const char *name=0 );
+  ImlibWidget( ImData *_idata=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
   virtual ~ImlibWidget();
 
   KURL          url()                   const;
