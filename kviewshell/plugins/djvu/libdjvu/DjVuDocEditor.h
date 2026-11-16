@@ -199,7 +199,7 @@ public:
    GUTF8String	page_to_id(int page_num) const;
    
    GUTF8String	insert_file(const GURL &url, const GUTF8String &parent_id,
-			    int chunk_num=1, DjVuPort *source=0);
+			    int chunk_num=1, DjVuPort *source=nullptr);
       /** Inserts the referenced file into this DjVu document.
 
 	  @param fname Name of the top-level file containing the image of
@@ -255,7 +255,7 @@ public:
 	  @param page_num Position where the new pages should be inserted at.
 	  	 Negative value means "append" */
    void		insert_group(const GList<GURL> & furl_list, int page_num=-1,
-			     void (* refresh_cb)(void *)=0, void * cl_data=0);
+			     void (* refresh_cb)(void *)=nullptr, void * cl_data=nullptr);
       /** Removes the specified page from the document. If #remove_unref#
 	  is #true#, the function will also remove from the document any file,
 	  which became unreferenced due to the page's removal */
@@ -354,16 +354,16 @@ public:
 		 The callback should return #false# if thumbnails generating
 		 should proceed. #true# will stop it. */
    void	generate_thumbnails(int thumb_size,
-                            bool (* cb)(int page_num, void *)=0,
-                            void * cl_data=0);
+                            bool (* cb)(int page_num, void *)=nullptr,
+                            void * cl_data=nullptr);
       //@}
       /** Use this function to simplify annotations in the document.
         The "simplified" format is when annotations are only allowed
         either in top-level page files or in a special file with
         #SHARED_ANNO# flag on. This file is supposed to be included into
         every page. */
-   void simplify_anno(void (* progress_cb)(float progress, void *)=0,
-                      void * cl_data=0);
+   void simplify_anno(void (* progress_cb)(float progress, void *)=nullptr,
+                      void * cl_data=nullptr);
 
       /** Will create a file that will be included into every page and
         marked with the #SHARED_ANNO# flag. This file can be used
@@ -371,8 +371,8 @@ public:
 
         {\bf Note:} There may be only one #SHARED_ANNO# file in any
         DjVu multipage document. */
-   void create_shared_anno_file(void (* progress_cb)(float progress, void *)=0,
-                                void * cl_data=0);
+   void create_shared_anno_file(void (* progress_cb)(float progress, void *)=nullptr,
+                                void * cl_data=nullptr);
 
       /** Sets bookmark data */
    void set_djvm_nav(GP<DjVmNav> nav);
@@ -425,12 +425,12 @@ private:
                   const GURL &file_url, bool is_page,
 		  int & file_pos,
                   GMap<GUTF8String,GUTF8String> & name2id,
-                  DjVuPort *source=0 );
+                  DjVuPort *source=nullptr );
    bool		insert_file(
                   const GURL &file_url, bool is_page,
 		  int & file_pos,
                   GMap<GUTF8String,GUTF8String> & name2id,
-                  DjVuPort *source=0 );
+                  DjVuPort *source=nullptr );
    void		remove_file(const GUTF8String &id, bool remove_unref,
 			    GMap<GUTF8String, void *> & ref_map);
    void		generate_ref_map(const GP<DjVuFile> & file,

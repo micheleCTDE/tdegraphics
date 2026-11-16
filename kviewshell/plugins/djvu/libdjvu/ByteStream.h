@@ -337,9 +337,9 @@ public:
     void const * const buffer, const size_t size);
   
   /** Easy access to preallocated stdin/stdout/stderr bytestreams */
-  static GP<ByteStream> get_stdin(char const * const mode=0);
-  static GP<ByteStream> get_stdout(char const * const mode=0);  
-  static GP<ByteStream> get_stderr(char const * const mode=0);
+  static GP<ByteStream> get_stdin(char const * const mode=nullptr);
+  static GP<ByteStream> get_stdout(char const * const mode=nullptr);
+  static GP<ByteStream> get_stderr(char const * const mode=nullptr);
 
   /** This is the conventional name for EOF exceptions */
   static const char *EndOfFile;
@@ -382,7 +382,7 @@ class ByteStream::Wrapper : public ByteStream
 protected:
   GP<ByteStream> gbs;
   ByteStream *bs;
-  Wrapper(void) : bs(0) {}
+  Wrapper(void) : bs(nullptr) {}
   Wrapper(const GP<ByteStream> &xbs) : gbs(xbs), bs(xbs) {}
 public:
   ~Wrapper();

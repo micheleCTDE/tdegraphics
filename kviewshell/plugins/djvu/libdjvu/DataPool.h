@@ -611,7 +611,7 @@ DataPool::simple_compare(DataPool &pool) const
 inline bool
 DataPool::is_connected(void) const
 {
-   return furl.is_local_file_url() || pool!=0;
+   return furl.is_local_file_url() || pool!=nullptr;
 }
 
 //@}

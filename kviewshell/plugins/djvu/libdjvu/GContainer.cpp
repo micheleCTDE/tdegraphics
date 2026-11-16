@@ -144,7 +144,7 @@ GArrayBase::steal(GArrayBase &ga)
       minlo = ga.minlo;
       maxhi = ga.maxhi;
       data = ga.data;
-      ga.data = 0;
+      ga.data = nullptr;
       ga.lobound = ga.minlo = 0;
       ga.hibound = ga.maxhi = -1;
     }
@@ -374,7 +374,7 @@ GListBase::GListBase(const Traits& traits)
   : traits(traits)
 {
   nelem = 0;
-  head.next = head.prev = 0;
+  head.next = head.prev = nullptr;
 }
 
 
@@ -382,7 +382,7 @@ GListBase::GListBase(const GListBase &ref)
   : traits(ref.traits)
 {
   nelem = 0;
-  head.next = head.prev = 0;
+  head.next = head.prev = nullptr;
   GListBase::operator= (ref);
 }
 
@@ -404,7 +404,7 @@ void
 GListBase::append(Node *n)
 {
   // Link
-  n->next = 0;
+  n->next = nullptr;
   n->prev = head.prev;
   head.prev = n;
   if (n->prev)
@@ -421,7 +421,7 @@ GListBase::prepend(Node *n)
 {
   // Link
   n->next = head.next;
-  n->prev = 0;
+  n->prev = nullptr;
   head.next = n;
   if (n->next)
     n->next->prev = n;
@@ -446,7 +446,7 @@ GListBase::insert_after(GPosition pos, Node *n)
     }
   else
     {
-      n->prev = 0;
+      n->prev = nullptr;
       n->next = head.next;
     }
   // Link
@@ -478,7 +478,7 @@ GListBase::insert_before(GPosition pos, Node *n)
   else
     {
       n->prev = head.prev;
-      n->next = 0;
+      n->next = nullptr;
     }
   // Link
   if (n->prev)
@@ -526,7 +526,7 @@ GListBase::insert_before(GPosition pos, GListBase &fromlist, GPosition &frompos)
   else
     {
       n->prev = head.prev;
-      n->next = 0;
+      n->next = nullptr;
     }
   // Link
   if (n->prev)
@@ -560,14 +560,14 @@ GListBase::del(GPosition &pos)
   nelem -= 1;
   traits.fini( (void*)n, 1);
   operator delete ( (void*)n );
-  pos.ptr = 0;
+  pos.ptr = nullptr;
 }
 
 
 GPosition 
 GListBase::nth(unsigned int n) const
 {
-  Node *p = 0;
+  Node *p = nullptr;
   if ((int)n < nelem)
     for (p=head.next; p; p=p->next)
       if ( n-- == 0)
@@ -587,7 +587,7 @@ GListBase::empty()
       operator delete ( (void*)n );
       n = p;
     }
-  head.next = head.prev = 0;
+  head.next = head.prev = nullptr;
   nelem = 0;
 }
 
@@ -620,7 +620,7 @@ GListBase::operator= (const GListBase & ref)
 
 GSetBase::GSetBase(const Traits &traits)
   : traits(traits), nelems(0), nbuckets(0), 
-    gtable(table), first(0)
+    gtable(table), first(nullptr)
 {
   rehash(17);
 }
@@ -628,7 +628,7 @@ GSetBase::GSetBase(const Traits &traits)
 
 GSetBase::GSetBase(const GSetBase &ref)
   : traits(ref.traits), 
-    nelems(0), nbuckets(0), gtable(table), first(0)
+    nelems(0), nbuckets(0), gtable(table), first(nullptr)
 {
   GSetBase::operator= (ref);
 }
@@ -689,7 +689,7 @@ GSetBase::insertnode(HNode *n)
 void   
 GSetBase::deletenode(GCONT HNode *n)
 {
-  if (n == 0) 
+  if (!n)
     return;
   int bucket = n->hashcode % nbuckets;
   // Regular links
@@ -718,7 +718,7 @@ GSetBase::rehash(int newbuckets)
   Node *n = first;
   // Simulate an empty map
   nelems = 0;
-  first = 0;
+  first = nullptr;
   // Allocate a new empty bucket table
 // delete [] table;
   gtable.resize(0);
@@ -769,7 +769,7 @@ GSetBase::del(GPosition &pos)
   if (pos.ptr && pos.cont==(void*)this)
     {
       deletenode((HNode*)pos.ptr);
-      pos.ptr = 0;
+      pos.ptr = nullptr;
     }
 }
 
@@ -784,7 +784,7 @@ GSetBase::empty()
       operator delete ( (void*)n );
       n = p;
     }
-  first = 0;
+  first = nullptr;
   nelems = 0;
   gtable.clear();
 //  for (int i=0; i<nbuckets; i++)

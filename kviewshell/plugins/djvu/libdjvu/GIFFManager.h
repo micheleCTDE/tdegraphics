@@ -149,7 +149,7 @@ public:
 	  contain dots, but MAY contain colons and brackets (the latter -
 	  for specifying the chunk number). If {\em position} is not zero
 	  then the chunk position in its parent will be put into #*position# */
-   GP<GIFFChunk>get_chunk(const GUTF8String &name, int * position=0);
+   GP<GIFFChunk>get_chunk(const GUTF8String &name, int * position=nullptr);
       /** Returns the number of chunks with given {\em name}. The {\em name}
 	  may not contain dots and brackets. If {\em name} is ZERO, the
 	  total number of chunks will be returned. */
@@ -340,7 +340,7 @@ public:
 	     ;; To get chunk corresponding to 2nd DJVU form
 	     m.getChunk(".DJVU[1]");
 	  \end{verbatim} */
-   GP<GIFFChunk>get_chunk(GUTF8String name, int * position=0);
+   GP<GIFFChunk>get_chunk(GUTF8String name, int * position=nullptr);
 
       /** Loads the composite {\em chunk}'s contents from stream {\em istr}. */
    void		load_chunk(IFFByteStream & istr, GP<GIFFChunk> chunk);

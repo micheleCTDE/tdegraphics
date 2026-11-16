@@ -180,7 +180,7 @@ public:
       two zeroes.  The position of these two zeroes is stored in the pointer
       specified by the optional argument #endptr#.  The buffer data should be
       processed before calling this function again. */
-  const unsigned short *scanruns(const unsigned short **endptr=0);
+  const unsigned short *scanruns(const unsigned short **endptr=nullptr);
   /** Decodes a scanline and returns a pointer to RLE encoded data.  The
       buffer contains the length of the runs for the current line encoded as
       described in \Ref{PNM and RLE file formats}.)  The flag #invert# can be
@@ -190,7 +190,7 @@ public:
       buffer data should be processed before calling this function again. This
       is implemented by calling \Ref{MMRDecoder::scanruns}. */
   const unsigned char  *scanrle(const bool invert, 
-                                const unsigned char **endptr=0);
+                                const unsigned char **endptr=nullptr);
 #if 0
   /** Decodes a scanline and returns a pointer to an array of #0# or #1# bytes.
       Returns a pointer to the scanline buffer containing one byte per pixel. 

@@ -108,7 +108,7 @@ class GOS
       suffix matches argument #suffix#, the filename suffix is removed.  This
       function works like the unix command #/bin/basename#, but also supports
       the naming conventions of other operating systems. */
-  static GUTF8String basename(const GUTF8String &filename, const char *suffix=0);
+  static GUTF8String basename(const GUTF8String &filename, const char *suffix=nullptr);
 
   /** Sets and returns the current working directory.
       When argument #dirname# is specified, the current directory is changed

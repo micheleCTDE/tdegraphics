@@ -77,7 +77,7 @@ ArrayRep::ArrayRep(int xelsize,
 		   void (* xinit2)(void *, int, int, const void *, int, int),
 		   void (* xcopy)(void *, int, int, const void *, int, int),
 		   void (* xinsert)(void *, int, int, const void *, int)) :
-      data(0), minlo(0), maxhi(-1), lobound(0), hibound(-1),
+      data(nullptr), minlo(0), maxhi(-1), lobound(0), hibound(-1),
       elsize(xelsize), destroy(xdestroy), init1(xinit1),
       init2(xinit2), copy(xcopy), insert(xinsert)
 {
@@ -89,7 +89,7 @@ ArrayRep::ArrayRep(int xelsize,
 		   void (* xinit2)(void *, int, int, const void *, int, int),
 		   void (* xcopy)(void *, int, int, const void *, int, int),
 		   void (* xinsert)(void *, int, int, const void *, int),
-		   int hi) : data(0), minlo(0), maxhi(-1),
+		   int hi) : data(nullptr), minlo(0), maxhi(-1),
    lobound(0), hibound(-1), elsize(xelsize), destroy(xdestroy), init1(xinit1),
    init2(xinit2), copy(xcopy), insert(xinsert)
 {
@@ -102,14 +102,14 @@ ArrayRep::ArrayRep(int xelsize,
 		   void (* xinit2)(void *, int, int, const void *, int, int),
 		   void (* xcopy)(void *, int, int, const void *, int, int),
 		   void (* xinsert)(void *, int, int, const void *, int),
-		   int lo, int hi) : data(0), minlo(0), maxhi(-1),
+		   int lo, int hi) : data(nullptr), minlo(0), maxhi(-1),
    lobound(0), hibound(-1), elsize(xelsize), destroy(xdestroy), init1(xinit1),
    init2(xinit2), copy(xcopy), insert(xinsert)
 {
    resize(lo,hi);
 }
 
-ArrayRep::ArrayRep(const ArrayRep & arr) : data(0), minlo(0), maxhi(-1),
+ArrayRep::ArrayRep(const ArrayRep & arr) : data(nullptr), minlo(0), maxhi(-1),
    lobound(0), hibound(-1), elsize(arr.elsize), destroy(arr.destroy),
    init1(arr.init1), init2(arr.init2), copy(arr.copy), insert(arr.insert)
 {
@@ -122,7 +122,7 @@ ArrayRep::~ArrayRep()
 {
    destroy(data, lobound-minlo, hibound-minlo);
    operator delete(data);
-   data=0;
+   data=nullptr;
 }
 
 ArrayRep & 
@@ -148,7 +148,7 @@ ArrayRep::resize(int lo, int hi)
     {
       destroy(data, lobound-minlo, hibound-minlo);
       operator delete(data);
-      data = 0;
+      data = nullptr;
       lobound = minlo = lo; 
       hibound = maxhi = hi; 
       return;

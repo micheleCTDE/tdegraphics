@@ -365,13 +365,13 @@ JB2Dict::JB2Codec::Encode::code(const GP<JB2Dict> &gjim)
       // Code headers.
       int rectype = REQUIRED_DICT_OR_RESET;
       if (jim.get_inherited_shape_count() > 0)
-        code_record(rectype, gjim, 0);
+        code_record(rectype, gjim, nullptr);
       rectype = START_OF_DATA;
-      code_record(rectype, gjim, 0);
+      code_record(rectype, gjim, nullptr);
       // Code Comment.
       rectype = PRESERVED_COMMENT;
       if (!! jim.comment)
-        code_record(rectype, gjim, 0);
+        code_record(rectype, gjim, nullptr);
       // Encode every shape
       int shapeno;
       DJVU_PROGRESS_TASK(jb2code,"jb2 encode", nshape-firstshape);
@@ -388,13 +388,13 @@ JB2Dict::JB2Codec::Encode::code(const GP<JB2Dict> &gjim)
 	  if (cur_ncell > CELLCHUNK) 
 	    {
 	      rectype = REQUIRED_DICT_OR_RESET;
-	      code_record(rectype, 0, 0);	      
+	      code_record(rectype, nullptr, nullptr);
 	    }
         }
       // Code end of data record
       rectype = END_OF_DATA;
-      code_record(rectype, gjim, 0); 
-      gzp=0;
+      code_record(rectype, gjim, nullptr);
+      gzp=nullptr;
 }
 
 // CODE JB2IMAGE
@@ -441,13 +441,13 @@ JB2Dict::JB2Codec::Encode::code(const GP<JB2Image> &gjim)
       // Code headers.
       int rectype = REQUIRED_DICT_OR_RESET;
       if (jim.get_inherited_shape_count() > 0)
-        code_record(rectype, gjim, 0, 0);
+        code_record(rectype, gjim, nullptr, nullptr);
       rectype = START_OF_DATA;
-      code_record(rectype, gjim, 0, 0);
+      code_record(rectype, gjim, nullptr, nullptr);
       // Code Comment.
       rectype = PRESERVED_COMMENT;
       if (!! jim.comment)
-        code_record(rectype, gjim, 0, 0);
+        code_record(rectype, gjim, nullptr, nullptr);
       // Encode every blit
       int blitno;
       DJVU_PROGRESS_TASK(jb2code,"jb2 encode", nblit);
@@ -461,7 +461,7 @@ JB2Dict::JB2Codec::Encode::code(const GP<JB2Image> &gjim)
           if (shape2lib[shapeno] >= 0)
             {
               int rectype = MATCHED_COPY;
-              code_record(rectype, gjim, 0, jblt);
+              code_record(rectype, gjim, nullptr, jblt);
             }
           // Avoid coding null shapes/blits
           else if (jshp.bits) 
@@ -507,13 +507,13 @@ JB2Dict::JB2Codec::Encode::code(const GP<JB2Image> &gjim)
 	  if (cur_ncell > CELLCHUNK) 
 	    {
 	      rectype = REQUIRED_DICT_OR_RESET;
-	      code_record(rectype, 0, 0);
+	      code_record(rectype, nullptr, nullptr);
 	    }
         }
       // Code end of data record
       rectype = END_OF_DATA;
-      code_record(rectype, gjim, 0, 0); 
-      gzp=0;
+      code_record(rectype, gjim, nullptr, nullptr);
+      gzp=nullptr;
 }
 
 ////////////////////////////////////////
@@ -539,14 +539,14 @@ JB2Dict::JB2Codec::Encode::encode_libonly_shape(
       // Code library entry
       int rectype=(jshp.parent >= 0)
             ?NEW_MARK_LIBRARY_ONLY:MATCHED_REFINE_LIBRARY_ONLY;
-      code_record(rectype, gjim, &jshp, 0);      
+      code_record(rectype, gjim, &jshp, nullptr);
       // Add shape to library
       add_library(shapeno, jshp);
       // Check numcoder status
       if (cur_ncell > CELLCHUNK) 
 	{
 	  rectype = REQUIRED_DICT_OR_RESET;
-	  code_record(rectype, 0, 0);
+	  code_record(rectype, nullptr, nullptr);
 	}
     }
 }

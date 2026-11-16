@@ -81,7 +81,7 @@ namespace DJVU {
 
 // Constructor
 IFFByteStream::IFFByteStream(const GP<ByteStream> &xbs,const int xpos)
-: ByteStream::Wrapper(xbs), has_magic(false), ctx(0), dir(0)
+: ByteStream::Wrapper(xbs), has_magic(false), ctx(nullptr), dir(0)
 {
   offset = seekto = xpos;
 }
@@ -144,12 +144,12 @@ IFFByteStream::check_id(const char *id)
     if (id[i]<0x20 || id[i]>0x7e)
       return -1;
   // check composite chunks
-  static const char *szComposite[] = { "FORM", "LIST", "PROP", "CAT ", 0 };
+  static const char *szComposite[] = { "FORM", "LIST", "PROP", "CAT ", nullptr };
   for (i=0; szComposite[i]; i++) 
     if (!memcmp(id, szComposite[i], 4))
       return 1;
   // check reserved chunks
-  static const char *szReserved[] = { "FOR", "LIS", "CAT", 0 };
+  static const char *szReserved[] = { "FOR", "LIS", "CAT", nullptr };
   for (i=0; szReserved[i]; i++) 
     if (!memcmp(id, szReserved[i], 3) && id[3]>='1' && id[3]<='9')
       return -1;
@@ -400,7 +400,7 @@ IFFByteStream::close_chunk()
   // Remove ctx record
   IFFContext *octx = ctx;
   ctx = octx->next;
-  assert(ctx==0 || ctx->bComposite);
+  assert(ctx==nullptr || ctx->bComposite);
   delete octx;
 }
 

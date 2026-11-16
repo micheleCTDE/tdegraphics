@@ -285,7 +285,7 @@ protected:
   char *buf;
   GPBuffer<char> gbuf;
 public:
-  Allocate(const size_t size) : Static(0,size), gbuf(buf,size) { data=buf; }
+  Allocate(const size_t size) : Static(nullptr,size), gbuf(buf,size) { data=buf; }
   virtual ~Allocate();
 };
 
@@ -307,7 +307,7 @@ public:
 
 ByteStream::Static::Duplicate::Duplicate(
   const ByteStream::Static &bs, const size_t xsize)
-: ByteStream::Static(0,0)
+: ByteStream::Static(nullptr,0)
 {
   if(xsize&&(bs.bsize<bs.where))
   {
@@ -616,7 +616,7 @@ ByteStream::read32()
 //// CLASS ByteStream::Stdio
 
 ByteStream::Stdio::Stdio(void)
-: can_read(false),can_write(false),must_close(true),fp(0),pos(0)
+: can_read(false),can_write(false),must_close(true),fp(nullptr),pos(0)
 {}
 
 ByteStream::Stdio::~Stdio()
@@ -628,7 +628,7 @@ ByteStream::Stdio::~Stdio()
 GUTF8String
 ByteStream::Stdio::init(const char mode[])
 {
-  char const *mesg=0;
+  char const *mesg=nullptr;
   bool binary=false;
   if(!fp)
     must_close=false;
@@ -673,7 +673,7 @@ ByteStream::Stdio::init(const char mode[])
   if(mesg &&(fp && must_close))
   {
     fclose(fp);
-    fp=0;
+    fp=nullptr;
     must_close=false;
   }
   return retval;
@@ -848,7 +848,7 @@ ByteStream::Memory::empty()
   for (int b=0; b<nblocks; b++)
   {
     delete [] blocks[b];
-    blocks[b]=0;
+    blocks[b]=nullptr;
   }
   bsize = 0;
   where = 0;
@@ -879,7 +879,7 @@ ByteStream::Memory::write(const void *buffer, size_t sz)
           for(char const * const * const new_eblocks=blocks+nblocks;
             eblocks <new_eblocks; eblocks++) 
           {
-            *eblocks = 0;
+            *eblocks = nullptr;
           }
         }
       // allocate blocks
@@ -1052,7 +1052,7 @@ ByteStream::create(const GURL &url,char const * const xmode)
               retval = rb;
               GUTF8String errmessage = rb->init(fd,true);
               if(errmessage.length())
-                retval=0;
+                retval=nullptr;
             }
 #endif
           if (! retval)
@@ -1064,7 +1064,7 @@ ByteStream::create(const GURL &url,char const * const xmode)
                   retval=sbs;
                   GUTF8String errmessage=sbs->init(f, mode, true);
                   if(errmessage.length())
-                    retval=0;
+                    retval=nullptr;
                 }
             }
           if (! retval)
@@ -1111,14 +1111,14 @@ ByteStream::create(const int fd,char const * const mode,const bool closeme)
     GUTF8String errmessage=rb->init(fd,closeme);
     if(errmessage.length())
     {
-      retval=0;
+      retval=nullptr;
     }
   }
   if(!retval)
 #endif
   {
     int fd2 = fd;
-    FILE *f = 0;
+    FILE *f = nullptr;
     if (fd == 0 && !closeme 
         && (!mode || mode[0]=='r') )
       {
@@ -1174,7 +1174,7 @@ ByteStream::create(FILE * const f,char const * const mode,const bool closeme)
     GUTF8String errmessage=rb->init(fileno(f),false);
     if(errmessage.length())
     {
-      retval=0;
+      retval=nullptr;
     }else
     {
       fclose(f);
@@ -1227,7 +1227,7 @@ ByteStream::duplicate(const size_t xsize) const
 
 #if HAS_MEMMAP
 MemoryMapByteStream::MemoryMapByteStream(void)
-: ByteStream::Static(0,0)
+: ByteStream::Static(nullptr,0)
 {}
 
 GUTF8String
@@ -1253,7 +1253,7 @@ MemoryMapByteStream::init(const int fd,const bool closeme)
     if(statbuf.st_size)
     {
       bsize=statbuf.st_size;
-      data=(char *)mmap(0,statbuf.st_size,PROT_READ,MAP_SHARED,fd,0);
+      data=(char *)mmap(nullptr,statbuf.st_size,PROT_READ,MAP_SHARED,fd,0);
     }
   }else
   {

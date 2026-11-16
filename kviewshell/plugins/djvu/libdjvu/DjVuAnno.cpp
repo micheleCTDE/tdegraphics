@@ -109,7 +109,7 @@ public:
    
    GLObjectType	get_type(void) const;
    GUTF8String	get_name(void) const;
-   void		print(ByteStream & str, int compact=1, int indent=0, int * cur_pos=0) const;
+   void		print(ByteStream & str, int compact=1, int indent=0, int * cur_pos=nullptr) const;
 private:
    GLObjectType	type;
    GUTF8String	name;
@@ -214,7 +214,7 @@ GLObject::print(ByteStream & str, int compact, int indent, int * cur_pos) const
   if (!cur_pos) { cur_pos = &local_cur_pos; }
   
   GUTF8String buffer;
-  const char * to_print=0;
+  const char * to_print=nullptr;
   switch(type)
   {
   case NUMBER:
@@ -411,12 +411,12 @@ GLParser::get_token(const char * & start)
    if (c == '(')
      {
        start++;
-       return GLToken(GLToken::OPEN_PAR, 0);
+       return GLToken(GLToken::OPEN_PAR, nullptr);
      }
    else if (c == ')')
      {
        start++;
-       return GLToken(GLToken::CLOSE_PAR, 0);
+       return GLToken(GLToken::CLOSE_PAR, nullptr);
      }
    else if (c=='-' || (c>='0' && c<='9'))
      {

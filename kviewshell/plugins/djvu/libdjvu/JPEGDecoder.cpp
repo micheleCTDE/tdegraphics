@@ -309,7 +309,7 @@ JPEGDecoder::Impl::jpeg_byte_stream_src(j_decompress_ptr cinfo,ByteStream &bs)
 {
   byte_stream_src_ptr src;
 
-  if (cinfo->src == NULL)
+  if (!cinfo->src)
   { /* first time for this JPEG object? */
     cinfo->src = (struct jpeg_source_mgr *)      
       (*cinfo->mem->alloc_small) ((j_common_ptr) cinfo, JPOOL_PERMANENT,
@@ -328,7 +328,7 @@ JPEGDecoder::Impl::jpeg_byte_stream_src(j_decompress_ptr cinfo,ByteStream &bs)
   src->pub.term_source = term_source;
   src->byteStream = &bs;
   src->pub.bytes_in_buffer = 0; /* forces fill_input_buffer on first read */
-  src->pub.next_input_byte = NULL; /* until buffer loaded */
+  src->pub.next_input_byte = nullptr; /* until buffer loaded */
 }
 
 #ifdef LIBJPEGNAME

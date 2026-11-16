@@ -218,11 +218,11 @@ private:
 //@}
    
 inline
-DjVuFileCache::Item::Item(void) : time(::time(0)) {}
+DjVuFileCache::Item::Item(void) : time(::time(nullptr)) {}
 
 inline
 DjVuFileCache::Item::Item(const GP<DjVuFile> & xfile) :
-      file(xfile), time(::time(0)) {}
+      file(xfile), time(::time(nullptr)) {}
 
 inline
 DjVuFileCache::Item::~Item(void) {}
@@ -248,7 +248,7 @@ DjVuFileCache::Item::get_time(void) const
 inline void
 DjVuFileCache::Item::refresh(void)
 {
-   time=::time(0);
+   time=::time(nullptr);
 }
 
 inline

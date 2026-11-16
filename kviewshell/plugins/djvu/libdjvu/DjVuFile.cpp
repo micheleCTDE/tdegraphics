@@ -95,7 +95,7 @@ namespace DJVU {
 #define REPORT_EOF(x) \
   {G_TRY{G_THROW( ByteStream::EndOfFile );}G_CATCH(ex){report_error(ex,(x));}G_ENDCATCH;}
 
-static GP<GPixmap> (*djvu_decode_codec)(ByteStream &bs)=0;
+static GP<GPixmap> (*djvu_decode_codec)(ByteStream &bs)=nullptr;
 
 class ProgressByteStream : public ByteStream
 {
@@ -186,7 +186,7 @@ DjVuFile::init(const GP<ByteStream> & str)
     G_THROW( ERR_MSG("DjVuFile.not_secured") );
   
   file_size=0;
-  decode_thread=0;
+  decode_thread=nullptr;
   
   // Read the data from the stream
   data_pool=DataPool::create(str);
@@ -233,7 +233,7 @@ DjVuFile::init(const GURL & xurl, GP<DjVuPort> port)
   url = xurl;
   DEBUG_MSG("DjVuFile::DjVuFile(): url is "<<(const char *)url<<"\n");
   file_size=0;
-  decode_thread=0;
+  decode_thread=nullptr;
   
   DjVuPortcaster * pcaster=get_portcaster();
   
@@ -268,23 +268,23 @@ DjVuFile::~DjVuFile(void)
   // We don't have to wait for decoding to finish here. It's already
   // finished (we know it because there is a "life saver" in the
   // thread function)  -- but we need to delete it
-  delete decode_thread; decode_thread=0;
+  delete decode_thread; decode_thread=nullptr;
 }
 
 void
 DjVuFile::reset(void)
 {
    flags.enter();
-   info = 0; 
-   anno = 0; 
-   text = 0; 
-   meta = 0; 
-   bg44 = 0; 
-   fgbc = 0;
-   fgjb = 0; 
-   fgjd = 0;
-   fgpm = 0;
-   dir  = 0; 
+   info = nullptr;
+   anno = nullptr;
+   text = nullptr;
+   meta = nullptr;
+   bg44 = nullptr;
+   fgbc = nullptr;
+   fgjb = nullptr;
+   fgjd = nullptr;
+   fgpm = nullptr;
+   dir  = nullptr;
    description = ""; 
    mimetype = "";
    flags=(flags&(ALL_DATA_PRESENT|DECODE_STOPPED|DECODE_FAILED));
@@ -459,7 +459,7 @@ DjVuFile::static_decode_func(void * cl_data)
   for the termination of the decoding from the ~DjVuFile() called
   from the decoding thread) or coredump. */
   GP<DjVuFile> life_saver=th;
-  th->decode_life_saver=0;
+  th->decode_life_saver=nullptr;
   G_TRY {
     th->decode_func();
   } G_CATCH_ALL {
@@ -609,7 +609,7 @@ DjVuFile::process_incl_chunk(ByteStream & str, int file_num)
       // G_EXTHROW(ex); /* commented out */
       
       get_portcaster()->notify_error(this,ex.get_cause());
-      return 0;
+      return nullptr;
     }
     G_ENDCATCH;
     if (!file)
@@ -651,7 +651,7 @@ DjVuFile::process_incl_chunk(ByteStream & str, int file_num)
     }
     return file;
   }
-  return 0;
+  return nullptr;
 }
 
 
@@ -801,7 +801,7 @@ DjVuFile::get_fgjd(int block)
   } G_ENDCATCH;
   chunk_mon.leave();
   if (is_decode_stopped()) G_THROW( DataPool::Stop );
-  return 0;
+  return nullptr;
 }
 
 int
@@ -1327,7 +1327,7 @@ DjVuFile::start_decode(void)
   DEBUG_MSG("DjVuFile::start_decode(), url='" << url << "'\n");
   DEBUG_MAKE_INDENT(3);
   
-  GThread * thread_to_delete=0;
+  GThread * thread_to_delete=nullptr;
   flags.enter();
   G_TRY {
     if (!(flags & DONT_START_DECODE) && !is_decoding())
@@ -1338,7 +1338,7 @@ DjVuFile::start_decode(void)
       
       // Don't delete the thread while you're owning the flags lock
       // Beware of deadlock!
-      thread_to_delete=decode_thread; decode_thread=0;
+      thread_to_delete=decode_thread; decode_thread=nullptr;
       
       // We want to create it right here to be able to stop the
       // decoding thread even before its function is called (it starts)
@@ -1466,7 +1466,7 @@ DjVuFile::find_ndir(GMap<GURL, void *> & map)
   
   if (!map.contains(url))
   {
-    map[url]=0;
+    map[url]=nullptr;
     
     GPList<DjVuFile> list=get_included_files(false);
     for(GPosition pos=list;pos;++pos)
@@ -1475,7 +1475,7 @@ DjVuFile::find_ndir(GMap<GURL, void *> & map)
       if (d) return d;
     }
   }
-  return 0;
+  return nullptr;
 }
 
 GP<DjVuNavDir>
@@ -1497,7 +1497,7 @@ DjVuFile::decode_ndir(GMap<GURL, void *> & map)
   
   if (!map.contains(url))
   {
-    map[url]=0;
+    map[url]=nullptr;
     
     const GP<ByteStream> str(data_pool->get_stream());
     
@@ -1552,7 +1552,7 @@ DjVuFile::decode_ndir(GMap<GURL, void *> & map)
     }
     data_pool->clear_stream();
   }
-  return 0;
+  return nullptr;
 }
 
 GP<DjVuNavDir>
@@ -1572,7 +1572,7 @@ DjVuFile::get_merged_anno(const GP<DjVuFile> & file,
   if (!map.contains(url))
   {
     ByteStream &str_out=*gstr_out;
-    map[url]=0;
+    map[url]=nullptr;
     
     // Do the included files first (To make sure that they have
     // less precedence)
@@ -1659,7 +1659,7 @@ DjVuFile::get_merged_anno(const GList<GURL> & ignore_list,
   ByteStream &str=*gstr;
   if (!str.tell()) 
   {
-    gstr=0;
+    gstr=nullptr;
   }else
   {
     str.seek(0);
@@ -1851,7 +1851,7 @@ DjVuFile::get_anno(void)
   ByteStream &str=*gstr;
   if (!str.tell())
   { 
-    gstr=0;
+    gstr=nullptr;
   }else
   {
     str.seek(0);
@@ -1868,7 +1868,7 @@ DjVuFile::get_text(void)
   ByteStream &str=*gstr;
   if (!str.tell())
   { 
-    gstr=0;
+    gstr=nullptr;
   }else
   {
     str.seek(0);
@@ -1885,7 +1885,7 @@ DjVuFile::get_meta(void)
   ByteStream &str=*gstr;
   if (!str.tell())
   { 
-    gstr=0;
+    gstr=nullptr;
   }else
   {
     str.seek(0);
@@ -1967,7 +1967,7 @@ DjVuFile::move(GMap<GURL, void *> & map, const GURL & dir_url)
 {
   if (!map.contains(url))
   {
-    map[url]=0;
+    map[url]=nullptr;
     
     url=GURL::UTF8(url.name(),dir_url);
     
@@ -2226,7 +2226,7 @@ DjVuFile::add_djvu_data(IFFByteStream & ostr, GMap<GURL, void *> & map,
   check();
   if (map.contains(url)) return;
   bool top_level = !map.size();
-  map[url]=0;
+  map[url]=nullptr;
   bool processed_annotation = false;
   bool processed_text = false;
   bool processed_meta = false;
@@ -2461,7 +2461,7 @@ DjVuFile::remove_anno(void)
   data_pool=DataPool::create(gstr_out);
   chunks_number=-1;
   
-  anno=0;
+  anno=nullptr;
   
   flags|=MODIFIED;
   data_pool->clear_stream();
@@ -2501,7 +2501,7 @@ DjVuFile::remove_text(void)
   data_pool=DataPool::create(gstr_out);
   chunks_number=-1;
   
-  text=0;
+  text=nullptr;
   
   flags|=MODIFIED;
   data_pool->clear_stream();
@@ -2541,7 +2541,7 @@ DjVuFile::remove_meta(void)
   data_pool=DataPool::create(gstr_out);
   chunks_number=-1;
   
-  meta=0;
+  meta=nullptr;
   
   flags|=MODIFIED;
   data_pool->clear_stream();

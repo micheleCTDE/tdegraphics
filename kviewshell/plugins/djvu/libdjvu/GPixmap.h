@@ -148,7 +148,7 @@ class GPixmap : public GPEnabled
 {
 protected:
   GPixmap(void);
-  GPixmap(int nrows, int ncolumns, const GPixel *filler=0);
+  GPixmap(int nrows, int ncolumns, const GPixel *filler=nullptr);
   GPixmap(const GBitmap &ref);
   GPixmap(const GBitmap &ref, const GRect &rect);
   GPixmap(const GPixmap &ref);
@@ -171,7 +171,7 @@ public:
       optional argument #filler# is specified, all pixels are initialized 
       with the corresponding color. */
   static GP<GPixmap> create(
-    const int nrows, const int ncolumns, const GPixel *filler=0)
+    const int nrows, const int ncolumns, const GPixel *filler=nullptr)
   { return new GPixmap(nrows,ncolumns,filler); }
 
   /** Creates a GPixmap by copying the gray level image #ref#.
@@ -211,7 +211,7 @@ public:
   /** Resets the GPixmap to #nrows# rows and #ncolumns# columns.  When the
       optional argument #filler# is specified, all pixels are initialized with
       the corresponding color.  The previous content of the GPixmap is discarded. */
-  void init(int nrows, int ncolumns,  const GPixel *filler=0);
+  void init(int nrows, int ncolumns,  const GPixel *filler=nullptr);
   /** Resets the GPixmap by copying the size and the contents of the color
       image #ref#.  The previous content of the GPixmap is discarded. */
   void init(const GPixmap &ref);
@@ -222,13 +222,13 @@ public:
       level image #ref#.  The optional argument #ramp# is an array of 256 
       pixel values used for mapping the gray levels to color values. 
       Setting #ramp# to zero selects a linear ramp of shades of gray. */
-  void init(const GBitmap &ref, const GPixel *ramp=0);
+  void init(const GBitmap &ref, const GPixel *ramp=nullptr);
   /** Resets the GPixmap by copying the rectangle #rect# of the gray level
       image #ref#.  The optional argument #ramp# is an array of 256 pixel
       values used for mapping the gray levels to color values.  Setting #ramp#
       to zero selects a linear ramp computed according to the maximal number
       of gray levels in #ref#. */
-  void init(const GBitmap &ref, const GRect &rect, const GPixel *ramp=0);
+  void init(const GBitmap &ref, const GRect &rect, const GPixel *ramp=nullptr);
   /** Resets the GPixmap by reading PPM data from ByteStream #ref#.  See
       \Ref{PNM and RLE file formats} for more information. */
   void init(ByteStream &ref);
@@ -269,7 +269,7 @@ public:
       Both operations are however performed together for efficiency reasons.
       Subsampling works by averaging the colors of the source pixels located
       in small squares of size #factor# times #factor#. */
-  void downsample(const GPixmap *src, int factor, const GRect *rect=0);
+  void downsample(const GPixmap *src, int factor, const GRect *rect=nullptr);
   /** Resets this GPixmap with a oversampled segment of color image #src#.
       This function conceptually rescales image #src# by a factor #factor:1#,
       and copies rectangle #rect# of the oversampled image into the current
@@ -277,21 +277,21 @@ public:
       pointer.  Both operations are however performed together for efficiency
       reasons.  Oversampling works by replicating the color of the source
       pixels into squares of size #factor# times #factor#. */
-  void upsample(const GPixmap *src, int factor, const GRect *rect=0);
+  void upsample(const GPixmap *src, int factor, const GRect *rect=nullptr);
   /** Resets this GPixmap with a rescaled segment of #src# (zoom 75%).  This
       function conceptually rescales image #src# by a factor #3:4#, and copies
       rectangle #rect# of the rescaled image into the current GPixmap.  The
       full rescaled image is copied if #rect# is a null pointer.  Both
       operations are however performed together for efficiency reasons.  This
       function has been superseded by class \Ref{GPixmapScaler}. */
-  void downsample43(const GPixmap *src, const GRect *rect=0); 
+  void downsample43(const GPixmap *src, const GRect *rect=nullptr);
   /** Resets this GPixmap with a rescaled segment of #src# (zoom 150%).  This
       function conceptually rescales image #src# by a factor #3:2# and copies
       rectangle #rect# of the rescaled image into the current GPixmap.  The
       full rescaled image is copied if #rect# is a null pointer.  Both
       operations are however performed together for efficiency reasons.  This
       function has been superseded by class \Ref{GPixmapScaler}. */
-  void upsample23(const GPixmap *src, const GRect *rect=0);
+  void upsample23(const GPixmap *src, const GRect *rect=nullptr);
   //@}
 
   /** @name Blitting and applying stencils.  
@@ -474,14 +474,14 @@ GPixmap::rowsize() const
 inline GPixel *
 GPixmap::operator[](int row)
 {
-  if (row<0 || row>=nrows || !pixels) return 0;
+  if (row<0 || row>=nrows || !pixels) return nullptr;
   return &pixels[row * nrowsize];
 }
 
 inline const GPixel *
 GPixmap::operator[](int row) const
 {
-  if (row<0 || row>=nrows) return 0;
+  if (row<0 || row>=nrows) return nullptr;
   return &pixels[row * nrowsize];
 }
 
@@ -503,7 +503,7 @@ inline void
 GPixmap::borrow_data(GPixel &data, int w, int h)
 {
   donate_data(&data,w,h);
-  pixels_data=0;
+  pixels_data=nullptr;
 }
 
 //////////////////////////////////////////////////

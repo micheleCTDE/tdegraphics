@@ -256,7 +256,7 @@ GOS::ticks()
 {
 #if defined(UNIX)
   struct timeval tv;
-  if (gettimeofday(&tv, NULL) < 0)
+  if (gettimeofday(&tv, nullptr) < 0)
     G_THROW(errmsg());
   return (unsigned long)( ((tv.tv_sec & 0xfffff)*1000) 
                           + (tv.tv_usec/1000) );
@@ -284,9 +284,9 @@ GOS::sleep(int milliseconds)
   tv.tv_sec = milliseconds / 1000;
   tv.tv_usec = (milliseconds - (tv.tv_sec * 1000)) * 1000;
 # if defined(THREADMODEL) && (THREADMODEL==COTHREADS)
-  GThread::select(0, NULL, NULL, NULL, &tv);
+  GThread::select(0, nullptr, nullptr, nullptr, &tv);
 # else
-  select(0, NULL, NULL, NULL, &tv);
+  select(0, nullptr, nullptr, nullptr, &tv);
 # endif
 #elif defined(WIN32)
   Sleep(milliseconds);

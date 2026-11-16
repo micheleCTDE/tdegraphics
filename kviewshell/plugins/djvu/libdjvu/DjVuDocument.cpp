@@ -89,10 +89,10 @@ const float	DjVuDocument::thumb_gamma=(float)2.20;
 
 void (* DjVuDocument::djvu_import_codec)(
   GP<DataPool> &pool, const GURL &url, bool &needs_compression,
-  bool &needs_rename )=0;
+  bool &needs_rename )=nullptr;
 
 void (* DjVuDocument::djvu_compress_codec)(
-  GP<ByteStream> &doc,const GURL &where,bool bundled)=0;
+  GP<ByteStream> &doc,const GURL &where,bool bundled)=nullptr;
 
 void
 DjVuDocument::set_import_codec(
@@ -119,7 +119,7 @@ DjVuDocument::DjVuDocument(void)
     recover_errors(ABORT),
     verbose_eof(false),
     init_started(false),
-    cache(0) 
+    cache(nullptr)
 {
 }
 
@@ -278,7 +278,7 @@ DjVuDocument::static_init_thread(void * cl_data)
 {
   DjVuDocument * th=(DjVuDocument *) cl_data;
   GP<DjVuDocument> life_saver=th;
-  th->init_life_saver=0;
+  th->init_life_saver=nullptr;
   G_TRY {
     th->init_thread();
   } G_CATCH(exc) {
@@ -423,7 +423,7 @@ DjVuDocument::init_thread(void)
        DEBUG_MSG("Searching for NDIR chunks...\n");
        ndir_file=get_djvu_file(-1);
        if (ndir_file) ndir=ndir_file->decode_ndir();
-       ndir_file=0;	// Otherwise ~DjVuDocument() will stop (=kill) it
+       ndir_file=nullptr;	// Otherwise ~DjVuDocument() will stop (=kill) it
        if (!ndir)
          {
            // Seems to be 1-page old-style document. Create dummy NDIR
@@ -896,7 +896,7 @@ DjVuDocument::get_djvu_file(int page_num, bool dont_create) const
 	    // If init is complete and url is empty, we know for sure, that
 	    // smth is wrong with the page_num. So we can return ZERO.
 	    // Otherwise we create a temporary file and wait for init to finish
-	 if (is_init_complete()) return 0;
+	 if (is_init_complete()) return nullptr;
 	 
 	 DEBUG_MSG("Structure is not known => check <doc_url>#<page_num> alias...\n");
 	 GP<DjVuPort> port;
@@ -921,7 +921,7 @@ DjVuDocument::get_djvu_file(int page_num, bool dont_create) const
 	       if (f->url==url) return f->file;
 	    }
 	    GP<UnnamedFile> ufile=new UnnamedFile(UnnamedFile::PAGE_NUM, 0,
-						  page_num, url, 0);
+						  page_num, url, nullptr);
 
 	       // We're adding the record to the list before creating the DjVuFile
 	       // because DjVuFile::init() will call request_data(), and the
@@ -980,7 +980,7 @@ DjVuDocument::get_djvu_file(const GUTF8String& id, bool dont_create)
       // file with ID 'id' in the document. Otherwise we have to
       // create a temporary file and wait for the init to finish
       if (is_init_complete())
-        return 0;
+        return nullptr;
       // Invent some dummy temporary URL. I don't care what it will
       // be. I'll remember the ID and will generate the correct URL
       // after I learn what the document is
@@ -994,7 +994,7 @@ DjVuDocument::get_djvu_file(const GUTF8String& id, bool dont_create)
         if (f->url==url)
           return f->file;
       }
-      GP<UnnamedFile> ufile=new UnnamedFile(UnnamedFile::ID, id, 0, url, 0);
+      GP<UnnamedFile> ufile=new UnnamedFile(UnnamedFile::ID, id, 0, url, nullptr);
 
       // We're adding the record to the list before creating the DjVuFile
       // because DjVuFile::init() will call request_data(), and the
@@ -1021,7 +1021,7 @@ DjVuDocument::get_djvu_file(const GURL& url, bool dont_create)
    DEBUG_MAKE_INDENT(3);
 
    if (url.is_empty())
-     return 0;
+     return nullptr;
 
    const GP<DjVuFile> file(url_to_file(url, dont_create));
 
@@ -1118,8 +1118,8 @@ DjVuDocument::process_threqs(void)
           // to download it next time
           add_to_cache(req->thumb_file);
           
-          req->thumb_file=0;
-          req->image_file=0;
+          req->thumb_file=nullptr;
+          req->image_file=nullptr;
           remove=true;
         }
       } G_CATCH(exc) {
@@ -1128,7 +1128,7 @@ DjVuDocument::process_threqs(void)
         get_portcaster()->notify_error(this, msg);
 	       // Switch this request to the "decoding" mode
         req->image_file=get_djvu_file(req->page_num);
-        req->thumb_file=0;
+        req->thumb_file=nullptr;
         req->data_pool->set_eof();
         remove=true;
       } G_ENDCATCH;
@@ -1183,14 +1183,14 @@ DjVuDocument::process_threqs(void)
               req->data_pool->add_data((const char *) data, data.size());
               req->data_pool->set_eof();
               
-              req->thumb_file=0;
-              req->image_file=0;
+              req->thumb_file=nullptr;
+              req->image_file=nullptr;
               remove=true;
             } else if (req->image_file->is_decode_failed())
             {
               // Unfortunately we cannot decode it
-              req->thumb_file=0;
-              req->image_file=0;
+              req->thumb_file=nullptr;
+              req->image_file=nullptr;
               req->data_pool->set_eof();
               remove=true;
             } else
@@ -1205,8 +1205,8 @@ DjVuDocument::process_threqs(void)
         get_portcaster()->notify_error(this, msg);
         
 	       // Get rid of this request
-        req->image_file=0;
-        req->thumb_file=0;
+        req->image_file=nullptr;
+        req->thumb_file=nullptr;
         req->data_pool->set_eof();
         remove=true;
       } G_ENDCATCH;
@@ -1269,7 +1269,7 @@ DjVuDocument::map_ids(GMap<GUTF8String,void *> &map)
   GList<GUTF8String> ids=get_id_list();
   for(GPosition pos=ids;pos;++pos)
   {
-    map[ids[pos]]=0;
+    map[ids[pos]]=nullptr;
   }
 }
 
@@ -1279,7 +1279,7 @@ DjVuDocument::get_thumbnail(int page_num, bool dont_decode)
    DEBUG_MSG("DjVuDocument::get_thumbnail(): page_num=" << page_num << "\n");
    DEBUG_MAKE_INDENT(3);
 
-   if (!is_init_complete()) return 0;
+   if (!is_init_complete()) return nullptr;
    
    {
 	 // See if we already have request for this thumbnail pending
@@ -1350,13 +1350,13 @@ DjVuDocument::get_thumbnail(int page_num, bool dont_decode)
 	 } else
 	 {
 	       // Nothing can be done return ZERO
-	    thumb_req=0;
+	    thumb_req=nullptr;
 	 }
       }
-   } else thumb_req=0;
+   } else thumb_req=nullptr;
    
    if (thumb_req) return thumb_req->data_pool;
-   else return 0;
+   else return nullptr;
 }
 
 static void
@@ -1369,7 +1369,7 @@ add_to_cache(const GP<DjVuFile> & f, GMap<GURL, void *> & map,
    
    if (!map.contains(url))
    {
-      map[url]=0;
+      map[url]=nullptr;
       cache->add_file(f);
       
       GPList<DjVuFile> list;
@@ -1531,7 +1531,7 @@ add_file_to_djvm(const GP<DjVuFile> & file, bool page,
 
    if (!map.contains(url))
    {
-      map[url]=0;
+      map[url]=nullptr;
 
       if (file->get_chunks_number()>0 && !file->contains_chunk("NDIR"))
       {
@@ -1587,7 +1587,7 @@ local_get_url_names(DjVuFile * f,const GMap<GURL, void *> & map,GMap<GURL,void *
    GURL url=f->get_url();
    if (!map.contains(url) && !tmpmap.contains(url))
    {
-      tmpmap[url]=0;
+      tmpmap[url]=nullptr;
       f->process_incl_chunks();
       GPList<DjVuFile> files_list=f->get_included_files(false);
       for(GPosition pos=files_list;pos;++pos)
@@ -1601,7 +1601,7 @@ local_get_url_names(DjVuFile * f, GMap<GURL, void *> & map)
    GMap<GURL,void *> tmpmap;
    local_get_url_names(f,map,tmpmap);
    for(GPosition pos=tmpmap;pos;++pos)
-     map[tmpmap.key(pos)]=0;
+     map[tmpmap.key(pos)]=nullptr;
 }
 
 GList<GURL>
@@ -1621,7 +1621,7 @@ DjVuDocument::get_url_names(void)
     for(GPosition pos=files_list;pos;++pos)
     {
       GURL url=id_to_url(files_list[pos]->get_load_name());
-      map[url]=0;
+      map[url]=nullptr;
     }
   }else
   {

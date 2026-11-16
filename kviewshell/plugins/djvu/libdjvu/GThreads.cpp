@@ -188,7 +188,7 @@ GThread::create(void (*entry)(void*), void *arg)
   xentry = entry;
   xarg = arg;
   unsigned uthread = 0;
-  hthr = (HANDLE)_beginthreadex(NULL, 0, start, (void*)this, 0, &uthread);
+  hthr = (HANDLE)_beginthreadex(nullptr, 0, start, (void*)this, 0, &uthread);
   thrid = (DWORD) uthread;
   if (hthr)
     return 0;
@@ -318,7 +318,7 @@ GMonitor::wait()
       // Prepare wait record
       struct thr_waiting waitrec;
       waitrec.waiting = TRUE;
-      waitrec.gwait = CreateEvent(NULL,FALSE,FALSE,NULL);
+      waitrec.gwait = CreateEvent(nullptr,FALSE,FALSE,nullptr);
       waitrec.next = 0;
       waitrec.prev = tail;
       // Link wait record (protected by critical section)
@@ -353,7 +353,7 @@ GMonitor::wait(unsigned long timeout)
       // Prepare wait record
       struct thr_waiting waitrec;
       waitrec.waiting = TRUE;
-      waitrec.gwait = CreateEvent(NULL,FALSE,FALSE,NULL);
+      waitrec.gwait = CreateEvent(nullptr,FALSE,FALSE,nullptr);
       waitrec.next = 0;
       waitrec.prev = tail;
       // Link wait record (protected by critical section)
@@ -497,7 +497,7 @@ void
 GThread::terminate()
 {
   if (thid != kNoThreadID) {
-    DisposeThread( thid, NULL, false );
+    DisposeThread( thid, nullptr, false );
     thid = kNoThreadID;
   }
 }
@@ -877,7 +877,7 @@ GMonitor::wait(unsigned long timeout)
       // Wait
       struct timeval  abstv;
       struct timespec absts;
-      gettimeofday(&abstv, NULL); // grrr
+      gettimeofday(&abstv, nullptr); // grrr
       absts.tv_sec = abstv.tv_sec + timeout/1000;
       absts.tv_nsec = abstv.tv_usec*1000  + (timeout%1000)*1000000;
       if (absts.tv_nsec > 1000000000) {
@@ -1158,7 +1158,7 @@ static unsigned long
 time_elapsed(int reset=1)
 {
   timeval tm;
-  gettimeofday(&tm, NULL);
+  gettimeofday(&tm, nullptr);
   long msec = (tm.tv_usec-time_base.tv_usec)/1000;
   unsigned long elapsed = (long)(tm.tv_sec-time_base.tv_sec)*1000 + msec;
   if (reset && elapsed>0)
@@ -1510,7 +1510,7 @@ GThread::GThread(int stacksize)
 //      memset(maintask, 0, sizeof(GThread::cotask));
       maintask->next = maintask;
       maintask->prev = maintask;
-      gettimeofday(&time_base,NULL);
+      gettimeofday(&time_base,nullptr);
       curtask = maintask;
     }
   // allocation

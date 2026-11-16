@@ -658,7 +658,7 @@ inline void
 GBitmap::borrow_data(unsigned char &data,int w,int h)
 {
   donate_data(&data,w,h);
-  bytes_data=0;
+  bytes_data=nullptr;
 }
 
 // ---------------- THE END

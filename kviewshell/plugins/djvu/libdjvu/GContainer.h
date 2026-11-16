@@ -776,7 +776,7 @@ class GPosition : protected GCont
 {
 public:
   /** Creates a null GPosition object. */
-  GPosition() : ptr(0), cont(0) {}
+  GPosition() : ptr(nullptr), cont(nullptr) {}
   /** Creates a copy of a GPosition object. */
   GPosition(const GPosition &ref) : ptr(ref.ptr), cont(ref.cont) {}
   /** Tests whether this GPosition object is non null. */
@@ -874,7 +874,7 @@ GListImpl<TI>::operator==(const GListImpl<TI> &l2) const
   for (p=head.next, q=l2.head.next; p && q; p=p->next, q=q->next )
     if (((LNode*)p)->val != ((LNode*)q)->val)
       return 0;
-  return p==0 && q==0;
+  return !p && !q;
 }
 
 template<class TI> int
@@ -885,7 +885,7 @@ GListImpl<TI>::search(const TI &elt, GPosition &pos) const
     if ( ((LNode *)n)->val == elt ) 
       break;
   if (n) pos = GPosition(n, (void*)this);
-  return (n != 0);
+  return (n != nullptr);
 }
 
 
@@ -1144,7 +1144,7 @@ GSetImpl<K>::get(const K &key) const
   unsigned int hashcode = hash(key);
   for (SNode *s=(SNode*)hashnode(hashcode); s; s=(SNode*)(s->hprev))
     if (s->hashcode == hashcode && s->key == key) return s;
-  return 0;
+  return nullptr;
 }
 
 #if GCONTAINER_BOUNDS_CHECK

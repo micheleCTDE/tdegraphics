@@ -153,12 +153,12 @@ OCRcallback(
   void * const xarg,
   lt_XMLParser::mapOCRcallback * const xcallback,
   const GUTF8String &value=GUTF8String(),
-  const GP<DjVuImage> &image=0 );
+  const GP<DjVuImage> &image=nullptr );
 
 static inline GP<ByteStream>
 OCRcallback(const GUTF8String &value, const GP<DjVuImage> &image)
 {
-  return OCRcallback(0,0,value,image);
+  return OCRcallback(nullptr,nullptr,value,image);
 }
 
 lt_XMLParser::lt_XMLParser() {}
@@ -1096,8 +1096,8 @@ OCRcallback(
   const GP<DjVuImage> &image )
 {
   GP<ByteStream> retval;
-  static void *arg=0;
-  static lt_XMLParser::mapOCRcallback *callback=0;
+  static void *arg=nullptr;
+  static lt_XMLParser::mapOCRcallback *callback=nullptr;
   if(image)
   {
     if(callback)

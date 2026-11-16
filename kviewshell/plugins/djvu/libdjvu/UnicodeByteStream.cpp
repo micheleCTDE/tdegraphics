@@ -81,7 +81,7 @@ UnicodeByteStream::UnicodeByteStream(
   GP<ByteStream> ibs,const GStringRep::EncodeType et)
 : bs(ibs), bufferpos(0), linesread(0)
 {
-  buffer=GUTF8String::create(0,0,et);
+  buffer=GUTF8String::create(nullptr,0,et);
   startpos=bs->tell();
 }
 
@@ -103,7 +103,7 @@ UnicodeByteStream::set_encodetype(const GStringRep::EncodeType et)
 {
   seek(startpos,SEEK_SET);
   bufferpos=0;
-  buffer=GUTF8String::create(0,0,et);
+  buffer=GUTF8String::create(nullptr,0,et);
 }
 
 void
@@ -111,7 +111,7 @@ UnicodeByteStream::set_encoding(const GUTF8String &xencoding)
 {
   seek(startpos,SEEK_SET);
   bufferpos=0;
-  buffer=GUTF8String::create(0,0,xencoding);
+  buffer=GUTF8String::create(nullptr,0,xencoding);
 }
 
 size_t
@@ -125,7 +125,7 @@ UnicodeByteStream::read(void *buf, size_t size)
       (unsigned char const *)buf,retval,buffer.get_remainder());
   }else
   {
-    buffer=GUTF8String::create(0,0,buffer.get_remainder());
+    buffer=GUTF8String::create(nullptr,0,buffer.get_remainder());
   }
   return retval;
 }
@@ -134,7 +134,7 @@ size_t
 UnicodeByteStream::write(const void *buf, size_t size)
 {
   bufferpos=0;
-  buffer=GUTF8String::create(0,0,buffer.get_remainder());
+  buffer=GUTF8String::create(nullptr,0,buffer.get_remainder());
   return bs->write(buf,size);
 }
 
@@ -159,7 +159,7 @@ UnicodeByteStream::seek
 {
   int retval=bs->seek(offset,whence,nothrow);
   bufferpos=0;
-  buffer=GUTF8String::create(0,0,buffer.get_remainder());
+  buffer=GUTF8String::create(nullptr,0,buffer.get_remainder());
   return retval;
 }
 
@@ -168,7 +168,7 @@ UnicodeByteStream::flush(void)
 {
   bs->flush();
   bufferpos=0;
-  buffer=GUTF8String::create(0,0,buffer.get_remainder());
+  buffer=GUTF8String::create(nullptr,0,buffer.get_remainder());
 }
 
 
@@ -264,13 +264,13 @@ XMLByteStream::init(void)
         }
         case 0xFEFF:
         {
-          buffer=GUTF8String::create(0,0,GStringRep::XUCS4BE);
+          buffer=GUTF8String::create(nullptr,0,GStringRep::XUCS4BE);
           startpos+=sizeof(buf);
           break;
         }
         case 0xFFFE:
         {
-          buffer=GUTF8String::create(0,0,GStringRep::XUCS4_2143);
+          buffer=GUTF8String::create(nullptr,0,GStringRep::XUCS4_2143);
           startpos+=sizeof(buf);
           break;
         }

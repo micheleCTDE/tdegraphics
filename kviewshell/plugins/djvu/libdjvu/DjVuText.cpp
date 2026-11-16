@@ -95,7 +95,7 @@ const char DjVuTXT::end_of_line      = 012;      // LF: Line Feed
 const int DjVuTXT::Zone::version  = 1;
 
 DjVuTXT::Zone::Zone()
-  : ztype(DjVuTXT::PAGE), text_start(0), text_length(0), zone_parent(0)
+  : ztype(DjVuTXT::PAGE), text_start(0), text_length(0), zone_parent(nullptr)
 {
 }
 
@@ -230,7 +230,7 @@ DjVuTXT::Zone::encode(
   // Encode number of children
   bs.write24(children.size());
   
-  const Zone * prev_child=0;
+  const Zone * prev_child=nullptr;
   // Encode all children
   for (GPosition i=children; i; ++i)
   {
@@ -287,7 +287,7 @@ DjVuTXT::Zone::decode(const GP<ByteStream> &gbs, int maxtext,
     G_THROW( ERR_MSG("DjVuText.corrupt_text") );
 
   // Process children
-  const Zone * prev_child=0;
+  const Zone * prev_child=nullptr;
   children.empty();
   while (size-- > 0) 
   {
@@ -580,7 +580,7 @@ DjVuTXT::find_text_in_rect(GRect target_rect, GUTF8String &text) const
 	    }
 	 }
       }
-      Zone *parag = 0;
+      Zone *parag = nullptr;
       if ( ar>0 ) parag=zone_list[pos_sel];
       zone_list.empty();
       if ( ar>0 ) 
@@ -749,7 +749,7 @@ indent ( int spaces)
 }
 
 static const char *tags[8]=
-{ 0,
+{ nullptr,
   "HIDDENTEXT",
   "PAGECOLUMN",
   "REGION",

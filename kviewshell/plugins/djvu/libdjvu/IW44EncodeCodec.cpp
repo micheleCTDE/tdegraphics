@@ -161,7 +161,7 @@ public:
       performs the wavelet decomposition of image #bm# and records the
       corresponding wavelet coefficient.  Argument #mask# is an optional
       bilevel image specifying the masked pixels (see \Ref{IW44Image.h}). */
-  void init(const GBitmap &bm, const GP<GBitmap> mask=0);
+  void init(const GBitmap &bm, const GP<GBitmap> mask=nullptr);
   // CODER
   /** Encodes one data chunk into ByteStream #bs#.  Parameter #parms# controls
       how much data is generated.  The chunk data is written to ByteStream
@@ -214,7 +214,7 @@ public:
       bilevel image specifying the masked pixels (see \Ref{IW44Image.h}).
       Argument #crcbmode# specifies how the chrominance information should be
       encoded (see \Ref{CRCBMode}). */
-  void init(const GPixmap &bm, const GP<GBitmap> mask=0, CRCBMode crcbmode=CRCBnormal);
+  void init(const GPixmap &bm, const GP<GBitmap> mask=nullptr, CRCBMode crcbmode=CRCBnormal);
   // CODER
   /** Encodes one data chunk into ByteStream #bs#.  Parameter #parms# controls
       how much data is generated.  The chunk data is written to ByteStream
@@ -242,7 +242,7 @@ public:
   Encode(const int w, const int h) : Map(w,h) {}
   // creation (from image)
   void create(const signed char *img8, int imgrowsize, 
-              const signed char *msk8=0, int mskrowsize=0);
+              const signed char *msk8=nullptr, int mskrowsize=0);
   // slash resolution
   void slashres(int res);
 };
@@ -463,8 +463,8 @@ filter_fv(short *p, int w, int h, int rowsize, int scale)
         else if (y>=3)
           {
             // Special cases
-            short *q1 = (y-2<h ? q+s : 0);
-            short *q3 = (y<h ? q+s3 : 0);
+            short *q1 = (y-2<h ? q+s : nullptr);
+            short *q3 = (y<h ? q+s3 : nullptr);
             if (y>=6)
               {
                 while (q<e)
@@ -1387,7 +1387,7 @@ IW44Image::create_encode(const ImageType itype)
   case GRAY:
     return new IWBitmap::Encode();
   default:
-    return 0;
+    return nullptr;
   }
 }
 
@@ -1402,7 +1402,7 @@ IW44Image::create_encode(const GBitmap &bm, const GP<GBitmap> mask)
 
 
 IWBitmap::Encode::Encode(void)
-: IWBitmap(), ycodec_enc(0)
+: IWBitmap(), ycodec_enc(nullptr)
 {}
 
 IWBitmap::Encode::~Encode()
@@ -1416,7 +1416,7 @@ IWBitmap::Encode::init(const GBitmap &bm, const GP<GBitmap> gmask)
   // Free
   close_codec();
   delete ymap;
-  ymap = 0;
+  ymap = nullptr;
   // Init
   int i, j;
   int w = bm.columns();
@@ -1430,7 +1430,7 @@ IWBitmap::Encode::init(const GBitmap &bm, const GP<GBitmap> gmask)
     bconv[i] = max(0,min(255,i*255/g)) - 128;
   // Perform decomposition
   // Prepare mask information
-  const signed char *msk8 = 0;
+  const signed char *msk8 = nullptr;
   int mskrowsize = 0;
   GBitmap *mask=gmask;
   if (gmask)
@@ -1456,7 +1456,7 @@ void
 IWBitmap::Encode::close_codec(void)
 {
   delete ycodec_enc;
-  ycodec_enc = 0;
+  ycodec_enc = nullptr;
   IWBitmap::close_codec();
 }
 
@@ -1564,7 +1564,7 @@ IW44Image::create_encode(
 }
 
 IWPixmap::Encode::Encode(void)
-: IWPixmap(), ycodec_enc(0), cbcodec_enc(0), crcodec_enc(0)
+: IWPixmap(), ycodec_enc(nullptr), cbcodec_enc(nullptr), crcodec_enc(nullptr)
 {}
 
 IWPixmap::Encode::~Encode()
@@ -1580,7 +1580,7 @@ IWPixmap::Encode::init(const GPixmap &pm, const GP<GBitmap> gmask, CRCBMode crcb
   delete ymap;
   delete cbmap;
   delete crmap;
-  ymap = cbmap = crmap = 0;
+  ymap = cbmap = crmap = nullptr;
   /* Create */
   int w = pm.columns();
   int h = pm.rows();
@@ -1598,7 +1598,7 @@ IWPixmap::Encode::init(const GPixmap &pm, const GP<GBitmap> gmask, CRCBMode crcb
     case CRCBfull:   crcb_half=0; crcb_delay= 0; break;
     }
   // Prepare mask information
-  const signed char *msk8 = 0;
+  const signed char *msk8 = nullptr;
   int mskrowsize = 0;
   GBitmap *mask=gmask;
   if (mask)
@@ -1668,7 +1668,7 @@ IWPixmap::Encode::close_codec(void)
   delete ycodec_enc;
   delete cbcodec_enc;
   delete crcodec_enc;
-  ycodec_enc = crcodec_enc = cbcodec_enc = 0;
+  ycodec_enc = crcodec_enc = cbcodec_enc = nullptr;
   IWPixmap::close_codec();
 }
 

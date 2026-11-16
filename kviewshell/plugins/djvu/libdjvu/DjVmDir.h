@@ -433,7 +433,7 @@ inline bool
 DjVmDir::is_indirect(void) const
 {
   GCriticalSectionLock lock((GCriticalSection *) &class_lock);
-  return ( files_list.size() && files_list[files_list] != 0 &&
+  return ( files_list.size() && files_list[files_list] != nullptr &&
            files_list[files_list]->offset==0 );
 }
 

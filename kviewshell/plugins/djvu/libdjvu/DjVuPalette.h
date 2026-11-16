@@ -238,7 +238,7 @@ inline void
 DjVuPalette::histogram_clear()
 {
   delete hist;
-  hist = 0;
+  hist = nullptr;
   mask = 0;
 }
 

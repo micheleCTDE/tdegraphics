@@ -189,7 +189,7 @@ public:
   virtual GP<GStringRep> toUTF8(const bool nothrow=false) const = 0;
       // Convert to same as current class.
   virtual GP<GStringRep> toThis(
-    const GP<GStringRep> &rep,const GP<GStringRep> &locale=0) const = 0;
+    const GP<GStringRep> &rep,const GP<GStringRep> &locale=nullptr) const = 0;
       // Compare with #s2#.
   virtual int cmp(const GP<GStringRep> &s2,const int len=(-1)) const = 0;
 
@@ -289,7 +289,7 @@ public:
   int getUCS4(unsigned long &w, const int from) const;
 
   virtual unsigned char *UCS4toString(
-    const unsigned long w, unsigned char *ptr, mbstate_t *ps=0) const = 0;
+    const unsigned long w, unsigned char *ptr, mbstate_t *ps=nullptr) const = 0;
 
   static unsigned char *UCS4toUTF8(
     const unsigned long w,unsigned char *ptr);
@@ -420,7 +420,7 @@ public:
   static GP<GStringRep> create(const char fmt[],va_list& args);
 
   virtual unsigned char *UCS4toString(
-    const unsigned long w,unsigned char *ptr, mbstate_t *ps=0) const;
+    const unsigned long w,unsigned char *ptr, mbstate_t *ps=nullptr) const;
 
   // Tests if a string is legally encoded in the current character set.
   virtual bool is_valid(void) const;

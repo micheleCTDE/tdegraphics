@@ -313,7 +313,7 @@ public:
       and must return a suitable dictionary which will be installed as the
       inherited dictionary.  The callback should return null if no such
       dictionary is found. */
-  void decode(const GP<ByteStream> &gbs, JB2DecoderCallback *cb=0, void *arg=0);
+  void decode(const GP<ByteStream> &gbs, JB2DecoderCallback *cb=nullptr, void *arg=nullptr);
 
   
 public:
@@ -418,7 +418,7 @@ public:
       and must return a suitable dictionary which will be installed as the
       inherited dictionary.  The callback should return null if no such
       dictionary is found. */
-  void decode(const GP<ByteStream> &gbs, JB2DecoderCallback *cb=0, void *arg=0);
+  void decode(const GP<ByteStream> &gbs, JB2DecoderCallback *cb=nullptr, void *arg=nullptr);
   
 private:
   // Implementation

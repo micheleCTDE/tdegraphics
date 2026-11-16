@@ -342,7 +342,7 @@ public:
   static GP<GStringRep> create(const char fmt[],va_list &args);
 
   virtual unsigned char *UCS4toString(
-    const unsigned long w,unsigned char *ptr, mbstate_t *ps=0) const;
+    const unsigned long w,unsigned char *ptr, mbstate_t *ps=nullptr) const;
 
   // Tests if a string is legally encoded in the current character set.
   virtual bool is_valid(void) const;
@@ -462,7 +462,7 @@ GStringRep::ChangeLocale::ChangeLocale(const int xcategory, const char xlocale[]
   // it does not play nice with MT.
   if(xlocale)
     {
-      locale=setlocale(xcategory,0);
+      locale=setlocale(xcategory,nullptr);
       if(locale.length() &&(locale!=xlocale))
         {
           if(locale == setlocale(category,xlocale))
@@ -644,7 +644,7 @@ GBaseString::UTF8ToNative(
   if(source && source[0]) 
   {
 #if DO_CHANGELOCALE
-    GUTF8String lc_ctype(setlocale(LC_CTYPE,0));
+    GUTF8String lc_ctype(setlocale(LC_CTYPE,nullptr));
 #endif
     bool repeat;
     for(repeat=!currentlocale;;repeat=false)
@@ -695,7 +695,7 @@ GBaseString::NativeToUTF8(void) const
   {
     const char *source=(*this);
 #if DO_CHANGELOCALE
-    GUTF8String lc_ctype=setlocale(LC_CTYPE,0);
+    GUTF8String lc_ctype=setlocale(LC_CTYPE,nullptr);
 #endif
     bool repeat;
     for(repeat=true;;repeat=false)
@@ -765,7 +765,7 @@ GStringRep::Native::cmp(const GP<GStringRep> &s2,const int len) const
     }
   }else
   {
-    retval=GStringRep::cmp(data,0,len);
+    retval=GStringRep::cmp(data,nullptr,len);
   }
   return retval;
 }
@@ -780,7 +780,7 @@ long
 GStringRep::Native::toLong(
   const int pos, int &endpos, const int base) const
 {
-   char *edata=0;
+   char *edata=nullptr;
    const long retval=strtol(data+pos, &edata, base);
    if(edata)
    {
@@ -796,7 +796,7 @@ unsigned long
 GStringRep::Native::toULong(
   const int pos, int &endpos, const int base) const
 {
-   char *edata=0;
+   char *edata=nullptr;
    const unsigned long retval=strtoul(data+pos, &edata, base);
    if(edata)
    {
@@ -812,7 +812,7 @@ double
 GStringRep::Native::toDouble(
   const int pos, int &endpos) const
 {
-   char *edata=0;
+   char *edata=nullptr;
    const double retval=strtod(data+pos, &edata);
    if(edata)
    {
@@ -918,7 +918,7 @@ GStringRep::set_remainder( const GP<GStringRep::Unicode> &) {}
 GP<GStringRep::Unicode>
 GStringRep::get_remainder( void ) const
 {
-  return 0;
+  return nullptr;
 }
 
 GNativeString::GNativeString(const char dat)
@@ -1222,7 +1222,7 @@ const char *GBaseString::nullstr = "";
 void
 GBaseString::empty( void )
 {
-  init(0);
+  init(nullptr);
 }
 
 GP<GStringRep>
@@ -1419,7 +1419,7 @@ GStringRep::toEscaped( const bool tosevenbit ) const
   GP<GStringRep> special;
   for(unsigned long w;(w=getValidUCS4(s));last=s)
   {
-    char const *ss=0;
+    char const *ss=nullptr;
     switch(w)
     {
     case '<':
@@ -1518,7 +1518,7 @@ GUTF8String::fromEscaped( const GMap<GUTF8String,GUTF8String> ConvMap ) const
       if( s[0] == '#')
       {
         unsigned long value;
-        char *ptr=0;
+        char *ptr=nullptr;
         if(s[1] == 'x' || s[1] == 'X')
         {
           value=strtoul((char const *)(s+2),&ptr,16);
@@ -1701,7 +1701,7 @@ GStringRep::vformat(va_list args) const
       char *buffer;
       GPBuffer<char> gbuffer(buffer,buflen);
 
-      ChangeLocale locale(LC_NUMERIC,(isNative()?0:"C"));
+      ChangeLocale locale(LC_NUMERIC,(isNative()?nullptr:"C"));
 
       // Format string
 #ifdef USE_VSNPRINTF
@@ -2242,7 +2242,7 @@ GStringRep::GStringRep(void)
   static const char *locale=setlocale_win32();
 #endif
   size=0;
-  data=0;
+  data=nullptr;
 }
 
 GStringRep::~GStringRep()
@@ -2252,7 +2252,7 @@ GStringRep::~GStringRep()
     data[0]=0;
     ::operator delete(data);
   }
-  data=0;
+  data=nullptr;
 }
 
 GStringRep::UTF8::UTF8(void) {}
@@ -2283,21 +2283,21 @@ int
 GStringRep::cmp(const GP<GStringRep> &s1, const GP<GStringRep> &s2,
   const int len )
 {
-  return (s1?(s1->cmp(s2,len)):cmp(0,(s2?(s2->data):0),len));
+  return (s1?(s1->cmp(s2,len)):cmp(nullptr,(s2?(s2->data):nullptr),len));
 }
 
 int 
 GStringRep::cmp(const GP<GStringRep> &s1, const char *s2, 
   const int len )
 {
-  return cmp((s1?s1->data:0),s2,len);
+  return cmp((s1?s1->data:nullptr),s2,len);
 }
 
 int 
 GStringRep::cmp(const char *s1, const GP<GStringRep> &s2,
   const int len )
 {
-  return cmp(s1,(s2?(s2->data):0),len);
+  return cmp(s1,(s2?(s2->data):nullptr),len);
 }
 
 int
@@ -2322,7 +2322,7 @@ GStringRep::UTF8::cmp(const GP<GStringRep> &s2,const int len) const
     }
   }else
   { 
-    retval=GStringRep::cmp(data,0,len);
+    retval=GStringRep::cmp(data,nullptr,len);
   }
   return retval;
 } 
@@ -2346,7 +2346,7 @@ long
 GStringRep::UTF8::toLong(
   const int pos, int &endpos, const int base) const
 {
-  char *edata=0;
+  char *edata=nullptr;
   long retval=Cstrtol(data+pos,&edata, base);
   if(edata)
   {
@@ -2391,7 +2391,7 @@ unsigned long
 GStringRep::UTF8::toULong(
   const int pos, int &endpos, const int base) const
 {
-  char *edata=0;
+  char *edata=nullptr;
   unsigned long retval=Cstrtoul(data+pos,&edata, base);
   if(edata)
   {
@@ -2435,7 +2435,7 @@ Cstrtod(char *data,char **edata)
 double
 GStringRep::UTF8::toDouble(const int pos, int &endpos) const
 {
-  char *edata=0;
+  char *edata=nullptr;
   double retval=Cstrtod(data+pos,&edata);
   if(edata)
   {
@@ -2643,8 +2643,8 @@ GUTF8String::getbuf(int n)
   else if(n>0)
     init(GStringRep::UTF8::create(n));
   else
-    init(0);
-  return ptr?((*this)->data):0;
+    init(nullptr);
+  return ptr?((*this)->data):nullptr;
 }
 
 void 
@@ -2783,8 +2783,8 @@ GNativeString::getbuf(int n)
   else if(n>0)
     init(GStringRep::Native::create(n));
   else
-    init(0);
-  return ptr?((*this)->data):0;
+    init(nullptr);
+  return ptr?((*this)->data):nullptr;
 }
 
 void

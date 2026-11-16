@@ -159,7 +159,7 @@ DjVuErrorList::request_data(const DjVuPort * source, const GURL & url)
    }
    G_CATCH_ALL
    {
-     retval=0;
+     retval=nullptr;
    } G_ENDCATCH;
    return retval;
 }

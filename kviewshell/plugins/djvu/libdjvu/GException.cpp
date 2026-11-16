@@ -79,7 +79,7 @@ namespace DJVU {
 // - Author: Leon Bottou, 05/1997
 
 GException::GException() 
-  : cause(0), file(0), func(0), line(0), source(GException::GINTERNAL)
+  : cause(nullptr), file(nullptr), func(nullptr), line(0), source(GException::GINTERNAL)
 {
 }
 
@@ -126,7 +126,7 @@ GException::~GException(void)
 {
   if (cause && cause!=outofmemory ) 
     delete [] const_cast<char*>(cause); 
-  cause=file=func=0;
+  cause=file=func=nullptr;
 }
 
 GException & 
@@ -134,7 +134,7 @@ GException::operator=(const GException & exc)
 {
   if (cause && cause!=outofmemory) 
     delete [] const_cast<char*>(cause);
-  cause = 0;
+  cause = nullptr;
   file = exc.file;
   func = exc.func;
   line = exc.line;
@@ -155,7 +155,7 @@ GException::operator=(const GException & exc)
 void
 GException::perror(void) const
 {
-  fflush(0);
+  fflush(nullptr);
   DjVuPrintErrorUTF8("*** ");
   DjVuMessageLite::perror(get_cause());
   if (file && line>0)

@@ -125,8 +125,8 @@ DjVuDocEditor::check(void)
 DjVuDocEditor::DjVuDocEditor(void)
 {
    initialized=false;
-   refresh_cb=0;
-   refresh_cl_data=0;
+   refresh_cb=nullptr;
+   refresh_cl_data=nullptr;
 }
 
 DjVuDocEditor::~DjVuDocEditor(void)
@@ -191,7 +191,7 @@ DjVuDocEditor::init(const GURL &url)
    {
          // Suxx. I need to convert it NOW.
          // We will unlink this file in the destructor
-      tmp_doc_url=GURL::Filename::Native(tmpnam(0));
+      tmp_doc_url=GURL::Filename::Native(tmpnam(nullptr));
       const GP<ByteStream> gstr(ByteStream::create(tmp_doc_url, "wb"));
       tmp_doc->write(gstr, true);        // Force DJVM format
       gstr->flush();
@@ -287,7 +287,7 @@ DjVuDocEditor::clean_files_map(void)
          DEBUG_MSG("ZEROing file '" << f->file->get_url() << "'\n");
          if (f->file->is_modified())
             f->pool=f->file->get_djvu_data(false);
-         f->file=0;
+         f->file=nullptr;
       }
       if (!f->file && !f->pool)
       {
@@ -633,7 +633,7 @@ DjVuDocEditor::insert_file(const GP<DataPool> &file_pool,
               }
               const GP<IFFByteStream> giff_old(IFFByteStream::create(pool->get_stream()));
               const GP<IFFByteStream> giff_new(IFFByteStream::create(file_pool->get_stream()));
-              file=0;
+              file=nullptr;
               if(giff_old->compare(*giff_new))
               {
                 // The files are the same, so just store the alias.
@@ -841,7 +841,7 @@ DjVuDocEditor::insert_group(const GList<GURL> & file_urls, int page_num,
           doc->set_recover_errors(recover_errors);
           doc->wait_for_complete_init();
           get_portcaster()->add_route(doc,this);
-          gbs=0;
+          gbs=nullptr;
           DEBUG_MSG("Inserting pages\n");
           int pages_num=doc->get_pages_num();
           for(int page_num=0;page_num<pages_num;page_num++)
@@ -870,12 +870,12 @@ DjVuDocEditor::insert_group(const GList<GURL> & file_urls, int page_num,
     }
   } G_CATCH_ALL
   {
-    refresh_cb=0;
-    refresh_cl_data=0;
+    refresh_cb=nullptr;
+    refresh_cl_data=nullptr;
     G_RETHROW;
   } G_ENDCATCH;
-  refresh_cb=0;
-  refresh_cl_data=0;
+  refresh_cb=nullptr;
+  refresh_cl_data=nullptr;
 }
 
 void
@@ -937,7 +937,7 @@ DjVuDocEditor::generate_ref_map(const GP<DjVuFile> & file,
    const GUTF8String id(djvm_dir->name_to_file(url.fname())->get_load_name());
    if (!visit_map.contains(url))
    {
-      visit_map[url]=0;
+      visit_map[url]=nullptr;
 
       GPList<DjVuFile> files_list=file->get_included_files(false);
       for(GPosition pos=files_list;pos;++pos)
@@ -948,12 +948,12 @@ DjVuDocEditor::generate_ref_map(const GP<DjVuFile> & file,
          GURL child_url=child_file->get_url();
          const GUTF8String child_id(
            djvm_dir->name_to_file(child_url.fname())->get_load_name());
-         GMap<GUTF8String, void *> * parents=0;
+         GMap<GUTF8String, void *> * parents=nullptr;
          if (ref_map.contains(child_id))
             parents=(GMap<GUTF8String, void *> *) ref_map[child_id];
          else
             ref_map[child_id]=parents=new GMap<GUTF8String, void *>();
-         (*parents)[id]=0;
+         (*parents)[id]=nullptr;
             // Second: go recursively
          generate_ref_map(child_file, ref_map, visit_map);
       }
@@ -986,7 +986,7 @@ DjVuDocEditor::remove_file(const GUTF8String &id, bool remove_unref,
            parent->unlink_file(id);
       }
       delete parents;
-      parents=0;
+      parents=nullptr;
       ref_map.del(id);
    }
 
@@ -1115,7 +1115,7 @@ DjVuDocEditor::move_file(const GUTF8String &id, int & file_pos,
 {
    if (!map.contains(id))
    {
-      map[id]=0;
+      map[id]=nullptr;
 
       GP<DjVmDir::File> file_rec=djvm_dir->id_to_file(id);
       if (file_rec)
@@ -1390,7 +1390,7 @@ DjVuDocEditor::simplify_anno(void (* progress_cb)(float progress, void *),
          if ((file_flags & (DjVuFile::DECODE_OK |
                             DjVuFile::DECODE_FAILED |
                             DjVuFile::DECODE_STOPPED))==0)
-            djvu_file->anno=0;
+            djvu_file->anno=nullptr;
       }
       if (progress_cb)
     progress_cb((float)(page_num/2.0/pages_num), cl_data);
@@ -1748,7 +1748,7 @@ store_file(const GP<DjVmDir> & src_djvm_dir, const GP<DjVmDoc> & djvm_doc,
    GURL url=djvu_file->get_url();
    if (!map.contains(url))
    {
-      map[url]=0;
+      map[url]=nullptr;
 
          // Store included files first
       GPList<DjVuFile> djvu_files_list=djvu_file->get_included_files(false);
@@ -2093,8 +2093,8 @@ DjVuDocEditor::save_as(const GURL &where, bool bundled)
      for(GPosition pos=files_map;pos;)
      {
         const GP<File> file_rec(files_map[pos]);
-        file_rec->pool=0;
-        if (file_rec->file==0)
+        file_rec->pool=nullptr;
+        if (!file_rec->file)
         {
          GPosition this_pos=pos;
          ++pos;

@@ -278,14 +278,14 @@ public:
       performs the wavelet decomposition of image #bm# and records the
       corresponding wavelet coefficient.  Argument #mask# is an optional
       bilevel image specifying the masked pixels (see \Ref{IW44Image.h}). */
-  static GP<IW44Image> create_encode(const GBitmap &bm, const GP<GBitmap> mask=0);
+  static GP<IW44Image> create_encode(const GBitmap &bm, const GP<GBitmap> mask=nullptr);
   /** Initializes an IWPixmap with color image #bm#.  This constructor
       performs the wavelet decomposition of image #bm# and records the
       corresponding wavelet coefficient.  Argument #mask# is an optional
       bilevel image specifying the masked pixels (see \Ref{IW44Image.h}).
       Argument #crcbmode# specifies how the chrominance information should be
       encoded (see \Ref{CRCBMode}). */
-  static GP<IW44Image> create_encode(const GPixmap &bm, const GP<GBitmap> mask=0, CRCBMode crcbmode=CRCBnormal);
+  static GP<IW44Image> create_encode(const GPixmap &bm, const GP<GBitmap> mask=nullptr, CRCBMode crcbmode=CRCBnormal);
   // ACCESS
   /** Returns the width of the IWBitmap image. */
   int get_width(void) const;
@@ -293,22 +293,22 @@ public:
   int get_height(void) const;
   /** Reconstructs the complete image.  The reconstructed image
       is then returned as a GBitmap object. */
-  virtual GP<GBitmap> get_bitmap(void) {return 0;}
+  virtual GP<GBitmap> get_bitmap(void) {return nullptr;}
   /** Reconstructs a segment of the image at a given scale.  The subsampling
       ratio #subsample# must be a power of two between #1# and #32#.  Argument
       #rect# specifies which segment of the subsampled image should be
       reconstructed.  The reconstructed image is returned as a GBitmap object
       whose size is equal to the size of the rectangle #rect#. */
-  virtual GP<GBitmap> get_bitmap(int subsample, const GRect &rect) {return 0;}
+  virtual GP<GBitmap> get_bitmap(int subsample, const GRect &rect) {return nullptr;}
   /** Reconstructs the complete image.  The reconstructed image
       is then returned as a GPixmap object. */
-  virtual GP<GPixmap> get_pixmap(void) {return 0;}
+  virtual GP<GPixmap> get_pixmap(void) {return nullptr;}
   /** Reconstructs a segment of the image at a given scale.  The subsampling
       ratio #subsample# must be a power of two between #1# and #32#.  Argument
       #rect# specifies which segment of the subsampled image should be
       reconstructed.  The reconstructed image is returned as a GPixmap object
       whose size is equal to the size of the rectangle #rect#. */
-  virtual GP<GPixmap> get_pixmap(int subsample, const GRect &rect) {return 0;}
+  virtual GP<GPixmap> get_pixmap(int subsample, const GRect &rect) {return nullptr;}
   /** Returns the amount of memory used by the wavelet coefficients.  This
       amount of memory is expressed in bytes. */
   virtual unsigned int get_memory_usage(void) const = 0;
@@ -713,7 +713,7 @@ inline const short*
 IW44Image::Block::data(int n) const
 {
   if (! pdata[n>>4])
-    return 0;
+    return nullptr;
   return pdata[n>>4][n&15];
 }
 

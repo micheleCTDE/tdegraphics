@@ -1535,7 +1535,7 @@ GURL::mkdir() const
       if (is_dir())
         retval = 0;
       else 
-        retval = CreateDirectory(A2CT(NativeFilename()), NULL);
+        retval = CreateDirectory(A2CT(NativeFilename()), nullptr);
 #else
 # error "Define something here for your operating system"
 #endif
@@ -1669,7 +1669,7 @@ GURL::expand_name(const GUTF8String &xfname, const char *from)
     int n;
     for(n=1;fname[n] && fname[n]!= slash;n++) 
       EMPTY_LOOP;
-    struct passwd *pw=0;
+    struct passwd *pw=nullptr;
     if (n!=1)
     {
       GUTF8String user(fname+1, n-1);
@@ -1845,7 +1845,7 @@ GURL::expand_name(const GUTF8String &xfname, const char *from)
           EMPTY_LOOP;
         char* back = _tcsrchr(s2,backslash);//MBCS DBCS
         if ((s>string_buffer)&&(*(s-1)!= slash)&&
-            (back == NULL || (back!=NULL && s-1 != back) ))//MBCS DBCS
+            (!back || s-1 != back))//MBCS DBCS
         {
           *s = backslash;
           s++;
@@ -1863,7 +1863,7 @@ GURL::expand_name(const GUTF8String &xfname, const char *from)
         EMPTY_LOOP;
       char* back = _tcsrchr(s2,backslash);//MBCS DBCS
       if ((s>string_buffer)&&(*(s-1)!= slash)
-          &&(back == NULL || (back!=NULL && s-1 != back) ))//MBCS DBCS
+          &&(!back || s-1 != back))//MBCS DBCS
       {
         *s = backslash;
         s++;

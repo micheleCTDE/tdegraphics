@@ -571,7 +571,7 @@ MMRDecoder::scanruns(const unsigned short **endptr)
 {
   // Check if all lines have been returned
   if (lineno >= height)
-    return 0;
+    return nullptr;
   // Check end of stripe
   if ( striplineno == rowsperstrip )
     {
@@ -674,7 +674,7 @@ MMRDecoder::scanruns(const unsigned short **endptr)
             if ((m & 0xffffff00) == 0x00100100)
               {
                 lineno = height;
-                return 0;
+                return nullptr;
               }
             // -- Could be UNCOMPRESSED ``0000001111''
             //    TIFF6 says people should not do this.
@@ -793,7 +793,7 @@ MMRDecoder::scanrle(const bool invert, const unsigned char **endptr)
 {
   // Obtain run lengths
   const unsigned short *xr = scanruns();
-  if (!xr) return 0;
+  if (!xr) return nullptr;
   unsigned char *p=line;
   // Process inversion
   if (invert)

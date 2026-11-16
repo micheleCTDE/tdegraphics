@@ -111,7 +111,7 @@ void
 DjVmNav::DjVuBookMark::decode(const GP<ByteStream> &gstr)
 {
   int textsize=0, readsize=0;
-  char *buffer=0;
+  char *buffer=nullptr;
   ByteStream &bs=*gstr;
   count = bs.read8();
   displayname.empty();
@@ -244,7 +244,7 @@ DjVmNav::getBookMark(GP<DjVuBookMark> &gpBookMark, int iPos)
   if (pos)
     gpBookMark = bookmark_list[pos];
   else
-    gpBookMark = 0;
+    gpBookMark = nullptr;
   return (gpBookMark?true:false);
 }
 

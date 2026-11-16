@@ -685,7 +685,7 @@ public:
 //   GP<GPEnabled> cl_data;
    void *cl_data;
 
-   Trigger() : start(0), length(-1), callback(0), cl_data(0) {};
+   Trigger() : start(0), length(-1), callback(nullptr), cl_data(nullptr) {};
    Trigger(int xstart, int xlength,
 //   void (* xcallback)(GP<GPEnabled> &), GP<GPEnabled> xcl_data) :
    void (* xcallback)(void *), void *xcl_data) :
@@ -720,7 +720,7 @@ DataPool::init(void)
   stop_blocked_flag=false;
 
   active_readers=new Counter;
-  block_list=0;
+  block_list=nullptr;
   G_TRY
   {   
     block_list=new BlockList;
@@ -729,9 +729,9 @@ DataPool::init(void)
   G_CATCH_ALL
   {
     delete block_list;
-    block_list=0;
+    block_list=nullptr;
     delete active_readers;
-    active_readers=0;
+    active_readers=nullptr;
     G_RETHROW;
   }
   G_ENDCATCH;
@@ -819,7 +819,7 @@ DataPool::clear_stream(const bool release)
     if(f)
     {
       GCriticalSectionLock lock2(&(f->stream_lock));
-      fstream=0;
+      fstream=nullptr;
       if(release)
         OpenFiles::get()->stream_released(f->stream, this);
     }
@@ -878,7 +878,7 @@ DataPool::connect(const GP<DataPool> & pool_in, int start_in, int length_in)
    else
      pool->add_trigger(start, length, static_trigger_cb, this);
 
-   data=0;
+   data=nullptr;
 
    wake_up_all_readers();
    
@@ -944,7 +944,7 @@ DataPool::connect(const GURL &furl_in, int start_in, int length_in)
         added_data(0,length);
       }else 
       {
-        data=0;
+        data=nullptr;
       }
 
       FCPools::get()->add_pool(furl, this);
@@ -1436,7 +1436,7 @@ DataPool::load_file(void)
 	      // No need to set EOF. It should already be set.
         OpenFiles::get()->stream_released(f->stream, this);
       }
-      fstream=0;
+      fstream=nullptr;
    } else { DEBUG_MSG("Not connected\n"); }
 }
 
