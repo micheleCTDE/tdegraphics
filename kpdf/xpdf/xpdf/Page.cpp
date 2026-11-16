@@ -426,7 +426,7 @@ void Page::displaySlice(OutputDev *out, double hDPI, double vDPI,
   }
 
   gfx = new Gfx(xref, out, num, attrs->getResourceDict(),
-		hDPI, vDPI, &box, crop ? cropBox : (PDFRectangle *)NULL,
+		hDPI, vDPI, &box, crop ? cropBox : (PDFRectangle *)nullptr,
 		rotate, abortCheckCbk, abortCheckCbkData);
   contents.fetch(xref, &obj);
   if (!obj.isNull()) {
@@ -440,7 +440,7 @@ void Page::displaySlice(OutputDev *out, double hDPI, double vDPI,
   annotList = new Annots(xref, catalog, getAnnots(&obj));
   obj.free();
   acroForm = catalog->getAcroForm()->isDict() ?
-               catalog->getAcroForm()->getDict() : NULL;
+               catalog->getAcroForm()->getDict() : nullptr;
   if (acroForm) {
     if (acroForm->lookup("NeedAppearances", &obj)) {
       if (obj.isBool() && obj.getBool()) {

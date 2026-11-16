@@ -51,7 +51,7 @@ public:
   static LinkAction *parseDest(Object *obj);
 
   // Parse an action dictionary.
-  static LinkAction *parseAction(Object *obj, GString *baseURI = NULL);
+  static LinkAction *parseAction(Object *obj, GString *baseURI = nullptr);
 
   // Extract a file name from a file specification (string or
   // dictionary).
@@ -192,7 +192,7 @@ public:
   virtual ~LinkLaunch();
 
   // Was the LinkLaunch created successfully?
-  virtual GBool isOk() { return fileName != NULL; }
+  virtual GBool isOk() { return fileName != nullptr; }
 
   // Accessors.
   virtual LinkActionKind getKind() { return actionLaunch; }
@@ -219,7 +219,7 @@ public:
   virtual ~LinkURI();
 
   // Was the LinkURI created successfully?
-  virtual GBool isOk() { return uri != NULL; }
+  virtual GBool isOk() { return uri != nullptr; }
 
   // Accessors.
   virtual LinkActionKind getKind() { return actionURI; }
@@ -242,7 +242,7 @@ public:
 
   virtual ~LinkNamed();
 
-  virtual GBool isOk() { return name != NULL; }
+  virtual GBool isOk() { return name != nullptr; }
 
   virtual LinkActionKind getKind() { return actionNamed; }
   GString *getName() { return name; }
@@ -263,7 +263,7 @@ public:
 
   virtual ~LinkMovie();
 
-  virtual GBool isOk() { return annotRef.num >= 0 || title != NULL; }
+  virtual GBool isOk() { return annotRef.num >= 0 || title != nullptr; }
 
   virtual LinkActionKind getKind() { return actionMovie; }
   GBool hasAnnotRef() { return annotRef.num >= 0; }
@@ -290,7 +290,7 @@ public:
   virtual ~LinkUnknown();
 
   // Was the LinkUnknown create successfully?
-  virtual GBool isOk() { return action != NULL; }
+  virtual GBool isOk() { return action != nullptr; }
 
   // Accessors.
   virtual LinkActionKind getKind() { return actionUnknown; }

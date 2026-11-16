@@ -24,7 +24,7 @@
 Outline::Outline(Object *outlineObj, XRef *xref) {
   Object first, last;
 
-  items = NULL;
+  items = nullptr;
   if (!outlineObj->isDict()) {
     return;
   }
@@ -49,9 +49,9 @@ OutlineItem::OutlineItem(Dict *dict, XRef *xrefA) {
   int i;
 
   xref = xrefA;
-  title = NULL;
-  action = NULL;
-  kids = NULL;
+  title = nullptr;
+  action = nullptr;
+  kids = nullptr;
 
   if (dict->lookup("Title", &obj1)->isString()) {
     s = obj1.getString();
@@ -146,6 +146,6 @@ void OutlineItem::open() {
 void OutlineItem::close() {
   if (kids) {
     deleteGList(kids, OutlineItem);
-    kids = NULL;
+    kids = nullptr;
   }
 }

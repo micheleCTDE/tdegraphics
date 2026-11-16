@@ -51,7 +51,7 @@ public:
 
   // Get stream.
   Stream *getStream()
-    { return curStr.isNone() ? (Stream *)NULL : curStr.getStream(); }
+    { return curStr.isNone() ? (Stream *)nullptr : curStr.getStream(); }
 
   // Get current position in file.  This is only used for error
   // messages, so it returns an int instead of a Guint.

@@ -106,7 +106,7 @@ GfxFont *GfxFont::makeFont(XRef *xref, char *tagA, Ref idA, Dict *fontDict) {
   Object obj1;
 
   // get base font name
-  nameA = NULL;
+  nameA = nullptr;
   fontDict->lookup("BaseFont", &obj1);
   if (obj1.isName()) {
     nameA = new GString(obj1.getName());
@@ -114,7 +114,7 @@ GfxFont *GfxFont::makeFont(XRef *xref, char *tagA, Ref idA, Dict *fontDict) {
   obj1.free();
 
   // get font type
-  font = NULL;
+  font = nullptr;
   fontDict->lookup("Subtype", &obj1);
   if (obj1.isName("Type1") || obj1.isName("MMType1")) {
     font = new Gfx8BitFont(xref, tagA, idA, nameA, fontType1, fontDict);
@@ -142,8 +142,8 @@ GfxFont::GfxFont(char *tagA, Ref idA, GString *nameA) {
   id = idA;
   name = nameA;
   origName = nameA;
-  embFontName = NULL;
-  extFontFile = NULL;
+  embFontName = nullptr;
+  extFontFile = nullptr;
 }
 
 GfxFont::~GfxFont() {
@@ -312,7 +312,7 @@ CharCodeToUnicode *GfxFont::readToUnicodeCMap(Dict *fontDict, int nBits,
 
   if (!fontDict->lookup("ToUnicode", &obj1)->isStream()) {
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   buf = new GString();
   obj1.streamReset();
@@ -331,8 +331,8 @@ CharCodeToUnicode *GfxFont::readToUnicodeCMap(Dict *fontDict, int nBits,
 }
 
 void GfxFont::findExtFontFile() {
-  static char *type1Exts[] = { ".pfa", ".pfb", ".ps", "", NULL };
-  static char *ttExts[] = { ".ttf", ".ttc", NULL };
+  static char *type1Exts[] = { ".pfa", ".pfb", ".ps", "", nullptr };
+  static char *ttExts[] = { ".ttf", ".ttc", nullptr };
 
   if (name) {
     if (type == fontType1) {
@@ -349,7 +349,7 @@ char *GfxFont::readExtFontFile(int *len) {
 
   if (!(f = fopen(extFontFile->getCString(), "rb"))) {
     error(-1, "External font file '%s' vanished", extFontFile->getCString());
-    return NULL;
+    return nullptr;
   }
   fseek(f, 0, SEEK_END);
   *len = (int)ftell(f);
@@ -377,11 +377,11 @@ char *GfxFont::readEmbFontFile(XRef *xref, int *len) {
     obj2.free();
     obj1.free();
     embFontID.num = -1;
-    return NULL;
+    return nullptr;
   }
   str = obj2.getStream();
 
-  buf = NULL;
+  buf = nullptr;
   i = size = 0;
   str->reset();
   while ((c = str->getChar()) != EOF) {
@@ -429,7 +429,7 @@ Gfx8BitFont::Gfx8BitFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   int n, i, a, b, m;
 
   type = typeA;
-  ctu = NULL;
+  ctu = nullptr;
 
   // do font name substitution for various aliases of the Base 14 font
   // names
@@ -461,7 +461,7 @@ Gfx8BitFont::Gfx8BitFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   }
 
   // is it a built-in font?
-  builtinFont = NULL;
+  builtinFont = nullptr;
   if (name) {
     for (i = 0; i < nBuiltinFonts; ++i) {
       if (!name->cmp(builtinFonts[i].name)) {
@@ -552,7 +552,7 @@ Gfx8BitFont::Gfx8BitFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   // check FontDict for base encoding
   hasEncoding = gFalse;
   usesMacRomanEnc = gFalse;
-  baseEnc = NULL;
+  baseEnc = nullptr;
   baseEncFromFontFile = gFalse;
   fontDict->lookup("Encoding", &obj1);
   if (obj1.isDict()) {
@@ -584,9 +584,9 @@ Gfx8BitFont::Gfx8BitFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   // check embedded or external font file for base encoding
   // (only for Type 1 fonts - trying to get an encoding out of a
   // TrueType font is a losing proposition)
-  ffT1 = NULL;
-  ffT1C = NULL;
-  buf = NULL;
+  ffT1 = nullptr;
+  ffT1C = nullptr;
+  buf = nullptr;
   if (type == fontType1 && (extFontFile || embFontID.num >= 0)) {
     if (extFontFile) {
       ffT1 = FoFiType1::load(extFontFile->getCString());
@@ -1044,7 +1044,7 @@ Gushort *Gfx8BitFont::getCodeToGIDMap(FoFiTrueType *ff) {
 }
 
 Dict *Gfx8BitFont::getCharProcs() {
-  return charProcs.isDict() ? charProcs.getDict() : (Dict *)NULL;
+  return charProcs.isDict() ? charProcs.getDict() : (Dict *)nullptr;
 }
 
 Object *Gfx8BitFont::getCharProc(int code, Object *proc) {
@@ -1057,7 +1057,7 @@ Object *Gfx8BitFont::getCharProc(int code, Object *proc) {
 }
 
 Dict *Gfx8BitFont::getResources() {
-  return resources.isDict() ? resources.getDict() : (Dict *)NULL;
+  return resources.isDict() ? resources.getDict() : (Dict *)nullptr;
 }
 
 //------------------------------------------------------------------------
@@ -1091,16 +1091,16 @@ GfxCIDFont::GfxCIDFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   ascent = 0.95;
   descent = -0.35;
   fontBBox[0] = fontBBox[1] = fontBBox[2] = fontBBox[3] = 0;
-  cMap = NULL;
-  ctu = NULL;
+  cMap = nullptr;
+  ctu = nullptr;
   widths.defWidth = 1.0;
   widths.defHeight = -1.0;
   widths.defVY = 0.880;
-  widths.exceps = NULL;
+  widths.exceps = nullptr;
   widths.nExceps = 0;
-  widths.excepsV = NULL;
+  widths.excepsV = nullptr;
   widths.nExcepsV = 0;
-  cidToGID = NULL;
+  cidToGID = nullptr;
   cidToGIDLen = 0;
 
   // get the descendant font
@@ -1157,7 +1157,7 @@ GfxCIDFont::GfxCIDFont(XRef *xref, char *tagA, Ref idA, GString *nameA,
   obj1.free();
 
   // look for a ToUnicode CMap
-  if (!(ctu = readToUnicodeCMap(fontDict, 16, NULL))) {
+  if (!(ctu = readToUnicodeCMap(fontDict, 16, nullptr))) {
 
     // the "Adobe-Identity" and "Adobe-UCS" collections don't have
     // cidToUnicode files
@@ -1499,7 +1499,7 @@ CharCodeToUnicode *GfxCIDFont::getToUnicode() {
 }
 
 GString *GfxCIDFont::getCollection() {
-  return cMap ? cMap->getCollection() : (GString *)NULL;
+  return cMap ? cMap->getCollection() : (GString *)nullptr;
 }
 
 Gushort *GfxCIDFont::getCodeToGIDMap(FoFiTrueType *ff, int *mapsizep) {
@@ -1514,7 +1514,7 @@ Gushort *GfxCIDFont::getCodeToGIDMap(FoFiTrueType *ff, int *mapsizep) {
   int cidlen;
 
   *mapsizep = 0;
-  if (!ctu) return NULL;
+  if (!ctu) return nullptr;
 
   /* we use only unicode cmap */
   cmap = -1;
@@ -1525,7 +1525,7 @@ Gushort *GfxCIDFont::getCodeToGIDMap(FoFiTrueType *ff, int *mapsizep) {
       cmap = i;
   }
   if (cmap < 0)
-    return NULL;
+    return nullptr;
 
   cidlen = 0;
   mapsize = 64;
@@ -1582,11 +1582,11 @@ GfxFontDict::GfxFontDict(XRef *xref, Ref *fontDictRef, Dict *fontDict) {
 				   r, obj2.getDict());
       if (fonts[i] && !fonts[i]->isOk()) {
 	delete fonts[i];
-	fonts[i] = NULL;
+	fonts[i] = nullptr;
       }
     } else {
       error(-1, "font resource is not a dictionary");
-      fonts[i] = NULL;
+      fonts[i] = nullptr;
     }
     obj1.free();
     obj2.free();
@@ -1612,5 +1612,5 @@ GfxFont *GfxFontDict::lookup(char *tag) {
       return fonts[i];
     }
   }
-  return NULL;
+  return nullptr;
 }

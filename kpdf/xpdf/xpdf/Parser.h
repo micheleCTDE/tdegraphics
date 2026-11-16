@@ -31,7 +31,7 @@ public:
   ~Parser();
 
   // Get the next object from the input stream.
-  Object *getObj(Object *obj, Guchar *fileKey = NULL,
+  Object *getObj(Object *obj, Guchar *fileKey = nullptr,
 		 CryptAlgorithm encAlgorithm = cryptRC4, int keyLength = 0,
 		 int objNum = 0, int objGen = 0);
 

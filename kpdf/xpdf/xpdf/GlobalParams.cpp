@@ -111,20 +111,20 @@ static struct {
   {"Helvetica-Bold",        "n019004l.pfb", "arialbd.ttf"},
   {"Helvetica-BoldOblique", "n019024l.pfb", "arialbi.ttf"},
   {"Helvetica-Oblique",     "n019023l.pfb", "ariali.ttf"},
-  {"Symbol",                "s050000l.pfb", NULL},
+  {"Symbol",                "s050000l.pfb", nullptr},
   {"Times-Bold",            "n021004l.pfb", "timesbd.ttf"},
   {"Times-BoldItalic",      "n021024l.pfb", "timesbi.ttf"},
   {"Times-Italic",          "n021023l.pfb", "timesi.ttf"},
   {"Times-Roman",           "n021003l.pfb", "times.ttf"},
-  {"ZapfDingbats",          "d050000l.pfb", NULL},
-  {NULL, NULL, NULL}
+  {"ZapfDingbats",          "d050000l.pfb", nullptr},
+  {nullptr, nullptr, nullptr}
 };
 
 #ifdef WIN32
 static char *displayFontDirs[] = {
   "c:/windows/fonts",
   "c:/winnt/fonts",
-  NULL
+  nullptr
 };
 #else
 static char *displayFontDirs[] = {
@@ -136,13 +136,13 @@ static char *displayFontDirs[] = {
   "/usr/share/fonts/default/ghostscript",
   "/usr/share/fonts/type1/gsfonts",
   "/usr/share/fonts/Type1",
-  NULL
+  nullptr
 };
 #endif
 
 //------------------------------------------------------------------------
 
-GlobalParams *globalParams = NULL;
+GlobalParams *globalParams = nullptr;
 
 //------------------------------------------------------------------------
 // DisplayFontParam
@@ -154,10 +154,10 @@ DisplayFontParam::DisplayFontParam(GString *nameA,
   kind = kindA;
   switch (kind) {
   case displayFontT1:
-    t1.fileName = NULL;
+    t1.fileName = nullptr;
     break;
   case displayFontTT:
-    tt.fileName = NULL;
+    tt.fileName = nullptr;
     break;
   }
 }
@@ -207,7 +207,7 @@ WinFontInfo *WinFontInfo::make(GString *nameA, GBool boldA, GBool italicA,
   int i;
 
   //----- find the font file
-  fileNameA = NULL;
+  fileNameA = nullptr;
   regName = nameA->copy();
   if (boldA) {
     regName->append(" Bold");
@@ -217,7 +217,7 @@ WinFontInfo *WinFontInfo::make(GString *nameA, GBool boldA, GBool italicA,
   }
   regName->append(" (TrueType)");
   n = sizeof(buf);
-  if (RegQueryValueEx(regKey, regName->getCString(), NULL, NULL,
+  if (RegQueryValueEx(regKey, regName->getCString(), nullptr, nullptr,
 		      (LPBYTE)buf, &n) == ERROR_SUCCESS) {
     fileNameA = new GString(winFontDir);
     fileNameA->append('\\')->append(buf);
@@ -225,7 +225,7 @@ WinFontInfo *WinFontInfo::make(GString *nameA, GBool boldA, GBool italicA,
   delete regName;
   if (!fileNameA) {
     delete nameA;
-    return NULL;
+    return nullptr;
   }
 
   //----- normalize the font name
@@ -290,7 +290,7 @@ WinFontList::WinFontList(char *winFontDirA) {
   char *path;
 
   fonts = new GList();
-  dc = GetDC(NULL);
+  dc = GetDC(nullptr);
   winFontDir = winFontDirA;
   version.dwOSVersionInfoSize = sizeof(version);
   GetVersionEx(&version);
@@ -302,10 +302,10 @@ WinFontList::WinFontList(char *winFontDirA) {
   if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, path, 0,
 		   KEY_QUERY_VALUE | KEY_ENUMERATE_SUB_KEYS,
 		   &regKey) == ERROR_SUCCESS) {
-    EnumFonts(dc, NULL, &WinFontList::enumFunc1, (LPARAM)this);
+    EnumFonts(dc, nullptr, &WinFontList::enumFunc1, (LPARAM)this);
     RegCloseKey(regKey);
   }
-  ReleaseDC(NULL, dc);
+  ReleaseDC(nullptr, dc);
 }
 
 WinFontList::~WinFontList() {
@@ -382,13 +382,13 @@ WinFontInfo *WinFontList::find(GString *font) {
   }
 
   // search for the font
-  fi = NULL;
+  fi = nullptr;
   for (i = 0; i < fonts->getLength(); ++i) {
     fi = (WinFontInfo *)fonts->get(i);
     if (!fi->name->cmp(name) && fi->bold == bold && fi->italic == italic) {
       break;
     }
-    fi = NULL;
+    fi = nullptr;
   }
 
   delete name;
@@ -586,7 +586,7 @@ Plugin *Plugin::load(char *type, char *name) {
 #endif
  err1:
   delete path;
-  return NULL;
+  return nullptr;
 }
 
 #ifdef WIN32
@@ -688,7 +688,7 @@ GlobalParams::GlobalParams(char *cfgFileName) {
   psCenter = gTrue;
   psDuplex = gFalse;
   psLevel = psLevel2;
-  psFile = NULL;
+  psFile = nullptr;
   psFonts = new GHash();
   psNamedFonts16 = new GList();
   psFonts16 = new GList();
@@ -723,8 +723,8 @@ GlobalParams::GlobalParams(char *cfgFileName) {
   screenGamma = 1.0;
   screenBlackThreshold = 0.0;
   screenWhiteThreshold = 1.0;
-  urlCommand = NULL;
-  movieCommand = NULL;
+  urlCommand = nullptr;
+  movieCommand = nullptr;
   mapNumericCharNames = gTrue;
   mapUnknownCharNames = gFalse;
   createDefaultKeyBindings();
@@ -738,7 +738,7 @@ GlobalParams::GlobalParams(char *cfgFileName) {
   cMapCache = new CMapCache();
 
 #ifdef WIN32
-  winFontList = NULL;
+  winFontList = nullptr;
 #endif
 
 #ifdef ENABLE_PLUGINS
@@ -770,8 +770,8 @@ GlobalParams::GlobalParams(char *cfgFileName) {
   residentUnicodeMaps->add(map->getEncodingName(), map);
 
   // look for a user config file, then a system-wide config file
-  f = NULL;
-  fileName = NULL;
+  f = nullptr;
+  fileName = nullptr;
   if (cfgFileName && cfgFileName[0]) {
     fileName = new GString(cfgFileName);
     if (!(f = fopen(fileName->getCString(), "r"))) {
@@ -787,7 +787,7 @@ GlobalParams::GlobalParams(char *cfgFileName) {
   if (!f) {
 #if defined(WIN32) && !defined(__CYGWIN32__)
     char buf[512];
-    i = GetModuleFileName(NULL, buf, sizeof(buf));
+    i = GetModuleFileName(nullptr, buf, sizeof(buf));
     if (i <= 0 || i >= sizeof(buf)) {
       // error or path too long for buffer - just use the current dir
       buf[0] = '\0';
@@ -1157,7 +1157,7 @@ void GlobalParams::parseNameToUnicode(GList *tokens, GString *fileName,
   line2 = 1;
   while (getLine(buf, sizeof(buf), f)) {
     tok1 = strtok(buf, " \t\r\n");
-    tok2 = strtok(NULL, " \t\r\n");
+    tok2 = strtok(nullptr, " \t\r\n");
     if (tok1 && tok2) {
       sscanf(tok1, "%x", &u);
       nameToUnicode->add(tok2, u);
@@ -1384,7 +1384,7 @@ void GlobalParams::parsePSFont(GList *tokens, GString *fileName, int line) {
     return;
   }
   param = new PSFontParam(((GString *)tokens->get(1))->copy(), 0,
-			  ((GString *)tokens->get(2))->copy(), NULL);
+			  ((GString *)tokens->get(2))->copy(), nullptr);
   psFonts->add(param->pdfFontName, param);
 }
 
@@ -1875,7 +1875,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 	 (BOOL (__stdcall *)(HWND hwndOwner, LPTSTR lpszPath,
 			     int nFolder, BOOL fCreate))
 	 GetProcAddress(shell32Lib, "SHGetSpecialFolderPathA"))) {
-      if (!(*SHGetSpecialFolderPathFunc)(NULL, winFontDir,
+      if (!(*SHGetSpecialFolderPathFunc)(nullptr, winFontDir,
 					 CSIDL_FONTS, FALSE)) {
 	winFontDir[0] = '\0';
       }
@@ -1884,7 +1884,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 #endif
   for (i = 0; displayFontTab[i].name; ++i) {
     fontName = new GString(displayFontTab[i].name);
-    fileName = NULL;
+    fileName = nullptr;
     kind = displayFontT1; // make gcc happy
     if (dir) {
       fileName = appendToPath(new GString(dir), displayFontTab[i].t1FileName);
@@ -1893,7 +1893,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 	fclose(f);
       } else {
 	delete fileName;
-	fileName = NULL;
+	fileName = nullptr;
       }
     }
 #ifdef WIN32
@@ -1905,7 +1905,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 	fclose(f);
       } else {
 	delete fileName;
-	fileName = NULL;
+	fileName = nullptr;
       }
     }
     // SHGetSpecialFolderPath(CSIDL_FONTS) doesn't work on Win 2k Server
@@ -1920,7 +1920,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 	  fclose(f);
 	} else {
 	  delete fileName;
-	  fileName = NULL;
+	  fileName = nullptr;
 	}
       }
     }
@@ -1933,7 +1933,7 @@ void GlobalParams::setupBaseFonts(char *dir) {
 	fclose(f);
       } else {
 	delete fileName;
-	fileName = NULL;
+	fileName = nullptr;
       }
     }
 #endif
@@ -1997,7 +1997,7 @@ FILE *GlobalParams::getUnicodeMapFile(GString *encodingName) {
   if ((fileName = (GString *)unicodeMaps->lookup(encodingName))) {
     f = fopen(fileName->getCString(), "r");
   } else {
-    f = NULL;
+    f = nullptr;
   }
   unlockGlobalParams;
   return f;
@@ -2013,7 +2013,7 @@ FILE *GlobalParams::findCMapFile(GString *collection, GString *cMapName) {
   lockGlobalParams;
   if (!(list = (GList *)cMapDirs->lookup(collection))) {
     unlockGlobalParams;
-    return NULL;
+    return nullptr;
   }
   for (i = 0; i < list->getLength(); ++i) {
     dir = (GString *)list->get(i);
@@ -2026,7 +2026,7 @@ FILE *GlobalParams::findCMapFile(GString *collection, GString *cMapName) {
     }
   }
   unlockGlobalParams;
-  return NULL;
+  return nullptr;
 }
 
 FILE *GlobalParams::findToUnicodeFile(GString *name) {
@@ -2046,7 +2046,7 @@ FILE *GlobalParams::findToUnicodeFile(GString *name) {
     }
   }
   unlockGlobalParams;
-  return NULL;
+  return nullptr;
 }
 
 // KPDF: parse xpdf font name into family and style
@@ -2068,7 +2068,7 @@ void parseStyle(TQString& name, int& weight, int& slant, int& width)
 
 DisplayFontParam *GlobalParams::getDisplayFont(GString *fontName) {
   DisplayFontParam *dfp;
-  FcPattern *p=0,*m=0;
+  FcPattern *p=nullptr,*m=nullptr;
   FcChar8* s;
   char * ext;
   FcResult res;
@@ -2081,7 +2081,7 @@ DisplayFontParam *GlobalParams::getDisplayFont(GString *fontName) {
 	TQString name(fontName->getCString());
 	
 	parseStyle(name,weight,slant,width);
-	p = FcPatternBuild(0,FC_FAMILY,FcTypeString, name.ascii(), 
+	p = FcPatternBuild(nullptr,FC_FAMILY,FcTypeString, name.ascii(),
 		FC_SLANT, FcTypeInteger, slant, FC_WEIGHT, FcTypeInteger, weight,
 		FC_WIDTH, FcTypeInteger, width, FC_LANG, FcTypeString, "xx", (char*)0);
 	if (!p) goto fin;
@@ -2125,7 +2125,7 @@ GString *GlobalParams::getPSFile() {
   GString *s;
 
   lockGlobalParams;
-  s = psFile ? psFile->copy() : (GString *)NULL;
+  s = psFile ? psFile->copy() : (GString *)nullptr;
   unlockGlobalParams;
   return s;
 }
@@ -2226,7 +2226,7 @@ PSFontParam *GlobalParams::getPSFont16(GString *fontName,
   int i;
 
   lockGlobalParams;
-  p = NULL;
+  p = nullptr;
   if (fontName) {
     for (i = 0; i < psNamedFonts16->getLength(); ++i) {
       p = (PSFontParam *)psNamedFonts16->get(i);
@@ -2234,7 +2234,7 @@ PSFontParam *GlobalParams::getPSFont16(GString *fontName,
 	  p->wMode == wMode) {
 	break;
       }
-      p = NULL;
+      p = nullptr;
     }
   }
   if (!p && collection) {
@@ -2244,7 +2244,7 @@ PSFontParam *GlobalParams::getPSFont16(GString *fontName,
 	  p->wMode == wMode) {
 	break;
       }
-      p = NULL;
+      p = nullptr;
     }
   }
   unlockGlobalParams;
@@ -2371,7 +2371,7 @@ GString *GlobalParams::findFontFile(GString *fontName, char **exts) {
     }
   }
   unlockGlobalParams;
-  return NULL;
+  return nullptr;
 }
 
 GString *GlobalParams::getInitialZoom() {
@@ -2508,7 +2508,7 @@ GList *GlobalParams::getKeyBinding(int code, int mods, int context) {
   int i, j;
 
   lockGlobalParams;
-  cmds = NULL;
+  cmds = nullptr;
   // for ASCII chars, ignore the shift modifier
   modMask = code <= 0xff ? ~xpdfKeyModShift : ~0;
   for (i = 0; i < keyBindings->getLength(); ++i) {
@@ -2563,14 +2563,14 @@ CharCodeToUnicode *GlobalParams::getUnicodeToUnicode(GString *fontName) {
   GString *fontPattern, *fileName;
 
   lockGlobalParams;
-  fileName = NULL;
+  fileName = nullptr;
   unicodeToUnicodes->startIter(&iter);
   while (unicodeToUnicodes->getNext(&iter, &fontPattern, (void **)&fileName)) {
     if (strstr(fontName->getCString(), fontPattern->getCString())) {
       unicodeToUnicodes->killIter(&iter);
       break;
     }
-    fileName = NULL;
+    fileName = nullptr;
   }
   if (fileName) {
     if (!(ctu = unicodeToUnicodeCache->getCharCodeToUnicode(fileName))) {
@@ -2579,7 +2579,7 @@ CharCodeToUnicode *GlobalParams::getUnicodeToUnicode(GString *fontName) {
       }
     }
   } else {
-    ctu = NULL;
+    ctu = nullptr;
   }
   unlockGlobalParams;
   return ctu;
@@ -2929,7 +2929,7 @@ XpdfSecurityHandler *GlobalParams::getSecurityHandler(char *name) {
   unlockGlobalParams;
 
   if (!loadPlugin("security", name)) {
-    return NULL;
+    return nullptr;
   }
 
   lockGlobalParams;
@@ -2945,7 +2945,7 @@ XpdfSecurityHandler *GlobalParams::getSecurityHandler(char *name) {
   (void)name;
 #endif
 
-  return NULL;
+  return nullptr;
 }
 
 #ifdef ENABLE_PLUGINS

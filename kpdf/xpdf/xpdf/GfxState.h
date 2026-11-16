@@ -583,7 +583,7 @@ public:
   double getXStep() { return xStep; }
   double getYStep() { return yStep; }
   Dict *getResDict()
-    { return resDict.isDict() ? resDict.getDict() : (Dict *)NULL; }
+    { return resDict.isDict() ? resDict.getDict() : (Dict *)nullptr; }
   double *getMatrix() { return matrix; }
   Object *getContentStream() { return &contentStream; }
 
@@ -1180,7 +1180,7 @@ public:
   // Push/pop GfxState on/off stack.
   GfxState *save();
   GfxState *restore();
-  GBool hasSaves() { return saved != NULL; }
+  GBool hasSaves() { return saved != nullptr; }
 
   // Misc
   GBool parseBlendMode(Object *obj, GfxBlendMode *mode);

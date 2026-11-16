@@ -25,7 +25,7 @@
 
 Dict::Dict(XRef *xrefA) {
   xref = xrefA;
-  entries = NULL;
+  entries = nullptr;
   size = length = 0;
   ref = 1;
 }
@@ -61,7 +61,7 @@ inline DictEntry *Dict::find(char *key) {
     if (!strcmp(key, entries[i].key))
       return &entries[i];
   }
-  return NULL;
+  return nullptr;
 }
 
 GBool Dict::is(char *type) {

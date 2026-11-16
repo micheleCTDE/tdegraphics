@@ -37,10 +37,10 @@ Catalog::Catalog(XRef *xrefA) {
 
   ok = gTrue;
   xref = xrefA;
-  pages = NULL;
-  pageRefs = NULL;
+  pages = nullptr;
+  pageRefs = nullptr;
   numPages = pagesSize = 0;
-  baseURI = NULL;
+  baseURI = nullptr;
 
   xref->getCatalog(&catDict);
   if (!catDict.isDict()) {
@@ -69,7 +69,7 @@ Catalog::Catalog(XRef *xrefA) {
   pages = (Page **)gmallocn(pagesSize, sizeof(Page *));
   pageRefs = (Ref *)gmallocn(pagesSize, sizeof(Ref));
   for (i = 0; i < pagesSize; ++i) {
-    pages[i] = NULL;
+    pages[i] = nullptr;
     pageRefs[i].num = -1;
     pageRefs[i].gen = -1;
   }
@@ -81,7 +81,7 @@ Catalog::Catalog(XRef *xrefA) {
     alreadyRead[pagesDictRef.getRefNum()] = 1;
   }
   pagesDictRef.free();
-  numPages = readPageTree(pagesDict.getDict(), NULL, 0, alreadyRead);
+  numPages = readPageTree(pagesDict.getDict(), nullptr, 0, alreadyRead);
   gfree(alreadyRead);
   if (numPages != numPages0) {
     error(-1, "Page count in top-level pages object is incorrect");
@@ -182,7 +182,7 @@ GString *Catalog::readMetadata() {
   int c;
 
   if (!metadata.isStream()) {
-    return NULL;
+    return nullptr;
   }
   dict = metadata.streamGetDict();
   if (!dict->lookup("Subtype", &obj)->isName("XML")) {
@@ -240,7 +240,7 @@ int Catalog::readPageTree(Dict *pagesDict, PageAttrs *attrs, int start,
 	pages = (Page **)greallocn(pages, pagesSize, sizeof(Page *));
 	pageRefs = (Ref *)greallocn(pageRefs, pagesSize, sizeof(Ref));
 	for (j = pagesSize - 32; j < pagesSize; ++j) {
-	  pages[j] = NULL;
+	  pages[j] = nullptr;
 	  pageRefs[j].num = -1;
 	  pageRefs[j].gen = -1;
 	}
@@ -309,10 +309,10 @@ LinkDest *Catalog::findDest(GString *name) {
       obj1.free();
   }
   if (!found)
-    return NULL;
+    return nullptr;
 
   // construct LinkDest
-  dest = NULL;
+  dest = nullptr;
   if (obj1.isArray()) {
     dest = new LinkDest(obj1.getArray());
   } else if (obj1.isDict()) {
@@ -327,7 +327,7 @@ LinkDest *Catalog::findDest(GString *name) {
   obj1.free();
   if (dest && !dest->isOk()) {
     delete dest;
-    dest = NULL;
+    dest = nullptr;
   }
 
   return dest;
@@ -337,7 +337,7 @@ NameTree::NameTree()
 {
   size = 0;
   length = 0;
-  entries = NULL;
+  entries = nullptr;
 }
 
 NameTree::Entry::Entry(Array *array, int index) {
@@ -420,7 +420,7 @@ GBool NameTree::lookup(GString *name, Object *obj)
       obj->initNull();
       return gFalse;
   }
-  if (entry != NULL) {
+  if (entry) {
     entry->value.fetch(xref, obj);
     return gTrue;
   } else {

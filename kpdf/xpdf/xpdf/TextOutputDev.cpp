@@ -174,7 +174,7 @@ TextFontInfo::TextFontInfo(GfxState *state) {
 #if TEXTOUT_WORD_LIST
   fontName = (gfxFont && gfxFont->getOrigName())
                  ? gfxFont->getOrigName()->copy()
-                 : (GString *)NULL;
+                 : (GString *)nullptr;
   flags = gfxFont ? gfxFont->getFlags() : 0;
 #endif
 }
@@ -261,11 +261,11 @@ TextWord::TextWord(GfxState *state, int rotA, double x0, double y0,
     base = x;
     break;
   }
-  text = NULL;
-  edge = NULL;
+  text = nullptr;
+  edge = nullptr;
   len = size = 0;
   spaceAfter = gFalse;
-  next = NULL;
+  next = nullptr;
 
 #if TEXTOUT_WORD_LIST
   GfxRGB rgb;
@@ -281,7 +281,7 @@ TextWord::TextWord(GfxState *state, int rotA, double x0, double y0,
 #endif
 
   underlined = gFalse;
-  link = NULL;
+  link = nullptr;
 }
 
 TextWord::~TextWord() {
@@ -475,8 +475,8 @@ void TextWord::getCharBBox(int charIdx, double *xMinA, double *yMinA,
 TextPool::TextPool() {
   minBaseIdx = 0;
   maxBaseIdx = -1;
-  pool = NULL;
-  cursor = NULL;
+  pool = nullptr;
+  cursor = nullptr;
   cursorBaseIdx = -1;
 }
 
@@ -519,14 +519,14 @@ void TextPool::addWord(TextWord *word) {
     pool = (TextWord **)gmallocn(maxBaseIdx - minBaseIdx + 1,
 				 sizeof(TextWord *));
     for (baseIdx = minBaseIdx; baseIdx <= maxBaseIdx; ++baseIdx) {
-      pool[baseIdx - minBaseIdx] = NULL;
+      pool[baseIdx - minBaseIdx] = nullptr;
     }
   } else if (wordBaseIdx < minBaseIdx) {
     newMinBaseIdx = wordBaseIdx - 128;
     newPool = (TextWord **)gmallocn(maxBaseIdx - newMinBaseIdx + 1,
 				    sizeof(TextWord *));
     for (baseIdx = newMinBaseIdx; baseIdx < minBaseIdx; ++baseIdx) {
-      newPool[baseIdx - newMinBaseIdx] = NULL;
+      newPool[baseIdx - newMinBaseIdx] = nullptr;
     }
     memcpy(&newPool[minBaseIdx - newMinBaseIdx], pool,
 	   (maxBaseIdx - minBaseIdx + 1) * sizeof(TextWord *));
@@ -538,7 +538,7 @@ void TextPool::addWord(TextWord *word) {
     pool = (TextWord **)greallocn(pool, newMaxBaseIdx - minBaseIdx + 1,
 				  sizeof(TextWord *));
     for (baseIdx = maxBaseIdx + 1; baseIdx <= newMaxBaseIdx; ++baseIdx) {
-      pool[baseIdx - minBaseIdx] = NULL;
+      pool[baseIdx - minBaseIdx] = nullptr;
     }
     maxBaseIdx = newMaxBaseIdx;
   }
@@ -549,7 +549,7 @@ void TextPool::addWord(TextWord *word) {
     w0 = cursor;
     w1 = cursor->next;
   } else {
-    w0 = NULL;
+    w0 = nullptr;
     w1 = pool[wordBaseIdx - minBaseIdx];
   }
   for (; w1 && word->primaryCmp(w1) > 0; w0 = w1, w1 = w1->next) ;
@@ -573,14 +573,14 @@ TextLine::TextLine(TextBlock *blkA, int rotA, double baseA) {
   xMin = yMin = 0;
   xMax = yMax = -1;
   base = baseA;
-  words = lastWord = NULL;
-  text = NULL;
-  edge = NULL;
-  col = NULL;
+  words = lastWord = nullptr;
+  text = nullptr;
+  edge = nullptr;
+  col = nullptr;
   len = 0;
   convertedLen = 0;
   hyphenated = gFalse;
-  next = NULL;
+  next = nullptr;
 }
 
 TextLine::~TextLine() {
@@ -1110,10 +1110,10 @@ TextBlock::TextBlock(TextPage *pageA, int rotA) {
   priMin = 0;
   priMax = page->pageWidth;
   pool = new TextPool();
-  lines = NULL;
-  curLine = NULL;
-  next = NULL;
-  stackNext = NULL;
+  lines = nullptr;
+  curLine = nullptr;
+  next = nullptr;
+  stackNext = nullptr;
 }
 
 TextBlock::~TextBlock() {
@@ -1174,13 +1174,13 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
 	maxBaseIdx = pool->getBaseIdx(word0->base - secDelta);
       }
       found = gFalse;
-      word1 = word2 = NULL; // make gcc happy
+      word1 = word2 = nullptr; // make gcc happy
       for (idx1 = idx0; idx1 <= maxBaseIdx; ++idx1) {
 	if (idx1 == idx0) {
 	  word1 = word0;
 	  word2 = word0->next;
 	} else {
-	  word1 = NULL;
+	  word1 = nullptr;
 	  word2 = pool->getPool(idx1);
 	}
 	for (; word2; word1 = word2, word2 = word2->next) {
@@ -1226,7 +1226,7 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
   }
 
   // build the lines
-  curLine = NULL;
+  curLine = nullptr;
   poolMinBaseIdx = pool->minBaseIdx;
   charCount = 0;
   nLines = 0;
@@ -1258,7 +1258,7 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
     // create a new line
     word0 = pool->getPool(startBaseIdx);
     pool->setPool(startBaseIdx, word0->next);
-    word0->next = NULL;
+    word0->next = nullptr;
     line = new TextLine(this, word0->rot, word0->base);
     line->addWord(word0);
     lastWord = word0;
@@ -1276,9 +1276,9 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
       // find the left-most word whose baseline is in the range for
       // this line
       bestWordBaseIdx = 0;
-      bestWord0 = bestWord1 = NULL;
+      bestWord0 = bestWord1 = nullptr;
       for (baseIdx = minBaseIdx; baseIdx <= maxBaseIdx; ++baseIdx) {
-	for (word0 = NULL, word1 = pool->getPool(baseIdx);
+	for (word0 = nullptr, word1 = pool->getPool(baseIdx);
 	     word1;
 	     word0 = word1, word1 = word1->next) {
 	  if (word1->base >= minBase &&
@@ -1305,7 +1305,7 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
       } else {
 	pool->setPool(bestWordBaseIdx, bestWord1->next);
       }
-      bestWord1->next = NULL;
+      bestWord1->next = nullptr;
       line->addWord(bestWord1);
       lastWord = bestWord1;
     }
@@ -1315,7 +1315,7 @@ void TextBlock::coalesce(UnicodeMap *uMap) {
       line0 = curLine;
       line1 = curLine->next;
     } else {
-      line0 = NULL;
+      line0 = nullptr;
       line1 = lines;
     }
     for (;
@@ -1588,7 +1588,7 @@ TextFlow::TextFlow(TextPage *pageA, TextBlock *blk) {
   priMin = blk->priMin;
   priMax = blk->priMax;
   blocks = lastBlk = blk;
-  next = NULL;
+  next = nullptr;
 }
 
 TextFlow::~TextFlow() {
@@ -1722,7 +1722,7 @@ int TextWordList::getLength() {
 
 TextWord *TextWordList::get(int idx) {
   if (idx < 0 || idx >= words->getLength()) {
-    return NULL;
+    return nullptr;
   }
   return (TextWord *)words->get(idx);
 }
@@ -1737,9 +1737,9 @@ TextPage::TextPage(GBool rawOrderA) {
   int rot;
 
   rawOrder = rawOrderA;
-  curWord = NULL;
+  curWord = nullptr;
   charPos = 0;
-  curFont = NULL;
+  curFont = nullptr;
   curFontSize = 0;
   nest = 0;
   nTinyChars = 0;
@@ -1749,10 +1749,10 @@ TextPage::TextPage(GBool rawOrderA) {
       pools[rot] = new TextPool();
     }
   }
-  flows = NULL;
-  blocks = NULL;
-  rawWords = NULL;
-  rawLastWord = NULL;
+  flows = nullptr;
+  blocks = nullptr;
+  rawWords = nullptr;
+  rawLastWord = nullptr;
   fonts = new GList();
   lastFindXMin = lastFindYMin = 0;
   haveLastFind = gFalse;
@@ -1797,7 +1797,7 @@ void TextPage::clear() {
 
   if (curWord) {
     delete curWord;
-    curWord = NULL;
+    curWord = nullptr;
   }
   if (rawOrder) {
     while (rawWords) {
@@ -1818,9 +1818,9 @@ void TextPage::clear() {
   }
   deleteGList(fonts, TextFontInfo);
 
-  curWord = NULL;
+  curWord = nullptr;
   charPos = 0;
-  curFont = NULL;
+  curFont = nullptr;
   curFontSize = 0;
   nest = 0;
   nTinyChars = 0;
@@ -1829,10 +1829,10 @@ void TextPage::clear() {
       pools[rot] = new TextPool();
     }
   }
-  flows = NULL;
-  blocks = NULL;
-  rawWords = NULL;
-  rawLastWord = NULL;
+  flows = nullptr;
+  blocks = nullptr;
+  rawWords = nullptr;
+  rawLastWord = nullptr;
   fonts = new GList();
 }
 
@@ -1845,13 +1845,13 @@ void TextPage::updateFont(GfxState *state) {
   int i;
 
   // get the font info object
-  curFont = NULL;
+  curFont = nullptr;
   for (i = 0; i < fonts->getLength(); ++i) {
     curFont = (TextFontInfo *)fonts->get(i);
     if (curFont->matches(state)) {
       break;
     }
-    curFont = NULL;
+    curFont = nullptr;
   }
   if (!curFont) {
     curFont = new TextFontInfo(state);
@@ -2077,7 +2077,7 @@ void TextPage::endWord() {
 
   if (curWord) {
     addWord(curWord);
-    curWord = NULL;
+    curWord = nullptr;
   }
 }
 
@@ -2136,8 +2136,8 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
   }
 
   uMap = globalParams->getTextEncoding();
-  blkList = NULL;
-  lastBlk = NULL;
+  blkList = nullptr;
+  lastBlk = nullptr;
   nBlocks = 0;
   primaryRot = -1;
 
@@ -2344,7 +2344,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
       // create a new block
       word0 = pool->getPool(startBaseIdx);
       pool->setPool(startBaseIdx, word0->next);
-      word0->next = NULL;
+      word0->next = nullptr;
       blk = new TextBlock(this, rot);
       blk->addWord(word0);
 
@@ -2365,7 +2365,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	for (baseIdx = pool->getBaseIdx(minBase);
 	     baseIdx >= pool->getBaseIdx(minBase - lineSpace);
 	     --baseIdx) {
-	  word0 = NULL;
+	  word0 = nullptr;
 	  word1 = pool->getPool(baseIdx);
 	  while (word1) {
 	    if (word1->base < minBase &&
@@ -2382,7 +2382,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 		pool->setPool(baseIdx, word1->next);
 	      }
 	      word1 = word1->next;
-	      word2->next = NULL;
+	      word2->next = nullptr;
 	      blk->addWord(word2);
 	      found = gTrue;
 	      newMinBase = word2->base;
@@ -2400,7 +2400,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	for (baseIdx = pool->getBaseIdx(maxBase);
 	     baseIdx <= pool->getBaseIdx(maxBase + lineSpace);
 	     ++baseIdx) {
-	  word0 = NULL;
+	  word0 = nullptr;
 	  word1 = pool->getPool(baseIdx);
 	  while (word1) {
 	    if (word1->base > maxBase &&
@@ -2417,7 +2417,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 		pool->setPool(baseIdx, word1->next);
 	      }
 	      word1 = word1->next;
-	      word2->next = NULL;
+	      word2->next = nullptr;
 	      blk->addWord(word2);
 	      found = gTrue;
 	      newMaxBase = word2->base;
@@ -2434,7 +2434,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	for (baseIdx = pool->getBaseIdx(minBase - intraLineSpace);
 	     baseIdx <= pool->getBaseIdx(maxBase + intraLineSpace);
 	     ++baseIdx) {
-	  word0 = NULL;
+	  word0 = nullptr;
 	  word1 = pool->getPool(baseIdx);
 	  while (word1) {
 	    if (word1->base >= minBase - intraLineSpace &&
@@ -2453,7 +2453,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 		pool->setPool(baseIdx, word1->next);
 	      }
 	      word1 = word1->next;
-	      word2->next = NULL;
+	      word2->next = nullptr;
 	      blk->addWord(word2);
 	      found = gTrue;
 	    } else {
@@ -2497,7 +2497,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	  for (baseIdx = pool->getBaseIdx(minBase - intraLineSpace);
 	       baseIdx <= pool->getBaseIdx(maxBase + intraLineSpace);
 	       ++baseIdx) {
-	    word0 = NULL;
+	    word0 = nullptr;
 	    word1 = pool->getPool(baseIdx);
 	    while (word1) {
 	      if (word1->base >= minBase - intraLineSpace &&
@@ -2516,7 +2516,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 		  pool->setPool(baseIdx, word1->next);
 		}
 		word1 = word1->next;
-		word2->next = NULL;
+		word2->next = nullptr;
 		blk->addWord(word2);
 		if (word2->base < minBase) {
 		  minBase = word2->base;
@@ -2561,7 +2561,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	  for (baseIdx = pool->getBaseIdx(minBase - intraLineSpace);
 	       baseIdx <= pool->getBaseIdx(maxBase + intraLineSpace);
 	       ++baseIdx) {
-	    word0 = NULL;
+	    word0 = nullptr;
 	    word1 = pool->getPool(baseIdx);
 	    while (word1) {
 	      if (word1->base >= minBase - intraLineSpace &&
@@ -2580,7 +2580,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 		  pool->setPool(baseIdx, word1->next);
 		}
 		word1 = word1->next;
-		word2->next = NULL;
+		word2->next = nullptr;
 		blk->addWord(word2);
 		if (word2->base < minBase) {
 		  minBase = word2->base;
@@ -2812,7 +2812,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
   //~ this also needs to account for right-to-left column ordering
   blkArray = (TextBlock **)gmallocn(nBlocks, sizeof(TextBlock *));
   memcpy(blkArray, blocks, nBlocks * sizeof(TextBlock *));
-  flows = lastFlow = NULL;
+  flows = lastFlow = nullptr;
   firstBlkIdx = 0;
   nBlocksLeft = nBlocks;
   while (nBlocksLeft > 0) {
@@ -2833,9 +2833,9 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
 	}
       }
     }
-    blkArray[i] = NULL;
+    blkArray[i] = nullptr;
     --nBlocksLeft;
-    blk->next = NULL;
+    blk->next = nullptr;
 
     // create a new flow, starting with the upper-left-most block
     flow = new TextFlow(this, blk);
@@ -2848,7 +2848,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
     fontSize = blk->lines->words->fontSize;
 
     // push the upper-left-most block on the stack
-    blk->stackNext = NULL;
+    blk->stackNext = nullptr;
     blkStack = blk;
 
     // find the other blocks in this flow
@@ -2857,7 +2857,7 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
       // find the upper-left-most block under (but within
       // maxBlockSpacing of) the top block on the stack
       blkSpace = maxBlockSpacing * blkStack->lines->words->fontSize;
-      blk = NULL;
+      blk = nullptr;
       i = -1;
       for (j = firstBlkIdx; j < nBlocks; ++j) {
 	blk1 = blkArray[j];
@@ -2879,9 +2879,9 @@ void TextPage::coalesce(GBool /*physLayout*/, GBool doHTML) {
       // if a suitable block was found, add it to the flow and push it
       // onto the stack
       if (blk && flow->blockFits(blk, blkStack)) {
-	blkArray[i] = NULL;
+	blkArray[i] = nullptr;
 	--nBlocksLeft;
-	blk->next = NULL;
+	blk->next = nullptr;
 	flow->addBlock(blk);
 	fontSize = blk->lines->words->fontSize;
 	blk->stackNext = blkStack;
@@ -2960,7 +2960,7 @@ GBool TextPage::findText(Unicode *s, int len,
     s2 = s;
   }
 
-  txt = NULL;
+  txt = nullptr;
   txtSize = 0;
 
   xStart = yStart = xStop = yStop = 0;
@@ -3822,7 +3822,7 @@ static void TextOutputDev_outputToFile(void *stream, char *text, int len) {
 
 TextOutputDev::TextOutputDev(char *fileName, GBool physLayoutA,
 			     GBool rawOrderA, GBool append) {
-  text = NULL;
+  text = nullptr;
   physLayout = physLayoutA;
   rawOrder = rawOrderA;
   doHTML = gFalse;
@@ -3846,7 +3846,7 @@ TextOutputDev::TextOutputDev(char *fileName, GBool physLayoutA,
     }
     outputFunc = &TextOutputDev_outputToFile;
   } else {
-    outputStream = NULL;
+    outputStream = nullptr;
   }
 
   // set up text object

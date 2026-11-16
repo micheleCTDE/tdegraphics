@@ -47,13 +47,13 @@ Function *Function::parse(Object *funcObj) {
     return new IdentityFunction();
   } else {
     error(-1, "Expected function dictionary or stream");
-    return NULL;
+    return nullptr;
   }
 
   if (!dict->lookup("FunctionType", &obj1)->isInt()) {
     error(-1, "Function type is missing or wrong type");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   funcType = obj1.getInt();
   obj1.free();
@@ -68,11 +68,11 @@ Function *Function::parse(Object *funcObj) {
     func = new PostScriptFunction(funcObj, dict);
   } else {
     error(-1, "Unimplemented function type (%d)", funcType);
-    return NULL;
+    return nullptr;
   }
   if (!func->isOk()) {
     delete func;
-    return NULL;
+    return nullptr;
   }
 
   return func;
@@ -193,8 +193,8 @@ SampledFunction::SampledFunction(Object *funcObj, Dict *dict) {
   Guint s;
   int i;
 
-  samples = NULL;
-  sBuf = NULL;
+  samples = nullptr;
+  sBuf = nullptr;
   ok = gFalse;
 
   //----- initialize the generic stuff
@@ -549,10 +549,10 @@ StitchingFunction::StitchingFunction(Object * /*funcObj*/, Dict *dict) {
   int i;
 
   ok = gFalse;
-  funcs = NULL;
-  bounds = NULL;
-  encode = NULL;
-  scale = NULL;
+  funcs = nullptr;
+  bounds = nullptr;
+  encode = nullptr;
+  scale = nullptr;
 
   //----- initialize the generic stuff
   if (!init(dict)) {
@@ -574,7 +574,7 @@ StitchingFunction::StitchingFunction(Object * /*funcObj*/, Dict *dict) {
   encode = (double *)gmallocn(2 * k, sizeof(double));
   scale = (double *)gmallocn(k, sizeof(double));
   for (i = 0; i < k; ++i) {
-    funcs[i] = NULL;
+    funcs[i] = nullptr;
   }
   for (i = 0; i < k; ++i) {
     if (!(funcs[i] = Function::parse(obj1.arrayGet(i, &obj2)))) {
@@ -1003,7 +1003,7 @@ PostScriptFunction::PostScriptFunction(Object *funcObj, Dict *dict) {
   int codePtr;
   GString *tok;
 
-  code = NULL;
+  code = nullptr;
   codeSize = 0;
   ok = gFalse;
 
