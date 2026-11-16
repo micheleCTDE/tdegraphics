@@ -335,28 +335,28 @@ public:
 		 because #DjVuDocument# can access such files itself.
 	  @param cache It's used to cache decoded \Ref{DjVuFile}s and
 	         is actually useful in the plugin only.  */
-   void		start_init(const GURL & url, GP<DjVuPort> port=0,
-			   DjVuFileCache * cache=0);
+   void		start_init(const GURL & url, GP<DjVuPort> port=nullptr,
+			   DjVuFileCache * cache=nullptr);
 
    /** This creates a DjVuDocument without initializing it. */
    static GP<DjVuDocument> create_noinit(void) {return new DjVuDocument;}
 
    /** Create a version of DjVuDocument which has finished initializing. */
    static GP<DjVuDocument> create_wait(
-     const GURL &url, GP<DjVuPort> xport=0, DjVuFileCache * const xcache=0);
+     const GURL &url, GP<DjVuPort> xport=nullptr, DjVuFileCache * const xcache=nullptr);
 
    /** Create a version of DjVuDocument which has begun initializing. */
    static GP<DjVuDocument> create(
-     const GURL &url, GP<DjVuPort> xport=0, DjVuFileCache * const xcache=0);
+     const GURL &url, GP<DjVuPort> xport=nullptr, DjVuFileCache * const xcache=nullptr);
 
    /** Create a version of DjVuDocument which has begun initializing. */
    static GP<DjVuDocument> create(
-     GP<DataPool> pool, GP<DjVuPort> xport=0, DjVuFileCache * const xcache=0);
+     GP<DataPool> pool, GP<DjVuPort> xport=nullptr, DjVuFileCache * const xcache=nullptr);
 
    /** Create a version of DjVuDocument which has begun initializing. */
    static GP<DjVuDocument> create(
-     const GP<ByteStream> &bs, GP<DjVuPort> xport=0,
-     DjVuFileCache * const xcache=0);
+     const GP<ByteStream> &bs, GP<DjVuPort> xport=nullptr,
+     DjVuFileCache * const xcache=nullptr);
 
       /** Call this function when you don't need the #DjVuDocument# any more.
 	  In a multi-threaded environment it will stop initialization
@@ -373,8 +373,8 @@ public:
 	  not). Basically, it calls \Ref{start_init}() and then
 	  \Ref{wait_for_complete_init}().
 	  */
-   void		init(const GURL & url, GP<DjVuPort> port=0,
-		     DjVuFileCache * cache=0);
+   void		init(const GURL & url, GP<DjVuPort> port=nullptr,
+		     DjVuFileCache * cache=nullptr);
 
       /** Returns #true# if the initialization thread finished (does not
 	  matter successfully or not). As soon as it happens, the document
@@ -601,8 +601,8 @@ public:
 		      \Ref{DjVuFile::is_decode_ok}().
 	  @param port A pointer to \Ref{DjVuPort}, that the created image
 	  	      will be connected to. */
-   GP<DjVuImage> get_page(int page_num, bool sync=true, DjVuPort * port=0) const;
-   GP<DjVuImage> get_page(int page_num, bool sync=true, DjVuPort * port=0)
+   GP<DjVuImage> get_page(int page_num, bool sync=true, DjVuPort * port=nullptr) const;
+   GP<DjVuImage> get_page(int page_num, bool sync=true, DjVuPort * port=nullptr)
    { return const_cast<const DjVuDocument *>(this)->get_page(page_num,sync,port); }
 
       /** Returns \Ref{GP} pointer to \Ref{DjVuImage} corresponding to the
@@ -614,7 +614,7 @@ public:
 	  If so, it just calls the #get_page()# function above. If ID is
 	  #ZERO# or just empty, page number #-1# is assumed. Otherwise
 	  the ID is translated to the URL using \Ref{id_to_url}(). */
-   GP<DjVuImage> get_page(const GUTF8String &id, bool sync=true, DjVuPort * port=0);
+   GP<DjVuImage> get_page(const GUTF8String &id, bool sync=true, DjVuPort * port=nullptr);
    
       /** Returns \Ref{DjVuFile} corresponding to the specified page.
 	  Normally it translates the page number to the URL using
@@ -1029,7 +1029,7 @@ DjVuDocument::get_djvm_nav(void) const
 {
   if (doc_type==BUNDLED || doc_type==INDIRECT)
     return djvm_nav;
-  return 0;
+  return nullptr;
 }
 
 inline GP<DjVmDir0>

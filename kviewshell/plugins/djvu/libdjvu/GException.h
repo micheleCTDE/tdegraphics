@@ -144,8 +144,8 @@ public:
       interrupts the execution. The remaining arguments are usually provided
       by the predefined macros #__FILE__#, #__LINE__#, and (G++ and EGCS only)
       #__PRETTY_FUNCTION__#.  */
-  GException (const char *cause, const char *file=0, int line=0, 
-              const char *func=0, const source_type source=GINTERNAL);
+  GException (const char *cause, const char *file=nullptr, int line=0,
+              const char *func=nullptr, const source_type source=GINTERNAL);
 
   /** Copy Constructor. */
   GException (const GException & exc);
@@ -315,8 +315,8 @@ public:
 
 inline void
 G_EXTHROW
-(const GException &ex,const char *msg=0,const char *file=0,int line=0,
-  const char *func=0, const GException::source_type source=GException::GINTERNAL)
+(const GException &ex,const char *msg=nullptr,const char *file=nullptr,int line=0,
+  const char *func=nullptr, const GException::source_type source=GException::GINTERNAL)
 {
   G_EMTHROW( (msg||file||line||func)?
       GException(msg?msg:ex.get_cause(),
@@ -329,7 +329,7 @@ G_EXTHROW
 
 inline void
 G_EXTHROW
-(const char msg[],const char *file=0,int line=0,const char *func=0,
+(const char msg[],const char *file=nullptr,int line=0,const char *func=nullptr,
   const GException::source_type source=GException::GINTERNAL )
 {
   G_EMTHROW(GException(msg,file,line,func,source));

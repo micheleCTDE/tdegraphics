@@ -273,14 +273,14 @@ DjVuToPS::DjVuToPS(void)
       bin2hex[i][0]=dig2hex[i/16];
       bin2hex[i][1]=dig2hex[i%16];
     }
-  refresh_cb=0;
-  refresh_cl_data=0;
-  prn_progress_cb=0;
-  prn_progress_cl_data=0;
-  dec_progress_cb=0;
-  dec_progress_cl_data=0;
-  info_cb=0;
-  info_cl_data=0;
+  refresh_cb=nullptr;
+  refresh_cl_data=nullptr;
+  prn_progress_cb=nullptr;
+  prn_progress_cl_data=nullptr;
+  dec_progress_cb=nullptr;
+  dec_progress_cl_data=nullptr;
+  info_cb=nullptr;
+  info_cl_data=nullptr;
 }
 
 #ifdef __GNUC__
@@ -329,7 +329,7 @@ store_doc_prolog(ByteStream &str, int pages, int dpi, GRect *grect)
         "%%%%Creator: DjVu (code by Andrei Erofeev)\n"
         "%%%%DocumentData: Clean7Bit\n");
   // Date
-  time_t tm=time(0);
+  time_t tm=time(nullptr);
   write(str, "%%%%CreationDate: %s", ctime(&tm));
   // For
 #ifdef UNIX
@@ -339,7 +339,7 @@ store_doc_prolog(ByteStream &str, int pages, int dpi, GRect *grect)
       char *s = strchr(pswd->pw_gecos, ',');
       if (s) 
         *s = 0;
-      s = 0;
+      s = nullptr;
       if (pswd->pw_gecos && strlen(pswd->pw_gecos))
         s = pswd->pw_gecos;
       else if (pswd->pw_name && strlen(pswd->pw_name))
@@ -830,7 +830,7 @@ compute_red(int w, int h, int rw, int rh)
 static int
 get_bg_red(GP<DjVuImage> dimg) 
 {
-  GP<GPixmap> pm = 0;
+  GP<GPixmap> pm = nullptr;
   // Access image size
   int width = dimg->get_width();
   int height = dimg->get_height();
@@ -863,12 +863,12 @@ get_bg_red(GP<DjVuImage> dimg)
 static GP<GPixmap>
 get_bg_pixmap(GP<DjVuImage> dimg, const GRect &rect)
 {
-  GP<GPixmap> pm = 0;
+  GP<GPixmap> pm = nullptr;
   // Access image size
   int width = dimg->get_width();
   int height = dimg->get_height();
   GP<DjVuInfo> info = dimg->get_info();
-  if (width<=0 || height<=0 || !info) return 0;
+  if (width<=0 || height<=0 || !info) return nullptr;
   // CASE1: Incremental BG IW44Image
   GP<IW44Image> bg44 = dimg->get_bg44();
   if (bg44)
@@ -877,7 +877,7 @@ get_bg_pixmap(GP<DjVuImage> dimg, const GRect &rect)
       int h = bg44->get_height();
       // Avoid silly cases
       if (w==0 || h==0 || width==0 || height==0)
-        return 0;
+        return nullptr;
       pm = bg44->get_pixmap(1,rect);
       return pm;
     }
@@ -889,12 +889,12 @@ get_bg_pixmap(GP<DjVuImage> dimg, const GRect &rect)
       int h = bgpm->rows();
       // Avoid silly cases
       if (w==0 || h==0 || width==0 || height==0)
-        return 0;
+        return nullptr;
       pm->init(*bgpm, rect);
       return pm;
     }
   // FAILURE
-  return 0;
+  return nullptr;
 }
 
 void 
@@ -1113,8 +1113,8 @@ print_fg(ByteStream &str,
   if (! jb2) return;
   int num_blits = jb2->get_blit_count();
   int num_shapes = jb2->get_shape_count();
-  unsigned char *dict_shapes = 0;
-  unsigned char *blit_list = 0;
+  unsigned char *dict_shapes = nullptr;
+  unsigned char *blit_list = nullptr;
   GPBuffer<unsigned char> gdict_shapes(dict_shapes,num_shapes);
   GPBuffer<unsigned char> gblit_list(blit_list,num_blits);
   for(int i=0; i<num_shapes; i++)
@@ -1327,7 +1327,7 @@ print_bg(ByteStream &str,
     grectBand.ymax = grectBand.ymin;
     while(grectBand.ymax < prn_rect.ymax)
       {
-        GP<GPixmap> pm = 0;
+        GP<GPixmap> pm = nullptr;
         // Compute next band
         grectBand.ymin=grectBand.ymax;
         grectBand.ymax=grectBand.ymin+band_bytes/grectBand.width();
@@ -1525,8 +1525,8 @@ print_image_lev1(ByteStream &str,
           if (grectBand.ymax > prn_rect.ymax)
             grectBand.ymax = prn_rect.ymax;
           GRect all(0,0, dimg->get_width(),dimg->get_height());
-          pm = 0;
-          bm = 0;
+          pm = nullptr;
+          bm = nullptr;
           if (do_color_or_gray)
             {
               if (options.get_mode() == Options::FORE)
@@ -1718,7 +1718,7 @@ print_image_lev2(ByteStream &str,
           if (grectBand.ymax > prn_rect.ymax)
             grectBand.ymax = prn_rect.ymax;
           GRect all(0,0, dimg->get_width(),dimg->get_height());
-          pm = 0;
+          pm = nullptr;
           if (options.get_mode() == Options::FORE)
             pm = dimg->get_fg_pixmap(grectBand, all);
           else if (options.get_mode() == Options::BACK)
@@ -1891,7 +1891,7 @@ get_text(GP<DjVuFile> file)
         }
       iff->close_chunk();
     }
-  return 0;
+  return nullptr;
 }
 
 static void
@@ -2102,7 +2102,7 @@ print(ByteStream &str,
   store_doc_setup(str);
   write(str,"%%%%Page: 1 1\n");
   store_page_setup(str, (int)(image_dpi), prn_rect);
-  print_image(str, dimg, prn_rect, 0);
+  print_image(str, dimg, prn_rect, nullptr);
   store_page_trailer(str);
   write(str,"showpage\n");
   store_doc_trailer(str);
@@ -2315,7 +2315,7 @@ decode_page(GP<DjVuDocument> doc,
   if (page_num >= 0 && page_num < doc->get_pages_num())
     djvu_file = doc->get_djvu_file(page_num);
   if (! djvu_file )
-    return 0;
+    return nullptr;
   if (djvu_file->is_decode_ok())
     return doc->get_page(page_num, false);
   // This is the best place to call info_cb(). Note, that
@@ -2515,7 +2515,7 @@ print(ByteStream &str,
     {
       /* Normal mode */
       int cnt = 0;
-      store_doc_prolog(str, todo, 0, 0);
+      store_doc_prolog(str, todo, 0, nullptr);
       store_doc_setup(str);
       for(GPosition pos = pages_todo; pos; ++pos)
         process_single_page(str,doc,pages_todo[pos],cnt++,todo,0);
@@ -2536,7 +2536,7 @@ print(ByteStream &str,
       // -- print
       int sides = 0;
       int sheetpos = sheets_max;
-      store_doc_prolog(str, sides_todo, 0, 0);
+      store_doc_prolog(str, sides_todo, 0, nullptr);
       store_doc_setup(str);
       for (GPosition p=pages_todo; p; ++p)
         {

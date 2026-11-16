@@ -96,7 +96,7 @@ public:
    DjVuPort		* port;
    DjVuPortCorpse	* next;
 
-   DjVuPortCorpse(DjVuPort * _port) : port(_port), next(0) {}
+   DjVuPortCorpse(DjVuPort * _port) : port(_port), next(nullptr) {}
 };
 
 //****************************************************************************
@@ -125,7 +125,7 @@ DjVuPort::operator new (size_t sz)
   // the 'corpse' list. Thus we will avoid allocating a new DjVuPort
   // on place of a dead one. Not *absolutely* secure (only 64 items
   // in the list) but is still better than nothing.
-  void * addr=0;
+  void * addr=nullptr;
   {
     GCriticalSectionLock lock(corpse_lock);
     
@@ -169,7 +169,7 @@ DjVuPort::operator new (size_t sz)
   
   DjVuPortcaster * pcaster=get_portcaster();
   GCriticalSectionLock lock(&pcaster->map_lock);
-  pcaster->cont_map[addr]=0;
+  pcaster->cont_map[addr]=nullptr;
   return addr;
 }
 
@@ -185,11 +185,11 @@ DjVuPort::operator delete(void * addr)
     {
       corpse_tail->next=new DjVuPortCorpse((DjVuPort *) addr);
       corpse_tail=corpse_tail->next;
-      corpse_tail->next=0;
+      corpse_tail->next=nullptr;
     } else
     {
       corpse_head=corpse_tail=new DjVuPortCorpse((DjVuPort *) addr);
-      corpse_tail->next=0;
+      corpse_tail->next=nullptr;
     }
     corpse_num++;
     if (corpse_num>=MAX_CORPSE_NUM)
@@ -308,7 +308,7 @@ DjVuPortcaster::alias_to_port(const GUTF8String &alias)
       if (gp_port) return gp_port;
       else a2p_map.del(pos);
    }
-   return 0;
+   return nullptr;
 }
 
 GPList<DjVuPort>
@@ -610,10 +610,10 @@ GURL
 DjVuPort::id_to_url(const DjVuPort *, const GUTF8String &) { return GURL(); }
 
 GP<DjVuFile>
-DjVuPort::id_to_file(const DjVuPort *, const GUTF8String &) { return 0; }
+DjVuPort::id_to_file(const DjVuPort *, const GUTF8String &) { return nullptr; }
 
 GP<DataPool>
-DjVuPort::request_data(const DjVuPort *, const GURL &) { return 0; }
+DjVuPort::request_data(const DjVuPort *, const GURL &) { return nullptr; }
 
 bool
 DjVuPort::notify_error(const DjVuPort *, const GUTF8String &) { return 0; }
@@ -654,7 +654,7 @@ DjVuSimplePort::request_data(const DjVuPort * source, const GURL & url)
       return DataPool::create(url);
     }
   } G_CATCH_ALL {} G_ENDCATCH;
-  return 0;
+  return nullptr;
 }
 
 bool

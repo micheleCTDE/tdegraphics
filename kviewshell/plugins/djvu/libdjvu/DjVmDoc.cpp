@@ -314,7 +314,7 @@ DjVmDoc::write(const GP<ByteStream> &gstr,
         for(pos=files_list;pos;++pos)
         {
           GP<DjVmDir::File> file=files_list[pos];
-          this_doc[::get_name(*file)]=0;
+          this_doc[::get_name(*file)]=nullptr;
         }
         bool need_new_list=false;
         for(pos=files_list;pos;++pos)
@@ -584,7 +584,7 @@ void
 DjVmDoc::save_file(
   const GURL &codebase, const DjVmDir::File &file) const
 {
-  save_file(codebase,file,0);
+  save_file(codebase,file,nullptr);
 }
 
 GUTF8String 

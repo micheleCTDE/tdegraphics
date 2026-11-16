@@ -265,8 +265,8 @@ GStringRep::Unicode::create(
 	}else
     {
       retval=((r->encoding)
-        ?create(0,0,r->encoding)
-        :create(0,0,r->encodetype));
+        ?create(nullptr,0,r->encoding)
+        :create(nullptr,0,r->encodetype));
     }
   }else
   {
@@ -377,7 +377,7 @@ GStringRep::Unicode::create(
   EncodeType t)
 {
   GP<GStringRep> gretval;
-  GStringRep *retval=0;
+  GStringRep *retval=nullptr;
   void const * const buf=checkmarks(xbuf,bufsize,t); 
   if(buf && bufsize)
   {
@@ -425,7 +425,7 @@ GStringRep::Unicode::create(
       default:
         break;
     }
-    unsigned char *utf8buf=0;
+    unsigned char *utf8buf=nullptr;
     GPBuffer<unsigned char> gutf8buf(utf8buf,maxutf8size+1);
     utf8buf[0]=0;
     if (maxutf8size)
@@ -524,7 +524,7 @@ GStringRep::Unicode::create(
     retval=(gretval=GStringRep::Unicode::create(1));
     retval->data[0]=0;
     retval->size=0;
-    retval->set_remainder(0,0,t);
+    retval->set_remainder(nullptr,0,t);
   }
   return gretval;
 }
@@ -707,7 +707,7 @@ GStringRep::Unicode::set_remainder( void const * const buf,
   if(size)
     memcpy(remainder,buf,size);
   encodetype=xencodetype;
-  encoding=0;
+  encoding=nullptr;
 }
 
 void

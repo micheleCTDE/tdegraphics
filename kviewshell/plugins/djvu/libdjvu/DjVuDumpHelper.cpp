@@ -274,7 +274,7 @@ static displaysubr disproutines[] =
   { "ANTz", display_anno },
   { "TXTa", display_text },
   { "TXTz", display_text },
-  { 0, 0 },
+  { nullptr, nullptr },
 };
 
 // ---------- ROUTINES FOR DISPLAYING CHUNK STRUCTURE

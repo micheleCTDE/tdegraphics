@@ -89,7 +89,7 @@ void
 GBitmap::destroy(void)
 {
   gbytes_data.resize(0);
-  bytes = 0;
+  bytes = nullptr;
   grle.resize(0);
   grlerows.resize(0);
   rlelength = 0;
@@ -97,17 +97,17 @@ GBitmap::destroy(void)
 
 GBitmap::GBitmap()
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data), 
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
 }
 
 GBitmap::GBitmap(int nrows, int ncolumns, int border)
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data), 
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
   G_TRY
   { 
@@ -123,9 +123,9 @@ GBitmap::GBitmap(int nrows, int ncolumns, int border)
 
 GBitmap::GBitmap(ByteStream &ref, int border)
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data),
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
   G_TRY
   { 
@@ -141,9 +141,9 @@ GBitmap::GBitmap(ByteStream &ref, int border)
 
 GBitmap::GBitmap(const GBitmap &ref)
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data), 
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
   G_TRY
   { 
@@ -159,9 +159,9 @@ GBitmap::GBitmap(const GBitmap &ref)
 
 GBitmap::GBitmap(const GBitmap &ref, int border)
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data),
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
   G_TRY
   { 
@@ -178,9 +178,9 @@ GBitmap::GBitmap(const GBitmap &ref, int border)
 
 GBitmap::GBitmap(const GBitmap &ref, const GRect &rect, int border)
   : nrows(0), ncolumns(0), border(0), 
-    bytes_per_row(0), grays(0), bytes(0), gbytes_data(bytes_data),
+    bytes_per_row(0), grays(0), bytes(nullptr), gbytes_data(bytes_data),
     grle(rle), grlerows(rlerows), rlelength(0),
-    monitorptr(0)
+    monitorptr(nullptr)
 {
   G_TRY
   { 
@@ -258,7 +258,7 @@ GBitmap::init(const GBitmap &ref, const GRect &rect, int border)
       tmp.bytes = bytes;
       tmp.gbytes_data.swap(gbytes_data);
       tmp.grle.swap(grle);
-      bytes = 0 ;
+      bytes = nullptr ;
       init(tmp, rect, border);
     }
   else
@@ -373,7 +373,7 @@ GBitmap::take_data(size_t &offset)
   GMonitorLock lock(monitor());
   unsigned char *ret = bytes_data;
   if (ret) offset = (size_t)border;
-  bytes_data=0;
+  bytes_data=nullptr;
   return ret;
 }
 
@@ -403,7 +403,7 @@ GBitmap::compress()
       if (rlelength)
         {
           gbytes_data.resize(0);
-          bytes = 0;
+          bytes = nullptr;
         }
     }
 }
@@ -444,7 +444,7 @@ GBitmap::minborder(int minimum)
               bytes_per_row = tmp.bytes_per_row;
               tmp.gbytes_data.swap(gbytes_data);
               bytes = bytes_data;
-              tmp.bytes = 0;
+              tmp.bytes = nullptr;
             }
           border = minimum;
           gzerobuffer=zeroes(border + ncolumns + border);
@@ -1000,7 +1000,7 @@ GBitmap::save_rle(ByteStream &bs)
     }
   else
     {
-      unsigned char *runs = 0;
+      unsigned char *runs = nullptr;
       GPBuffer<unsigned char> gruns(runs);
       int size = encode(runs,gruns);
       bs.writall((void*)runs, size);
@@ -1253,7 +1253,7 @@ GBitmap::decode(unsigned char *runs)
   if (nrows==0 || ncolumns==0)
     G_THROW( ERR_MSG("GBitmap.not_init") );
   bytes_per_row = ncolumns + border;
-  if (runs==0)
+  if (!runs)
     G_THROW( ERR_MSG("GBitmap.null_arg") );
   int npixels = nrows * bytes_per_row + border;
   if (!bytes_data)

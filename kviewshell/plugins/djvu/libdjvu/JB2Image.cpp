@@ -143,7 +143,7 @@ void
 JB2Dict::init()
 {
   inherited_shapes = 0;
-  inherited_dict = 0;
+  inherited_dict = nullptr;
   shapes.empty();
 }
 
@@ -370,7 +370,7 @@ static const int CELLEXTRA =   500;
 // CONSTRUCTOR
 
 JB2Dict::JB2Codec::Decode::Decode(void)
-: JB2Dict::JB2Codec(0), cbfunc(0), cbarg(0) {}
+: JB2Dict::JB2Codec(0), cbfunc(nullptr), cbarg(nullptr) {}
 
 void
 JB2Dict::JB2Codec::Decode::init(const GP<ByteStream> &gbs)

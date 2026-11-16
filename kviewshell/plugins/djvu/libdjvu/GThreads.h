@@ -440,7 +440,7 @@ inline GThread::GThread(int) {}
 inline GThread::~GThread(void) {}
 inline void GThread::terminate() {}
 inline int GThread::yield() { return 0; }
-inline void* GThread::current() { return 0; }
+inline void* GThread::current() { return nullptr; }
 inline GMonitor::GMonitor() {}
 inline GMonitor::~GMonitor() {}
 inline void GMonitor::enter() {}

@@ -107,7 +107,7 @@ fmin(float a, float b)
 
 
 DjVuPalette::DjVuPalette()
-  : mask(0), hist(0), pmap(0)
+  : mask(0), hist(nullptr), pmap(nullptr)
 {
 }
 
@@ -132,7 +132,7 @@ DjVuPalette::operator=(const DjVuPalette &ref)
 }
 
 DjVuPalette::DjVuPalette(const DjVuPalette &ref)
-  : mask(0), hist(0), pmap(0)
+  : mask(0), hist(nullptr), pmap(nullptr)
 {
   this->operator=(ref);
 }
@@ -343,7 +343,7 @@ DjVuPalette::compute_palette(int maxcolors, int minboxsize)
   // Clear invalid data
   colordata.empty();
   delete pmap;
-  pmap = 0;
+  pmap = nullptr;
   // Return dominant color
   return color_to_index_slow(dcolor.p);
 }
@@ -538,8 +538,8 @@ DjVuPalette::decode(GP<ByteStream> gbs)
   // Make sure that everything is clear
   delete hist;
   delete pmap;
-  hist = 0;
-  pmap = 0;
+  hist = nullptr;
+  pmap = nullptr;
   mask = 0;
   // Code version
   int version = bs.read8();

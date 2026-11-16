@@ -532,7 +532,7 @@ DjVmDir::page_to_file(int page_num) const
 {
    GCriticalSectionLock lock((GCriticalSection *) &class_lock);
 
-   return (page_num<page2file.size())?page2file[page_num]:(GP<DjVmDir::File>(0));
+   return (page_num<page2file.size())?page2file[page_num]:(GP<DjVmDir::File>(nullptr));
 }
 
 GP<DjVmDir::File>
@@ -541,7 +541,7 @@ DjVmDir::name_to_file(const GUTF8String & name) const
    GCriticalSectionLock lock((GCriticalSection *) &class_lock);
 
    GPosition pos;
-   return (name2file.contains(name, pos))?name2file[pos]:(GP<DjVmDir::File>(0));
+   return (name2file.contains(name, pos))?name2file[pos]:(GP<DjVmDir::File>(nullptr));
 }
 
 GP<DjVmDir::File>
@@ -550,7 +550,7 @@ DjVmDir::id_to_file(const GUTF8String &id) const
    GCriticalSectionLock lock((GCriticalSection *) &class_lock);
 
    GPosition pos;
-   return (id2file.contains(id, pos))?id2file[pos]:(GP<DjVmDir::File>(0));
+   return (id2file.contains(id, pos))?id2file[pos]:(GP<DjVmDir::File>(nullptr));
 }
 
 GP<DjVmDir::File>
@@ -559,7 +559,7 @@ DjVmDir::title_to_file(const GUTF8String &title) const
    GCriticalSectionLock lock((GCriticalSection *) &class_lock);
 
    GPosition pos;
-   return (title2file.contains(title, pos))?title2file[pos]:(GP<DjVmDir::File>(0));
+   return (title2file.contains(title, pos))?title2file[pos]:(GP<DjVmDir::File>(nullptr));
 }
 
 GPList<DjVmDir::File>
@@ -799,7 +799,7 @@ DjVmDir::resolve_duplicates(const bool save_as_bundled)
       conflicts[save_name].append(files_list[pos]);
     }else
     {
-      save_map[save_name]=0;
+      save_map[save_name]=nullptr;
     }
   }
   for(pos=conflicts;pos;++pos)
@@ -823,7 +823,7 @@ DjVmDir::resolve_duplicates(const bool save_as_bundled)
         } while(save_map.contains(new_name.downcase()));
       }
       cfiles[qpos]->set_save_name(new_name);
-      save_map[new_name]=0;
+      save_map[new_name]=nullptr;
     }
   }
   return files_list;

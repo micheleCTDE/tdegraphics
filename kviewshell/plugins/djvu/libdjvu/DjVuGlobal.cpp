@@ -242,7 +242,7 @@ extern "C"
   void *djvu_set_progress_callback(void *);
   int djvu_supports_progress_callback(void);
 }
-void *djvu_set_progress_callback(void *) { return 0; }
+void *djvu_set_progress_callback(void *) { return nullptr; }
 int djvu_supports_progress_callback(void) {return 0;}
 #else
 int djvu_supports_progress_callback(void) {return 0;}

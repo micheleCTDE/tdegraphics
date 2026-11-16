@@ -160,9 +160,9 @@ public:
     unsigned int memuse() const;
     static const int version;
     void encode(const GP<ByteStream> &bs, 
-                const Zone * parent=0, const Zone * prev=0) const;
+                const Zone * parent=nullptr, const Zone * prev=nullptr) const;
     void decode(const GP<ByteStream> &bs, int maxtext,
-                const Zone * parent=0, const Zone * prev=0);
+                const Zone * parent=nullptr, const Zone * prev=nullptr);
   };
   /** Textual data for this page.  
       The content of this string is encoded using the UTF8 code.

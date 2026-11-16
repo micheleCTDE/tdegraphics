@@ -164,7 +164,7 @@ RegOpenReadConfig ( HKEY hParentKey )
     DWORD dwCount = (sizeof(path)/sizeof(TCHAR))-1;
     DWORD dwType;
 
-    LONG lResult = RegQueryValueEx(hKey, lpszEntry, NULL,
+    LONG lResult = RegQueryValueEx(hKey, lpszEntry, nullptr,
              &dwType, (LPBYTE) szPathValue, &dwCount);
 
     RegCloseKey(hKey);
@@ -243,7 +243,7 @@ GetModulePath( void )
        {
          if(retval.is_file())
            break;
-         pathMAP[path]=0;
+         pathMAP[path]=nullptr;
        }
      }
    }
@@ -264,7 +264,7 @@ appendPath(const GURL &url,
   if( !url.is_empty() 
       && !map.contains(url.get_string()) && url.is_dir() )
     {
-      map[url.get_string()]=0;
+      map[url.get_string()]=nullptr;
       list.append(url);
     }
 }
@@ -355,7 +355,7 @@ DjVuMessage::GetProfilePaths(void)
     GUTF8String defaultlocale = getenv("LANGUAGE");
     if (! defaultlocale) 
       {
-        const GUTF8String oldlocale(setlocale(LC_MESSAGES,0));
+        const GUTF8String oldlocale(setlocale(LC_MESSAGES,nullptr));
         defaultlocale = setlocale(LC_MESSAGES,"");
         setlocale(LC_MESSAGES,(const char *)oldlocale);
       }
@@ -452,7 +452,7 @@ getbodies(
     const GURL::UTF8 url(MessageFileName,paths[pathpos]);
     if(url.is_file())
     {
-      map[MessageFileName]=0;
+      map[MessageFileName]=nullptr;
       GP<lt_XMLTags> gtags;
       {
         GP<ByteStream> bs=ByteStream::create(url,"rb");

@@ -282,8 +282,8 @@ filter_bv(short *p, int w, int h, int rowsize, int scale)
         else if (y<h)
           {
             // Special cases
-            short *q1 = (y+1<h ? q+s : 0);
-            short *q3 = (y+3<h ? q+s3 : 0);
+            short *q1 = (y+1<h ? q+s : nullptr);
+            short *q3 = (y+3<h ? q+s3 : nullptr);
             if (y>=3)
               {
                 while (q<e)
@@ -555,14 +555,14 @@ struct IW44Image::Alloc // DJVU_CLASS
 
 IW44Image::Block::Block(void)
 {
-  pdata[0] = pdata[1] = pdata[2] = pdata[3] = 0;
+  pdata[0] = pdata[1] = pdata[2] = pdata[3] = nullptr;
 }
 
 void 
 IW44Image::Block::zero(int n)
 {
   if (pdata[n>>4])
-    pdata[n>>4][n&15] = 0;
+    pdata[n>>4][n&15] = nullptr;
 }
 
 void  
@@ -585,7 +585,7 @@ IW44Image::Block::write_liftblock(short *coeff, int bmin, int bmax) const
   for (int n1=bmin; n1<bmax; n1++)
     {
       const short *d = data(n1);
-      if (d == 0)
+      if (!d)
         n += 16;
       else
         for (int n2=0; n2<16; n2++,n++)
@@ -598,7 +598,7 @@ IW44Image::Block::write_liftblock(short *coeff, int bmin, int bmax) const
 
 
 IW44Image::Map::Map(int w, int h)
-  :  blocks(0), iw(w), ih(h), chain(0)
+  :  blocks(nullptr), iw(w), ih(h), chain(nullptr)
 {
   bw = (w+0x20-1) & ~0x1f;
   bh = (h+0x20-1) & ~0x1f;
@@ -1325,7 +1325,7 @@ IW44Image::TertiaryHeader::decode(GP<ByteStream> gbs, int major, int minor)
 
 IW44Image::IW44Image(void)
   : db_frac(1.0),
-    ymap(0), cbmap(0), crmap(0),
+    ymap(nullptr), cbmap(nullptr), crmap(nullptr),
     cslice(0), cserial(0), cbytes(0)
 {}
 
@@ -1346,7 +1346,7 @@ IW44Image::create_decode(const ImageType itype)
   case GRAY:
     return new IWBitmap();
   default:
-    return 0;
+    return nullptr;
   }
 }
 
@@ -1368,7 +1368,7 @@ void
 IWBitmap::close_codec(void)
 {
   delete ycodec;
-  ycodec = 0;
+  ycodec = nullptr;
   cslice = cbytes = cserial = 0;
 }
 
@@ -1378,7 +1378,7 @@ IWPixmap::close_codec(void)
   delete ycodec;
   delete cbcodec;
   delete crcodec;
-  ycodec = crcodec = cbcodec = 0;
+  ycodec = crcodec = cbcodec = nullptr;
   cslice = cbytes = cserial = 0;
 }
 
@@ -1400,7 +1400,7 @@ IW44Image::get_height(void) const
 //////////////////////////////////////////////////////
 
 IWBitmap::IWBitmap(void )
-: IW44Image(), ycodec(0)
+: IW44Image(), ycodec(nullptr)
 {}
 
 IWBitmap::~IWBitmap()
@@ -1435,8 +1435,8 @@ GP<GBitmap>
 IWBitmap::get_bitmap(void)
 {
   // Check presence of data
-  if (ymap == 0)
-    return 0;
+  if (!ymap)
+    return nullptr;
   // Perform wavelet reconstruction
   int w = ymap->iw;
   int h = ymap->ih;
@@ -1458,8 +1458,8 @@ IWBitmap::get_bitmap(void)
 GP<GBitmap>
 IWBitmap::get_bitmap(int subsample, const GRect &rect)
 {
-  if (ymap == 0)
-    return 0;
+  if (!ymap)
+    return nullptr;
   // Allocate bitmap
   int w = rect.width();
   int h = rect.height();
@@ -1486,7 +1486,7 @@ IWBitmap::decode_chunk(GP<ByteStream> gbs)
   {
     cslice = cserial = 0;
     delete ymap;
-    ymap = 0;
+    ymap = nullptr;
   }
   // Read primary header
   struct IW44Image::PrimaryHeader primary;
@@ -1591,7 +1591,7 @@ IWEncoderParms::IWEncoderParms(void)
 
 
 IWPixmap::IWPixmap(void)
-: IW44Image(), crcb_delay(10), crcb_half(0), ycodec(0), cbcodec(0), crcodec(0)
+: IW44Image(), crcb_delay(10), crcb_half(0), ycodec(nullptr), cbcodec(nullptr), crcodec(nullptr)
 {}
 
 IWPixmap::~IWPixmap()
@@ -1640,8 +1640,8 @@ GP<GPixmap>
 IWPixmap::get_pixmap(void)
 {
   // Check presence of data
-  if (ymap == 0)
-    return 0;
+  if (!ymap)
+    return nullptr;
   // Allocate pixmap
   int w = ymap->iw;
   int h = ymap->ih;
@@ -1680,8 +1680,8 @@ IWPixmap::get_pixmap(void)
 GP<GPixmap>
 IWPixmap::get_pixmap(int subsample, const GRect &rect)
 {
-  if (ymap == 0)
-    return 0;
+  if (!ymap)
+    return nullptr;
   // Allocate
   int w = rect.width();
   int h = rect.height();
@@ -1724,7 +1724,7 @@ IWPixmap::decode_chunk(GP<ByteStream> gbs)
   {
       cslice = cserial = 0;
       delete ymap;
-      ymap = 0;
+      ymap = nullptr;
   }
 
   // Read primary header

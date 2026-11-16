@@ -228,7 +228,7 @@ public:
       introduction of multipage DjVu documents, the decoding is handled
       by \Ref{DjVuFile} and \Ref{DjVuDocument} classes. For single page
       documents though, we still have this wrapper. */
-  void decode(ByteStream & str, DjVuInterface *notifier=0);
+  void decode(ByteStream & str, DjVuInterface *notifier=nullptr);
   //@}
   
   // UTILITIES

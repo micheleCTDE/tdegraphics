@@ -135,7 +135,7 @@ GPBase::assign (GPEnabled *nptr)
       if (nptr->count >= 0)  
         nptr->count++;
       else
-        nptr = 0;
+        nptr = nullptr;
     }
   if (ptr)
     {
@@ -199,7 +199,7 @@ GPBufferBase::GPBufferBase(void *&xptr,const size_t n,const size_t t)
   if (n)
     xptr = ::operator new(n*t);
   else
-    xptr = 0;
+    xptr = nullptr;
 }
 
 GPBufferBase::~GPBufferBase()

@@ -133,14 +133,14 @@ DjVmDir0::get_file(const GUTF8String &name)
 {
    if (name2file.contains(name))
      return name2file[name];
-   return 0;
+   return nullptr;
 }
 
 GP<DjVmDir0::FileRec>
 DjVmDir0::get_file(int file_num)
 {
    if (file_num<num2file.size()) return num2file[file_num];
-   return 0;
+   return nullptr;
 }
 
 void

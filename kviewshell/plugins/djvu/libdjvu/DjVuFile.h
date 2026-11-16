@@ -293,11 +293,11 @@ public:
 		 of \Ref{DjVuSimplePort} for accessing local files and
 		 reporting errors. It can later be disabled by means
 		 of \Ref{disable_standard_port}() function. */
-   void init(const GURL & url, GP<DjVuPort> port=0);
+   void init(const GURL & url, GP<DjVuPort> port=nullptr);
 
       /** Creator, does the init(const GURL &url, GP<DjVuPort> port=0) */
    static GP<DjVuFile> create(
-     const GURL & url, GP<DjVuPort> port=0,
+     const GURL & url, GP<DjVuPort> port=nullptr,
      const ErrorRecoveryAction recover_action=ABORT,
      const bool verbose_eof=true);
 
@@ -486,7 +486,7 @@ public:
 
 	  {\bf Summary:} This function will return complete annotations only
 	  when the \Ref{is_all_data_present}() returns #true#. */
-   GP<ByteStream>	get_merged_anno(int * max_level_ptr=0);
+   GP<ByteStream>	get_merged_anno(int * max_level_ptr=nullptr);
 
       /** Returns the annotation chunks (#"ANTa"# and #"ANTz"#).  This
           function may be used even when the #DjVuFile# has not been decoded
@@ -795,7 +795,7 @@ DjVuFile::set_can_compress(bool m)
 inline void
 DjVuFile::disable_standard_port(void)
 {
-   simple_port=0;
+   simple_port=nullptr;
 }
 
 inline bool

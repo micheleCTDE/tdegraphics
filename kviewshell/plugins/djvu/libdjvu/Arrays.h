@@ -147,20 +147,20 @@ private:
 class _ArrayBase
 {
 public:
-   _ArrayBase(void) : rep(0) {}
-   _ArrayBase(const _ArrayBase & ab) : rep(0)
+   _ArrayBase(void) : rep(nullptr) {}
+   _ArrayBase(const _ArrayBase & ab) : rep(nullptr)
    {
       if (ab.rep) ab.rep->ref();
       rep=ab.rep;
    }
-   _ArrayBase(_ArrayRep * ar) : rep(0)
+   _ArrayBase(_ArrayRep * ar) : rep(nullptr)
    {
       if (ar) ar->ref();
       rep=ar;
    }
    virtual ~_ArrayBase(void)
    {
-      if (rep) { rep->unref(); rep=0; }
+      if (rep) { rep->unref(); rep=nullptr; }
    }
 
    _ArrayRep *	get(void) const { return rep; }

@@ -130,7 +130,7 @@ DjVuImage::get_info(const GP<DjVuFile> & file) const
         return info;
       }
    }
-   return 0;
+   return nullptr;
 }
 
 GP<IW44Image>
@@ -145,7 +145,7 @@ DjVuImage::get_bg44(const GP<DjVuFile> & file) const
       if (bg44)
         return bg44;
    }
-   return 0;
+   return nullptr;
 }
 
 GP<GPixmap>
@@ -159,7 +159,7 @@ DjVuImage::get_bgpm(const GP<DjVuFile> & file) const
       GP<GPixmap> bgpm=get_bgpm(list[pos]);
       if (bgpm) return bgpm;
    }
-   return 0;
+   return nullptr;
 }
 
 GP<JB2Image>
@@ -174,7 +174,7 @@ DjVuImage::get_fgjb(const GP<DjVuFile> & file) const
       if (fgjb)
         return fgjb;
    }
-   return 0;
+   return nullptr;
 }
 
 GP<GPixmap>
@@ -189,7 +189,7 @@ DjVuImage::get_fgpm(const GP<DjVuFile> & file) const
       if (fgpm)
         return fgpm;
    }
-   return 0;
+   return nullptr;
 }
 
 GP<DjVuPalette>
@@ -203,7 +203,7 @@ DjVuImage::get_fgbc(const GP<DjVuFile> & file) const
       GP<DjVuPalette> fgbc=get_fgbc(list[pos]);
       if (fgbc) return fgbc;
    }
-   return 0;
+   return nullptr;
 }
 
 GP<DjVuInfo>   
@@ -214,7 +214,7 @@ DjVuImage::get_info() const
      return get_info(file);
    }else
    {
-     return 0;
+     return nullptr;
    }
 }
 
@@ -230,7 +230,7 @@ DjVuImage::get_anno() const
    mbs.seek(0);
    if(!mbs.size())
    {
-     out=0;
+     out=nullptr;
    }
    return out;
 }
@@ -247,7 +247,7 @@ DjVuImage::get_text() const
    mbs.seek(0);
    if(!mbs.size())
    {
-     out=0;
+     out=nullptr;
    }
    return out;
 }
@@ -264,7 +264,7 @@ DjVuImage::get_meta() const
    mbs.seek(0);
    if(!mbs.size())
    {
-     out=0;
+     out=nullptr;
    }
    return out;
 }
@@ -275,7 +275,7 @@ DjVuImage::get_bg44() const
    if (file)
      return get_bg44(file);
    else
-     return 0;
+     return nullptr;
 }
 
 GP<GPixmap>   
@@ -284,7 +284,7 @@ DjVuImage::get_bgpm() const
    if (file)
      return get_bgpm(file);
    else
-     return 0;
+     return nullptr;
 }
 
 GP<JB2Image>   
@@ -293,7 +293,7 @@ DjVuImage::get_fgjb() const
    if (file)
      return get_fgjb(file);
    else
-     return 0;
+     return nullptr;
 }
 
 GP<GPixmap>    
@@ -302,7 +302,7 @@ DjVuImage::get_fgpm() const
    if (file)
      return get_fgpm(file);
    else
-     return 0;
+     return nullptr;
 }
 
 GP<DjVuPalette>    
@@ -311,7 +311,7 @@ DjVuImage::get_fgbc() const
    if (file)
      return get_fgbc(file);
    else
-     return 0;
+     return nullptr;
 }
 
 int
@@ -657,14 +657,14 @@ DjVuImage::get_bitmap(const GRect &rect,
     {
       return fgjb->get_bitmap(rect, subsample, align);
     }
-  return 0;
+  return nullptr;
 }
 
 GP<GPixmap>
 DjVuImage::get_bg_pixmap(const GRect &rect, 
                          int subsample, double gamma) const
 {
-  GP<GPixmap> pm = 0;
+  GP<GPixmap> pm = nullptr;
   // Access image size
   
   GP<DjVuInfo> info = get_info();
@@ -672,7 +672,7 @@ DjVuImage::get_bg_pixmap(const GRect &rect,
   int height = get_real_height();
 
 
-  if (width<=0 || height<=0 || !info) return 0;
+  if (width<=0 || height<=0 || !info) return nullptr;
   // Compute gamma_correction
   double gamma_correction = 1.0;
   if (gamma > 0)
@@ -690,11 +690,11 @@ DjVuImage::get_bg_pixmap(const GRect &rect,
       int h = bg44->get_height();
       // Avoid silly cases
       if (w==0 || h==0 || width==0 || height==0)
-        return 0;
+        return nullptr;
       // Determine how much bg44 is reduced
       int red = compute_red(width,height,w,h);
       if (red<1 || red>12)
-        return 0;
+        return nullptr;
       // Handle pure downsampling cases
       if (subsample == red)
         pm = bg44->get_pixmap(1,rect);
@@ -759,11 +759,11 @@ DjVuImage::get_bg_pixmap(const GRect &rect,
       int h = bgpm->rows();
       // Avoid silly cases
       if (w==0 || h==0 || width==0 || height==0)
-        return 0;
+        return nullptr;
       // Determine how much bgpm is reduced
       int red = compute_red(width,height,w,h);
       if (red<1 || red>12)
-        return 0;
+        return nullptr;
       // Handle pure downsampling cases
       int ratio = subsample/red;
       if (subsample==ratio*red && ratio>=1)
@@ -796,7 +796,7 @@ DjVuImage::get_bg_pixmap(const GRect &rect,
     }
 
   // FAILURE
-  return 0;
+  return nullptr;
 }
 
 
@@ -917,7 +917,7 @@ DjVuImage::stencil(GPixmap *pm, const GRect &rect,
           comprect.ymax = (comprect.ymax+subsample-1) / subsample;
           comprect.intersect(comprect, rect);
           // Compute alpha map for that color
-          bm = 0;
+          bm = nullptr;
           bm = GBitmap::create(comprect.height(), comprect.width());
           bm->set_grays(1+subsample*subsample);
           int rxmin = comprect.xmin * subsample;
@@ -992,9 +992,9 @@ DjVuImage::stencil(GPixmap *pm, const GRect &rect,
           int desw = (w*red+wantedred-1)/wantedred;
           int desh = (h*red+wantedred-1)/wantedred;
           // Cache rescaled fgpm for speed
-          static const DjVuImage *tagimage  = 0;
-          static const GPixmap *tagfgpm   = 0;
-          static GP<GPixmap> cachednfg = 0;
+          static const DjVuImage *tagimage  = nullptr;
+          static const GPixmap *tagfgpm   = nullptr;
+          static GP<GPixmap> cachednfg = nullptr;
           // Check whether cached fgpm applies.
           if ( cachednfg && this==tagimage && fgpm==tagfgpm
                && desw==(int)cachednfg->columns()
@@ -1042,7 +1042,7 @@ DjVuImage::get_fg_pixmap(const GRect &rect,
   {
     pm = GPixmap::create(rect.height(),rect.width(), &GPixel::WHITE);
     if (!stencil(pm, rect, subsample, gamma))
-      pm=0;
+      pm=nullptr;
   }
   return pm;
 }
@@ -1056,7 +1056,7 @@ DjVuImage::get_pixmap(const GRect &rect, int subsample, double gamma) const
   // Superpose foreground
   if (! stencil(pm, rect, subsample, gamma))
     // Avoid ugly progressive display (hack)
-    if (get_fgjb()) return 0;
+    if (get_fgjb()) return nullptr;
   // Return
   return pm;
 }
@@ -1103,7 +1103,7 @@ do_bitmap(const DjVuImage &dimg, BImager get,
         if(bm)
             return bm->rotate((4-dimg.get_rotate())%4);
         else
-	        return NULL;
+	        return nullptr;
     }
   // Find best reduction
   for (red=15; red>1; red--)
@@ -1111,7 +1111,7 @@ do_bitmap(const DjVuImage &dimg, BImager get,
          (rw*red*3 < w || rh*red*3 < h) )
       break;
   // Setup bitmap scaler
-  if (! (w && h)) return 0;
+  if (! (w && h)) return nullptr;
   GP<GBitmapScaler> gbs=GBitmapScaler::create();
   GBitmapScaler &bs=*gbs;
   bs.set_input_size( (w+red-1)/red, (h+red-1)/red );
@@ -1122,14 +1122,14 @@ do_bitmap(const DjVuImage &dimg, BImager get,
   GRect srect;
   bs.get_input_rect(zrect, srect);
   GP<GBitmap> sbm = (dimg.*get)(srect, red, 1);
-  if (!sbm) return 0;
+  if (!sbm) return nullptr;
   int border = ((zrect.width() + align - 1) & ~(align - 1)) - zrect.width();
   GP<GBitmap> bm = GBitmap::create(zrect.height(), zrect.width(), border);
   bs.scale(srect, *sbm, zrect, *bm);
   if( bm )
       return bm->rotate((4-dimg.get_rotate())%4);
   else
-      return NULL;
+      return nullptr;
 }
 
 static GP<GPixmap>
@@ -1170,7 +1170,7 @@ do_pixmap(const DjVuImage &dimg, PImager get,
         if( pm ) 
             return pm->rotate((4-dimg.get_rotate())%4);
         else
-            return NULL;
+            return nullptr;
     }
   // These reductions usually go faster (improve!)
   static int fastred[] = { 12,6,4,3,2,1 };
@@ -1180,7 +1180,7 @@ do_pixmap(const DjVuImage &dimg, PImager get,
          (rw*red*3 < w || rh*red*3 < h) )
       break;
   // Setup pixmap scaler
-  if (w<0 || h<0) return 0;
+  if (w<0 || h<0) return nullptr;
   GP<GPixmapScaler> gps=GPixmapScaler::create();
   GPixmapScaler &ps=*gps;
   ps.set_input_size( (w+red-1)/red, (h+red-1)/red );
@@ -1191,13 +1191,13 @@ do_pixmap(const DjVuImage &dimg, PImager get,
   GRect srect;
   ps.get_input_rect(zrect, srect);
   GP<GPixmap> spm = (dimg.*get)(srect, red, gamma);
-  if (!spm) return 0;
+  if (!spm) return nullptr;
   GP<GPixmap> pm = GPixmap::create();
   ps.scale(srect, *spm, zrect, *pm);
   if(pm)
       return pm->rotate((4-dimg.get_rotate())%4);
   else
-      return NULL;
+      return nullptr;
 }
 
 GP<GPixmap>  
@@ -1273,7 +1273,7 @@ DjVuImage::get_decoded_anno()
         return djvuanno;
     }
     else
-        return NULL;
+        return nullptr;
 }
 
 

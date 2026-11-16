@@ -363,13 +363,13 @@ GPEnabled::operator=(const GPEnabled & obj)
 
 inline
 GPBase::GPBase()
-  : ptr(0)
+  : ptr(nullptr)
 {
 }
 
 inline
 GPBase::GPBase(GPEnabled *nptr)
-  : ptr(0)
+  : ptr(nullptr)
 {
   assign(nptr);
 }
@@ -386,7 +386,7 @@ inline
 GPBase::~GPBase()
 {
   GPEnabled *old = ptr;
-  ptr = 0;
+  ptr = nullptr;
   if (old)
     old->unref();
 }

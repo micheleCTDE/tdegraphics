@@ -234,7 +234,7 @@ public:
 
       /** Appends the specified CGI argument. Will insert "#DJVUOPTS#" if
 	  necessary */
-   void		add_djvu_cgi_argument(const GUTF8String &name, const char * value=0);
+   void		add_djvu_cgi_argument(const GUTF8String &name, const char * value=nullptr);
    
       /** Returns the URL corresponding to the directory containing
 	  the document with this URL. The function basically takes the
@@ -364,7 +364,7 @@ public:
       #expand_name# is very useful for logically concatenating file names.  It
       knows which separators should be used for each operating system and it
       knows which syntactical rules apply. */
-  static GUTF8String expand_name(const GUTF8String &filename, const char *fromdirname=0);
+  static GUTF8String expand_name(const GUTF8String &filename, const char *fromdirname=nullptr);
 };
 
 class GURL::UTF8 : public GURL

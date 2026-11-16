@@ -174,16 +174,16 @@ void
 GPixmap::destroy(void)
 {
   delete [] pixels_data;
-  pixels = pixels_data = 0;
+  pixels = pixels_data = nullptr;
 }
 
 GPixmap::GPixmap()
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
 }
 
 GPixmap::GPixmap(int nrows, int ncolumns, const GPixel *filler)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
@@ -198,7 +198,7 @@ GPixmap::GPixmap(int nrows, int ncolumns, const GPixel *filler)
 }
 
 GPixmap::GPixmap(ByteStream &bs)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
@@ -213,11 +213,11 @@ GPixmap::GPixmap(ByteStream &bs)
 }
 
 GPixmap::GPixmap(const GBitmap &ref)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
-	init(ref, 0);
+	init(ref, nullptr);
   }
   G_CATCH_ALL
   {
@@ -228,11 +228,11 @@ GPixmap::GPixmap(const GBitmap &ref)
 }
 
 GPixmap::GPixmap(const GBitmap &ref, const GRect &rect)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
-    init(ref, rect, 0);
+    init(ref, rect, nullptr);
   }
   G_CATCH_ALL
   {
@@ -243,7 +243,7 @@ GPixmap::GPixmap(const GBitmap &ref, const GRect &rect)
 }
 
 GPixmap::GPixmap(const GPixmap &ref)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
@@ -258,7 +258,7 @@ GPixmap::GPixmap(const GPixmap &ref)
 }
 
 GPixmap::GPixmap(const GPixmap &ref, const GRect &rect)
-: nrows(0), ncolumns(0), pixels(0), pixels_data(0)
+: nrows(0), ncolumns(0), pixels(nullptr), pixels_data(nullptr)
 {
   G_TRY
   {
@@ -302,7 +302,7 @@ GPixmap::init(int arows, int acolumns, const GPixel *filler)
 void 
 GPixmap::init(const GBitmap &ref, const GPixel *userramp)
 {
-  init(ref.rows(), ref.columns(), 0);
+  init(ref.rows(), ref.columns(), nullptr);
   GPixel *xramp;
   GPBuffer<GPixel> gxramp(xramp);
   if (nrows>0 && ncolumns>0)
@@ -333,7 +333,7 @@ GPixmap::init(const GBitmap &ref, const GPixel *userramp)
 void 
 GPixmap::init(const GBitmap &ref, const GRect &rect, const GPixel *userramp)
 {
-  init(rect.height(), rect.width(), 0);
+  init(rect.height(), rect.width(), nullptr);
   // compute destination rectangle
   GRect rect2(0, 0, ref.columns(), ref.rows() );
   rect2.intersect(rect2, rect);
@@ -369,7 +369,7 @@ GPixmap::init(const GBitmap &ref, const GRect &rect, const GPixel *userramp)
 void 
 GPixmap::init(const GPixmap &ref)
 {
-  init(ref.rows(), ref.columns(), 0);
+  init(ref.rows(), ref.columns(), nullptr);
   if (nrows>0 && ncolumns>0)
   {
     for (int y=0; y<nrows; y++)
@@ -386,7 +386,7 @@ GPixmap::init(const GPixmap &ref)
 void 
 GPixmap::init(const GPixmap &ref, const GRect &rect)
 {
-  init(rect.height(), rect.width(), 0);
+  init(rect.height(), rect.width(), nullptr);
   // compute destination rectangle
   GRect rect2(0, 0, ref.columns(), ref.rows() );
   rect2.intersect(rect2, rect);
@@ -420,7 +420,7 @@ GPixel *
 GPixmap::take_data(size_t &offset)
 {
   GPixel *ret = pixels_data;
-  pixels_data = 0;
+  pixels_data = nullptr;
   offset = 0;
   return ret;
 }
@@ -490,7 +490,7 @@ GPixmap::init(ByteStream &bs)
   int maxval = read_integer(lookahead, bs);
   if (maxval > 255)
     G_THROW("Cannot read PPM with depth greater than 24 bits.");
-  init(arows, acolumns, 0);
+  init(arows, acolumns, nullptr);
   // Read image data
   if (raw)
   {
@@ -812,7 +812,7 @@ GPixmap::downsample(const GPixmap *src, int factor, const GRect *pdr)
 {
   // check arguments
   GRect rect(0, 0, (src->columns()+factor-1)/factor, (src->rows()+factor-1)/factor);
-  if (pdr != 0)
+  if (pdr)
   {
     if (pdr->xmin < rect.xmin || 
         pdr->ymin < rect.ymin || 
@@ -833,7 +833,7 @@ GPixmap::downsample(const GPixmap *src, int factor, const GRect *pdr)
   }
   
   // initialise pixmap
-  init(rect.height(), rect.width(), 0);
+  init(rect.height(), rect.width(), nullptr);
 
   // determine starting and ending points in source rectangle
   int sy = rect.ymin * factor;
@@ -898,7 +898,7 @@ GPixmap::upsample(const GPixmap *src, int factor, const GRect *pdr)
 {
   // check arguments
   GRect rect(0, 0, src->columns()*factor, src->rows()*factor);
-  if (pdr != 0)
+  if (pdr)
   {
     if (pdr->xmin < rect.xmin || 
         pdr->ymin < rect.ymin || 
@@ -908,7 +908,7 @@ GPixmap::upsample(const GPixmap *src, int factor, const GRect *pdr)
     rect = *pdr;
   }
   // initialise pixmap
-  init(rect.height(), rect.width(), 0);
+  init(rect.height(), rect.width(), nullptr);
   // compute starting point in source rectangle
   int sy, sy1, sxz, sx1z;
   euclidian_ratio(rect.ymin, factor, sy, sy1);
@@ -1102,7 +1102,7 @@ GPixmap::downsample43(const GPixmap *src, const GRect *pdr)
   int destwidth = (srcwidth * 3 + 3 ) / 4;
   int destheight = (srcheight * 3 + 3) / 4;
   GRect rect(0, 0, destwidth, destheight);
-  if (pdr != 0)
+  if (pdr)
   {
     if (pdr->xmin < rect.xmin || 
         pdr->ymin < rect.ymin || 
@@ -1114,7 +1114,7 @@ GPixmap::downsample43(const GPixmap *src, const GRect *pdr)
     destheight = rect.height();
   }
   // initialize pixmap
-  init(destheight, destwidth, 0);
+  init(destheight, destwidth, nullptr);
 
   // compute bounds
   int dxz, dy;   // location of bottomleft block in destination image
@@ -1192,7 +1192,7 @@ GPixmap::upsample23(const GPixmap *src, const GRect *pdr)
   int destwidth = (srcwidth * 3 + 1 ) / 2;
   int destheight = (srcheight * 3 + 1) / 2;
   GRect rect(0, 0, destwidth, destheight);
-  if (pdr != 0)
+  if (pdr)
   {
     if (pdr->xmin < rect.xmin || 
         pdr->ymin < rect.ymin || 
@@ -1204,7 +1204,7 @@ GPixmap::upsample23(const GPixmap *src, const GRect *pdr)
     destheight = rect.height();
   }
   // initialize pixmap
-  init(destheight, destwidth, 0);
+  init(destheight, destwidth, nullptr);
 
   // compute bounds
   int dxz, dy;   // location of bottomleft block in destination image
@@ -1520,7 +1520,7 @@ GPixmap::stencil(const GBitmap *bm,
 {
   // Check arguments
   GRect rect(0, 0, pm->columns()*pms, pm->rows()*pms);
-  if (pmr != 0)
+  if (pmr)
     {
       if (pmr->xmin < rect.xmin || 
           pmr->ymin < rect.ymin || 
