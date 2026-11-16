@@ -93,17 +93,17 @@ static const int META_ITEM = 1;
 TQValueList<ImageWindow*> KuickShow::s_viewers;
 
 KuickShow::KuickShow( const char *name )
-    : TDEMainWindow( 0L, name ),
+    : TDEMainWindow( nullptr, name ),
       m_slideshowCycle( 1 ),
-      fileWidget( 0L ),
-      dialog( 0L ),
-      m_viewer( 0L ),
-      oneWindowAction( 0L ),
-      m_accel( 0L ),
-      m_delayedRepeatItem( 0L ),
+      fileWidget( nullptr ),
+      dialog( nullptr ),
+      m_viewer( nullptr ),
+      oneWindowAction( nullptr ),
+      m_accel( nullptr ),
+      m_delayedRepeatItem( nullptr ),
       m_slideShowStopped(false)
 {
-    aboutWidget = 0L;
+    aboutWidget = nullptr;
     kdata = new KuickData;
     kdata->load();
 
@@ -448,7 +448,7 @@ void KuickShow::viewerDeleted()
     ImageWindow *viewer = (ImageWindow*) sender();
     s_viewers.remove( viewer );
     if ( viewer == m_viewer )
-        m_viewer = 0L;
+        m_viewer = nullptr;
 
     if ( !haveBrowser() && s_viewers.isEmpty() ) {
         saveSettings();
@@ -532,7 +532,7 @@ bool KuickShow::showImage( const KFileItem *fi,
     if ( FileWidget::isImage( fi ) ) {
 
         if ( newWindow ) {
-            m_viewer = new ImageWindow( kdata->idata, 0L, "image window" );
+            m_viewer = new ImageWindow( kdata->idata, nullptr, "image window" );
             m_viewer->setFullscreen( fullscreen );
             s_viewers.append( m_viewer );
 
@@ -588,7 +588,7 @@ bool KuickShow::showImage( const KFileItem *fi,
             }
 
             if ( kdata->preloadImage && fileWidget ) {
-                KFileItem *item = 0L;                 // don't move cursor
+                KFileItem *item = nullptr;                 // don't move cursor
                 item = fileWidget->getItem( FileWidget::Next, true );
                 if ( item )
                     safeViewer->cacheImage( item->url() );
@@ -615,7 +615,7 @@ void KuickShow::slotTrashCurrentImage()
 void KuickShow::slotDeleteCurrentImage(ImageWindow *viewer)
 {
     if (!fileWidget) {
-        delayAction(new DelayedRepeatEvent(viewer, DelayedRepeatEvent::DeleteCurrentFile, 0L));
+        delayAction(new DelayedRepeatEvent(viewer, DelayedRepeatEvent::DeleteCurrentFile, nullptr));
         return;
     }
     performDeleteCurrentImage(viewer);
@@ -624,7 +624,7 @@ void KuickShow::slotDeleteCurrentImage(ImageWindow *viewer)
 void KuickShow::slotTrashCurrentImage(ImageWindow *viewer)
 {
     if (!fileWidget) {
-        delayAction(new DelayedRepeatEvent(viewer, DelayedRepeatEvent::TrashCurrentFile, 0L));
+        delayAction(new DelayedRepeatEvent(viewer, DelayedRepeatEvent::TrashCurrentFile, nullptr));
         return;
     }
     performTrashCurrentImage(viewer);
@@ -632,7 +632,7 @@ void KuickShow::slotTrashCurrentImage(ImageWindow *viewer)
 
 void KuickShow::performDeleteCurrentImage(TQWidget *parent)
 {
-    assert(fileWidget != 0L);
+    assert(fileWidget != nullptr);
 
     KFileItemList list;
     KFileItem *item = fileWidget->getCurrentItem(false);
@@ -655,7 +655,7 @@ void KuickShow::performDeleteCurrentImage(TQWidget *parent)
 
 void KuickShow::performTrashCurrentImage(TQWidget *parent)
 {
-    assert(fileWidget != 0L);
+    assert(fileWidget != nullptr);
 
     KFileItemList list;
     KFileItem *item = fileWidget->getCurrentItem(false);
@@ -778,7 +778,7 @@ void KuickShow::slotPrint()
     KFileItemListIterator it( *items );
 
     // don't show the image, just print
-    ImageWindow *iw = new ImageWindow( 0, this, "printing image" );
+    ImageWindow *iw = new ImageWindow( nullptr, this, "printing image" );
     KFileItem *item;
     while ( (item = it.current()) ) {
         if (FileWidget::isImage( item ) && iw->loadImage( item->url() ))
@@ -826,8 +826,8 @@ void KuickShow::show()
 
 void KuickShow::slotAdvanceImage( ImageWindow *view, int steps )
 {
-    KFileItem *item      = 0L; // to be shown
-    KFileItem *item_next = 0L; // to be cached
+    KFileItem *item      = nullptr; // to be shown
+    KFileItem *item_next = nullptr; // to be cached
 
     if ( steps == 0 )
         return;
@@ -877,7 +877,7 @@ bool KuickShow::eventFilter( TQObject *o, TQEvent *e )
 
     bool ret = false;
     int eventType = e->type();
-    TQKeyEvent *k = 0L;
+    TQKeyEvent *k = nullptr;
     if ( eventType == TQEvent::KeyPress )
         k = static_cast<TQKeyEvent*>( e );
 
@@ -907,8 +907,8 @@ bool KuickShow::eventFilter( TQObject *o, TQEvent *e )
 
         m_viewer = window;
         TQString img;
-        KFileItem *item = 0L;      // the image to be shown
-        KFileItem *item_next = 0L; // the image to be cached
+        KFileItem *item = nullptr;      // the image to be shown
+        KFileItem *item_next = nullptr; // the image to be cached
 
         if ( k ) { // keypress
             ret = true;
@@ -1075,7 +1075,7 @@ void KuickShow::configuration()
         initGUI( KURL::fromPathOrURL( TQDir::homeDirPath() ) );
     }
 
-    dialog = new KuickConfigDialog( fileWidget->actionCollection(), 0L,
+    dialog = new KuickConfigDialog( fileWidget->actionCollection(), nullptr,
                                     "dialog", false );
     dialog->resize( 540, 510 );
     dialog->setIcon( kapp->miniIcon() );
@@ -1120,7 +1120,7 @@ void KuickShow::slotConfigClosed()
 void KuickShow::about()
 {
     if ( !aboutWidget )
-        aboutWidget = new AboutWidget( 0L, "about" );
+        aboutWidget = new AboutWidget( nullptr, "about" );
 
     aboutWidget->adjustSize();
 
@@ -1232,7 +1232,7 @@ void KuickShow::delayedRepeatEvent( ImageWindow *w, TQKeyEvent *e )
 void KuickShow::abortDelayedEvent()
 {
     delete m_delayedRepeatItem;
-    m_delayedRepeatItem = 0L;
+    m_delayedRepeatItem = nullptr;
 }
 
 void KuickShow::slotReplayEvent()
@@ -1241,7 +1241,7 @@ void KuickShow::slotReplayEvent()
                 this, TQ_SLOT( slotReplayEvent() ));
 
     DelayedRepeatEvent *e = m_delayedRepeatItem;
-    m_delayedRepeatItem = 0L; // otherwise, eventFilter aborts
+    m_delayedRepeatItem = nullptr; // otherwise, eventFilter aborts
 
     eventFilter( e->viewer, static_cast<TQEvent*>(e->event) );
     delete e;
@@ -1249,7 +1249,7 @@ void KuickShow::slotReplayEvent()
     // ### WORKAROUND for TQIconView bug in TQt <= 3.0.3 at least
     if ( fileWidget && fileWidget->view() ) {
         TQWidget *widget = fileWidget->view()->widget();
-        if ( widget->inherits( "TQIconView" ) || widget->child(0, "TQIconView" ) ){
+        if ( widget->inherits( "TQIconView" ) || widget->child(nullptr, "TQIconView" ) ){
             fileWidget->setSorting( fileWidget->sorting() );
         }
     }
@@ -1263,7 +1263,7 @@ void KuickShow::replayAdvance(DelayedRepeatEvent *event)
     // rely on sorting to be correct before the TQIconView has been show()n.
     if ( fileWidget && fileWidget->view() ) {
         TQWidget *widget = fileWidget->view()->widget();
-        if ( widget->inherits( "TQIconView" ) || widget->child(0, "TQIconView" ) ){
+        if ( widget->inherits( "TQIconView" ) || widget->child(nullptr, "TQIconView" ) ){
             fileWidget->setSorting( fileWidget->sorting() );
         }
     }
@@ -1324,7 +1324,7 @@ void KuickShow::doReplay()
     }
 
     delete m_delayedRepeatItem;
-    m_delayedRepeatItem = 0L;
+    m_delayedRepeatItem = nullptr;
 }
 
 void KuickShow::toggleBrowser()
@@ -1372,7 +1372,7 @@ void KuickShow::deleteAllViewers()
     }
 
     s_viewers.clear();
-    m_viewer = 0L;
+    m_viewer = nullptr;
 }
 
 TDEActionCollection * KuickShow::actionCollection() const

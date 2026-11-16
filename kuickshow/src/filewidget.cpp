@@ -37,7 +37,7 @@
 FileWidget::FileWidget( const KURL& url, TQWidget *parent, const char *name )
     : KDirOperator( url, parent, name ),
       m_validCompletion( false ),
-      m_fileFinder( 0L )
+      m_fileFinder( nullptr )
 {
     setEnableDirHighlighting( true );
 
@@ -139,7 +139,7 @@ void FileWidget::activatedMenu( const KFileItem *item, const TQPoint& pos )
     actionCollection()->action("kuick_print")->setEnabled( image );
     actionCollection()->action("properties")->setEnabled( item );
 
-    bool hasSelection = (item != 0L);
+    bool hasSelection = (item != nullptr);
     if ( actionCollection()->action("kuick_delete") )
         actionCollection()->action("kuick_delete")->setEnabled( hasSelection );
 
@@ -263,7 +263,7 @@ KFileItem * FileWidget::gotoFirstImage()
 	++it;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * FileWidget::gotoLastImage()
@@ -279,7 +279,7 @@ KFileItem * FileWidget::gotoLastImage()
 	--it;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * FileWidget::getNext( bool go )
@@ -291,7 +291,7 @@ KFileItem * FileWidget::getNext( bool go )
 	return item;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * FileWidget::getPrevious( bool go )
@@ -303,7 +303,7 @@ KFileItem * FileWidget::getPrevious( bool go )
 	return item;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 // returns 0L when there is no previous/next item/image
@@ -328,7 +328,7 @@ KFileItem * FileWidget::getItem( WhichItem which, bool onlyImage ) const
 		    return it.current();
 		--it;
 	    }
-	    return 0L; // no previous item / image
+	    return nullptr; // no previous item / image
 	}
 
 	case Next: {
@@ -338,7 +338,7 @@ KFileItem * FileWidget::getItem( WhichItem which, bool onlyImage ) const
 		    return it.current();
 		++it;
 	    }
-	    return 0L; // no further item / image
+	    return nullptr; // no further item / image
 	}
 	
 	case Current:
@@ -347,7 +347,7 @@ KFileItem * FileWidget::getItem( WhichItem which, bool onlyImage ) const
 	}
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void FileWidget::slotViewChanged()

@@ -30,9 +30,9 @@
 static TDECmdLineOptions options[] =
 {
     { "lastfolder", I18N_NOOP("Start in the last visited folder, not the "
-			      "current working folder."), 0 },
-    { "d", 0, 0 }, // short option for --lastdir
-    { "+[files]", I18N_NOOP("Optional image filenames/urls to show"), 0 },
+			      "current working folder."), nullptr },
+    { "d", nullptr, nullptr }, // short option for --lastdir
+    { "+[files]", I18N_NOOP("Optional image filenames/urls to show"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -42,12 +42,12 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
 	  "kuickshow", I18N_NOOP( "KuickShow" ), KUICKSHOWVERSION,
 	  I18N_NOOP("A fast and versatile image viewer" ),
 	  TDEAboutData::License_GPL, "(c) 1998-2006, Carsten Pfeiffer",
-	  0 /*text*/, "http://devel-home.kde.org/~pfeiffer/" );
+	  nullptr /*text*/, "http://devel-home.kde.org/~pfeiffer/" );
 
-    about.addAuthor( "Carsten Pfeiffer", 0, "pfeiffer@kde.org",
+    about.addAuthor( "Carsten Pfeiffer", nullptr, "pfeiffer@kde.org",
 		     "http://devel-home.kde.org/~pfeiffer/" );
-    about.addCredit( "Rober Hamberger", 0, "rh474@bingo-ev.de" );
-    about.addCredit( "Thorsten Scheuermann", 0, "uddn@rz.uni-karlsruhe.de" );
+    about.addCredit( "Rober Hamberger", nullptr, "rh474@bingo-ev.de" );
+    about.addCredit( "Thorsten Scheuermann", nullptr, "uddn@rz.uni-karlsruhe.de" );
 
     TDECmdLineArgs::init( argc, argv, &about );
     TDECmdLineArgs::addCmdLineOptions( options );

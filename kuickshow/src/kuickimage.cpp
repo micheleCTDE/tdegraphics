@@ -3,7 +3,7 @@
 #include <tqfileinfo.h>
 
 KuickImage::KuickImage( const KuickFile *file, Imlib_Image im, Imlib_Context context )
-    : TQObject( 0L, 0L )
+    : TQObject( nullptr, nullptr )
 {
     myFile   = file;
     myPixmap = 0L;
@@ -82,7 +82,7 @@ void KuickImage::renderPixmap()
     emit startRendering();
 
     imlib_context_set_image(myIm.im);
-    imlib_render_pixmaps_for_whole_image_at_size(&myPixmap, 0L, myWidth, myHeight);
+    imlib_render_pixmaps_for_whole_image_at_size(&myPixmap, nullptr, myWidth, myHeight);
 
     emit stoppedRendering();
     imlib_context_pop();

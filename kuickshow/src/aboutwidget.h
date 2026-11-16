@@ -30,7 +30,7 @@ class AboutWidget : public TQVBox
   
 
 public:
-    AboutWidget(TQWidget *parent = 0, const char *name = 0);
+    AboutWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 
 protected:
     ~AboutWidget();

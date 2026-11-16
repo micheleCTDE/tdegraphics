@@ -12,7 +12,7 @@ FileCache * FileCache::s_self;
 
 FileCache::FileCache()
     : m_limit( 0 ),
-      m_tempDir( 0L )
+      m_tempDir( nullptr )
 {
     m_files.setAutoDelete( true );
     m_files.setMaxCost( 100 ); // good default? ### make configurable?
@@ -28,7 +28,7 @@ void FileCache::shutdown()
     if ( s_self )
     {
         delete s_self;
-        s_self = 0L;
+        s_self = nullptr;
     }
 }
 
@@ -76,7 +76,7 @@ KTempDir * FileCache::createTempDir()
     if ( dir->status() != 0L )
     {
         delete dir;
-        return 0L;
+        return nullptr;
     }
 
     return dir;

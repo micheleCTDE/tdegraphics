@@ -71,7 +71,7 @@
 
 #undef GrayScale
 
-TQCursor *ImageWindow::s_handCursor = 0L;
+TQCursor *ImageWindow::s_handCursor = nullptr;
 
 ImageWindow::ImageWindow( ImData *_idata, TQWidget *parent, const char *name )
     : ImlibWidget( _idata, parent, name )
@@ -97,10 +97,10 @@ void ImageWindow::init()
     hint.res_class = const_cast<char*>( "ImageWindow" );
     XSetClassHint( x11Display(), winId(), &hint );
 
-    viewerMenu = 0L;
-    gammaMenu = 0L;
-    brightnessMenu = 0L;
-    contrastMenu = 0L;
+    viewerMenu = nullptr;
+    gammaMenu = nullptr;
+    brightnessMenu = nullptr;
+    contrastMenu = nullptr;
 
 
     m_actions = new TDEActionCollection( this );
@@ -116,7 +116,7 @@ void ImageWindow::init()
     setupActions();
     imageCache->setMaxImages( kdata->maxCachedImages );
 
-    transWidget    = 0L;
+    transWidget    = nullptr;
     myIsFullscreen = false;
 
     xpos = 0, ypos = 0;
@@ -227,7 +227,7 @@ void ImageWindow::setupActions()
                  this, TQ_SLOT( pauseSlideShow() ),
                  m_actions, "kuick_slideshow_pause" );
 
-    TDEAction *fullscreenAction = KStdAction::fullScreen(this, TQ_SLOT( toggleFullscreen() ), m_actions, 0 );
+    TDEAction *fullscreenAction = KStdAction::fullScreen(this, TQ_SLOT( toggleFullscreen() ), m_actions, nullptr );
 
     TDEAction *reloadAction = new TDEAction( i18n("Reload Image"), TDEStdAccel::shortcut(TDEStdAccel::Reload),
                                          this, TQ_SLOT( reload() ),
@@ -601,7 +601,7 @@ void ImageWindow::keyReleaseEvent( TQKeyEvent *e )
         updateCursor();
         if ( transWidget ) {
             delete transWidget;
-            transWidget = 0L;
+            transWidget = nullptr;
         }
     }
 
@@ -721,7 +721,7 @@ void ImageWindow::mouseReleaseEvent( TQMouseEvent *e )
     if ( transWidget ) {
        // destroy the transparent widget, used for showing the rectangle (zoom)
 	delete transWidget;
-	transWidget = 0L;
+	transWidget = nullptr;
     }
 
     // only proceed if shift-Key is still pressed
@@ -911,7 +911,7 @@ void ImageWindow::saveImage()
         return;
 
     KuickData tmp;
-    TQCheckBox *keepSize = new TQCheckBox( i18n("Keep original image size"), 0L);
+    TQCheckBox *keepSize = new TQCheckBox( i18n("Keep original image size"), nullptr);
     keepSize->setChecked( true );
     KFileDialog dlg( m_saveDirectory, tmp.fileFilter, this, "filedialog", true ,keepSize);
 

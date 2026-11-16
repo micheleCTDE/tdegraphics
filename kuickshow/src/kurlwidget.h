@@ -27,7 +27,7 @@ class KURLWidget : public KURLLabel
   
 
 public:
-    KURLWidget( const TQString& text, TQWidget *, const char *name=0 );
+    KURLWidget( const TQString& text, TQWidget *, const char *name=nullptr );
 
 protected slots:
     virtual void run();

@@ -55,7 +55,7 @@ public:
         this->viewer = view;
         this->action = action;
         this->data   = data;
-        this->event  = 0L;
+        this->event  = nullptr;
     }
 
     ~DelayedRepeatEvent() {
@@ -82,7 +82,7 @@ class KuickShow : public TDEMainWindow
   
 
 public:
-    KuickShow( const char *name=0 );
+    KuickShow( const char *name=nullptr );
     ~KuickShow();
 
     virtual void 	show();

@@ -80,8 +80,8 @@ void ImlibWidget::init()
     int w = 1; // > 0 for XCreateWindow
     int h = 1;
     myBackgroundColor = TQt::black;
-    m_kuim      = 0L;
-    m_kuickFile = 0L;
+    m_kuim      = nullptr;
+    m_kuickFile = nullptr;
 
     setAutoRender( true );
 
@@ -132,7 +132,7 @@ KuickImage * ImlibWidget::loadImageInternal( KuickFile * file, bool forceReload 
     KuickImage *kuim = imageCache->getKuimage( file, forceReload );
     if ( !kuim ) {// couldn't load file, maybe corrupt or wrong format
 	kdWarning() << "ImlibWidget: can't load image " << file->url().prettyURL() << endl;
-	return 0L;
+	return nullptr;
     }
 
     loaded( kuim ); // maybe upscale/downscale/rotate in subclasses
@@ -390,7 +390,7 @@ void ImlibWidget::applyImageModifier( KuickImage *kuim )
     // so save the current alpha lookup table first and restore it afterwards.
     // This to prevent RGB settings from changing the transparency of the image.
     uint8_t alphaLUT[256];
-    imlib_get_color_modifier_tables(NULL, NULL, NULL, alphaLUT);
+    imlib_get_color_modifier_tables(nullptr, nullptr, nullptr, alphaLUT);
 
     // brightness: -256..256 -> -1.0..1.0 (0.0 = identity)
     double bval = colMod.brightness / 256.0;
@@ -412,7 +412,7 @@ void ImlibWidget::applyImageModifier( KuickImage *kuim )
     }
 
     // Restore the original alpha table
-    imlib_set_color_modifier_tables(NULL, NULL, NULL, alphaLUT);
+    imlib_set_color_modifier_tables(nullptr, nullptr, nullptr, alphaLUT);
 
     imlib_context_pop();
     kuim->setDirty( true );
@@ -526,14 +526,14 @@ Imlib_Image ImageCache::fromTQImage( const TQString& fileName ) const
     KImageIO::registerFormats();
     TQImage image( TQFile::encodeName( fileName ).data() );
     if ( image.isNull() )
-        return 0L;
+        return nullptr;
 
     bool hasAlpha = image.hasAlphaBuffer();
     if ( image.depth() != 32 )
     {
         image = image.convertDepth( 32 );
         if ( image.isNull() )
-            return 0L;
+            return nullptr;
     }
 
     int w = image.width();
@@ -578,11 +578,11 @@ static bool imlibAutoOrientsExif( const TQString &format )
 KuickImage * ImageCache::getKuimage( KuickFile * file, bool forceReload )
 {
     if ( !file )
-	return 0L;
+	return nullptr;
 
     assert( file->isAvailable() ); // debug build
-    if ( file->waitForDownload( 0L ) != KuickFile::OK ) // and for users
-    	return 0L;
+    if ( file->waitForDownload( nullptr ) != KuickFile::OK ) // and for users
+	return nullptr;
 
     KuickImage *kuim = nullptr;
     int index = fileList.findIndex( file );
@@ -628,7 +628,7 @@ KuickImage * ImageCache::getKuimage( KuickFile * file, bool forceReload )
 	}
 	slotIdle();
 	if ( !im )
-	    return 0L;
+	    return nullptr;
 
 	kuim = new KuickImage( file, im, context );
 	kuim->setImlibOriented( imlibAutoOrientsExif(format) );
