@@ -96,7 +96,7 @@ GfxColorSpace *GfxColorSpace::parse(Object *csObj) {
   GfxColorSpace *cs;
   Object obj1;
 
-  cs = NULL;
+  cs = nullptr;
   if (csObj->isName()) {
     if (csObj->isName("DeviceGray") || csObj->isName("G")) {
       cs = new GfxDeviceGrayColorSpace();
@@ -105,7 +105,7 @@ GfxColorSpace *GfxColorSpace::parse(Object *csObj) {
     } else if (csObj->isName("DeviceCMYK") || csObj->isName("CMYK")) {
       cs = new GfxDeviceCMYKColorSpace();
     } else if (csObj->isName("Pattern")) {
-      cs = new GfxPatternColorSpace(NULL);
+      cs = new GfxPatternColorSpace(nullptr);
     } else {
       error(-1, "Bad color space '%s'", csObj->getName());
     }
@@ -227,7 +227,7 @@ GfxColorSpace *GfxCalGrayColorSpace::parse(Array *arr) {
   if (!obj1.isDict()) {
     error(-1, "Bad CalGray color space");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   cs = new GfxCalGrayColorSpace();
   if (obj1.dictLookup("WhitePoint", &obj2)->isArray() &&
@@ -377,7 +377,7 @@ GfxColorSpace *GfxCalRGBColorSpace::parse(Array *arr) {
   if (!obj1.isDict()) {
     error(-1, "Bad CalRGB color space");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   cs = new GfxCalRGBColorSpace();
   if (obj1.dictLookup("WhitePoint", &obj2)->isArray() &&
@@ -616,7 +616,7 @@ GfxColorSpace *GfxLabColorSpace::parse(Array *arr) {
   if (!obj1.isDict()) {
     error(-1, "Bad Lab color space");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   cs = new GfxLabColorSpace();
   if (obj1.dictLookup("WhitePoint", &obj2)->isArray() &&
@@ -821,14 +821,14 @@ GfxColorSpace *GfxICCBasedColorSpace::parse(Array *arr) {
   if (!obj1.isStream()) {
     error(-1, "Bad ICCBased color space (stream)");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   dict = obj1.streamGetDict();
   if (!dict->lookup("N", &obj2)->isInt()) {
     error(-1, "Bad ICCBased color space (N)");
     obj2.free();
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   nCompsA = obj2.getInt();
   obj2.free();
@@ -853,7 +853,7 @@ GfxColorSpace *GfxICCBasedColorSpace::parse(Array *arr) {
       error(-1, "Bad ICCBased color space - invalid N");
       obj2.free();
       obj1.free();
-      return NULL;
+      return nullptr;
     }
   }
   obj2.free();
@@ -1016,7 +1016,7 @@ GfxColorSpace *GfxIndexedColorSpace::parse(Array *arr) {
  err2:
   obj1.free();
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GfxColor *GfxIndexedColorSpace::mapColorToBase(GfxColor *color,
@@ -1125,7 +1125,7 @@ GfxColorSpace *GfxSeparationColorSpace::parse(Array *arr) {
  err2:
   obj1.free();
  err1:
-  return NULL;
+  return nullptr;
 }
 
 void GfxSeparationColorSpace::getGray(GfxColor *color, GfxGray *gray) {
@@ -1273,7 +1273,7 @@ GfxColorSpace *GfxDeviceNColorSpace::parse(Array *arr) {
  err2:
   obj1.free();
  err1:
-  return NULL;
+  return nullptr;
 }
 
 void GfxDeviceNColorSpace::getGray(GfxColor *color, GfxGray *gray) {
@@ -1345,7 +1345,7 @@ GfxPatternColorSpace::~GfxPatternColorSpace() {
 
 GfxColorSpace *GfxPatternColorSpace::copy() {
   return new GfxPatternColorSpace(under ? under->copy() :
-				          (GfxColorSpace *)NULL);
+				          (GfxColorSpace *)nullptr);
 }
 
 GfxColorSpace *GfxPatternColorSpace::parse(Array *arr) {
@@ -1355,15 +1355,15 @@ GfxColorSpace *GfxPatternColorSpace::parse(Array *arr) {
 
   if (arr->getLength() != 1 && arr->getLength() != 2) {
     error(-1, "Bad Pattern color space");
-    return NULL;
+    return nullptr;
   }
-  underA = NULL;
+  underA = nullptr;
   if (arr->getLength() == 2) {
     arr->get(1, &obj1);
     if (!(underA = GfxColorSpace::parse(&obj1))) {
       error(-1, "Bad Pattern color space (underlying color space)");
       obj1.free();
-      return NULL;
+      return nullptr;
     }
     obj1.free();
   }
@@ -1408,9 +1408,9 @@ GfxPattern *GfxPattern::parse(Object *obj) {
   } else if (obj->isStream()) {
     obj->streamGetDict()->lookup("PatternType", &obj1);
   } else {
-    return NULL;
+    return nullptr;
   }
-  pattern = NULL;
+  pattern = nullptr;
   if (obj1.isInt() && obj1.getInt() == 1) {
     pattern = GfxTilingPattern::parse(obj);
   } else if (obj1.isInt() && obj1.getInt() == 2) {
@@ -1435,7 +1435,7 @@ GfxTilingPattern *GfxTilingPattern::parse(Object *patObj) {
   int i;
 
   if (!patObj->isStream()) {
-    return NULL;
+    return nullptr;
   }
   dict = patObj->streamGetDict();
 
@@ -1550,7 +1550,7 @@ GfxShadingPattern *GfxShadingPattern::parse(Object *patObj) {
   int i;
 
   if (!patObj->isDict()) {
-    return NULL;
+    return nullptr;
   }
   dict = patObj->getDict();
 
@@ -1558,7 +1558,7 @@ GfxShadingPattern *GfxShadingPattern::parse(Object *patObj) {
   shadingA = GfxShading::parse(&obj1);
   obj1.free();
   if (!shadingA) {
-    return NULL;
+    return nullptr;
   }
 
   matrixA[0] = 1; matrixA[1] = 0;
@@ -1603,7 +1603,7 @@ GfxPattern *GfxShadingPattern::copy() {
 
 GfxShading::GfxShading(int typeA) {
   type = typeA;
-  colorSpace = NULL;
+  colorSpace = nullptr;
 }
 
 GfxShading::GfxShading(GfxShading *shading) {
@@ -1639,13 +1639,13 @@ GfxShading *GfxShading::parse(Object *obj) {
   } else if (obj->isStream()) {
     dict = obj->streamGetDict();
   } else {
-    return NULL;
+    return nullptr;
   }
 
   if (!dict->lookup("ShadingType", &obj1)->isInt()) {
     error(-1, "Invalid ShadingType in shading dictionary");
     obj1.free();
-    return NULL;
+    return nullptr;
   }
   typeA = obj1.getInt();
   obj1.free();
@@ -1700,7 +1700,7 @@ GfxShading *GfxShading::parse(Object *obj) {
   return shading;
 
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GBool GfxShading::init(Dict *dict) {
@@ -1875,7 +1875,7 @@ GfxFunctionShading *GfxFunctionShading::parse(Dict *dict) {
 				   funcsA, nFuncsA);
   if (!shading->init(dict)) {
     delete shading;
-    return NULL;
+    return nullptr;
   }
   return shading;
 
@@ -1883,7 +1883,7 @@ GfxFunctionShading *GfxFunctionShading::parse(Dict *dict) {
   obj2.free();
  err1:
   obj1.free();
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxFunctionShading::copy() {
@@ -2040,12 +2040,12 @@ GfxAxialShading *GfxAxialShading::parse(Dict *dict) {
 				funcsA, nFuncsA, extend0A, extend1A);
   if (!shading->init(dict)) {
     delete shading;
-    return NULL;
+    return nullptr;
   }
   return shading;
 
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxAxialShading::copy() {
@@ -2208,12 +2208,12 @@ GfxRadialShading *GfxRadialShading::parse(Dict *dict) {
 				 funcsA, nFuncsA, extend0A, extend1A);
   if (!shading->init(dict)) {
     delete shading;
-    return NULL;
+    return nullptr;
   }
   return shading;
 
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxRadialShading::copy() {
@@ -2462,8 +2462,8 @@ GfxGouraudTriangleShading *GfxGouraudTriangleShading::parse(int typeA,
   obj1.free();
 
   nVerticesA = nTrianglesA = 0;
-  verticesA = NULL;
-  trianglesA = NULL;
+  verticesA = nullptr;
+  trianglesA = nullptr;
   vertSize = triSize = 0;
   state = 0;
   flag = 0; // make gcc happy
@@ -2553,14 +2553,14 @@ GfxGouraudTriangleShading *GfxGouraudTriangleShading::parse(int typeA,
 					  funcsA, nFuncsA);
   if (!shading->init(dict)) {
     delete shading;
-    return NULL;
+    return nullptr;
   }
   return shading;
 
  err2:
   obj1.free();
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxGouraudTriangleShading::copy() {
@@ -2759,7 +2759,7 @@ GfxPatchMeshShading *GfxPatchMeshShading::parse(int typeA, Dict *dict,
   obj1.free();
 
   nPatchesA = 0;
-  patchesA = NULL;
+  patchesA = nullptr;
   patchesSize = 0;
   bitBuf = new GfxShadingBitBuf(str);
   while (1) {
@@ -3164,14 +3164,14 @@ GfxPatchMeshShading *GfxPatchMeshShading::parse(int typeA, Dict *dict,
 				    funcsA, nFuncsA);
   if (!shading->init(dict)) {
     delete shading;
-    return NULL;
+    return nullptr;
   }
   return shading;
 
  err2:
   obj1.free();
  err1:
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxPatchMeshShading::copy() {
@@ -3203,7 +3203,7 @@ GfxImageColorMap::GfxImageColorMap(int bitsA, Object *decode,
 
   // initialize
   for (k = 0; k < gfxColorMaxComps; ++k) {
-    lookup[k] = NULL;
+    lookup[k] = nullptr;
   }
 
   // get decode map
@@ -3240,7 +3240,7 @@ GfxImageColorMap::GfxImageColorMap(int bitsA, Object *decode,
   // Optimization: for Indexed and Separation color spaces (which have
   // only one component), we store color values in the lookup table
   // rather than component values.
-  colorSpace2 = NULL;
+  colorSpace2 = nullptr;
   nComps2 = 0;
   if (colorSpace->getMode() == csIndexed) {
     // Note that indexHigh may not be the same as maxPixel --
@@ -3306,9 +3306,9 @@ GfxImageColorMap::GfxImageColorMap(GfxImageColorMap *colorMap) {
   bits = colorMap->bits;
   nComps = colorMap->nComps;
   nComps2 = colorMap->nComps2;
-  colorSpace2 = NULL;
+  colorSpace2 = nullptr;
   for (k = 0; k < gfxColorMaxComps; ++k) {
-    lookup[k] = NULL;
+    lookup[k] = nullptr;
   }
   n = 1 << bits;
   if (colorSpace->getMode() == csIndexed) {
@@ -3651,17 +3651,17 @@ GfxState::GfxState(double hDPIA, double vDPIA, PDFRectangle *pageBox,
   strokeColorSpace = new GfxDeviceGrayColorSpace();
   fillColor.c[0] = 0;
   strokeColor.c[0] = 0;
-  fillPattern = NULL;
-  strokePattern = NULL;
+  fillPattern = nullptr;
+  strokePattern = nullptr;
   blendMode = gfxBlendNormal;
   fillOpacity = 1;
   strokeOpacity = 1;
   fillOverprint = gFalse;
   strokeOverprint = gFalse;
-  transfer[0] = transfer[1] = transfer[2] = transfer[3] = NULL;
+  transfer[0] = transfer[1] = transfer[2] = transfer[3] = nullptr;
 
   lineWidth = 1;
-  lineDash = NULL;
+  lineDash = nullptr;
   lineDashLength = 0;
   lineDashStart = 0;
   flatness = 1;
@@ -3670,7 +3670,7 @@ GfxState::GfxState(double hDPIA, double vDPIA, PDFRectangle *pageBox,
   miterLimit = 10;
   strokeAdjust = gFalse;
 
-  font = NULL;
+  font = nullptr;
   fontSize = 0;
   textMat[0] = 1; textMat[1] = 0;
   textMat[2] = 0; textMat[3] = 1;
@@ -3691,7 +3691,7 @@ GfxState::GfxState(double hDPIA, double vDPIA, PDFRectangle *pageBox,
   clipXMax = pageWidth;
   clipYMax = pageHeight;
 
-  saved = NULL;
+  saved = nullptr;
 }
 
 GfxState::~GfxState() {
@@ -3750,7 +3750,7 @@ GfxState::GfxState(GfxState *state) {
     lineDash = (double *)gmallocn(lineDashLength, sizeof(double));
     memcpy(lineDash, state->lineDash, lineDashLength * sizeof(double));
   }
-  saved = NULL;
+  saved = nullptr;
 }
 
 void GfxState::setPath(GfxPath *pathA) {
@@ -4090,8 +4090,8 @@ GfxState *GfxState::restore() {
     oldState->lineX = lineX;
     oldState->lineY = lineY;
 
-    path = NULL;
-    saved = NULL;
+    path = nullptr;
+    saved = nullptr;
     delete this;
 
   } else {

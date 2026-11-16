@@ -697,7 +697,7 @@ static char *prolog[] = {
   "} def",
   "~123sn",
   "end",
-  NULL
+  nullptr
 };
 
 static char *cmapProlog[] = {
@@ -742,7 +742,7 @@ static char *cmapProlog[] = {
   "  currentdict CMapName exch /CMap defineresource pop",
   "end",
   "end",
-  NULL
+  nullptr
 };
 
 //------------------------------------------------------------------------
@@ -769,7 +769,7 @@ static char *psFonts[] = {
   "Times-Italic",
   "Times-BoldItalic",
   "ZapfDingbats",
-  NULL
+  nullptr
 };
 
 static PSSubstFont psSubstFonts[] = {
@@ -832,7 +832,7 @@ PSOutCustomColor::PSOutCustomColor(double cA, double mA,
   y = yA;
   k = kA;
   name = nameA;
-  next = NULL;
+  next = nullptr;
 }
 
 PSOutCustomColor::~PSOutCustomColor() {
@@ -861,7 +861,7 @@ public:
     { return (bufIdx >= bufSize && !fillBuf()) ? EOF : buf[bufIdx++]; }
   virtual int lookChar()
     { return (bufIdx >= bufSize && !fillBuf()) ? EOF : buf[bufIdx]; }
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return nullptr; }
   virtual GBool isBinary(GBool /*last*/ = gTrue) { return gTrue; }
   virtual GBool isEncoder() { return gTrue; }
 
@@ -885,7 +885,7 @@ DeviceNRecoder::DeviceNRecoder(Stream *strA, int widthA, int heightA,
   width = widthA;
   height = heightA;
   colorMap = colorMapA;
-  imgStr = NULL;
+  imgStr = nullptr;
   pixelIdx = 0;
   bufIdx = gfxColorMaxComps;
   bufSize = ((GfxDeviceNColorSpace *)colorMap->getColorSpace())->
@@ -951,23 +951,23 @@ PSOutputDev::PSOutputDev(char *fileName, XRef *xrefA, Catalog *catalog,
   FILE *f;
   PSFileType fileTypeA;
 
-  underlayCbk = NULL;
-  underlayCbkData = NULL;
-  overlayCbk = NULL;
-  overlayCbkData = NULL;
+  underlayCbk = nullptr;
+  underlayCbkData = nullptr;
+  overlayCbk = nullptr;
+  overlayCbkData = nullptr;
 
-  fontIDs = NULL;
-  fontFileIDs = NULL;
-  fontFileNames = NULL;
-  font8Info = NULL;
-  font16Enc = NULL;
-  imgIDs = NULL;
-  formIDs = NULL;
-  xobjStack = NULL;
-  embFontList = NULL;
-  customColors = NULL;
+  fontIDs = nullptr;
+  fontFileIDs = nullptr;
+  fontFileNames = nullptr;
+  font8Info = nullptr;
+  font16Enc = nullptr;
+  imgIDs = nullptr;
+  formIDs = nullptr;
+  xobjStack = nullptr;
+  embFontList = nullptr;
+  customColors = nullptr;
   haveTextClip = gFalse;
-  t3String = NULL;
+  t3String = nullptr;
   
   forceRasterize = forceRasterizeA;
 
@@ -1520,7 +1520,7 @@ void PSOutputDev::setupFonts(Dict *resDict) {
 
   if (forceRasterize) return;
 
-  gfxFontDict = NULL;
+  gfxFontDict = nullptr;
   resDict->lookupNF("Font", &obj1);
   if (obj1.isRef()) {
     obj1.fetch(xref, &obj2);
@@ -1530,7 +1530,7 @@ void PSOutputDev::setupFonts(Dict *resDict) {
     }
     obj2.free();
   } else if (obj1.isDict()) {
-    gfxFontDict = new GfxFontDict(xref, NULL, obj1.getDict());
+    gfxFontDict = new GfxFontDict(xref, nullptr, obj1.getDict());
   }
   if (gfxFontDict) {
     for (i = 0; i < gfxFontDict->getNumFonts(); ++i) {
@@ -1666,7 +1666,7 @@ void PSOutputDev::setupFont(GfxFont *font, Dict *parentResDict) {
   } else if (!font->isCIDFont()) {
     subst = gTrue;
     name = font->getName();
-    psName = NULL;
+    psName = nullptr;
     if (name) {
       for (i = 0; psFonts[i]; ++i) {
 	if (name->cmp(psFonts[i]) == 0) {
@@ -2017,7 +2017,7 @@ void PSOutputDev::setupEmbeddedType1CFont(GfxFont *font, Ref *id,
   // convert it to a Type 1 font
   fontBuf = font->readEmbFontFile(xref, &fontLen);
   if ((ffT1C = FoFiType1C::make(fontBuf, fontLen))) {
-    ffT1C->convertToType1(psName->getCString(), NULL, gTrue,
+    ffT1C->convertToType1(psName->getCString(), nullptr, gTrue,
 			  outputFunc, outputStream);
     delete ffT1C;
   }
@@ -2058,7 +2058,7 @@ void PSOutputDev::setupEmbeddedOpenTypeT1CFont(GfxFont *font, Ref *id,
   fontBuf = font->readEmbFontFile(xref, &fontLen);
   if ((ffTT = FoFiTrueType::make(fontBuf, fontLen))) {
     if (ffTT->isOpenTypeCFF()) {
-      ffTT->convertToType1(psName->getCString(), NULL, gTrue,
+      ffTT->convertToType1(psName->getCString(), nullptr, gTrue,
 			   outputFunc, outputStream);
     }
     delete ffTT;
@@ -2108,7 +2108,7 @@ void PSOutputDev::setupEmbeddedTrueTypeFont(GfxFont *font, Ref *id,
     ffTT->convertToType42(psName->getCString(),
 			  ((Gfx8BitFont *)font)->getHasEncoding()
 			    ? ((Gfx8BitFont *)font)->getEncoding()
-			    : (char **)NULL,
+			    : (char **)nullptr,
 			  codeToGID, outputFunc, outputStream);
     if (codeToGID) {
       if (font8InfoLen >= font8InfoSize) {
@@ -2176,7 +2176,7 @@ GString *PSOutputDev::setupExternalTrueTypeFont(GfxFont *font) {
     ffTT->convertToType42(psName->getCString(),
 			  ((Gfx8BitFont *)font)->getHasEncoding()
 			    ? ((Gfx8BitFont *)font)->getEncoding()
-			    : (char **)NULL,
+			    : (char **)nullptr,
 			  codeToGID, outputFunc, outputStream);
     if (codeToGID) {
       if (font8InfoLen >= font8InfoSize) {
@@ -2473,7 +2473,7 @@ void PSOutputDev::setupType3Font(GfxFont *font, GString *psName,
     box.y1 = m[1];
     box.x2 = m[2];
     box.y2 = m[3];
-    gfx = new Gfx(xref, this, resDict, &box, NULL);
+    gfx = new Gfx(xref, this, resDict, &box, nullptr);
     inType3Char = gTrue;
     for (i = 0; i < charProcs->getLength(); ++i) {
       t3Cacheable = gFalse;
@@ -2495,7 +2495,7 @@ void PSOutputDev::setupType3Font(GfxFont *font, GString *psName,
 	(*outputFunc)(outputStream, t3String->getCString(),
 		      t3String->getLength());
 	delete t3String;
-	t3String = NULL;
+	t3String = nullptr;
       }
       if (t3NeedsRestore) {
 	(*outputFunc)(outputStream, "Q\n", 2);
@@ -2780,7 +2780,7 @@ void PSOutputDev::setupForm(Ref id, Object *strObj) {
 
   // get resources
   dict->lookup("Resources", &resObj);
-  resDict = resObj.isDict() ? resObj.getDict() : (Dict *)NULL;
+  resDict = resObj.isDict() ? resObj.getDict() : (Dict *)nullptr;
 
   writePSFmt("/f_{0:d}_{1:d} {{\n", id.num, id.gen);
   writePS("q\n");
@@ -3036,7 +3036,7 @@ void PSOutputDev::startPage(int pageNum, GfxState *state) {
     (*underlayCbk)(this, underlayCbkData);
   }
   if (overlayCbk) {
-    saveState(NULL);
+    saveState(nullptr);
   }
 
   switch (mode) {
@@ -3192,7 +3192,7 @@ void PSOutputDev::startPage(int pageNum, GfxState *state) {
 
 void PSOutputDev::endPage() {
   if (overlayCbk) {
-    restoreState(NULL);
+    restoreState(nullptr);
     (*overlayCbk)(this, overlayCbkData);
   }
 
@@ -3613,7 +3613,7 @@ void PSOutputDev::tilingPatternFill(GfxState * /*state*/, Object *str,
   box.y1 = bbox[1];
   box.x2 = bbox[2];
   box.y2 = bbox[3];
-  gfx = new Gfx(xref, this, resDict, &box, NULL);
+  gfx = new Gfx(xref, this, resDict, &box, nullptr);
   writePS("/x {\n");
   if (paintType == 2) {
     writePSFmt("{0:.4g} 0 {1:.4g} {2:.4g} {3:.4g} {4:.4g} setcachedevice\n",
@@ -4084,8 +4084,8 @@ void PSOutputDev::drawString(GfxState *state, GString *s) {
   wMode = font->getWMode();
 
   // check for a subtitute 16-bit font
-  uMap = NULL;
-  codeToGID = NULL;
+  uMap = nullptr;
+  codeToGID = nullptr;
   if (font->isCIDFont()) {
     for (i = 0; i < font16EncLen; ++i) {
       if (font->getID()->num == font16Enc[i].fontID.num &&
@@ -4186,17 +4186,17 @@ void PSOutputDev::drawImageMask(GfxState * /*state*/, Object *ref, Stream *str,
   switch (level) {
   case psLevel1:
   case psLevel1Sep:
-    doImageL1(ref, NULL, invert, inlineImg, str, width, height, len);
+    doImageL1(ref, nullptr, invert, inlineImg, str, width, height, len);
     break;
   case psLevel2:
   case psLevel2Sep:
-    doImageL2(ref, NULL, invert, inlineImg, str, width, height, len,
-	      NULL, NULL, 0, 0, gFalse);
+    doImageL2(ref, nullptr, invert, inlineImg, str, width, height, len,
+	      nullptr, nullptr, 0, 0, gFalse);
     break;
   case psLevel3:
   case psLevel3Sep:
-    doImageL3(ref, NULL, invert, inlineImg, str, width, height, len,
-	      NULL, NULL, 0, 0, gFalse);
+    doImageL3(ref, nullptr, invert, inlineImg, str, width, height, len,
+	      nullptr, nullptr, 0, 0, gFalse);
     break;
   }
 }
@@ -4219,12 +4219,12 @@ void PSOutputDev::drawImage(GfxState * /*state*/, Object *ref, Stream *str,
   case psLevel2:
   case psLevel2Sep:
     doImageL2(ref, colorMap, gFalse, inlineImg, str,
-	      width, height, len, maskColors, NULL, 0, 0, gFalse);
+	      width, height, len, maskColors, nullptr, 0, 0, gFalse);
     break;
   case psLevel3:
   case psLevel3Sep:
     doImageL3(ref, colorMap, gFalse, inlineImg, str,
-	      width, height, len, maskColors, NULL, 0, 0, gFalse);
+	      width, height, len, maskColors, nullptr, 0, 0, gFalse);
     break;
   }
   t3Cacheable = gFalse;
@@ -4251,12 +4251,12 @@ void PSOutputDev::drawMaskedImage(GfxState * /*state*/, Object *ref, Stream *str
   case psLevel2:
   case psLevel2Sep:
     doImageL2(ref, colorMap, gFalse, gFalse, str, width, height, len,
-	      NULL, maskStr, maskWidth, maskHeight, maskInvert);
+	      nullptr, maskStr, maskWidth, maskHeight, maskInvert);
     break;
   case psLevel3:
   case psLevel3Sep:
     doImageL3(ref, colorMap, gFalse, gFalse, str, width, height, len,
-	      NULL, maskStr, maskWidth, maskHeight, maskInvert);
+	      nullptr, maskStr, maskWidth, maskHeight, maskInvert);
     break;
   }
   t3Cacheable = gFalse;
@@ -5448,7 +5448,7 @@ void PSOutputDev::dumpColorSpaceL2(GfxColorSpace *colorSpace,
       if (((GfxDeviceNColorSpace *)baseCS)->getAlt()->getMode() == csLab) {
 	labCS = (GfxLabColorSpace *)((GfxDeviceNColorSpace *)baseCS)->getAlt();
       } else {
-	labCS = NULL;
+	labCS = nullptr;
       }
       numAltComps = ((GfxDeviceNColorSpace *)baseCS)->getAlt()->getNComps();
       p = lookup;

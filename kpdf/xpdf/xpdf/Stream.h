@@ -125,7 +125,7 @@ public:
 			      StreamColorSpaceMode * /*csMode*/) {}
 
   // Return the next stream in the "stack".
-  virtual Stream *getNextStream() { return NULL; }
+  virtual Stream *getNextStream() { return nullptr; }
 
   // Add filters to this stream according to the parameters in <dict>.
   // Returns the new stream.
@@ -156,7 +156,7 @@ public:
   virtual BaseStream *getBaseStream() { return this; }
   virtual Stream *getUndecodedStream() { return this; }
   virtual Dict *getDict() { return dict.getDict(); }
-  virtual GString *getFileName() { return NULL; }
+  virtual GString *getFileName() { return nullptr; }
 
   // Get/set position of first byte of stream within the file.
   virtual Guint getStart() = 0;
@@ -741,7 +741,7 @@ public:
   virtual void reset() {}
   virtual int getChar() { return EOF; }
   virtual int lookChar() { return EOF; }
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/)  { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/)  { return nullptr; }
   virtual GBool isBinary(GBool /*last*/ = gTrue) { return gFalse; }
 };
 
@@ -758,7 +758,7 @@ public:
   virtual void reset();
   virtual int getChar();
   virtual int lookChar();
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return nullptr; }
   virtual GBool isBinary(GBool last = gTrue);
   virtual GBool isEncoder() { return gTrue; }
 
@@ -783,7 +783,7 @@ public:
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr++ & 0xff); }
   virtual int lookChar()
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr & 0xff); }
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return nullptr; }
   virtual GBool isBinary(GBool /*last*/ = gTrue) { return gFalse; }
   virtual GBool isEncoder() { return gTrue; }
 
@@ -813,7 +813,7 @@ public:
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr++ & 0xff); }
   virtual int lookChar()
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr & 0xff); }
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return nullptr; }
   virtual GBool isBinary(GBool /*last*/ = gTrue) { return gFalse; }
   virtual GBool isEncoder() { return gTrue; }
 
@@ -843,7 +843,7 @@ public:
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr++ & 0xff); }
   virtual int lookChar()
     { return (bufPtr >= bufEnd && !fillBuf()) ? EOF : (*bufPtr & 0xff); }
-  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return NULL; }
+  virtual GString *getPSFilter(int /*psLevel*/, char * /*indent*/) { return nullptr; }
   virtual GBool isBinary(GBool /*last*/ = gTrue) { return gTrue; }
   virtual GBool isEncoder() { return gTrue; }
 

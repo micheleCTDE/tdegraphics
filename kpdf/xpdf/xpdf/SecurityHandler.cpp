@@ -50,13 +50,13 @@ SecurityHandler *SecurityHandler::make(PDFDoc *docA, Object *encryptDictA) {
 #endif
       error(-1, "Couldn't find the '%s' security handler",
 	    filterObj.getName());
-      secHdlr = NULL;
+      secHdlr = nullptr;
 #ifdef ENABLE_PLUGINS
     }
 #endif
   } else {
     error(-1, "Missing or invalid 'Filter' entry in encryption dictionary");
-    secHdlr = NULL;
+    secHdlr = nullptr;
   }
   filterObj.free();
   return secHdlr;
@@ -78,7 +78,7 @@ GBool SecurityHandler::checkEncryption(GString *ownerPassword,
   if (ownerPassword || userPassword) {
     authData = makeAuthData(ownerPassword, userPassword);
   } else {
-    authData = NULL;
+    authData = nullptr;
   }
   ok = authorize(authData);
   if (authData) {
@@ -154,12 +154,12 @@ StandardSecurityHandler::StandardSecurityHandler(PDFDoc *docA,
   encAlgorithm = cryptRC4;
   encryptMetadata = gTrue;
   memset(fileKey, 0, sizeof(fileKey));
-  fileID = NULL;
-  ownerKey = NULL;
-  userKey = NULL;
-  ownerEnc = NULL;
-  userEnc = NULL;
-  perms = NULL;
+  fileID = nullptr;
+  ownerKey = nullptr;
+  userKey = nullptr;
+  ownerEnc = nullptr;
+  userEnc = nullptr;
+  perms = nullptr;
 
   encryptDictA->dictLookup("V", &versionObj);
   encryptDictA->dictLookup("R", &revisionObj);
@@ -322,9 +322,9 @@ StandardSecurityHandler::~StandardSecurityHandler() {
 void *StandardSecurityHandler::makeAuthData(GString *ownerPassword,
 					    GString *userPassword) {
   return new StandardAuthData(ownerPassword ? ownerPassword->copy()
-			                    : (GString *)NULL,
+			                    : (GString *)nullptr,
 			      userPassword ? userPassword->copy()
-			                   : (GString *)NULL);
+			                   : (GString *)nullptr);
 }
 
 void *StandardSecurityHandler::getAuthData() {
@@ -334,7 +334,7 @@ void *StandardSecurityHandler::getAuthData() {
 
   if (!(core = (XPDFCore *)doc->getGUIData()) ||
       !(password = core->getPassword())) {
-    return NULL;
+    return nullptr;
   }
   return new StandardAuthData(password, password->copy());
 #elif HAVE_WINPDFCORE
@@ -343,11 +343,11 @@ void *StandardSecurityHandler::getAuthData() {
 
   if (!(core = (WinPDFCore *)doc->getGUIData()) ||
       !(password = core->getPassword())) {
-    return NULL;
+    return nullptr;
   }
   return new StandardAuthData(password, password->copy());
 #else
-  return NULL;
+  return nullptr;
 #endif
 }
 
@@ -365,8 +365,8 @@ GBool StandardSecurityHandler::authorize(void *authData) {
     ownerPassword = ((StandardAuthData *)authData)->ownerPassword;
     userPassword = ((StandardAuthData *)authData)->userPassword;
   } else {
-    ownerPassword = NULL;
-    userPassword = NULL;
+    ownerPassword = nullptr;
+    userPassword = nullptr;
   }
   if (!Decrypt::makeFileKey(encVersion, encRevision, fileKeyLength,
 			    ownerKey, userKey, ownerEnc, userEnc, perms, permFlags, fileID,
@@ -411,10 +411,10 @@ void *ExternalSecurityHandler::makeAuthData(GString *ownerPassword,
   char *opw, *upw;
   void *authData;
 
-  opw = ownerPassword ? ownerPassword->getCString() : (char *)NULL;
-  upw = userPassword ? userPassword->getCString() : (char *)NULL;
+  opw = ownerPassword ? ownerPassword->getCString() : (char *)nullptr;
+  upw = userPassword ? userPassword->getCString() : (char *)nullptr;
   if (!(*xsh->makeAuthData)(xsh->handlerData, docData, opw, upw, &authData)) {
-    return NULL;
+    return nullptr;
   }
   return authData;
 }
@@ -423,7 +423,7 @@ void *ExternalSecurityHandler::getAuthData() {
   void *authData;
 
   if (!(*xsh->getAuthData)(xsh->handlerData, docData, &authData)) {
-    return NULL;
+    return nullptr;
   }
   return authData;
 }

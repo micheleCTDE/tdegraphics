@@ -110,7 +110,7 @@ void OutputDev::drawMaskedImage(GfxState *state, Object *ref, Stream *str,
 				Stream * /*maskStr*/,
 				int /*maskWidth*/, int /*maskHeight*/,
 				GBool /*maskInvert*/) {
-  drawImage(state, ref, str, width, height, colorMap, NULL, gFalse);
+  drawImage(state, ref, str, width, height, colorMap, nullptr, gFalse);
 }
 
 void OutputDev::drawSoftMaskedImage(GfxState *state, Object *ref, Stream *str,
@@ -119,7 +119,7 @@ void OutputDev::drawSoftMaskedImage(GfxState *state, Object *ref, Stream *str,
 				    Stream * /*maskStr*/,
 				    int /*maskWidth*/, int /*maskHeight*/,
 				    GfxImageColorMap * /*maskColorMap*/) {
-  drawImage(state, ref, str, width, height, colorMap, NULL, gFalse);
+  drawImage(state, ref, str, width, height, colorMap, nullptr, gFalse);
 }
 
 #if OPI_SUPPORT

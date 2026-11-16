@@ -388,7 +388,7 @@ static void splashOutBlendLuminosity(SplashColorPtr src, SplashColorPtr dest,
 
 // NB: This must match the GfxBlendMode enum defined in GfxState.h.
 SplashBlendFunc splashOutBlendFuncs[] = {
-  NULL,
+  nullptr,
   &splashOutBlendMultiply,
   &splashOutBlendScreen,
   &splashOutBlendOverlay,
@@ -526,7 +526,7 @@ T3FontCache::T3FontCache(Ref *fontIDA, double m11A, double m12A,
     cacheSets = 1;
   }
   cacheData = (Guchar *)gmallocn_checkoverflow(cacheSets * cacheAssoc, glyphSize);
-  if (cacheData != NULL)
+  if (cacheData)
   {
     cacheTags = (T3FontCacheTag *)gmallocn(cacheSets * cacheAssoc,
 					 sizeof(T3FontCacheTag));
@@ -536,7 +536,7 @@ T3FontCache::T3FontCache(Ref *fontIDA, double m11A, double m12A,
   }
   else
   {
-    cacheTags = NULL;
+    cacheTags = nullptr;
   }
 }
 
@@ -599,23 +599,23 @@ SplashOutputDev::SplashOutputDev(SplashColorMode colorModeA,
   reverseVideo = reverseVideoA;
   splashColorCopy(paperColor, paperColorA);
 
-  xref = NULL;
+  xref = nullptr;
 
   bitmap = new SplashBitmap(1, 1, bitmapRowPad, colorMode,
 			    colorMode != splashModeMono1, bitmapTopDown);
   splash = new Splash(bitmap, vectorAntialias, &screenParams);
   splash->clear(paperColor, 0);
 
-  fontEngine = NULL;
+  fontEngine = nullptr;
 
   nT3Fonts = 0;
-  t3GlyphStack = NULL;
+  t3GlyphStack = nullptr;
 
-  font = NULL;
+  font = nullptr;
   needFontUpdate = gFalse;
-  textClipPath = NULL;
+  textClipPath = nullptr;
 
-  transpGroupStack = NULL;
+  transpGroupStack = nullptr;
 }
 
 void SplashOutputDev::setupScreenParams(double hDPI, double vDPI) {
@@ -765,7 +765,7 @@ void SplashOutputDev::startPage(int /*pageNum*/, GfxState *state) {
   splash->setFillPattern(new SplashSolidColor(color));
   splash->setLineCap(splashLineCapButt);
   splash->setLineJoin(splashLineJoinMiter);
-  splash->setLineDash(NULL, 0, 0);
+  splash->setLineDash(nullptr, 0, 0);
   splash->setMiterLimit(10);
   splash->setFlatness(1);
   // the SA parameter supposedly defaults to false, but Acrobat
@@ -920,7 +920,7 @@ SplashPattern *SplashOutputDev::getColor(GfxGray gray, GfxRGB *rgb) {
     b = rgb->b;
   }
 
-  pattern = NULL; // make gcc happy
+  pattern = nullptr; // make gcc happy
   switch (colorMode) {
   case splashModeMono1:
   case splashModeMono8:
@@ -969,7 +969,7 @@ void SplashOutputDev::doUpdateFont(GfxState *state) {
   GfxFontType fontType;
   SplashOutFontFileID *id;
   SplashFontFile *fontFile;
-  SplashFontSrc *fontsrc = NULL;
+  SplashFontSrc *fontsrc = nullptr;
   FoFiTrueType *ff;
   Ref embRef;
   Object refObj, strObj;
@@ -988,11 +988,11 @@ void SplashOutputDev::doUpdateFont(GfxState *state) {
   int faceIndex = 0;
 
   needFontUpdate = gFalse;
-  font = NULL;
-  fileName = NULL;
-  tmpBuf = NULL;
+  font = nullptr;
+  fileName = nullptr;
+  tmpBuf = nullptr;
   substIdx = -1;
-  dfp = NULL;
+  dfp = nullptr;
 
   if (!(gfxFont = state->getFont())) {
     goto err1;
@@ -1121,7 +1121,7 @@ void SplashOutputDev::doUpdateFont(GfxState *state) {
 	n = 256;
 	delete ff;
       } else {
-	codeToGID = NULL;
+	codeToGID = nullptr;
 	n = 0;
       }
       if (!(fontFile = fontEngine->loadTrueTypeFont(
@@ -1157,7 +1157,7 @@ void SplashOutputDev::doUpdateFont(GfxState *state) {
       break;
     case fontCIDType2:
     case fontCIDType2OT:
-      codeToGID = NULL;
+      codeToGID = nullptr;
       n = 0;
       if (dfp) {
 	// create a CID-to-GID mapping, via Unicode
@@ -1526,7 +1526,7 @@ GBool SplashOutputDev::beginType3Char(GfxState *state, double /*x*/, double /*y*
   // is the glyph in the cache?
   i = (code & (t3Font->cacheSets - 1)) * t3Font->cacheAssoc;
   for (j = 0; j < t3Font->cacheAssoc; ++j) {
-    if (t3Font->cacheTags != NULL) {
+    if (t3Font->cacheTags != nullptr) {
       if ((t3Font->cacheTags[i+j].mru & 0x8000) &&
 	t3Font->cacheTags[i+j].code == code) {
         drawType3Glyph(t3Font, &t3Font->cacheTags[i+j],
@@ -1542,8 +1542,8 @@ GBool SplashOutputDev::beginType3Char(GfxState *state, double /*x*/, double /*y*
   t3GlyphStack = t3gs;
   t3GlyphStack->code = code;
   t3GlyphStack->cache = t3Font;
-  t3GlyphStack->cacheTag = NULL;
-  t3GlyphStack->cacheData = NULL;
+  t3GlyphStack->cacheTag = nullptr;
+  t3GlyphStack->cacheData = nullptr;
 
   return gFalse;
 }
@@ -1696,7 +1696,7 @@ void SplashOutputDev::endTextObject(GfxState * /*state*/) {
   if (textClipPath) {
     splash->clipToPath(textClipPath, gFalse);
     delete textClipPath;
-    textClipPath = NULL;
+    textClipPath = nullptr;
   }
 }
 
@@ -1751,7 +1751,7 @@ void SplashOutputDev::drawImageMask(GfxState *state, Object * /*ref*/, Stream *s
   imgMaskData.y = 0;
 
   splash->fillImageMask(&imageMaskSrc, &imgMaskData, width, height, mat,
-			t3GlyphStack != NULL);
+			t3GlyphStack != nullptr);
   if (inlineImg) {
     while (imgMaskData.y < height) {
       imgMaskData.imgStr->getLine();
@@ -1995,7 +1995,7 @@ void SplashOutputDev::drawImage(GfxState *state, Object * /*ref*/, Stream *str,
 
   // special case for one-channel (monochrome/gray/separation) images:
   // build a lookup table here
-  imgData.lookup = NULL;
+  imgData.lookup = nullptr;
   if (colorMap->getNumPixelComps() == 1) {
     n = 1 << colorMap->getBits();
     switch (colorMode) {
@@ -2239,7 +2239,7 @@ void SplashOutputDev::drawMaskedImage(GfxState *state, Object *ref,
 
     // special case for one-channel (monochrome/gray/separation) images:
     // build a lookup table here
-    imgData.lookup = NULL;
+    imgData.lookup = nullptr;
     if (colorMap->getNumPixelComps() == 1) {
       n = 1 << colorMap->getBits();
       switch (colorMode) {
@@ -2331,7 +2331,7 @@ void SplashOutputDev::drawSoftMaskedImage(GfxState *state, Object * /*ref*/,
 				       maskColorMap->getBits());
   imgMaskData.imgStr->reset();
   imgMaskData.colorMap = maskColorMap;
-  imgMaskData.maskColors = NULL;
+  imgMaskData.maskColors = nullptr;
   imgMaskData.colorMode = splashModeMono8;
   imgMaskData.width = maskWidth;
   imgMaskData.height = maskHeight;
@@ -2363,7 +2363,7 @@ void SplashOutputDev::drawSoftMaskedImage(GfxState *state, Object * /*ref*/,
 				   colorMap->getBits());
   imgData.imgStr->reset();
   imgData.colorMap = colorMap;
-  imgData.maskColors = NULL;
+  imgData.maskColors = nullptr;
   imgData.colorMode = colorMode;
   imgData.width = width;
   imgData.height = height;
@@ -2371,7 +2371,7 @@ void SplashOutputDev::drawSoftMaskedImage(GfxState *state, Object * /*ref*/,
 
   // special case for one-channel (monochrome/gray/separation) images:
   // build a lookup table here
-  imgData.lookup = NULL;
+  imgData.lookup = nullptr;
   if (colorMap->getNumPixelComps() == 1) {
     n = 1 << colorMap->getBits();
     switch (colorMode) {
@@ -2418,7 +2418,7 @@ void SplashOutputDev::drawSoftMaskedImage(GfxState *state, Object * /*ref*/,
   }
   splash->drawImage(&imageSrc, &imgData, srcMode, gFalse, width, height, mat);
 
-  splash->setSoftMask(NULL);
+  splash->setSoftMask(nullptr);
   gfree(imgData.lookup);
   delete imgData.imgStr;
   str->close();
@@ -2702,7 +2702,7 @@ void SplashOutputDev::setSoftMask(GfxState * /*state*/, double * /*bbox*/,
 }
 
 void SplashOutputDev::clearSoftMask(GfxState * /*state*/) {
-  splash->setSoftMask(NULL);
+  splash->setSoftMask(nullptr);
 }
 
 void SplashOutputDev::setPaperColor(SplashColorPtr paperColorA) {
@@ -2778,7 +2778,7 @@ SplashFont *SplashOutputDev::getFont(GString *name, double *textMatA) {
     }
   }
   if (i == 16) {
-    return NULL;
+    return nullptr;
   }
   ref.num = i;
   ref.gen = -1;
@@ -2797,7 +2797,7 @@ SplashFont *SplashOutputDev::getFont(GString *name, double *textMatA) {
       fontFile = fontEngine->loadType1Font(id, fontsrc, winAnsiEncoding);
     } else if (dfp && dfp->kind == displayFontTT) {
       if (!(ff = FoFiTrueType::load(dfp->tt.fileName->getCString()))) {
-	return NULL;
+	return nullptr;
       }
       for (cmap = 0; cmap < ff->getNumCmaps(); ++cmap) {
 	if ((ff->getCmapPlatform(cmap) == 3 &&
@@ -2808,7 +2808,7 @@ SplashFont *SplashOutputDev::getFont(GString *name, double *textMatA) {
       }
       if (cmap == ff->getNumCmaps()) {
 	delete ff;
-	return NULL;
+	return nullptr;
       }
       codeToGID = (Gushort *)gmallocn(256, sizeof(Gushort));
       for (i = 0; i < 256; ++i) {
@@ -2823,7 +2823,7 @@ SplashFont *SplashOutputDev::getFont(GString *name, double *textMatA) {
       fontsrc->setFile(dfp->tt.fileName->getCString(), gFalse);
       fontFile = fontEngine->loadTrueTypeFont(id, fontsrc, codeToGID, 256);
     } else {
-      return NULL;
+      return nullptr;
     }
   }
 

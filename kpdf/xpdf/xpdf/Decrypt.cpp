@@ -1472,14 +1472,14 @@ static GBool makeAES256FileKey(int encRevision, int keyLength,
     memcpy(test + len, userKey->getCString() + 32, 8);
     sha256(test, len + 8, test);
     if (encRevision == 6) {
-      revision6Hash(userPassword, test, NULL);
+      revision6Hash(userPassword, test, nullptr);
     }
     if (!memcmp(test, userKey->getCString(), 32)) {
       memcpy(test, userPassword->getCString(), len);
       memcpy(test + len, userKey->getCString() + 40, 8);
       sha256(test, len + 8, test);
       if (encRevision == 6) {
-        revision6Hash(userPassword, test, NULL);
+        revision6Hash(userPassword, test, nullptr);
       }
       aes256KeyExpansion(&state, test, gTrue);
       memset(state.cbc, 0, sizeof(state.cbc));

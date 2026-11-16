@@ -35,14 +35,14 @@ class Outline;
 class PDFDoc {
 public:
 
-  PDFDoc(GString *fileNameA, GString *ownerPassword = NULL,
-	 GString *userPassword = NULL, void *guiDataA = NULL);
+  PDFDoc(GString *fileNameA, GString *ownerPassword = nullptr,
+	 GString *userPassword = nullptr, void *guiDataA = nullptr);
 #ifdef WIN32
-  PDFDoc(wchar_t *fileNameA, int fileNameLen, GString *ownerPassword = NULL,
-	 GString *userPassword = NULL, void *guiDataA = NULL);
+  PDFDoc(wchar_t *fileNameA, int fileNameLen, GString *ownerPassword = nullptr,
+	 GString *userPassword = nullptr, void *guiDataA = nullptr);
 #endif
-  PDFDoc(BaseStream *strA, GString *ownerPassword = NULL,
-	 GString *userPassword = NULL, void *guiDataA = NULL);
+  PDFDoc(BaseStream *strA, GString *ownerPassword = nullptr,
+	 GString *userPassword = nullptr, void *guiDataA = nullptr);
   ~PDFDoc();
 
   // Was PDF document successfully opened?
@@ -89,23 +89,23 @@ public:
   void displayPage(OutputDev *out, int page,
 		   double hDPI, double vDPI, int rotate,
 		   GBool useMediaBox, GBool crop, GBool printing,
-		   GBool (*abortCheckCbk)(void *data) = NULL,
-		   void *abortCheckCbkData = NULL);
+		   GBool (*abortCheckCbk)(void *data) = nullptr,
+		   void *abortCheckCbkData = nullptr);
 
   // Display a range of pages.
   void displayPages(OutputDev *out, int firstPage, int lastPage,
 		    double hDPI, double vDPI, int rotate,
 		    GBool useMediaBox, GBool crop, GBool printing,
-		    GBool (*abortCheckCbk)(void *data) = NULL,
-		    void *abortCheckCbkData = NULL);
+		    GBool (*abortCheckCbk)(void *data) = nullptr,
+		    void *abortCheckCbkData = nullptr);
 
   // Display part of a page.
   void displayPageSlice(OutputDev *out, int page,
 			double hDPI, double vDPI, int rotate,
 			GBool useMediaBox, GBool crop, GBool printing,
 			int sliceX, int sliceY, int sliceW, int sliceH,
-			GBool (*abortCheckCbk)(void *data) = NULL,
-			void *abortCheckCbkData = NULL);
+			GBool (*abortCheckCbk)(void *data) = nullptr,
+			void *abortCheckCbkData = nullptr);
 
   // Find a page, given its object ID.  Returns page number, or 0 if
   // not found.

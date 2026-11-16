@@ -269,7 +269,7 @@ GfxResources::GfxResources(XRef *xref, Dict *resDict, GfxResources *nextA) {
   if (resDict) {
 
     // build font dictionary
-    fonts = NULL;
+    fonts = nullptr;
     resDict->lookupNF("Font", &obj1);
     if (obj1.isRef()) {
       obj1.fetch(xref, &obj2);
@@ -279,7 +279,7 @@ GfxResources::GfxResources(XRef *xref, Dict *resDict, GfxResources *nextA) {
       }
       obj2.free();
     } else if (obj1.isDict()) {
-      fonts = new GfxFontDict(xref, NULL, obj1.getDict());
+      fonts = new GfxFontDict(xref, nullptr, obj1.getDict());
     }
     obj1.free();
 
@@ -299,7 +299,7 @@ GfxResources::GfxResources(XRef *xref, Dict *resDict, GfxResources *nextA) {
     resDict->lookup("ExtGState", &gStateDict);
 
   } else {
-    fonts = NULL;
+    fonts = nullptr;
     xObjDict.initNull();
     colorSpaceDict.initNull();
     patternDict.initNull();
@@ -332,7 +332,7 @@ GfxFont *GfxResources::lookupFont(char *name) {
     }
   }
   error(-1, "Unknown font tag '%s'", name);
-  return NULL;
+  return nullptr;
 }
 
 GBool GfxResources::lookupXObject(char *name, Object *obj) {
@@ -393,7 +393,7 @@ GfxPattern *GfxResources::lookupPattern(char *name) {
     }
   }
   error(-1, "Unknown pattern '%s'", name);
-  return NULL;
+  return nullptr;
 }
 
 GfxShading *GfxResources::lookupShading(char *name) {
@@ -412,7 +412,7 @@ GfxShading *GfxResources::lookupShading(char *name) {
     }
   }
   error(-1, "Unknown shading '%s'", name);
-  return NULL;
+  return nullptr;
 }
 
 GBool GfxResources::lookupGState(char *name, Object *obj) {
@@ -446,7 +446,7 @@ Gfx::Gfx(XRef *xrefA, OutputDev *outA, int pageNum, Dict *resDict,
   printCommands = globalParams->getPrintCommands();
 
   // start the resource stack
-  res = new GfxResources(xref, resDict, NULL);
+  res = new GfxResources(xref, resDict, nullptr);
 
   // initialize
   out = outA;
@@ -461,7 +461,7 @@ Gfx::Gfx(XRef *xrefA, OutputDev *outA, int pageNum, Dict *resDict,
     baseMatrix[i] = state->getCTM()[i];
   }
   formDepth = 0;
-  parser = NULL;
+  parser = nullptr;
   abortCheckCbk = abortCheckCbkA;
   abortCheckCbkData = abortCheckCbkDataA;
 
@@ -489,7 +489,7 @@ Gfx::Gfx(XRef *xrefA, OutputDev *outA, Dict *resDict,
   printCommands = globalParams->getPrintCommands();
 
   // start the resource stack
-  res = new GfxResources(xref, resDict, NULL);
+  res = new GfxResources(xref, resDict, nullptr);
 
   // initialize
   out = outA;
@@ -501,7 +501,7 @@ Gfx::Gfx(XRef *xrefA, OutputDev *outA, Dict *resDict,
     baseMatrix[i] = state->getCTM()[i];
   }
   formDepth = 0;
-  parser = NULL;
+  parser = nullptr;
   abortCheckCbk = abortCheckCbkA;
   abortCheckCbkData = abortCheckCbkDataA;
 
@@ -554,7 +554,7 @@ void Gfx::display(Object *obj, GBool topLevel) {
   parser = new Parser(xref, new Lexer(xref, obj), gFalse);
   go(topLevel);
   delete parser;
-  parser = NULL;
+  parser = nullptr;
 }
 
 void Gfx::go(GBool topLevel) {
@@ -709,7 +709,7 @@ Operator *Gfx::findOp(char *name) {
       a = b = m;
   }
   if (cmp != 0)
-    return NULL;
+    return nullptr;
   return &opTab[a];
 }
 
@@ -764,7 +764,7 @@ void Gfx::opSetDash(Object args[], int /*numArgs*/) {
   a = args[0].getArray();
   length = a->getLength();
   if (length == 0) {
-    dash = NULL;
+    dash = nullptr;
   } else {
     dash = (double *)gmallocn(length, sizeof(double));
     for (i = 0; i < length; ++i) {
@@ -877,7 +877,7 @@ void Gfx::opSetExtGState(Object args[], int /*numArgs*/) {
   }
   if (obj2.isName("Default") ||
       obj2.isName("Identity")) {
-    funcs[0] = funcs[1] = funcs[2] = funcs[3] = NULL;
+    funcs[0] = funcs[1] = funcs[2] = funcs[3] = nullptr;
     state->setTransfer(funcs);
     out->updateTransfer(state);
   } else if (obj2.isArray() && obj2.arrayGetLength() == 4) {
@@ -895,7 +895,7 @@ void Gfx::opSetExtGState(Object args[], int /*numArgs*/) {
     }
   } else if (obj2.isName() || obj2.isDict() || obj2.isStream()) {
     if ((funcs[0] = Function::parse(&obj2))) {
-      funcs[1] = funcs[2] = funcs[3] = NULL;
+      funcs[1] = funcs[2] = funcs[3] = nullptr;
       state->setTransfer(funcs);
       out->updateTransfer(state);
     }
@@ -915,7 +915,7 @@ void Gfx::opSetExtGState(Object args[], int /*numArgs*/) {
 	alpha = gFalse;
       }
       obj3.free();
-      funcs[0] = NULL;
+      funcs[0] = nullptr;
       if (!obj2.dictLookup("TR", &obj3)->isNull()) {
 	funcs[0] = Function::parse(&obj3);
 	if (funcs[0]->getInputSize() != 1 ||
@@ -923,7 +923,7 @@ void Gfx::opSetExtGState(Object args[], int /*numArgs*/) {
 	  error(getPos(),
 		"Invalid transfer function in soft mask in ExtGState");
 	  delete funcs[0];
-	  funcs[0] = NULL;
+	  funcs[0] = nullptr;
 	}
       }
       obj3.free();
@@ -942,7 +942,7 @@ void Gfx::opSetExtGState(Object args[], int /*numArgs*/) {
       obj3.free();
       if (obj2.dictLookup("G", &obj3)->isStream()) {
 	if (obj3.streamGetDict()->lookup("Group", &obj4)->isDict()) {
-	  blendingColorSpace = NULL;
+	  blendingColorSpace = nullptr;
 	  isolated = knockout = gFalse;
 	  if (!obj4.dictLookup("CS", &obj5)->isNull()) {
 	    blendingColorSpace = GfxColorSpace::parse(&obj5);
@@ -1043,7 +1043,7 @@ void Gfx::doSoftMask(Object *str, GBool alpha,
 
   // get resources
   dict->lookup("Resources", &obj1);
-  resDict = obj1.isDict() ? obj1.getDict() : (Dict *)NULL;
+  resDict = obj1.isDict() ? obj1.getDict() : (Dict *)nullptr;
 
   // draw it
   ++formDepth;
@@ -1068,7 +1068,7 @@ void Gfx::opSetRenderingIntent(Object * /*args[]*/, int /*numArgs*/) {
 void Gfx::opSetFillGray(Object args[], int /*numArgs*/) {
   GfxColor color;
 
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   state->setFillColorSpace(new GfxDeviceGrayColorSpace());
   out->updateFillColorSpace(state);
   color.c[0] = dblToCol(args[0].getNum());
@@ -1079,7 +1079,7 @@ void Gfx::opSetFillGray(Object args[], int /*numArgs*/) {
 void Gfx::opSetStrokeGray(Object args[], int /*numArgs*/) {
   GfxColor color;
 
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   state->setStrokeColorSpace(new GfxDeviceGrayColorSpace());
   out->updateStrokeColorSpace(state);
   color.c[0] = dblToCol(args[0].getNum());
@@ -1091,7 +1091,7 @@ void Gfx::opSetFillCMYKColor(Object args[], int /*numArgs*/) {
   GfxColor color;
   int i;
 
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   state->setFillColorSpace(new GfxDeviceCMYKColorSpace());
   out->updateFillColorSpace(state);
   for (i = 0; i < 4; ++i) {
@@ -1105,7 +1105,7 @@ void Gfx::opSetStrokeCMYKColor(Object args[], int /*numArgs*/) {
   GfxColor color;
   int i;
 
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   state->setStrokeColorSpace(new GfxDeviceCMYKColorSpace());
   out->updateStrokeColorSpace(state);
   for (i = 0; i < 4; ++i) {
@@ -1119,7 +1119,7 @@ void Gfx::opSetFillRGBColor(Object args[], int /*numArgs*/) {
   GfxColor color;
   int i;
 
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   state->setFillColorSpace(new GfxDeviceRGBColorSpace());
   out->updateFillColorSpace(state);
   for (i = 0; i < 3; ++i) {
@@ -1133,7 +1133,7 @@ void Gfx::opSetStrokeRGBColor(Object args[], int /*numArgs*/) {
   GfxColor color;
   int i;
 
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   state->setStrokeColorSpace(new GfxDeviceRGBColorSpace());
   out->updateStrokeColorSpace(state);
   for (i = 0; i < 3; ++i) {
@@ -1148,7 +1148,7 @@ void Gfx::opSetFillColorSpace(Object args[], int /*numArgs*/) {
   GfxColorSpace *colorSpace;
   GfxColor color;
 
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   res->lookupColorSpace(args[0].getName(), &obj);
   if (obj.isNull()) {
     colorSpace = GfxColorSpace::parse(&args[0]);
@@ -1172,7 +1172,7 @@ void Gfx::opSetStrokeColorSpace(Object args[], int /*numArgs*/) {
   GfxColorSpace *colorSpace;
   GfxColor color;
 
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   res->lookupColorSpace(args[0].getName(), &obj);
   if (obj.isNull()) {
     colorSpace = GfxColorSpace::parse(&args[0]);
@@ -1199,7 +1199,7 @@ void Gfx::opSetFillColor(Object args[], int numArgs) {
     error(getPos(), "Incorrect number of arguments in 'sc' command");
     return;
   }
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   for (i = 0; i < numArgs; ++i) {
     color.c[i] = dblToCol(args[i].getNum());
   }
@@ -1215,7 +1215,7 @@ void Gfx::opSetStrokeColor(Object args[], int numArgs) {
     error(getPos(), "Incorrect number of arguments in 'SC' command");
     return;
   }
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   for (i = 0; i < numArgs; ++i) {
     color.c[i] = dblToCol(args[i].getNum());
   }
@@ -1254,7 +1254,7 @@ void Gfx::opSetFillColorN(Object args[], int numArgs) {
       error(getPos(), "Incorrect number of arguments in 'scn' command");
       return;
     }
-    state->setFillPattern(NULL);
+    state->setFillPattern(nullptr);
     for (i = 0; i < numArgs && i < gfxColorMaxComps; ++i) {
       if (args[i].isNum()) {
 	color.c[i] = dblToCol(args[i].getNum());
@@ -1297,7 +1297,7 @@ void Gfx::opSetStrokeColorN(Object args[], int numArgs) {
       error(getPos(), "Incorrect number of arguments in 'SCN' command");
       return;
     }
-    state->setStrokePattern(NULL);
+    state->setStrokePattern(nullptr);
     for (i = 0; i < numArgs && i < gfxColorMaxComps; ++i) {
       if (args[i].isNum()) {
 	color.c[i] = dblToCol(args[i].getNum());
@@ -1672,9 +1672,9 @@ void Gfx::doTilingPatternFill(GfxTilingPattern *tPat,
     state->setStrokeColorSpace(new GfxDeviceGrayColorSpace());
     out->updateStrokeColorSpace(state);
   }
-  state->setFillPattern(NULL);
+  state->setFillPattern(nullptr);
   out->updateFillColor(state);
-  state->setStrokePattern(NULL);
+  state->setStrokePattern(nullptr);
   out->updateStrokeColor(state);
   if (!stroke) {
     state->setLineWidth(0);
@@ -3343,7 +3343,7 @@ void Gfx::opXObject(Object args[], int /*numArgs*/) {
   } else if (obj2.isName("PS")) {
     obj1.streamGetDict()->lookup("Level1", &obj3);
     out->psXObject(obj1.getStream(),
-		   obj3.isStream() ? obj3.getStream() : (Stream *)NULL);
+		   obj3.isStream() ? obj3.getStream() : (Stream *)nullptr);
   } else if (obj2.isName()) {
     error(getPos(), "Unknown XObject subtype '%s'", obj2.getName());
   } else {
@@ -3492,7 +3492,7 @@ void Gfx::doImage(Object *ref, Stream *str, GBool inlineImg) {
     } else if (csMode == streamCSDeviceCMYK) {
       colorSpace = new GfxDeviceCMYKColorSpace();
     } else {
-      colorSpace = NULL;
+      colorSpace = nullptr;
     }
     obj1.free();
     if (!colorSpace) {
@@ -3512,10 +3512,10 @@ void Gfx::doImage(Object *ref, Stream *str, GBool inlineImg) {
 
     // get the mask
     haveColorKeyMask = haveExplicitMask = haveSoftMask = gFalse;
-    maskStr = NULL; // make gcc happy
+    maskStr = nullptr; // make gcc happy
     maskWidth = maskHeight = 0; // make gcc happy
     maskInvert = gFalse; // make gcc happy
-    maskColorMap = NULL; // make gcc happy
+    maskColorMap = nullptr; // make gcc happy
     dict->lookup("Mask", &maskObj);
     dict->lookup("SMask", &smaskObj);
     if (smaskObj.isStream()) {
@@ -3662,7 +3662,7 @@ void Gfx::doImage(Object *ref, Stream *str, GBool inlineImg) {
 			   maskStr, maskWidth, maskHeight, maskInvert);
     } else {
       out->drawImage(state, ref, str, width, height, colorMap,
-		     haveColorKeyMask ? maskColors : (int *)NULL, inlineImg);
+		     haveColorKeyMask ? maskColors : (int *)nullptr, inlineImg);
     }
     delete colorMap;
 
@@ -3740,11 +3740,11 @@ void Gfx::doForm(Object *str) {
 
   // get resources
   dict->lookup("Resources", &resObj);
-  resDict = resObj.isDict() ? resObj.getDict() : (Dict *)NULL;
+  resDict = resObj.isDict() ? resObj.getDict() : (Dict *)nullptr;
 
   // check for a transparency group
   transpGroup = isolated = knockout = gFalse;
-  blendingColorSpace = NULL;
+  blendingColorSpace = nullptr;
   if (dict->lookup("Group", &obj1)->isDict()) {
     if (obj1.dictLookup("S", &obj2)->isName("Transparency")) {
       transpGroup = gTrue;
@@ -3882,7 +3882,7 @@ void Gfx::opBeginImage(Object * /*args[]*/, int /*numArgs*/) {
 
   // display the image
   if (str) {
-    doImage(NULL, str, gTrue);
+    doImage(nullptr, str, gTrue);
   
     // skip 'EI' tag
     c1 = str->getUndecodedStream()->getChar();
@@ -3924,7 +3924,7 @@ Stream *Gfx::buildImageStream() {
     error(getPos(), "End of file in inline image");
     obj.free();
     dict.free();
-    return NULL;
+    return nullptr;
   }
   obj.free();
 
@@ -4114,7 +4114,7 @@ void Gfx::drawAnnot(Object *str, AnnotBorderStyle *borderStyle,
 
     // get resources
     dict->lookup("Resources", &resObj);
-    resDict = resObj.isDict() ? resObj.getDict() : (Dict *)NULL;
+    resDict = resObj.isDict() ? resObj.getDict() : (Dict *)nullptr;
 
     // draw it
     doForm1(str, resDict, m, bbox);
@@ -4125,7 +4125,7 @@ void Gfx::drawAnnot(Object *str, AnnotBorderStyle *borderStyle,
   // draw the border
   if (borderStyle && borderStyle->getWidth() > 0) {
     if (state->getStrokeColorSpace()->getMode() != csDeviceRGB) {
-      state->setStrokePattern(NULL);
+      state->setStrokePattern(nullptr);
       state->setStrokeColorSpace(new GfxDeviceRGBColorSpace());
       out->updateStrokeColorSpace(state);
     }

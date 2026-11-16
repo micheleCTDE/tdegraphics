@@ -81,8 +81,8 @@ ObjectStream::ObjectStream(XRef *xref, int objStrNumA) {
 
   objStrNum = objStrNumA;
   nObjects = 0;
-  objs = NULL;
-  objNums = NULL;
+  objs = nullptr;
+  objNums = nullptr;
   ok = gFalse;
 
   if (!xref->fetch(objStrNum, 0, &objStr)->isStream()) {
@@ -208,10 +208,10 @@ XRef::XRef(BaseStream *strA) {
   ok = gTrue;
   errCode = errNone;
   size = 0;
-  entries = NULL;
-  streamEnds = NULL;
+  entries = nullptr;
+  streamEnds = nullptr;
   streamEndsLen = 0;
-  objStr = NULL;
+  objStr = nullptr;
 
   encrypted = gFalse;
   permFlags = defPermFlags;
@@ -314,8 +314,8 @@ GBool XRef::readXRef(Guint *pos) {
 
   // start up a parser, parse one token
   obj.initNull();
-  parser = new Parser(NULL,
-	     new Lexer(NULL,
+  parser = new Parser(nullptr,
+	     new Lexer(nullptr,
 	       str->makeSubStream(start + *pos, gFalse, 0, &obj)),
 	     gTrue);
   parser->getObj(&obj);
@@ -656,7 +656,7 @@ GBool XRef::constructXRef() {
 
   gfree(entries);
   size = 0;
-  entries = NULL;
+  entries = nullptr;
 
   error(-1, "PDF file is damaged - attempting to reconstruct xref table...");
   gotRoot = gFalse;
@@ -676,8 +676,8 @@ GBool XRef::constructXRef() {
     // got trailer dictionary
     if (!strncmp(p, "trailer", 7)) {
       obj.initNull();
-      parser = new Parser(NULL,
-		 new Lexer(NULL,
+      parser = new Parser(nullptr,
+		 new Lexer(nullptr,
 		   str->makeSubStream(pos + 7, gFalse, 0, &obj)),
 		 gFalse);
       parser->getObj(&newTrailerDict);
@@ -831,7 +831,7 @@ Object *XRef::fetch(int num, int gen, Object *obj) {
       delete parser;
       goto err;
     }
-    parser->getObj(obj, encrypted ? fileKey : (Guchar *)NULL,
+    parser->getObj(obj, encrypted ? fileKey : nullptr,
 		   encAlgorithm, keyLength, num, gen);
     obj1.free();
     obj2.free();
@@ -850,7 +850,7 @@ Object *XRef::fetch(int num, int gen, Object *obj) {
       objStr = new ObjectStream(this, e->offset);
       if (!objStr->isOk()) {
 	delete objStr;
-	objStr = NULL;
+	objStr = nullptr;
 	goto err;
       }
     }

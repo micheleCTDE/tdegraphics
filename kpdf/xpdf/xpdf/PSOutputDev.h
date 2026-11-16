@@ -124,8 +124,8 @@ public:
 			       int rotate, GBool useMediaBox, GBool crop,
 			       int sliceX, int sliceY, int sliceW, int sliceH,
 			       GBool printing, Catalog *catalog,
-			       GBool (*abortCheckCbk)(void *data) = NULL,
-			       void *abortCheckCbkData = NULL);
+			       GBool (*abortCheckCbk)(void *data) = nullptr,
+			       void *abortCheckCbkData = nullptr);
 
   // Start a page.
   virtual void startPage(int pageNum, GfxState *state);

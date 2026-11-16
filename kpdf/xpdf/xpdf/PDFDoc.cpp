@@ -57,12 +57,12 @@ PDFDoc::PDFDoc(GString *fileNameA, GString *ownerPassword,
 
   guiData = guiDataA;
 
-  file = NULL;
-  str = NULL;
-  xref = NULL;
-  catalog = NULL;
+  file = nullptr;
+  str = nullptr;
+  xref = nullptr;
+  catalog = nullptr;
 #ifndef DISABLE_OUTLINE
-  outline = NULL;
+  outline = nullptr;
 #endif
 
   fileName = fileNameA;
@@ -70,7 +70,7 @@ PDFDoc::PDFDoc(GString *fileNameA, GString *ownerPassword,
 
 
   // try to open file
-  fileName2 = NULL;
+  fileName2 = nullptr;
 #ifdef VMS
   if (!(file = fopen(fileName1->getCString(), "rb", "ctx=stm"))) {
     error(-1, "Couldn't open file '%s'", fileName1->getCString());
@@ -114,12 +114,12 @@ PDFDoc::PDFDoc(wchar_t *fileNameA, int fileNameLen, GString *ownerPassword,
 
   guiData = guiDataA;
 
-  file = NULL;
-  str = NULL;
-  xref = NULL;
-  catalog = NULL;
+  file = nullptr;
+  str = nullptr;
+  xref = nullptr;
+  catalog = nullptr;
 #ifndef DISABLE_OUTLINE
-  outline = NULL;
+  outline = nullptr;
 #endif
 
   //~ file name should be stored in Unicode (?)
@@ -165,14 +165,14 @@ PDFDoc::PDFDoc(BaseStream *strA, GString *ownerPassword,
   if (strA->getFileName()) {
     fileName = strA->getFileName()->copy();
   } else {
-    fileName = NULL;
+    fileName = nullptr;
   }
-  file = NULL;
+  file = nullptr;
   str = strA;
-  xref = NULL;
-  catalog = NULL;
+  xref = nullptr;
+  catalog = nullptr;
 #ifndef DISABLE_OUTLINE
-  outline = NULL;
+  outline = nullptr;
 #endif
   ok = setup(ownerPassword, userPassword);
 }

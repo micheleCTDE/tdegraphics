@@ -63,7 +63,7 @@ CMap *CMap::parse(CMapCache *cache, GString *collectionA,
 
     error(-1, "Couldn't find '%s' CMap file for '%s' collection",
 	  cMapNameA->getCString(), collectionA->getCString());
-    return NULL;
+    return nullptr;
   }
 
   cmap = new CMap(collectionA->copy(), cMapNameA->copy());
@@ -177,7 +177,7 @@ CMap::CMap(GString *collectionA, GString *cMapNameA, int wModeA) {
   collection = collectionA;
   cMapName = cMapNameA;
   wMode = wModeA;
-  vector = NULL;
+  vector = nullptr;
   refCnt = 1;
 #if MULTITHREADED
   gInitMutex(&mutex);
@@ -360,7 +360,7 @@ CMapCache::CMapCache() {
   int i;
 
   for (i = 0; i < cMapCacheSize; ++i) {
-    cache[i] = NULL;
+    cache[i] = nullptr;
   }
 }
 
@@ -404,5 +404,5 @@ CMap *CMapCache::getCMap(GString *collection, GString *cMapName) {
     cmap->incRefCnt();
     return cmap;
   }
-  return NULL;
+  return nullptr;
 }

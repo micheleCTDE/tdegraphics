@@ -97,9 +97,9 @@ Annot::Annot(XRef *xrefA, Dict * /*acroForm*/, Dict *dict, Ref *refA) {
   ok = gTrue;
   xref = xrefA;
   ref = *refA;
-  type = NULL;
-  appearBuf = NULL;
-  borderStyle = NULL;
+  type = nullptr;
+  appearBuf = nullptr;
+  borderStyle = nullptr;
 
   //----- parse the type
 
@@ -154,7 +154,7 @@ Annot::Annot(XRef *xrefA, Dict * /*acroForm*/, Dict *dict, Ref *refA) {
 
   borderType = annotBorderSolid;
   borderWidth = 1;
-  borderDash = NULL;
+  borderDash = nullptr;
   borderDashLength = 0;
   borderR = 0;
   borderG = 0;
@@ -307,7 +307,7 @@ void Annot::generateFieldAppearance(Dict *field, Dict *annot, Dict *acroForm) {
   if (annot->lookup("MK", &mkObj)->isDict()) {
     mkDict = mkObj.getDict();
   } else {
-    mkDict = NULL;
+    mkDict = nullptr;
   }
 
   // draw the background
@@ -436,9 +436,9 @@ void Annot::generateFieldAppearance(Dict *field, Dict *annot, Dict *acroForm) {
 
   // build the font dictionary
   if (drObj.isDict() && drObj.dictLookup("Font", &obj1)->isDict()) {
-    fontDict = new GfxFontDict(xref, NULL, obj1.getDict());
+    fontDict = new GfxFontDict(xref, nullptr, obj1.getDict());
   } else {
-    fontDict = NULL;
+    fontDict = nullptr;
   }
   obj1.free();
 
@@ -450,13 +450,13 @@ void Annot::generateFieldAppearance(Dict *field, Dict *annot, Dict *acroForm) {
   if (obj1.isString()) {
     da = obj1.getString()->copy();
   } else {
-    da = NULL;
+    da = nullptr;
   }
   obj1.free();
 
   // draw the field contents
   if (ftObj.isName("Btn")) {
-    caption = NULL;
+    caption = nullptr;
     if (mkDict) {
       if (mkDict->lookup("CA", &obj1)->isString()) {
 	caption = obj1.getString()->copy();
@@ -554,7 +554,7 @@ void Annot::generateFieldAppearance(Dict *field, Dict *annot, Dict *acroForm) {
 	// get the option text
 	text = (GString **)gmallocn(nOptions, sizeof(GString *));
 	for (i = 0; i < nOptions; ++i) {
-	  text[i] = NULL;
+	  text[i] = nullptr;
 	  obj1.arrayGet(i, &obj2);
 	  if (obj2.isString()) {
 	    text[i] = obj2.getString()->copy();
@@ -735,7 +735,7 @@ void Annot::drawText(GString *text, GString *da, GfxFontDict *fontDict,
       }
     }
   } else {
-    daToks = NULL;
+    daToks = nullptr;
   }
 
   // force ZapfDingbats
@@ -751,7 +751,7 @@ void Annot::drawText(GString *text, GString *da, GfxFontDict *fontDict,
   }
 
   // get the font and font size
-  font = NULL;
+  font = nullptr;
   fontSize = 0;
   if (tfPos >= 0) {
     tok = (GString *)daToks->get(tfPos);
@@ -1095,11 +1095,11 @@ void Annot::drawListBox(GString **text, GBool *selection,
       }
     }
   } else {
-    daToks = NULL;
+    daToks = nullptr;
   }
 
   // get the font and font size
-  font = NULL;
+  font = nullptr;
   fontSize = 0;
   if (tfPos >= 0) {
     tok = (GString *)daToks->get(tfPos);
@@ -1423,7 +1423,7 @@ void Annot::draw(Gfx *gfx, GBool printing) {
   // draw the appearance stream
   isLink = type && !type->cmp("Link");
   appearance.fetch(xref, &obj);
-  gfx->drawAnnot(&obj, isLink ? borderStyle : (AnnotBorderStyle *)NULL,
+  gfx->drawAnnot(&obj, isLink ? borderStyle : (AnnotBorderStyle *)nullptr,
 		 xMin, yMin, xMax, yMax);
   obj.free();
 }
@@ -1440,12 +1440,12 @@ Annots::Annots(XRef *xref, Catalog *catalog, Object *annotsObj) {
   int size;
   int i;
 
-  annots = NULL;
+  annots = nullptr;
   size = 0;
   nAnnots = 0;
 
   acroForm = catalog->getAcroForm()->isDict() ?
-               catalog->getAcroForm()->getDict() : NULL;
+               catalog->getAcroForm()->getDict() : nullptr;
   if (annotsObj->isArray()) {
     for (i = 0; i < annotsObj->arrayGetLength(); ++i) {
       if (annotsObj->arrayGetNF(i, &obj1)->isRef()) {
@@ -1496,7 +1496,7 @@ void Annots::generateAppearances(Dict *acroForm) {
 	ref.num = ref.gen = -1;
       }
       if (obj2.isDict()) {
-	scanFieldAppearances(obj2.getDict(), &ref, NULL, acroForm);
+	scanFieldAppearances(obj2.getDict(), &ref, nullptr, acroForm);
       }
       obj2.free();
     }
@@ -1552,5 +1552,5 @@ Annot *Annots::findAnnot(Ref *ref) {
       return annots[i];
     }
   }
-  return NULL;
+  return nullptr;
 }

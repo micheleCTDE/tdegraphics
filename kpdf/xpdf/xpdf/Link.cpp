@@ -32,7 +32,7 @@ LinkAction *LinkAction::parseDest(Object *obj) {
   action = new LinkGoTo(obj);
   if (!action->isOk()) {
     delete action;
-    return NULL;
+    return nullptr;
   }
   return action;
 }
@@ -43,7 +43,7 @@ LinkAction *LinkAction::parseAction(Object *obj, GString *baseURI) {
 
   if (!obj->isDict()) {
     error(-1, "Bad annotation action");
-    return NULL;
+    return nullptr;
   }
 
   obj->dictLookup("S", &obj2);
@@ -93,14 +93,14 @@ LinkAction *LinkAction::parseAction(Object *obj, GString *baseURI) {
   // action is missing or wrong type
   } else {
     error(-1, "Bad annotation action");
-    action = NULL;
+    action = nullptr;
   }
 
   obj2.free();
 
   if (action && !action->isOk()) {
     delete action;
-    return NULL;
+    return nullptr;
   }
   return action;
 }
@@ -109,7 +109,7 @@ GString *LinkAction::getFileSpecName(Object *fileSpecObj) {
   GString *name;
   Object obj1;
 
-  name = NULL;
+  name = nullptr;
 
   // string
   if (fileSpecObj->isString()) {
@@ -414,8 +414,8 @@ LinkDest::LinkDest(LinkDest *dest) {
 //------------------------------------------------------------------------
 
 LinkGoTo::LinkGoTo(Object *destObj) {
-  dest = NULL;
-  namedDest = NULL;
+  dest = nullptr;
+  namedDest = nullptr;
 
   // named destination
   if (destObj->isName()) {
@@ -428,7 +428,7 @@ LinkGoTo::LinkGoTo(Object *destObj) {
     dest = new LinkDest(destObj->getArray());
     if (!dest->isOk()) {
       delete dest;
-      dest = NULL;
+      dest = nullptr;
     }
 
   // error
@@ -449,8 +449,8 @@ LinkGoTo::~LinkGoTo() {
 //------------------------------------------------------------------------
 
 LinkGoToR::LinkGoToR(Object *fileSpecObj, Object *destObj) {
-  dest = NULL;
-  namedDest = NULL;
+  dest = nullptr;
+  namedDest = nullptr;
 
   // get file name
   fileName = getFileSpecName(fileSpecObj);
@@ -466,7 +466,7 @@ LinkGoToR::LinkGoToR(Object *fileSpecObj, Object *destObj) {
     dest = new LinkDest(destObj->getArray());
     if (!dest->isOk()) {
       delete dest;
-      dest = NULL;
+      dest = nullptr;
     }
 
   // error
@@ -492,8 +492,8 @@ LinkGoToR::~LinkGoToR() {
 LinkLaunch::LinkLaunch(Object *actionObj) {
   Object obj1, obj2;
 
-  fileName = NULL;
-  params = NULL;
+  fileName = nullptr;
+  params = nullptr;
 
   if (actionObj->isDict()) {
     if (!actionObj->dictLookup("F", &obj1)->isNull()) {
@@ -548,7 +548,7 @@ LinkURI::LinkURI(Object *uriObj, GString *baseURI) {
   int n;
   char c;
 
-  uri = NULL;
+  uri = nullptr;
   if (uriObj->isString()) {
     uri2 = uriObj->getString()->copy();
     if (baseURI && baseURI->getLength() > 0) {
@@ -588,7 +588,7 @@ LinkURI::~LinkURI() {
 //------------------------------------------------------------------------
 
 LinkNamed::LinkNamed(Object *nameObj) {
-  name = NULL;
+  name = nullptr;
   if (nameObj->isName()) {
     name = new GString(nameObj->getName());
   }
@@ -606,7 +606,7 @@ LinkNamed::~LinkNamed() {
 
 LinkMovie::LinkMovie(Object *annotObj, Object *titleObj) {
   annotRef.num = -1;
-  title = NULL;
+  title = nullptr;
   if (annotObj->isRef()) {
     annotRef = annotObj->getRef();
   } else if (titleObj->isString()) {
@@ -642,7 +642,7 @@ Link::Link(Dict *dict, GString *baseURI) {
   Object obj1, obj2;
   double t;
 
-  action = NULL;
+  action = nullptr;
   ok = gFalse;
 
   // get rectangle
@@ -728,7 +728,7 @@ Links::Links(Object *annots, GString *baseURI) {
   int size;
   int i;
 
-  links = NULL;
+  links = nullptr;
   size = 0;
   numLinks = 0;
 
@@ -770,7 +770,7 @@ LinkAction *Links::find(double x, double y) {
       return links[i]->getAction();
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 GBool Links::onLink(double x, double y) {
