@@ -19,6 +19,7 @@
 */
 
 #include <kcursor.h>
+#include <tdeapplication.h>
 #include <tdepopupmenu.h>
 #include <kxmlguifactory.h>
 #include "ksvg_widget.moc"
@@ -234,7 +235,9 @@ void KSVGWidget::mouseReleaseEvent(TQMouseEvent *event)
 
 void KSVGWidget::keyPressEvent(TQKeyEvent *ke)
 {
-	if(ke->stateAfter() & TQt::ControlButton)
+	Q_UNUSED(ke);
+
+	if(TDEApplication::keyboardMouseState() & TQt::ControlButton)
 	{
 		setCursor(KCursor::sizeAllCursor());
 		return;

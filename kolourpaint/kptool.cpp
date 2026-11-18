@@ -1351,36 +1351,18 @@ void kpTool::keyUpdateModifierState (TQKeyEvent *e)
 #if DEBUG_KP_TOOL && 0
     kdDebug () << "kpTool::updateModifierState() e->key=" << e->key () << endl;
     kdDebug () << "\tshift="
-               << (e->stateAfter () & TQt::ShiftButton)
+               << (e->state () & TQt::ShiftButton)
                << " control="
-               << (e->stateAfter () & TQt::ControlButton)
+               << (e->state () & TQt::ControlButton)
                << " alt="
-               << (e->stateAfter () & TQt::AltButton)
+               << (e->state () & TQt::AltButton)
                << endl;
 #endif
-    if (e->key () & (TQt::Key_Alt | TQt::Key_Shift | TQt::Key_Control))
-    {
-    #if DEBUG_KP_TOOL && 0
-        kdDebug () << "\t\tmodifier changed - use e's claims" << endl;
-    #endif
-        setShiftPressed (e->stateAfter () & TQt::ShiftButton);
-        setControlPressed (e->stateAfter () & TQt::ControlButton);
-        setAltPressed (e->stateAfter () & TQt::AltButton);
-    }
-    else
-    {
-    #if DEBUG_KP_TOOL && 0
-        kdDebug () << "\t\tmodifiers not changed - figure out the truth" << endl;
-    #endif
-        uint keyState = TDEApplication::keyboardModifiers ();
 
-        setShiftPressed (keyState & TDEApplication::ShiftModifier);
-        setControlPressed (keyState & TDEApplication::ControlModifier);
-
-        // TODO: Can't do much about ALT - unless it's always TDEApplication::Modifier1?
-        //       Ditto for everywhere else where I set SHIFT & CTRL but not alt.
-        setAltPressed (e->stateAfter () & TQt::AltButton);
-    }
+    const TQt::ButtonState modState = TDEApplication::keyboardMouseState ();
+    setShiftPressed (modState & TQt::ShiftButton);
+    setControlPressed (modState & TQt::ControlButton);
+    setAltPressed (modState & TQt::AltButton);
 }
 
 
