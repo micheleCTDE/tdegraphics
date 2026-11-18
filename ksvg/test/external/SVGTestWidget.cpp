@@ -11,6 +11,7 @@
 #include "KSVGCanvas.h"
 #include "CanvasItem.h"
 #include <kcursor.h>
+#include <tdeapplication.h>
 
 using namespace KSVG;
 
@@ -169,7 +170,9 @@ void SVGTestWidget::mouseReleaseEvent(TQMouseEvent *event)
 
 void SVGTestWidget::keyPressEvent(TQKeyEvent *event)
 {
-	if(event->stateAfter() & TQMouseEvent::ControlButton)
+	Q_UNUSED(event);
+
+	if(TDEApplication::keyboardMouseState() & TQt::ControlButton)
 	{
 		setCursor(KCursor::sizeAllCursor());
 		return;
