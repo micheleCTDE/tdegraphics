@@ -638,8 +638,8 @@ GMonitor::wait(unsigned long timeout)
 #define DCETHREADS
 #define pthread_key_create pthread_keycreate
 #else
-#define pthread_mutexattr_default  NULL
-#define pthread_condattr_default   NULL
+#define pthread_mutexattr_default  nullptr
+#define pthread_condattr_default   nullptr
 #endif
 
 
