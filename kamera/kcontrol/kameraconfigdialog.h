@@ -37,7 +37,7 @@ class KameraConfigDialog : public KDialogBase
   
 public:
 	KameraConfigDialog(Camera *camera, CameraWidget *widget,
-			   TQWidget *parent = 0, const char *name = 0);
+			   TQWidget *parent = nullptr, const char *name = nullptr);
 
 private slots:
 	void slotOk();

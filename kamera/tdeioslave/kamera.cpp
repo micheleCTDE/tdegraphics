@@ -93,7 +93,7 @@ m_camera(nullptr)
 {
 	// attempt to initialize libgphoto2 and chosen camera (requires locking)
 	// (will init m_camera, since the m_camera's configuration is empty)
-	m_camera = 0;
+	m_camera = nullptr;
 	m_file = nullptr;
 	m_config = new KSimpleConfig(KProtocolInfo::config("camera"));
 	m_context = gp_context_new();

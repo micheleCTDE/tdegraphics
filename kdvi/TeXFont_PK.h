@@ -13,7 +13,7 @@ class TeXFont_PK : public TeXFont {
   glyph* getGlyph(TQ_UINT16 character, bool generateCharacterPixmap=false, const TQColor& color=TQt::black);
 
  private:
-  FILE         *file;		// open font file or NULL
+  FILE         *file;		// open font file or nullptr
   class bitmap *characterBitmaps[TeXFontDefinition::max_num_of_chars_in_font];
 
   // For use by PK-decryption routines. I don't understand what these

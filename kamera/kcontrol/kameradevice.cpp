@@ -54,7 +54,7 @@ extern "C" {
 static const int INDEX_NONE= 0;
 static const int INDEX_SERIAL = 1;
 static const int INDEX_USB= 3;
-static GPContext *glob_context = 0;
+static GPContext *glob_context = nullptr;
 
 KCamera::KCamera(const TQString &name, const TQString &path)
 {
@@ -189,7 +189,7 @@ bool KCamera::test()
 {
 	// TODO: Make testing non-blocking (maybe via TDEIO?)
 	// Currently, a failed serial test times out at about 30 sec.
-	return camera() != 0;
+	return camera();
 }
 
 void KCamera::load(TDEConfig *config)
@@ -298,7 +298,7 @@ KameraDeviceSelectDialog::KameraDeviceSelectDialog(TQWidget *parent, KCamera *de
 	m_modelSel->setSizePolicy(TQSizePolicy(TQSizePolicy::Maximum,
 		TQSizePolicy::Preferred));
 
-	TQVBoxLayout *rightLayout = new TQVBoxLayout(0L, 0, KDialog::spacingHint());
+	TQVBoxLayout *rightLayout = new TQVBoxLayout(nullptr, 0, KDialog::spacingHint());
 	topLayout->addLayout( rightLayout );
 
 	m_portSelectGroup = new TQVButtonGroup(i18n("Port"), page);

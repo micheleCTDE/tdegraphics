@@ -51,7 +51,7 @@ m_widgetRoot(widget)
 	TQVBoxLayout *topLayout = new TQVBoxLayout(main, 0, spacingHint());
 	topLayout->setAutoAdd(true);
 
-	m_tabWidget = 0;
+	m_tabWidget = nullptr;
 
 	appendWidget(main, widget);
 }

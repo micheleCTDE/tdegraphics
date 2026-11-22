@@ -236,14 +236,14 @@ private:
   
   // List of source-hyperlinks on all pages. This vector is generated
   // when the DVI-file is first loaded, i.e. when draw_part is called
-  // with PostScriptOutPutString != NULL
+  // with PostScriptOutPutString != nullptr
   TQValueVector<DVI_SourceFileAnchor>  sourceHyperLinkAnchors;
   
-  // If not NULL, the text currently drawn represents a source
+  // If not nullptr, the text currently drawn represents a source
   // hyperlink to the (relative) URL given in the string;
   TQString          *source_href;
   
-  // If not NULL, the text currently drawn represents a hyperlink to
+  // If not nullptr, the text currently drawn represents a hyperlink to
   // the (relative) URL given in the string;
   TQString          *HTML_href;
   

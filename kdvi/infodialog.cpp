@@ -75,7 +75,7 @@ void infoDialog::setDVIData(dvifile *dviFile)
     text.append(TQString("<tr><td><b>  </b></td> <td>  </td></tr>"));
     text.append(TQString("<tr><td><b>%1</b></td> <td>%2</td></tr>").arg(i18n("#Pages")).arg(dviFile->total_pages));
     text.append(TQString("<tr><td><b>%1</b></td> <td>%2</td></tr>").arg(i18n("Generator/Date")).arg(dviFile->generatorString));
-  } // else (dviFile == NULL)
+  } // else (dviFile == nullptr)
 
   TextLabel1->setText( text );
 }

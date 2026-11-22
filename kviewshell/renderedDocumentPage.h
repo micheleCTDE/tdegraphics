@@ -122,7 +122,7 @@ class RenderedDocumentPage : public TQObject
   pointer. Call returnPainter() first.
 
   @returns A pointer to a TQPainter (in most implementation a painter
-  on either a TQPixmap, or a TQPrinter), or NULL, if painting is not
+  on either a TQPixmap, or a TQPrinter), or nullptr, if painting is not
   possible. The TQPainter object is owned by the RenderedDocumentPage.
   */
   virtual TQPainter *getPainter() = 0;
