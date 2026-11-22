@@ -577,7 +577,7 @@ void dviRenderer::applicationDoSpecial(char *cp)
     // destination which ---due to the nature of the PostScript
     // language--- will be defined only after characters are drawn and
     // the hyperref rectangle has been closed. We use "glopglyph" as a
-    // temporary name. Since the pointer HTML_href is not NULL, the
+    // temporary name. Since the pointer HTML_href is not nullptr, the
     // chracter drawing routines will now underline all characters in
     // blue to point out that they correspond to a hyperlink. Also, as
     // soon as characters are drawn, the drawing routines will
@@ -600,7 +600,7 @@ void dviRenderer::applicationDoSpecial(char *cp)
     }
     
     // Hyperref: end of hyperref rectangle of unknown type or hyperref
-    // link rectangle. In these cases we set HTML_href to NULL, which
+    // link rectangle. In these cases we set HTML_href to nullptr, which
     // causes the character drawing routines to stop drawing
     // characters underlined in blue. Note that the name of the
     // destination is still set to "glopglyph". In a well-formed DVI
@@ -620,7 +620,7 @@ void dviRenderer::applicationDoSpecial(char *cp)
     // begin H.S end" does not contain a link, but an anchor for a
     // link. Anchors, however, have already been dealt with in the
     // prescan phase and will not be considered here. Thus, we set
-    // HTML_href to NULL so that character drawing routines will no
+    // HTML_href to nullptr so that character drawing routines will no
     // longer underline hyperlinks in blue, and remove the link from
     // the hyperLinkList. NOTE: in a well-formed DVI file, the "H.A"
     // special comes directly after the "H.S" special. A

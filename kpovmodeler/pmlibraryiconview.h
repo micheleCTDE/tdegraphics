@@ -37,7 +37,7 @@ public:
    /** Constructor */
    PMLibraryIconDrag( TQWidget * dragSource, const char* name = nullptr ) : TQIconDrag( dragSource, name ) {}
 
-   /** @return The ith format, or NULL. */
+   /** @return The ith format, or nullptr. */
    const char* format( int i ) const;
    /** @return The encoded payload of this object, in the specified MIME format. */
    TQByteArray encodedData( const char* mime ) const;

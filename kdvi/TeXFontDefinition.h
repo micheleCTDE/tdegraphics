@@ -80,7 +80,7 @@ class TeXFontDefinition {
   // scaled, according to the zoom)
   double         displayResolution_in_dpi;
   
-  FILE          *file;		// open font file or NULL
+  FILE          *file;		// open font file or nullptr
   TQString        filename;	// name of font file
   
   TeXFont       *font;

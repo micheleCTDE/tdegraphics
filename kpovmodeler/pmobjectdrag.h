@@ -57,7 +57,7 @@ public:
     */
    virtual TQByteArray encodedData( const char* ) const;
    /**
-    * Returns the ith format, or NULL.
+    * Returns the ith format, or nullptr.
     */
    virtual const char* format( int i = 0 ) const;
    /**

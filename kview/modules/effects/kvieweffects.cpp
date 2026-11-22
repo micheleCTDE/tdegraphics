@@ -59,7 +59,7 @@ KViewEffects::KViewEffects( TQObject* parent, const char* name, const TQStringLi
 
 KViewEffects::~KViewEffects()
 {
-	// no need to delete m_image here since it will always be NULL at this
+	// no need to delete m_image here since it will always be nullptr at this
 	// point.
 	assert(!m_image);
 }
