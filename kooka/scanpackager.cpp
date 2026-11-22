@@ -216,7 +216,7 @@ void ScanPackager::slotDecorate( KFileTreeViewItem* item )
    {
       KFileItem *kfi = item->fileItem();
 
-      KookaImage *img = 0L;
+      KookaImage *img = nullptr;
 
       if( kfi )
       {
@@ -396,7 +396,7 @@ TQString ScanPackager::buildNewFilename( TQString cmplFilename, TQString currFor
    else
    {
       /* new Ext. differs from the current extension. Later. */
-      KMessageBox::sorry( 0L, i18n( "You entered a file extension that differs from the existing one. That is not yet possible. Converting 'on the fly' is planned for a future release.\n"
+      KMessageBox::sorry( nullptr, i18n( "You entered a file extension that differs from the existing one. That is not yet possible. Converting 'on the fly' is planned for a future release.\n"
 				      "Kooka corrects the extension."),
 			  i18n("On the Fly Conversion"));
       ext = base + "." + currFormat;
@@ -501,7 +501,7 @@ void ScanPackager::slClicked( TQListViewItem *newItem )
       if( item->isDir())
       {
 	 kdDebug(28000) << "clicked: Is a directory !" << endl;
-	 emit( showImage( 0L ));
+	 emit( showImage( nullptr ));
 	 kdDebug(28000) << "emitting showThumbnails" << endl;
       }
       else
@@ -586,7 +586,7 @@ void ScanPackager::loadImageForItem( KFileTreeViewItem *item )
 
               /* Start at the image with index 1, that makes  one less than are actually in the
                * image. But image 0 was already created above. */
-              KFileTreeViewItem *prevItem=0;
+              KFileTreeViewItem *prevItem=nullptr;
               for( int i = 1; i < img->subImagesCount(); i++ )
               {
                   kdDebug(28000) << "Creating subimage no " << i << endl;
@@ -649,7 +649,7 @@ void ScanPackager::slImageArrived( KFileTreeViewItem *item, KookaImage* image )
 KookaImage* ScanPackager::getCurrImage() const
 {
     KFileTreeViewItem *curr = currentKFileTreeViewItem();
-    KookaImage *img = 0L;
+    KookaImage *img = nullptr;
 
     if( curr )
     {
@@ -907,11 +907,11 @@ KFileTreeViewItem *ScanPackager::spFindItem( SearchType type, const TQString nam
 
 
    KFileTreeBranchIterator it( branchList );
-   KFileItem *kfi = 0L;
-   KFileTreeViewItem *foundItem = 0L;
+   KFileItem *kfi = nullptr;
+   KFileTreeViewItem *foundItem = nullptr;
 
    /* Leave the loop in case kfi is defined */
-   KFileTreeBranch *branchloop = 0L;
+   KFileTreeBranch *branchloop = nullptr;
    for( ; !kfi && it.current(); ++it )
    {
       branchloop = *it;
@@ -949,7 +949,7 @@ void ScanPackager::slShowContextMenue(TQListViewItem *lvi, const TQPoint &p, int
    kdDebug(28000) << "Showing Context Menue" << endl;
    (void) col;
 
-   KFileTreeViewItem *curr = 0;
+   KFileTreeViewItem *curr = nullptr;
 
    if( lvi )
    {
@@ -1066,7 +1066,7 @@ void ScanPackager::slotCanceled( TDEIO::Job* )
 void ScanPackager::slotUnloadItems( )
 {
    KFileTreeViewItem *curr = currentKFileTreeViewItem();
-   emit( showImage( 0L ));
+   emit( showImage( nullptr ));
    slotUnloadItem( curr );
 }
 
@@ -1098,7 +1098,7 @@ void ScanPackager::slotUnloadItem( KFileTreeViewItem *curr )
 
 	    while( child )
 	    {
-	       KFileTreeViewItem *nextChild = 0;
+	       KFileTreeViewItem *nextChild = nullptr;
 	       kdDebug(28000) << "Unloading subimage item " << child << endl;
 	       slotUnloadItem( child );
 	       nextChild = static_cast<KFileTreeViewItem*> (child->nextSibling());
@@ -1145,7 +1145,7 @@ void ScanPackager::slotDeleteItems( )
    /* Since we are currently talking about local files here, NetAccess is OK */
    if( result == KMessageBox::Continue )
    {
-      if( TDEIO::NetAccess::del( urlToDel, 0 ))
+      if( TDEIO::NetAccess::del( urlToDel, nullptr ))
       {
 	 if( nextToSelect )
 	    setSelected( nextToSelect, true );
@@ -1193,7 +1193,7 @@ void ScanPackager::slotCreateFolder( )
 	     */
 	    slotSetNextUrlToSelect( url );
 
-	    if( ! TDEIO::NetAccess::mkdir( url, 0, -1 ))
+	    if( ! TDEIO::NetAccess::mkdir( url, nullptr, -1 ))
 	    {
 	       kdDebug(28000) << "ERR: creation of " << url.prettyURL() << " failed !" << endl;
 	    }
@@ -1238,8 +1238,8 @@ void ScanPackager::contentsDragMoveEvent( TQDragMoveEvent *e )
       return;
    }
 
-   TQListViewItem *afterme = 0;
-   TQListViewItem *parent = 0;
+   TQListViewItem *afterme = nullptr;
+   TQListViewItem *parent = nullptr;
 
    findDrop( e->pos(), parent, afterme );
 

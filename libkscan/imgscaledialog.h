@@ -37,7 +37,7 @@ class ImgScaleDialog : public KDialogBase
       
 public:
    ImgScaleDialog( TQWidget *parent, int curr_sel = 100,
-		   const char *name = 0 );
+		   const char *name = nullptr );
 
 public slots:
    void enableAndFocus( bool b )

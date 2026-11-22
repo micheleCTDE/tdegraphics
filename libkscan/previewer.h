@@ -45,7 +45,7 @@ class Previewer : public TQWidget
     TQ_OBJECT
   
 public:
-    Previewer(TQWidget *parent=0, const char *name=0);
+    Previewer(TQWidget *parent=nullptr, const char *name=nullptr);
     ~Previewer();
 
     ImageCanvas *getImageCanvas( void ){ return( img_canvas ); }

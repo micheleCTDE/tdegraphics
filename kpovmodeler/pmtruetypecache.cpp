@@ -370,7 +370,7 @@ PMTrueTypeCache::PMTrueTypeCache( )
 
 PMTrueTypeFont* PMTrueTypeCache::font( const TQString& )
 {
-   return 0;
+   return nullptr;
 }
 
 PMTrueTypeFont::PMTrueTypeFont( )
@@ -384,7 +384,7 @@ bool PMTrueTypeFont::isValid( )
 
 PMTrueTypeOutline* PMTrueTypeFont::outline( TQChar )
 {
-   return 0;
+   return nullptr;
 }
 
 double PMTrueTypeFont::kerning( TQChar, TQChar )

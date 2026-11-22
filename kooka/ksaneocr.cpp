@@ -69,17 +69,17 @@
  */
 
 KSANEOCR::KSANEOCR( TQWidget*, TDEConfig *cfg ):
-    m_ocrProcessDia(0L),
-    daemon(0L),
+    m_ocrProcessDia(nullptr),
+    daemon(nullptr),
     visibleOCRRunning(false),
-    m_resultImage(0),
-    m_imgCanvas(0L),
-    m_spell(0L),
+    m_resultImage(nullptr),
+    m_imgCanvas(nullptr),
+    m_spell(nullptr),
     m_wantKSpell(true),
     m_tdespellVisible(true),
     m_hideDiaWhileSpellcheck(true),
-    m_spellInitialConfig(0L),
-    m_parent(0L),
+    m_spellInitialConfig(nullptr),
+    m_parent(nullptr),
     m_ocrCurrLine(0),
     m_currHighlight(-1),
     m_applyFilter(false),
@@ -87,8 +87,8 @@ KSANEOCR::KSANEOCR( TQWidget*, TDEConfig *cfg ):
 {
     TDEConfig *konf = TDEGlobal::config ();
     m_ocrEngine = OCRAD;
-    m_img = 0L;
-    m_tmpFile = 0L;
+    m_img = nullptr;
+    m_tmpFile = nullptr;
 
     if( cfg )
         m_hideDiaWhileSpellcheck = cfg->readBoolEntry( HIDE_BASE_DIALOG, true );
@@ -96,7 +96,7 @@ KSANEOCR::KSANEOCR( TQWidget*, TDEConfig *cfg ):
      * a initial config is needed as a starting point for the config dialog
      * but also for ocr without visible dialog.
      */
-    m_spellInitialConfig = new KSpellConfig( 0L, 0L ,0L, false );
+    m_spellInitialConfig = new KSpellConfig( nullptr, nullptr, nullptr, false );
 
     if( konf )
     {
@@ -130,7 +130,7 @@ KSANEOCR::~KSANEOCR()
 {
    if( daemon  ) {
       delete( daemon );
-      daemon = 0;
+      daemon = nullptr;
    }
    if ( m_tmpFile )
    {
@@ -141,7 +141,7 @@ KSANEOCR::~KSANEOCR()
    if( m_resultImage )
    {
        delete m_resultImage;
-       m_resultImage = 0;
+       m_resultImage = nullptr;
    }
 
    if( m_img ) delete m_img;
@@ -204,7 +204,7 @@ bool KSANEOCR::startOCRVisible( TQWidget *parent )
 /*** Kadmos Engine OCR ***/
        m_ocrProcessDia = new KadmosDialog( parent, m_spellInitialConfig );
 #else
-       KMessageBox::sorry(0, i18n("This version of Kooka was not compiled with KADMOS support.\n"
+       KMessageBox::sorry(nullptr, i18n("This version of Kooka was not compiled with KADMOS support.\n"
            "Please select another OCR engine in Kooka's options dialog."));
        kdDebug(28000) << "Sorry, this version of Kooka has no KADMOS support" << endl;
 #endif /* HAVE_KADMOS */
@@ -256,7 +256,7 @@ void KSANEOCR::finishedOCRVisible( bool success )
 
        if( m_imgCanvas )
        {
-	   if( m_resultImage != 0 ) delete m_resultImage;
+	   if( m_resultImage ) delete m_resultImage;
 	   kdDebug(28000) << "Result image name: " << m_ocrResultImage << endl;
 	   m_resultImage = new TQImage( m_ocrResultImage, "BMP" );
 	   kdDebug(28000) << "New result image has dimensions: " << m_resultImage->width() << "x" << m_resultImage->height()<< endl;
@@ -285,7 +285,7 @@ void KSANEOCR::finishedOCRVisible( bool success )
        }
 
        delete m_ocrProcessDia;
-       m_ocrProcessDia = 0L;
+       m_ocrProcessDia = nullptr;
 
    }
 
@@ -359,7 +359,7 @@ void KSANEOCR::slotStopOCR()
         kdDebug(28000) << "Killing daemon with Sig. 9" << endl;
         daemon->kill(9);
         // that leads to the process being destroyed.
-        KMessageBox::error(0, i18n("The OCR-process was stopped.") );
+        KMessageBox::error(nullptr, i18n("The OCR-process was stopped.") );
     }
 
 }
@@ -390,7 +390,7 @@ void KSANEOCR::startOCRAD( )
     if( daemon )
     {
 	delete( daemon );
-	daemon = 0;
+	daemon = nullptr;
     }
 
     daemon = new TDEProcess;
@@ -528,7 +528,7 @@ void KSANEOCR::startOCRProcess( void )
 
        if( daemon ) {
            delete( daemon );
-           daemon = 0;
+           daemon = nullptr;
        }
 
        daemon = new TDEProcess;
@@ -1016,7 +1016,7 @@ void KSANEOCR::cleanUpFiles( void )
     if( m_tmpFile )
     {
         delete m_tmpFile;
-        m_tmpFile = 0L;
+        m_tmpFile = nullptr;
     }
 
    if( ! m_ocrResultImage.isEmpty())
@@ -1413,7 +1413,7 @@ void KSANEOCR::slSpellDead()
 
         /* save the current config */
         delete m_spell;
-        m_spell = 0L;
+        m_spell = nullptr;
 
         /* reset values */
         m_checkStrings.clear();

@@ -66,7 +66,7 @@ KExrPlugin::KExrPlugin(TQObject *parent, const char *name,
     // set up our mime type
     KFileMimeTypeInfo* info = addMimeTypeInfo( "image/x-exr" );
 
-    KFileMimeTypeInfo::GroupInfo* group = 0;
+    KFileMimeTypeInfo::GroupInfo* group = nullptr;
 	KFileMimeTypeInfo::ItemInfo* item;
 
 	// info group

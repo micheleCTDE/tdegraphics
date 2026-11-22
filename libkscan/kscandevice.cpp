@@ -93,12 +93,12 @@ void KScanDevice::guiSetEnabled( const TQCString& name, bool state )
    ------------------------------------------------------------------------- */
 KScanOption *KScanDevice::getExistingGuiElement( const TQCString& name )
 {
-    KScanOption *ret = 0L;
+    KScanOption *ret = nullptr;
 
     TQCString alias = aliasName( name );
 
     /* gui_elements is a TQPtrList<KScanOption> */
-    for( ret = gui_elements.first(); ret != 0; ret = gui_elements.next())
+    for( ret = gui_elements.first(); ret; ret = gui_elements.next())
     {
        if( ret->getName() == alias ) break;
     }
@@ -113,9 +113,9 @@ KScanOption *KScanDevice::getGuiElement( const TQCString& name, TQWidget *parent
 					 const TQString& desc,
 					 const TQString& tooltip )
 {
-   if( name.isEmpty() ) return(0);
-   TQWidget *w = 0;
-   KScanOption *so = 0;
+   if( name.isEmpty() ) return nullptr;
+   TQWidget *w = nullptr;
+   KScanOption *so = nullptr;
 
    TQCString alias = aliasName( name );
 
@@ -153,7 +153,7 @@ KScanOption *KScanDevice::getGuiElement( const TQCString& name, TQWidget *parent
 	 kdDebug(29000) << "getGuiElem: option <" << alias << "> is not software Setable" << endl;
 
       delete so;
-      so = 0;
+      so = nullptr;
    }
 
    return( so );
@@ -177,15 +177,15 @@ KScanDevice::KScanDevice( TQObject *parent )
     scanner_initialised = false;  /* stays false until openDevice. */
     scanStatus = SSTAT_SILENT;
 
-    data         = 0; /* temporary image data buffer while scanning */
-    sn           = 0; /* socket notifier for async scanning         */
-    img          = 0; /* temporary image to scan in                 */
-    storeOptions = 0; /* list of options to store during preview    */
+    data         = nullptr; /* temporary image data buffer while scanning */
+    sn           = nullptr; /* socket notifier for async scanning         */
+    img          = nullptr; /* temporary image to scan in                 */
+    storeOptions = nullptr; /* list of options to store during preview    */
     overall_bytes = 0;
     rest_bytes = 0;
     pixel_x = 0;
     pixel_y = 0;
-    scanner_name = 0L;
+    scanner_name = nullptr;
 
     TDEConfig *konf = TDEGlobal::config ();
     konf->setGroup( GROUP_STARTUP );
@@ -288,7 +288,7 @@ void KScanDevice::slCloseDevice( )
          sane_cancel( scanner_handle );
       }
       sane_close( scanner_handle );
-      scanner_handle = 0;
+      scanner_handle = nullptr;
    }
 
    gui_elements.clear();
@@ -302,7 +302,7 @@ void KScanDevice::slCloseDevice( )
 TQString KScanDevice::getScannerName(const TQCString& name) const
 {
   TQString ret = i18n("No scanner selected");
-  SANE_Device *scanner = 0L;
+  SANE_Device *scanner = nullptr;
 
   if( !scanner_name.isNull() && scanner_initialised && name.isEmpty())
   {
@@ -454,13 +454,13 @@ KScanStat KScanDevice::apply( KScanOption *opt, bool isGammaTable )
 
    if ( oname == "preview" || oname == "mode" ) {
       sane_stat = sane_control_option( scanner_handle, *num,
-				       SANE_ACTION_SET_AUTO, 0,
+				       SANE_ACTION_SET_AUTO, nullptr,
 				       &sane_result );
       /* No return here, please ! Carsten, does it still work than for you ? */
    }
 
 
-   if( ! opt->initialised() || opt->getBuffer() == 0 )
+   if( ! opt->initialised() || !opt->getBuffer() )
    {
       kdDebug(29000) << "Attempt to set Zero buffer of " << oname << " -> skipping !" << endl;
 
@@ -468,7 +468,7 @@ KScanStat KScanDevice::apply( KScanOption *opt, bool isGammaTable )
       {
 	 kdDebug(29000) << "Setting option automatic !" << endl;
 	 sane_stat = sane_control_option( scanner_handle, *num,
-					  SANE_ACTION_SET_AUTO, 0,
+					  SANE_ACTION_SET_AUTO, nullptr,
 					  &sane_result );
       }
       else
@@ -554,7 +554,7 @@ KScanStat KScanDevice::apply( KScanOption *opt, bool isGammaTable )
 bool KScanDevice::optionExists( const TQCString& name )
 {
    if( name.isEmpty() ) return false;
-   int *i = 0L;
+   int *i = nullptr;
 
    TQCString altname = aliasName( name );
 
@@ -908,7 +908,7 @@ KScanStat KScanDevice::acquire( const TQString& filename )
     if( ! scanner_handle )
        return KSCAN_ERR_NO_DEVICE;
 
-    KScanOption *so = 0;
+    KScanOption *so = nullptr;
 
     if( filename.isEmpty() )
     {
@@ -973,7 +973,7 @@ KScanStat KScanDevice::createNewImage( SANE_Parameters *p )
 
   if( img ) {
      delete( img );
-     img = 0;
+     img = nullptr;
   }
 
   if( p->depth == 1 )  //  Lineart !!
@@ -1178,7 +1178,7 @@ void KScanDevice::slScanFinished( KScanStat status )
     if( sn ) {
 	sn->setEnabled( false );
 	delete sn;
-	sn = 0;
+	sn = nullptr;
     }
 
     emit( sigScanProgress( MAX_PROGRESS ));
@@ -1188,7 +1188,7 @@ void KScanDevice::slScanFinished( KScanStat status )
     if( data )
     {
 	delete[] data;
-	data = 0;
+	data = nullptr;
     }
 
     if( status == KSCAN_OK && img )
@@ -1225,13 +1225,13 @@ void KScanDevice::slScanFinished( KScanStat status )
     if( img )
     {
 	delete img;
-	img = 0;
+	img = nullptr;
     }
 
     /* delete the socket notifier */
     if( sn ) {
 	delete( sn );
-	sn = 0;
+	sn = nullptr;
     }
 
 }
@@ -1249,7 +1249,7 @@ void KScanDevice::doProcessABlock( void )
   int 		  val,i;
   TQRgb      	  col, newCol;
 
-  SANE_Byte	  *rptr         = 0;
+  SANE_Byte	  *rptr         = nullptr;
   SANE_Int	  bytes_written = 0;
   int		  chan          = 0;
   SANE_Status     sane_stat     = SANE_STATUS_GOOD;
@@ -1532,10 +1532,10 @@ void KScanDevice::slStoreConfig( const TQString& key, const TQString& val )
 
 
 bool KScanDevice::scanner_initialised = false;
-SANE_Handle KScanDevice::scanner_handle = 0L;
-SANE_Device const **KScanDevice::dev_list = 0L;
-TQAsciiDict<int> *KScanDevice::option_dic = 0L;
-KScanOptSet *KScanDevice::gammaTables = 0L;
+SANE_Handle KScanDevice::scanner_handle = nullptr;
+SANE_Device const **KScanDevice::dev_list = nullptr;
+TQAsciiDict<int> *KScanDevice::option_dic = nullptr;
+KScanOptSet *KScanDevice::gammaTables = nullptr;
 
 
 #include "kscandevice.moc"

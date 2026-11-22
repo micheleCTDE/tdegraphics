@@ -31,7 +31,7 @@ class MainWidget : public TQWidget
   
 
 public:
-  MainWidget( TQString, TQWidget *parent, const char *name=0L);
+  MainWidget( TQString, TQWidget *parent, const char *name=nullptr);
   ~MainWidget();
 
   FileView* 	getFileBox() { return box; }

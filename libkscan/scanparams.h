@@ -49,7 +49,7 @@ class ScanParams : public TQVBox
    TQ_OBJECT
   
 public:
-   ScanParams( TQWidget *parent, const char *name = 0);
+   ScanParams( TQWidget *parent, const char *name = nullptr);
    ~ScanParams();
 #if 0
    TQSize sizeHint( );

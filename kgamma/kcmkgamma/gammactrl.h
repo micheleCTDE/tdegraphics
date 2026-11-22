@@ -34,9 +34,9 @@ class GammaCtrl : public TQHBox  {
   
   public:
     /** construktor */
-    GammaCtrl(TQWidget *parent=0, XVidExtWrap *xvid=0, int channel=0, \
+    GammaCtrl(TQWidget *parent=nullptr, XVidExtWrap *xvid=nullptr, int channel=0, \
       const TQString& mingamma="0.40", const TQString& maxgamma="3.50", \
-      const TQString& setgamma="1.00", const char *name=0 );
+      const TQString& setgamma="1.00", const char *name=nullptr );
     /** destruktor */
     ~GammaCtrl();
     /** Return the current gamma value with precision prec */

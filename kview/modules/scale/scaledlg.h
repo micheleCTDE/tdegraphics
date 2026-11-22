@@ -35,7 +35,7 @@ class ScaleDlg : public TQObject
 	TQ_OBJECT
   
 	public:
-		ScaleDlg( const TQSize & originalsize, TQVBox * parent, const char * name = 0 );
+		ScaleDlg( const TQSize & originalsize, TQVBox * parent, const char * name = nullptr );
 		~ScaleDlg();
 
 	private slots:

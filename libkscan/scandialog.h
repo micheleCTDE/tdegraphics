@@ -35,7 +35,7 @@ class ScanDialog : public KScanDialog
   
 
 public:
-   ScanDialog( TQWidget *parent=0, const char *name=0, bool modal=false );
+   ScanDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false );
    ~ScanDialog();
 
    virtual bool setup();
@@ -72,10 +72,10 @@ private:
 class ScanDialogFactory : public KScanDialogFactory
 {
 public:
-   ScanDialogFactory( TQObject *parent=0, const char *name=0 );
+   ScanDialogFactory( TQObject *parent=nullptr, const char *name=nullptr );
 
 protected:
-   virtual KScanDialog * createDialog( TQWidget *parent=0, const char *name=0,
+   virtual KScanDialog * createDialog( TQWidget *parent=nullptr, const char *name=nullptr,
 				       bool modal=false );
 
 

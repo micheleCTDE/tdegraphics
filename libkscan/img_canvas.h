@@ -82,9 +82,9 @@ class ImageCanvas: public TQScrollView
     TQ_PROPERTY( int scale_factor READ getScaleFactor WRITE setScaleFactor )
 
 public:
-    ImageCanvas( TQWidget *parent = 0,
-                 const TQImage *start_image = 0,
-                 const char *name = 0);
+    ImageCanvas( TQWidget *parent = nullptr,
+                 const TQImage *start_image = nullptr,
+                 const char *name = nullptr);
     ~ImageCanvas( );
 
     int getBrightness() const;

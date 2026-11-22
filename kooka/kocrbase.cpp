@@ -62,21 +62,21 @@
 KOCRBase::KOCRBase( TQWidget *parent, KSpellConfig *spellConfig,
                     KDialogBase::DialogType face )
    :KDialogBase( face, i18n("Optical Character Recognition"),
-		 User2|Close|User1, User1, parent,0, false, true,
+		 User2|Close|User1, User1, parent, nullptr, false, true,
 		 KGuiItem( i18n("Start OCR" ), "launch",
 			   i18n("Start the Optical Character Recognition process" )),
                  KGuiItem( i18n("Cancel" ), "stopocr",
 			   i18n("Stop the OCR Process" ))),
-    m_animation(0L),
-    m_metaBox(0L),
-    m_imgHBox(0L),
-    m_previewPix(0L),
-    m_currImg(0L),
+    m_animation(nullptr),
+    m_metaBox(nullptr),
+    m_imgHBox(nullptr),
+    m_previewPix(nullptr),
+    m_currImg(nullptr),
     m_spellConfig(spellConfig),
     m_wantSpellCfg(true),
     m_userWantsSpellCheck(true),
-    m_cbWantCheck(0L),
-    m_gbSpellOpts(0L)
+    m_cbWantCheck(nullptr),
+    m_gbSpellOpts(nullptr)
 {
     kdDebug(28000) << "OCR Base Dialog!" << endl;
     // Layout-Boxes
@@ -295,7 +295,7 @@ void KOCRBase::slPreviewResult(TDEIO::Job *job )
     if( job && job->error() > 0 )
    {
       kdDebug(28000) << "Thumbnail Creation ERROR: " << job->errorString() << endl;
-      job->showErrorDialog( 0 );
+      job->showErrorDialog( nullptr );
    }
 }
 

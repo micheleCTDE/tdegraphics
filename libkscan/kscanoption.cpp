@@ -55,7 +55,7 @@ inline const SANE_Option_Descriptor *getOptionDesc( const TQCString& name )
 {
    int *idx = (*KScanDevice::option_dic)[ name ];
    
-   const SANE_Option_Descriptor *d = 0;
+   const SANE_Option_Descriptor *d = nullptr;
    // debug( "<< for option %s >>", name );
    if ( idx && *idx > 0 )
    {
@@ -88,7 +88,7 @@ KScanOption::KScanOption( const TQCString& new_name ) :
 
       SANE_Status sane_stat = sane_control_option( KScanDevice::scanner_handle, *num,
 						   SANE_ACTION_GET_VALUE,
-						   buffer, 0 );
+						   buffer, nullptr );
 
       if( sane_stat == SANE_STATUS_GOOD )
       {
@@ -104,13 +104,13 @@ KScanOption::KScanOption( const TQCString& new_name ) :
 
 bool KScanOption::initOption( const TQCString& new_name )
 {
-   desc = 0;
+   desc = nullptr;
    if( new_name.isEmpty() ) return( false );
 
    name = new_name;
    desc = getOptionDesc( name );
-   buffer = 0;
-   internal_widget = 0;
+   buffer = nullptr;
+   internal_widget = nullptr;
    buffer_untouched = true;
    buffer_size = 0;
 
@@ -136,7 +136,7 @@ bool KScanOption::initOption( const TQCString& new_name )
 	    break;
             default:
     		buffer_size = 0;
-	        buffer = 0;
+	        buffer = nullptr;
   	}
 
 	KScanOption *gtOption = (*KScanDevice::gammaTables)[ new_name ];
@@ -171,11 +171,11 @@ KScanOption::KScanOption( const KScanOption &so ) :
    contrast = so.contrast;
 
    /* intialise */
-   buffer = 0;
+   buffer = nullptr;
    buffer_size = 0;
 
    /* the widget is not copied ! */
-   internal_widget = 0;
+   internal_widget = nullptr;
    
    if ( ! ( desc && !name.isNull() ) )
    {
@@ -231,7 +231,7 @@ const KScanOption& KScanOption::operator= (const KScanOption& so )
 
    if( buffer ) {
       delete [] buffer;
-      buffer = 0;
+      buffer = nullptr;
    }
 
    switch( desc->type )
@@ -247,7 +247,7 @@ const KScanOption& KScanOption::operator= (const KScanOption& so )
  	    memcpy( buffer, so.buffer,  buffer_size );
        break;
        default:
-            buffer = 0;
+            buffer = nullptr;
             buffer_size = 0;
     }
     return( *this );
@@ -396,7 +396,7 @@ void KScanOption::slReload( void )
       else
       {
 	 SANE_Status sane_stat = sane_control_option( KScanDevice::scanner_handle, *num,
-						      SANE_ACTION_GET_VALUE, buffer, 0 );
+						      SANE_ACTION_GET_VALUE, buffer, nullptr );
 
 	 if( sane_stat != SANE_STATUS_GOOD )
 	 {
@@ -963,7 +963,7 @@ bool KScanOption::get( KGammaTable *gt ) const
 TQStrList KScanOption::getList( ) const
 {
    if( ! desc ) return( false );
-   const char	**sstring = 0;
+   const char	**sstring = nullptr;
    TQStrList strList;
 
    if( desc->constraint_type == SANE_CONSTRAINT_STRING_LIST ) {
@@ -1019,7 +1019,7 @@ bool KScanOption::getRangeFromList( double *min, double *max, double *q ) const
 		if ((*min > value) || (*min == 0)) *min = value;
 		if ((*max < value) || (*max == 0)) *max = value;
 		
-		if( min != 0 && max != 0 && max > min ) {
+		if( min && max && max > min ) {
 		    double newq = max - min;
 		    *q = newq;
 		}
@@ -1066,12 +1066,12 @@ TQWidget *KScanOption::createWidget( TQWidget *parent, const TQString& w_desc,
   if( ! valid() )
   {
      kdDebug(29000) << "The option is not valid!" << endl;
-     return( 0 );
+     return nullptr;
   }
-  TQWidget *w = 0;
+  TQWidget *w = nullptr;
   /* free the old widget */
   delete internal_widget;
-  internal_widget = 0;
+  internal_widget = nullptr;
  	
   /* check for text */
   TQString text = w_desc;
@@ -1090,7 +1090,7 @@ TQWidget *KScanOption::createWidget( TQWidget *parent, const TQString& w_desc,
       break;
     case SINGLE_VAL:
       /* Widget Type is Entry-Field */
-      w = 0; // new TQEntryField(
+      w = nullptr; // new TQEntryField(
       kdDebug(29000) << "can not create widget for SINGLE_VAL!" << endl;
       break;
     case RANGE:
@@ -1101,7 +1101,7 @@ TQWidget *KScanOption::createWidget( TQWidget *parent, const TQString& w_desc,
       /* Widget Type is Slider */
       // w = KSaneSlider( parent, text );
       kdDebug(29000) << "can not create widget for GAMMA_TABLE!" << endl;
-      w = 0; // No widget, needs to be a set !
+      w = nullptr; // No widget, needs to be a set !
       break;
     case STR_LIST:	 		
       w = comboBox( parent, text );
@@ -1113,7 +1113,7 @@ TQWidget *KScanOption::createWidget( TQWidget *parent, const TQString& w_desc,
       break;
     default:
        kdDebug(29000) << "returning zero for default widget creation!" << endl;
-      w  = 0;
+      w  = nullptr;
       break;
     }
  	
@@ -1178,7 +1178,7 @@ TQWidget *KScanOption::KSaneSlider( TQWidget *parent, const TQString& text )
 
 void *KScanOption::allocBuffer( long size )
 {
-  if( size < 1 ) return( 0 );
+  if( size < 1 ) return nullptr;
 
 #ifdef MEM_DEBUG
   tqDebug( "M: Reserving %ld bytes of mem for <%s>", size, (const char*) getName() );
@@ -1205,7 +1205,7 @@ bool KScanOption::applyVal( void )
 
    SANE_Status stat = sane_control_option ( KScanDevice::scanner_handle, *idx,
 					    SANE_ACTION_SET_VALUE, buffer,
-					    0 );
+					    nullptr );
    if( stat != SANE_STATUS_GOOD )
    {
       kdDebug(29000) << "Error in in situ appliance " << getName() << ": " << sane_strstatus( stat ) << endl;

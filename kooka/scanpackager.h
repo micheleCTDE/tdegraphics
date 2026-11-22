@@ -58,7 +58,7 @@ class JobDescription
 {
 public:
    enum JobType { NoJob, ImportJob, RenameJob, ExportJob };
-   JobDescription():jobType( NoJob ), tdeioJob(0L), pitem(0L) {}
+   JobDescription():jobType( NoJob ), tdeioJob(nullptr), pitem(nullptr) {}
    JobDescription( TDEIO::Job* tdeiojob, KFileTreeViewItem *new_item, JobType type ) :
       jobType(type), tdeioJob(tdeiojob), pitem(new_item) {}
 
@@ -90,7 +90,7 @@ public:
 
 public slots:
    void         slSelectImage( const KURL& );
-   void 	slAddImage( TQImage *img, KookaImageMeta* meta = 0 );
+   void 	slAddImage( TQImage *img, KookaImageMeta* meta = nullptr );
    void         slShowContextMenue(TQListViewItem *, const TQPoint &, int );
 
    void         slotExportFile( );
@@ -140,7 +140,7 @@ private:
    TQCString     getImgFormat( KFileTreeViewItem* item ) const;
 
     TQString 	 buildNewFilename( TQString cmplFilename, TQString currFormat ) const;
-   KFileTreeViewItem *spFindItem( SearchType type, const TQString name, const KFileTreeBranch* branch = 0 );
+   KFileTreeViewItem *spFindItem( SearchType type, const TQString name, const KFileTreeBranch* branch = nullptr );
    TQString       itemDirectory( const KFileTreeViewItem*, bool relativ = false ) const;
 
    // int 	        readDir( TQListViewItem *parent, TQString dir_to_read );

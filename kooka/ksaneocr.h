@@ -82,7 +82,7 @@ public:
     KSANEOCR( TQWidget*, TDEConfig *);
     ~KSANEOCR();
 
-    bool startOCRVisible( TQWidget* parent=0);
+    bool startOCRVisible( TQWidget* parent=nullptr);
 
     void finishedOCRVisible( bool );
 

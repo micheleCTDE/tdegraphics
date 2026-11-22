@@ -958,7 +958,7 @@ bool PMPart::exportPovray( const KURL& url )
       if( tempFile )
       {
          tempFile->close( );
-         ok = TDEIO::NetAccess::upload( tempFile->name( ), url, (TQWidget*) 0 );
+         ok = TDEIO::NetAccess::upload( tempFile->name( ), url, nullptr );
          tempFile->unlink( );
          file = nullptr;
       }

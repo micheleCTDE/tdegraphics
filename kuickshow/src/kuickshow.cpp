@@ -998,8 +998,8 @@ bool KuickShow::eventFilter( TQObject *o, TQEvent *e )
                               m_viewer->url() );
                 KFileItemList list;
                 list.append( &it );
-                if ( fileWidget->del(list, window,
-                                     (k->state() & ShiftButton) == 0) == 0L )
+                if ( !fileWidget->del(list, window,
+                                      (k->state() & ShiftButton) == 0) )
                     return true; // aborted deletion
 
                 // ### check failure asynchronously and restore old item?

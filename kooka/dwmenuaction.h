@@ -47,8 +47,8 @@ class dwMenuAction:public TDEToggleAction
 public:
    dwMenuAction( const TQString& text,
 		 const TDEShortcut& cut = TDEShortcut(),
-		 KDockWidget *dw=0, TQObject* parent = 0,
-		 KDockMainWindow * mw=0, const char* name = 0 );
+		 KDockWidget *dw=nullptr, TQObject* parent = nullptr,
+		 KDockMainWindow * mw=nullptr, const char* name = nullptr );
    virtual ~dwMenuAction();
 
 private:

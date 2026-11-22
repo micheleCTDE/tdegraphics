@@ -196,8 +196,8 @@ BezierPathAggStroked::BezierPathAggStroked(const T2P::BezierPathAgg &other, SVGS
 AggShape::AggShape(AggCanvas *c, SVGStylableImpl *style) : CanvasItem(), BezierPathAggStroked(style), m_canvas(c)
 {
 	m_context = NORMAL;
-	m_fillPainter = 0;
-	m_strokePainter = 0;
+	m_fillPainter = nullptr;
+	m_strokePainter = nullptr;
 }
 
 AggShape::~AggShape()
@@ -320,25 +320,25 @@ void AggShape::init()
 {
 	if(m_style->isFilled())
 	{
-		if(m_fillPainter == 0)
+		if(!m_fillPainter)
 			m_fillPainter = new AggFillPaintServer(m_style);
 	}
 	else
 	{
 		delete m_fillPainter;
-		m_fillPainter = 0;
+		m_fillPainter = nullptr;
 	}
 
 	// Spec: A zero value causes no stroke to be painted.
 	if(m_style->isStroked() && m_style->getStrokeWidth()->baseVal()->value() > 0)
 	{
-		if(m_strokePainter == 0)
+		if(!m_strokePainter)
 			m_strokePainter = new AggStrokePaintServer(m_style);
 	}
 	else
 	{
 		delete m_strokePainter;
-		m_strokePainter = 0;
+		m_strokePainter = nullptr;
 	}
 }
 
@@ -1489,7 +1489,7 @@ void AggLinearGradient::render(AggCanvas *c)
 
 	// Respect current transformation matrix (so gradients zoom with...)
 	SVGTransformableImpl *transformable = dynamic_cast<SVGTransformableImpl *>(getBBoxTarget());
-	const SVGMatrixImpl *matrix = 0;
+	const SVGMatrixImpl *matrix = nullptr;
 	if(transformable)
 		matrix = transformable->screenCTM();
 
@@ -1634,7 +1634,7 @@ void AggRadialGradient::render(AggCanvas *c)
 
 	// Respect current transformation matrix (so gradients zoom with...)
 	SVGTransformableImpl *transformable = dynamic_cast<SVGTransformableImpl *>(getBBoxTarget());
-	const SVGMatrixImpl *matrix = 0;
+	const SVGMatrixImpl *matrix = nullptr;
 	if(transformable)
 		matrix = transformable->screenCTM();
 

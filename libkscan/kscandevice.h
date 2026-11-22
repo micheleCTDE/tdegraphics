@@ -76,7 +76,7 @@ public:
      *
      */
 
-    KScanDevice( TQObject *parent = 0 );
+    KScanDevice( TQObject *parent = nullptr );
 
     /**
      *  Destructor

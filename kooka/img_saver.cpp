@@ -269,20 +269,20 @@ void ImgSaver::createDir( const TQString& dir )
 {
    KURL url( dir );
 
-   if( ! TDEIO::NetAccess::exists(url, false, 0) )
+   if( ! TDEIO::NetAccess::exists(url, false, nullptr) )
    {
       kdDebug(28000) << "Wrn: Directory <" << dir << "> does not exist -> try to create  !" << endl;
       // if( mkdir( TQFile::encodeName( dir ), S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH ) != 0 )
       if( TDEIO::mkdir( KURL(dir)))
       {
-        KMessageBox::sorry(0, i18n("The folder\n%1\n does not exist and could not be created;\n"
+        KMessageBox::sorry(nullptr, i18n("The folder\n%1\n does not exist and could not be created;\n"
                         "please check the permissions.").arg(dir));
       }
    }
 #if 0
    if( ! fi.isWritable() )
    {
-        KMessageBox::sorry(0, i18n("The directory\n%1\n is not writeable;\nplease check the permissions.")
+        KMessageBox::sorry(nullptr, i18n("The directory\n%1\n is not writeable;\nplease check the permissions.")
                 .arg(dir));
    }
 #endif
@@ -376,7 +376,7 @@ ImgSaveStat ImgSaver::saveImage( TQImage *image )
  **/
 TQString ImgSaver::createFilename( TQString format )
 {
-    if( format.isNull() || format.isEmpty() ) return( 0 );
+    if( format.isNull() || format.isEmpty() ) return( nullptr );
 
     TQString s = "kscan_*." + format.lower();
     TQDir files( directory, s );
@@ -507,7 +507,7 @@ TQString ImgSaver::picTypeAsString( picType type ) const
 TQString ImgSaver::startFormatDialog( picType type)
 {
 
-   FormatDialog fd( 0, picTypeAsString( type ), "FormatDialog" );
+   FormatDialog fd( nullptr, picTypeAsString( type ), "FormatDialog" );
 
    // set default values
    if( type != PT_PREVIEW )
@@ -794,7 +794,7 @@ bool ImgSaver::renameImage( const KURL& fromUrl, KURL& toUrl, bool askExt,  TQWi
 
    bool success = false;
 
-   if( TDEIO::NetAccess::exists( targetUrl, false,0 ) )
+   if( TDEIO::NetAccess::exists( targetUrl, false, nullptr ) )
    {
       kdDebug(28000)<< "Target already exists - can not copy" << endl;
    }
@@ -829,7 +829,7 @@ TQString ImgSaver::tempSaveImage( KookaImage *img, const TQString& format, int c
 	else
 	{
 	    kdDebug(29000) << "ERROR: Wrong color depth requested: " << colors << endl;
-	    img = 0;
+	    img = nullptr;
 	}
     }
 

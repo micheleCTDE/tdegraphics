@@ -66,8 +66,8 @@
 
 KadmosDialog::KadmosDialog( TQWidget *parent, KSpellConfig *spellConfig )
     :KOCRBase( parent, spellConfig, KDialogBase::Tabbed ),
-     m_cbNoise(0),
-     m_cbAutoscale(0),
+     m_cbNoise(nullptr),
+     m_cbAutoscale(nullptr),
      m_haveNorm(false)
 {
    kdDebug(28000) << "Starting KOCR-Start-Dialog!" << endl;
@@ -244,7 +244,7 @@ EngineError KadmosDialog::findClassifierPath()
     if( m_customClassifierPath == "NotFound" )
     {
         /* Wants the classifiers from the standard kde paths */
-       KMessageBox::error(0, i18n("The classifier files for KADMOS could not be found.\n"
+       KMessageBox::error(nullptr, i18n("The classifier files for KADMOS could not be found.\n"
 				  "OCR with KADMOS will not be possible!\n\n"
 				  "Change the OCR engine in the preferences dialog."),
 			  i18n("Installation Error") );
@@ -326,7 +326,7 @@ EngineError KadmosDialog::setupGui()
 
     if( (m_ttfClassifier.count() + m_handClassifier.count()) == 0 && ! m_haveNorm )
     {
-        KMessageBox::error(0, i18n("The classifier files for KADMOS could not be found.\n"
+        KMessageBox::error(nullptr, i18n("The classifier files for KADMOS could not be found.\n"
                                    "OCR with KADMOS will not be possible!\n\n"
                                    "Change the OCR engine in the preferences dialog."),
                            i18n("Installation Error") );

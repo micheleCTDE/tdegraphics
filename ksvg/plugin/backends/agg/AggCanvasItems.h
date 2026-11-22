@@ -482,7 +482,7 @@ namespace KSVG
 		class SVPElement
 		{
 		public:
-			SVPElement() { svp = 0; element = 0; fillPainter = 0; strokePainter = 0; } 
+			SVPElement() { svp = nullptr; element = nullptr; fillPainter = nullptr; strokePainter = nullptr; }
 			~SVPElement();
 
 			BezierPathAggStroked		*svp;

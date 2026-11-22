@@ -174,8 +174,8 @@ public:
    bool        isRememberedFormat( picType type, TQString format ) const;
 
    /* static function that exports a file */
-   static bool    copyImage( const KURL& fromUrl, const KURL& toUrl, TQWidget *overWidget=0 );
-   static bool    renameImage( const KURL& fromUrl, KURL& toUrl, bool askExt=false, TQWidget *overWidget=0 );
+   static bool    copyImage( const KURL& fromUrl, const KURL& toUrl, TQWidget *overWidget=nullptr );
+   static bool    renameImage( const KURL& fromUrl, KURL& toUrl, bool askExt=false, TQWidget *overWidget=nullptr );
    static TQString tempSaveImage( KookaImage *img, const TQString& format, int colors = -1 );
 
    /* static function that returns the extension of an url */

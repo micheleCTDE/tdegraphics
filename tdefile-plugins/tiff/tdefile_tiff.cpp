@@ -194,8 +194,8 @@ bool KTiffPlugin::readInfo(KFileMetaInfo& info, uint)
     uint16 bitsPerSample=0, imageCompression=0, colorMode=0, samplesPerPixel=0,
         imageAlpha=0, imageResUnit=0, dummy=0, faxPages=0;
     float imageXResolution=0, imageYResolution=0;
-    char *description=0, *copyright=0, *software=0, *datetime=0, *artist=0,
-        *scannerMake=0, *scannerModel=0;
+    char *description=nullptr, *copyright=nullptr, *software=nullptr, *datetime=nullptr, *artist=nullptr,
+        *scannerMake=nullptr, *scannerModel=nullptr;
 
     TIFFGetField(tiff, TIFFTAG_IMAGELENGTH, &imageLength);
     TIFFGetField(tiff, TIFFTAG_IMAGEWIDTH, &imageWidth);

@@ -98,7 +98,7 @@ CanvasItem *AggCanvas::createPath(SVGPathElementImpl *path)
 
 CanvasItem *AggCanvas::createClipPath(SVGClipPathElementImpl *)
 {
-	return 0;
+	return nullptr;
 }
 
 CanvasItem *AggCanvas::createImage(SVGImageElementImpl *image)
@@ -118,7 +118,7 @@ CanvasItem *AggCanvas::createText(SVGTextElementImpl *text)
 
 CanvasPaintServer *AggCanvas::createPaintServer(SVGElementImpl *pserver)
 {
-	AggPaintServer *result = 0;
+	AggPaintServer *result = nullptr;
 	if(dynamic_cast<SVGLinearGradientElementImpl *>(pserver))
 		result = new AggLinearGradient(dynamic_cast<SVGLinearGradientElementImpl *>(pserver));
 	else if(dynamic_cast<SVGRadialGradientElementImpl *>(pserver))

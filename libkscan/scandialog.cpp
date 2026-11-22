@@ -77,7 +77,7 @@ ScanDialog::ScanDialog( TQWidget *parent, const char *name, bool modal )
     splitter = new TQSplitter(TQt::Horizontal, page, "splitter" );
     TQ_CHECK_PTR( splitter );
 
-    m_scanParams = 0;
+    m_scanParams = nullptr;
     m_device = new KScanDevice( this );
     connect(m_device, TQ_SIGNAL(sigNewImage(TQImage *, ImgScanInfo*)),
             this, TQ_SLOT(slotFinalImage(TQImage *, ImgScanInfo *)));
@@ -286,7 +286,7 @@ bool ScanDialog::setup()
    if( configDevice.isNull() || configDevice.isEmpty() )
    {
       /* No scanner found, open with information */
-      m_scanParams->connectDevice( 0L );
+      m_scanParams->connectDevice( nullptr );
       good_scan_connect = false;
       /* Making the previewer gray */
       /* disabling is much better than hiding for 'advertising' ;) */
@@ -344,7 +344,7 @@ void ScanDialog::slotClose()
    if( m_scanParams )
    {
       delete m_scanParams;
-      m_scanParams =0;
+      m_scanParams = nullptr;
    }
    if( m_device )
       m_device->slCloseDevice();
