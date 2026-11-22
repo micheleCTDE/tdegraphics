@@ -28,7 +28,7 @@ class DisplayNumber : public TQLabel  {
    TQ_OBJECT
   
 public: 
-  DisplayNumber(TQWidget *parent=0, int digits=0, int prec=0, const char *name=0);
+  DisplayNumber(TQWidget *parent=nullptr, int digits=0, int prec=0, const char *name=nullptr);
   ~DisplayNumber();
   void setFont( const TQFont & f );
   void setNum(double num);

@@ -84,25 +84,25 @@
 
 KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToUse)
    : TQObject(),
-     m_ocrResultImg(0),
-     ocrFabric(0),
-     m_mainDock(0),
-     m_dockScanParam(0),
-     m_dockThumbs(0),
-     m_dockPackager(0),
-     m_dockRecent(0),
-     m_dockPreview(0),
-     m_dockOCRText(0),
+     m_ocrResultImg(nullptr),
+     ocrFabric(nullptr),
+     m_mainDock(nullptr),
+     m_dockScanParam(nullptr),
+     m_dockThumbs(nullptr),
+     m_dockPackager(nullptr),
+     m_dockRecent(nullptr),
+     m_dockPreview(nullptr),
+     m_dockOCRText(nullptr),
      m_mainWindow(parent),
-     m_ocrResEdit(0)
+     m_ocrResEdit(nullptr)
 {
    TDEIconLoader *loader = TDEGlobal::iconLoader();
-   scan_params = 0L;
-   preview_canvas = 0L;
+   scan_params = nullptr;
+   preview_canvas = nullptr;
 
    m_mainDock = parent->createDockWidget( "Kookas MainDock",
                                           loader->loadIcon( "folder_image", TDEIcon::Small ),
-                                          0L, i18n("Image Viewer"));
+                                          nullptr, i18n("Image Viewer"));
    m_mainDock->setEnableDocking(KDockWidget::DockNone );
    m_mainDock->setDockSite( KDockWidget::DockFullSite );
 
@@ -123,7 +123,7 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
    /** Thumbview **/
    m_dockThumbs = parent->createDockWidget( "Thumbs",
 					    loader->loadIcon( "thumbnail", TDEIcon::Small ),
-					    0L,  i18n("Thumbnails"));
+					    nullptr,  i18n("Thumbnails"));
    m_dockThumbs->setDockSite(KDockWidget::DockFullSite );
 
    /* thumbnail viewer widget */
@@ -138,7 +138,7 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
    /* A new packager to contain the already scanned images */
    m_dockPackager = parent->createDockWidget( "Scanpackager",
 					    loader->loadIcon( "palette_color", TDEIcon::Small ),
-					    0L, i18n("Gallery"));
+					    nullptr, i18n("Gallery"));
    m_dockPackager->setDockSite(KDockWidget::DockFullSite);
    packager = new ScanPackager( m_dockPackager );
    m_dockPackager->setWidget( packager );
@@ -157,7 +157,7 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
     */
    m_dockRecent  = parent->createDockWidget( "Recent",
 					     loader->loadIcon( "image-x-generic", TDEIcon::Small ),
-					     0L, i18n("Gallery Folders"));
+					     nullptr, i18n("Gallery Folders"));
 
    m_dockRecent->setDockSite(KDockWidget::DockFullSite);
 
@@ -186,11 +186,11 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
    /* the object from the kscan lib to handle low level scanning */
    m_dockScanParam = parent->createDockWidget( "Scan Parameter",
  					     loader->loadIcon( "folder", TDEIcon::Small ),
- 					     0L, i18n("Scan Parameter"));
+					     nullptr, i18n("Scan Parameter"));
    //
    m_dockScanParam->setDockSite(KDockWidget::DockFullSite);
 
-   m_dockScanParam->setWidget( 0 ); // later
+   m_dockScanParam->setWidget( nullptr ); // later
    sane = new KScanDevice( m_dockScanParam );
    TQ_CHECK_PTR(sane);
 
@@ -205,7 +205,7 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
 
    m_dockPreview = parent->createDockWidget( "Preview ",
 					   loader->loadIcon( "viewmag", TDEIcon::Small ),
-					   0L, i18n("Scan Preview"));
+					   nullptr, i18n("Scan Preview"));
 
    preview_canvas = new Previewer( m_dockPreview );
    {
@@ -224,7 +224,7 @@ KookaView::KookaView( KParts::DockMainWindow *parent, const TQCString& deviceToU
 
    m_dockOCRText = parent->createDockWidget( "OCRResults",
                                              loader->loadIcon("edit", TDEIcon::Small ),
-                                             0L, i18n("OCR Result Text"));
+                                             nullptr, i18n("OCR Result Text"));
    // m_textEdit
    m_ocrResEdit  = new ocrResEdit( m_dockOCRText );
 
@@ -379,7 +379,7 @@ bool KookaView::slSelectDevice( const TQCString& useDevice )
       else
       {
 	 kdDebug(28000) << "Could not open device <" << selDevice << ">" << endl;
-	 scan_params->connectDevice(0);
+	 scan_params->connectDevice(nullptr);
       }
 
       /* show the widget again */
@@ -392,7 +392,7 @@ bool KookaView::slSelectDevice( const TQCString& useDevice )
    {
       // no devices available or starting in gallery mode
       if( scan_params )
-	 scan_params->connectDevice( 0L );
+	 scan_params->connectDevice( nullptr );
    }
    return( haveConnection );
 }
@@ -417,7 +417,7 @@ TQCString KookaView::userDeviceSelection( ) const
       }
 
       /* allow the user to select one */
-       DeviceSelector ds( 0, backends, hrbackends );
+       DeviceSelector ds( nullptr, backends, hrbackends );
        selDevice = ds.getDeviceFromConfig( );
 
        if( selDevice.isEmpty() || selDevice.isNull() )
@@ -495,7 +495,7 @@ void KookaView::slNewPreview( TQImage *new_img, ImgScanInfo * )
 
 bool KookaView::ToggleVisibility( int item )
 {
-   TQWidget *w = 0;
+   TQWidget *w = nullptr;
    bool    ret = false;
 
    switch( item )
@@ -507,7 +507,7 @@ bool KookaView::ToggleVisibility( int item )
 	 w = preview_canvas;
 	 break;
       default:
-	 w = 0;
+	 w = nullptr;
    }
 
    if( w )
@@ -553,7 +553,7 @@ void KookaView::startOCR( KookaImage *img )
 {
    if( img && ! img->isNull() )
    {
-      if( ocrFabric == 0L )
+      if( !ocrFabric )
       {
           ocrFabric = new KSANEOCR( m_mainDock, TDEGlobal::config() );
           ocrFabric->setImageCanvas( img_canvas );
@@ -592,7 +592,7 @@ void KookaView::startOCR( KookaImage *img )
 
       if( !ocrFabric->startOCRVisible(m_mainDock) )
       {
-	 KMessageBox::sorry(0, i18n("Could not start OCR-Process.\n"
+	 KMessageBox::sorry(nullptr, i18n("Could not start OCR-Process.\n"
 				    "Probably there is already one running." ));
 
       }
@@ -607,7 +607,7 @@ void KookaView::slOCRResultImage( const TQPixmap& pix )
 
     if( m_ocrResultImg )
     {
-        img_canvas->newImage(0L);
+        img_canvas->newImage(nullptr);
         delete m_ocrResultImg;
     }
 
@@ -675,8 +675,8 @@ void KookaView::slCloseScanDevice( )
    kdDebug(28000) << "Scanner Device closes down !" << endl;
    if( scan_params ) {
       delete scan_params;
-      scan_params = 0;
-      m_dockScanParam->setWidget(0L);
+      scan_params = nullptr;
+      m_dockScanParam->setWidget(nullptr);
       m_dockScanParam->hide();
    }
 
@@ -853,7 +853,7 @@ void KookaView::slUnloadAImage( KookaImage * )
    kdDebug(28000) << "Unloading Image" << endl;
    if( img_canvas )
    {
-      img_canvas->newImage( 0L );
+      img_canvas->newImage( nullptr );
    }
 }
 
@@ -1042,7 +1042,7 @@ void KookaView::slFreshUpThumbView()
       {
 	 kdDebug(28000) << "Thumbview-Settings changed, readraw thumbs" << endl;
 	 /* new settings */
-	 slShowThumbnails(0, true);
+	 slShowThumbnails(nullptr, true);
       }
    }
 }

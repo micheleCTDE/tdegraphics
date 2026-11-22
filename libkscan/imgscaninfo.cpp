@@ -28,7 +28,7 @@
 ImgScanInfo::ImgScanInfo()
     :m_xRes(0),
      m_yRes(0),
-     d(0)
+     d(nullptr)
 {
 
 

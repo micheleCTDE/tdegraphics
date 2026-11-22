@@ -145,7 +145,7 @@ bool KookaPrint::printImage( KookaImage *img )
         }
     }
 
-    m_painter = 0;  // no, this is not a memory leak. 
+    m_painter = nullptr;  // no, this is not a memory leak.
     return result;
 }
 

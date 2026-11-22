@@ -51,7 +51,7 @@ KScanOptSet::~KScanOptSet()
 
 KScanOption *KScanOptSet::get( const TQCString name ) const
 {
-  KScanOption *ret = 0;
+  KScanOption *ret = nullptr;
 
   ret = (*this) [name];
 

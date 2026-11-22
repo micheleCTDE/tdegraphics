@@ -67,7 +67,7 @@ namespace T2P
 		unsigned operator [](unsigned) { return 0; }
 
 		virtual double length(double t = 1.0);
-		virtual void pointTangentNormalAt(double t, Point *p = 0, Point *tn = 0, Point *n = 0);
+		virtual void pointTangentNormalAt(double t, Point *p = nullptr, Point *tn = nullptr, Point *n = nullptr);
 		virtual void boundingBox(Point *topLeft, Point *bottomRight);
 
 		agg::path_storage		m_storage;

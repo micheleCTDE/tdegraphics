@@ -58,13 +58,13 @@ ScanParams::ScanParams( TQWidget *parent, const char *name )
      m_firstGTEdit( true )
 {
    /* first some initialisation and debug messages */
-    sane_device = 0; virt_filename = 0;
-    pb_edit_gtable = 0;
-    cb_gray_preview = 0;
-    pb_source_sel = 0;
-    bg_virt_scan_mode = 0;
-    xy_resolution_bind = 0;
-    progressDialog = 0;
+    sane_device = nullptr; virt_filename = nullptr;
+    pb_edit_gtable = nullptr;
+    cb_gray_preview = nullptr;
+    pb_source_sel = nullptr;
+    bg_virt_scan_mode = nullptr;
+    xy_resolution_bind = nullptr;
+    progressDialog = nullptr;
 
     /* Preload icons */
     pixMiniFloppy = SmallIcon( "media-floppy-3_5-unmounted" );
@@ -75,7 +75,7 @@ ScanParams::ScanParams( TQWidget *parent, const char *name )
     pixHalftone = SmallIcon( "palette_halftone" );
 
     /* intialise the default last save warnings */
-    startupOptset = 0;
+    startupOptset = nullptr;
 
 }
 
@@ -88,7 +88,7 @@ bool ScanParams::connectDevice( KScanDevice *newScanDevice )
    if( ! newScanDevice )
    {
       kdDebug(29000) << "No scan device found !" << endl;
-      sane_device = 0L;
+      sane_device = nullptr;
       createNoScannerMsg();
       return( true );
    }
@@ -109,7 +109,7 @@ bool ScanParams::connectDevice( KScanDevice *newScanDevice )
 
 
    /* initialise own widgets */
-   cb_gray_preview = 0;
+   cb_gray_preview = nullptr;
 
    /* A top layout box */
    // TQVBoxLayout *top = new TQVBoxLayout(this, 6);
@@ -126,7 +126,7 @@ bool ScanParams::connectDevice( KScanDevice *newScanDevice )
    (void) new KSeparator( KSeparator::HLine, this);
 
    /* Now create Widgets for the important scan settings */
-   TQScrollView *sv = 0;
+   TQScrollView *sv = nullptr;
 
    if( sane_device->optionExists( SANE_NAME_FILE ) )
    {
@@ -145,7 +145,7 @@ bool ScanParams::connectDevice( KScanDevice *newScanDevice )
       {
 	 kdDebug(29000) << "Could not load Startup-Options" << endl;
 	 delete startupOptset;
-	 startupOptset = 0;
+	 startupOptset = nullptr;
       }
       sv = scannerParams( );
    }
@@ -164,7 +164,7 @@ bool ScanParams::connectDevice( KScanDevice *newScanDevice )
 
    /* Initialise the progress dialog */
    progressDialog = new TQProgressDialog( i18n("Scanning in progress"),
-					 i18n("Stop"), 100, 0L,
+					 i18n("Stop"), 100, nullptr,
 					 "SCAN_PROGRESS", true, 0  );
    progressDialog->setAutoClose( true );
    progressDialog->setAutoReset( true );
@@ -185,13 +185,13 @@ ScanParams::~ScanParams()
    if( startupOptset )
    {
       delete startupOptset;
-      startupOptset = 0;
+      startupOptset = nullptr;
    }
 
    if( progressDialog )
    {
       delete( progressDialog );
-      progressDialog = 0;
+      progressDialog = nullptr;
    }
 }
 
@@ -220,7 +220,7 @@ void ScanParams::initialise( KScanOption *so )
 
 TQScrollView *ScanParams::scannerParams( )
 {
-   KScanOption *so = 0;
+   KScanOption *so = nullptr;
 
    /* Its a real scanner */
    TQScrollView *sv = new TQScrollView( this );

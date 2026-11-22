@@ -49,8 +49,8 @@
 
 ThumbView::ThumbView( TQWidget *parent, const char *name )
    : TQVBox( parent ),
-     m_iconView(0),
-     m_job(0)
+     m_iconView(nullptr),
+     m_job(nullptr)
 {
    setMargin(3);
    m_pixWidth = 0;
@@ -320,7 +320,7 @@ void ThumbView::slNewFileItems( const KFileItemList& items )
 
    /* Fill the pending jobs list. */
    KFileItemListIterator it( items );
-   KFileItem *item = 0;
+   KFileItem *item = nullptr;
    for ( ; (item = it.current()); ++it )
    {
       TQString filename = item->url().prettyURL();
@@ -429,7 +429,7 @@ void ThumbView::slPreviewResult( TDEIO::Job *job )
    if( job && job->error() > 0 )
    {
       kdDebug(28000) << "Thumbnail Creation ERROR: " << job->errorString() << endl;
-      job->showErrorDialog( 0 );
+      job->showErrorDialog( nullptr );
    }
 
    if( job != m_job )
@@ -441,7 +441,7 @@ void ThumbView::slPreviewResult( TDEIO::Job *job )
    m_cntJobsStarted = 0;
    m_progress->reset();
    m_progress->hide();
-   m_job = 0L;
+   m_job = nullptr;
 
    /* maybe there is a new job to start because of pending items? */
    if( m_pendingJobs.count() > 0 )

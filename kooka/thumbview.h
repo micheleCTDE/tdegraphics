@@ -65,7 +65,7 @@ class ThumbView: public TQVBox /* TDEIconView */
 
 public:
 
-   ThumbView( TQWidget *parent, const char *name=0 );
+   ThumbView( TQWidget *parent, const char *name=nullptr );
    ~ThumbView();
 
    void setCurrentDir( const KURL& s)

@@ -64,8 +64,8 @@
 
 
 Kooka::Kooka( const TQCString& deviceToUse)
-   : KParts::DockMainWindow( 0, "Kooka" ),
-      m_printer(0),
+   : KParts::DockMainWindow( nullptr, "Kooka" ),
+      m_printer(nullptr),
       m_prefDialogIndex(0)
 {
     /* Start to create the main view framework */
@@ -81,7 +81,7 @@ Kooka::Kooka( const TQCString& deviceToUse)
     // then, setup our actions
     setupActions();
 
-    createGUI(0L); // m_view->ocrResultPart());
+    createGUI(nullptr); // m_view->ocrResultPart());
     // and a status bar
     statusBar()->insertItem( TQString(), KookaView::StatusTemp );
     statusBar()->show();

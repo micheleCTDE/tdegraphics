@@ -57,10 +57,10 @@
 ocradDialog::ocradDialog( TQWidget *parent, KSpellConfig *spellConfig )
     :KOCRBase( parent, spellConfig, KDialogBase::Tabbed ),
      m_ocrCmd( TQString()),
-     m_orfUrlRequester(0L),
-     m_layoutMode(0),
-     m_binaryLabel(0),
-     m_proc(0),
+     m_orfUrlRequester(nullptr),
+     m_layoutMode(nullptr),
+     m_binaryLabel(nullptr),
+     m_proc(nullptr),
      m_version(0)
 {
    kdDebug(28000) << "Starting ocrad-Start-Dialog!" << endl;
@@ -218,7 +218,7 @@ void ocradDialog::version( const TQString& exe )
 
     if( ! m_proc->start( TDEProcess::NotifyOnExit, TDEProcess::Stdout ) )
     {
-        slReceiveStdIn( 0, (char*) "unknown", 7 );
+        slReceiveStdIn( nullptr, (char*) "unknown", 7 );
     }
 }
 

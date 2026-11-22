@@ -36,7 +36,7 @@ KScanSlider::KScanSlider( TQWidget *parent, const TQString& text,
 			  int stdValue )
    : TQFrame( parent ),
      m_stdValue( stdValue ),
-     m_stdButt(0)
+     m_stdButt(nullptr)
 {
     TQHBoxLayout *hb = new TQHBoxLayout( this );
     l1 = new TQLabel( text, this, "AUTO_SLIDER_LABEL" );
@@ -216,7 +216,7 @@ void KScanEntry::slReturnPressed( void )
 KScanCombo::KScanCombo( TQWidget *parent, const TQString& text,
 			const TQStrList& list )
     : TQHBox( parent ),
-      combo(0)
+      combo(nullptr)
 {
     createCombo( text );
     if( combo )
@@ -227,7 +227,7 @@ KScanCombo::KScanCombo( TQWidget *parent, const TQString& text,
 KScanCombo::KScanCombo( TQWidget *parent, const TQString& text,
 			const TQStringList& list )
     : TQHBox( parent ),
-      combo(0)
+      combo(nullptr)
 {
     createCombo( text );
     if( combo )

@@ -74,7 +74,7 @@ static TDECmdLineOptions options[] =
 int main( int argc, char *argv[] )
 {
    TDEAboutData about("kooka", I18N_NOOP("Kooka"), KOOKA_VERSION, description,
-		    TDEAboutData::License_GPL_V2, "(C) 2000 Klaas Freitag", 0);
+		    TDEAboutData::License_GPL_V2, "(C) 2000 Klaas Freitag", nullptr);
 
    about.addAuthor( "Klaas Freitag", I18N_NOOP("developer"), "freitag@suse.de" );
    about.addAuthor( "Mat Colton", I18N_NOOP("graphics, web"), "mat@colton.de" );

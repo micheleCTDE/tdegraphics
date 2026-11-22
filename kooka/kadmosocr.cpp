@@ -71,20 +71,20 @@ RelGraph* CRep::getGraphKnode(int line, int offset )
     if( res )
         return ( &(getRepResult(line)->rel_graph[0])+offset);
     else
-        return 0L;
+        return nullptr;
 
 }
 
 
 RepResult* CRep::getRepResult(int line)
 {
-    if( line<0 || line >= m_RepData.rep_result_len ) return 0L;
+    if( line<0 || line >= m_RepData.rep_result_len ) return nullptr;
     return &(m_RepData.rep_result[line]);
 }
 
 RelResult* CRep::getRelResult(int line, RelGraph* graph, int alternative)
 {
-    if( ! ( graph && getRepResult(line))) return 0L;
+    if( ! ( graph && getRepResult(line))) return nullptr;
     int offset = graph->result_number[alternative];
     return( &(getRepResult(line)->rel_result[0]) + offset );
 }

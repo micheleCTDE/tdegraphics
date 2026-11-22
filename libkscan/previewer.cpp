@@ -81,12 +81,12 @@ public:
         m_autoSelThresh(0),
         m_dustsize(5),
         m_bgIsWhite(false),
-        m_sliderThresh(0),
-        m_sliderDust(0),
-        m_cbAutoSel(0),
-        m_cbBackground(0),
-        m_autoSelGroup(0),
-        m_scanner(0)
+        m_sliderThresh(nullptr),
+        m_sliderDust(nullptr),
+        m_cbAutoSel(nullptr),
+        m_cbBackground(nullptr),
+        m_autoSelGroup(nullptr),
+        m_scanner(nullptr)
         {
         }
     bool         m_doAutoSelection;  /* switch auto-selection on and off */

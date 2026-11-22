@@ -140,7 +140,7 @@ public slots:
 
     void slOCRResultImage( const TQPixmap& );
 
-    void slShowThumbnails( KFileTreeViewItem *dirKfi = 0, bool forceRedraw=false);
+    void slShowThumbnails( KFileTreeViewItem *dirKfi = nullptr, bool forceRedraw=false);
      void slFreshUpThumbView();
 
     /**

@@ -28,7 +28,7 @@ class KFloatSpinBox : public TQSpinBox
 	TQ_OBJECT
   
 	public:
-		KFloatSpinBox( float minValue, float maxValue, float step, unsigned int precision, TQWidget * parent = 0, const char * name = 0 );
+		KFloatSpinBox( float minValue, float maxValue, float step, unsigned int precision, TQWidget * parent = nullptr, const char * name = nullptr );
 		virtual ~KFloatSpinBox();
 
 		void setRange( float minValue, float maxValue, float step, unsigned int precision );

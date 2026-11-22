@@ -63,7 +63,7 @@ ScanSourceDialog::ScanSourceDialog( TQWidget *parent, const TQStrList list, ADF_
 
 
    /* Button Group for ADF-Behaviour */
-   bgroup = 0;
+   bgroup = nullptr;
    adf = ADF_OFF;
 
    if( sourceAdfEntry() > -1 )

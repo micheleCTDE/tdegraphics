@@ -76,7 +76,7 @@ ImageCanvas::ImageCanvas(TQWidget *parent,
 			 const TQImage *start_image,
 			 const char *name 	):
    TQScrollView( parent, name ),
-   m_contextMenu(0)
+   m_contextMenu(nullptr)
 {
     d = new ImageCanvasPrivate();
 
@@ -87,7 +87,7 @@ ImageCanvas::ImageCanvas(TQWidget *parent,
     selected->setHeight(0);
 
     timer_id         = 0;
-    pmScaled         = 0;
+    pmScaled         = nullptr;
 
     image            = start_image;
     moving 	   = MOVE_NONE;
@@ -132,9 +132,9 @@ ImageCanvas::~ImageCanvas()
    kdDebug(29000) << "Destructor of ImageCanvas" << endl;
     noRectSlot();
     if( selected ) delete selected;
-    selected = 0;
+    selected = nullptr;
     if( pmScaled ) delete pmScaled;
-    pmScaled = 0;
+    pmScaled = nullptr;
     delete d;
 }
 
@@ -145,7 +145,7 @@ void ImageCanvas::deleteView( TQImage *delimage )
    if( delimage == img )
    {
       kdDebug(29000) << "ImageCanvas -> emiting newImage(0L)" << endl;
-      newImage( 0L );
+      newImage( nullptr );
       noRectSlot();
    }
 
@@ -175,7 +175,7 @@ void ImageCanvas::newImage( TQImage *new_image )
    if( pmScaled )
    {
       delete pmScaled;
-      pmScaled = 0L;
+      pmScaled = nullptr;
    }
 
    if( selected )
@@ -263,7 +263,7 @@ void ImageCanvas::handle_popup( int item )
    if( item < ID_POP_ZOOM || item > ID_ORIG_SIZE ) return;
 
    if( ! image ) return;
-   ImgScaleDialog *zoomDia  = 0;
+   ImgScaleDialog *zoomDia  = nullptr;
 
    switch( item )
    {
@@ -277,7 +277,7 @@ void ImageCanvas::handle_popup( int item )
               setScaleFactor( sf );
           }
           delete zoomDia;
-	  zoomDia = 0;
+	  zoomDia = nullptr;
 	 break;
       case ID_ORIG_SIZE:
 	 setScaleKind( FIT_ORIG );

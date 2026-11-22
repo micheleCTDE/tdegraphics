@@ -43,7 +43,7 @@ KookaImage::KookaImage( )
    : TQImage(),
      m_subImages(-1),
      m_subNo(0),
-     m_parent(0),
+     m_parent(nullptr),
      m_fileBound(false),
      m_tileCols(0)
 {
@@ -56,7 +56,7 @@ KookaImage::KookaImage( int subNo, KookaImage *p )
      m_subImages(-1),
      m_subNo(subNo),
      m_parent( p ),
-     m_fileItem(0L),
+     m_fileItem(nullptr),
      m_fileBound(false),
      m_tileCols(0)
 {
@@ -143,7 +143,7 @@ bool KookaImage::loadFromUrl( const KURL& url )
    }
 
 #ifdef HAVE_LIBTIFF
-   TIFF* tif = 0;
+   TIFF* tif = nullptr;
    m_subImages = 0;
 
    if( format == "tif" ||
@@ -226,7 +226,7 @@ bool KookaImage::loadTiffDir( const TQString& filename, int no )
 {
 #ifdef HAVE_LIBTIFF
    int imgWidth, imgHeight;
-   TIFF* tif = 0;
+   TIFF* tif = nullptr;
    /* if it is tiff, check with Tifflib if it is multiple sided */
    kdDebug(28000) << "Trying to load TIFF, subimage number "<< no  << endl;
    tif = TIFFOpen(filename.latin1(), "r");

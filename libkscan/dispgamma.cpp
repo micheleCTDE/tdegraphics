@@ -24,7 +24,7 @@
 
 DispGamma::DispGamma( TQWidget *parent ) : TQWidget( parent )
 {
-    vals = 0;
+    vals = nullptr;
     margin = 10;
 }
 
