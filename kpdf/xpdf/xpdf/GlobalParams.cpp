@@ -2096,7 +2096,9 @@ DisplayFontParam *GlobalParams::getDisplayFont(GString *fontName) {
 	  dfp = new DisplayFontParam(fontName->copy(), displayFontTT);
 	  dfp->tt.fileName = new GString((char*)s);
 	  FcPatternGetInteger(m, FC_INDEX, 0, &(dfp->tt.faceIndex));
-	 }  else if (!strncasecmp(ext,".pfa",4) || !strncasecmp(ext,".pfb",4)) {
+	 } else if (!strcasecmp(ext, ".pfa") ||
+	            !strcasecmp(ext, ".pfb") ||
+	            !strcasecmp(ext, ".t1")) {
 	   dfp = new DisplayFontParam(fontName->copy(), displayFontT1);
 	   dfp->t1.fileName = new GString((char*)s);
 	 } else goto fin;
