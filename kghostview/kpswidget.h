@@ -84,24 +84,22 @@ public:
     bool nextPage();
 
     /**
-     * Queue a portion of a PostScript file for output to ghostscript and 
-     * start processing the queue.
-     *
-     * fp: FILE* of the file in question. Should be seek()able.
-     * begin: position in file to start.
-     * len: number of bytes to write.
+     * Queue a portion of the PostScript input file for Ghostscript to run.
+     * The interpreter opens the permitted InputFile and executes a bounded
+     * file segment so currentfile refers to that segment's original bytes.
      *
      * If an interpreter is not running, nothing is queued and false is 
      * returned.
      */
-    bool sendPS( FILE*, unsigned int begin, unsigned int end );
+    bool sendPS( unsigned long begin, unsigned long end );
    
     /**
      * Sets the filename of the ghostscript input. 
      * @p usePipe indicates whether we use a pipe for
      * communication or let ghoscript read the file itself.
      */
-    void setFileName( const TQString&, bool usePipe );
+    void setFileName( const TQString&, bool usePipe,
+                      const TQString& additionalReadFile = TQString() );
 
     /**
      * Set the bounding box of the drawable. See my comment in the source
@@ -173,12 +171,11 @@ signals:
 protected:
     struct Record 
     {
-	Record( FILE* fp_, long begin_, unsigned len_ )
-	    :fp( fp_ ), begin( begin_ ), len( len_ ) { }
+	Record( unsigned long begin_, unsigned long len_ )
+	    :begin( begin_ ), len( len_ ) { }
 
-	FILE* fp;
-	long begin;
-	unsigned int len;
+	unsigned long begin;
+	unsigned long len;
     };
 
     // void resizeEvent( TQResizeEvent* );
@@ -221,6 +218,8 @@ private:
     TQString     _ghostscriptPath;
     TQStringList _ghostscriptArguments;
     TQString     _fileName;
+    TQString     _additionalReadFile;
+    TQString     _gsOutputBuffer;
     bool        _usePipe;
     bool        _doubleBuffer;
 
@@ -247,7 +246,6 @@ private:
     bool _widgetDirty;
 
     TDEProcess* _process;
-    char* _buffer;
  
     std::queue<Record> _inputQueue;
 

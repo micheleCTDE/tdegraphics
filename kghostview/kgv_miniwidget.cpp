@@ -370,7 +370,8 @@ void KGVMiniWidget::showPage( int pagenumber )
 
     static_cast<TQWidget*>( _psWidget->parent() )->show();
 
-    _psWidget->setFileName(_document->fileName(), dsc()->isStructured() );
+    _psWidget->setFileName( _document->dscFileName(), dsc()->isStructured(),
+	_document->format() == KGVDocument::PDF ? _document->fileName() : TQString() );
     _psWidget->clear();
 
     if( dsc()->isStructured() ) 
@@ -393,11 +394,11 @@ void KGVMiniWidget::showPage( int pagenumber )
 	    // Start interpreter, send preamble and send the current page.
 	    if( _psWidget->startInterpreter() )
 	    {
-		_psWidget->sendPS( psFile(), dsc()->beginprolog(),
+		_psWidget->sendPS( dsc()->beginprolog(),
 		                             dsc()->endprolog() );
-		_psWidget->sendPS( psFile(), dsc()->beginsetup(),
+		_psWidget->sendPS( dsc()->beginsetup(),
 		                             dsc()->endsetup() );
-		_psWidget->sendPS( psFile(), dsc()->page()[ _options.page() ].begin,
+		_psWidget->sendPS( dsc()->page()[ _options.page() ].begin,
 		                             dsc()->page()[ _options.page() ].end );
 		_visiblePage = _options.page();
 	    }
@@ -450,7 +451,7 @@ void KGVMiniWidget::sendPage()
 	// Interpreter ready - Fire off next page
 	_psWidget->clear();
 	_psWidget->nextPage();
-	_psWidget->sendPS( psFile(), dsc()->page()[ _options.page() ].begin,
+	_psWidget->sendPS( dsc()->page()[ _options.page() ].begin,
 	                             dsc()->page()[ _options.page() ].end );
 	_visiblePage = _options.page();
     }

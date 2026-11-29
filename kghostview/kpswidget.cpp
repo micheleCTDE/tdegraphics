@@ -20,7 +20,11 @@
 
 #include <stdlib.h>
 #include <math.h>
+#include <stdio.h>
+#include <limits.h>
+#include <sys/stat.h>
 
+#include <tqfile.h>
 #include <tqstringlist.h>
 
 #include <tdeapplication.h>
@@ -91,7 +95,6 @@ KPSWidget::KPSWidget( TQWidget* parent, const char* name ) :
     _palette          ( Configuration::EnumPalette::Color ),
     _widgetDirty      ( true ),
     _process          ( nullptr ),
-    _buffer           ( nullptr ),
     _stdinReady       ( false ),
     _interpreterBusy  ( false ),
     _interpreterReady ( false )
@@ -109,7 +112,6 @@ KPSWidget::KPSWidget( TQWidget* parent, const char* name ) :
 
 KPSWidget::~KPSWidget()
 {
-    if ( _buffer ) operator delete( _buffer );
     stopInterpreter();
 }
 
@@ -161,15 +163,29 @@ void KPSWidget::clear()
 }
 
 
-bool KPSWidget::sendPS( FILE* fp, unsigned int begin, unsigned int end )
+bool KPSWidget::sendPS( unsigned long begin, unsigned long end )
 {
     kdDebug(4500) << "KPSWidget::sendPS" << endl;
 
     if( !isInterpreterRunning() )
 	return false;
 
-    // Create a new record to add to the queue.
-    _inputQueue.push( Record( fp, begin, end - begin ) );
+    bool validRange = end >= begin && end <= (unsigned long)LONG_MAX;
+    const TQCString fileName = TQFile::encodeName( _fileName );
+    struct stat fileInfo;
+    if ( validRange )
+	validRange = stat( fileName.data(), &fileInfo ) == 0 &&
+	    fileInfo.st_size >= 0 &&
+	    (unsigned long long)end <= (unsigned long long)fileInfo.st_size;
+    if ( !validRange )
+    {
+	emit ghostscriptError( i18n( "Invalid DSC byte range or input file changed." ) );
+	interpreterFailed();
+	return false;
+    }
+
+    // Queue an exact file interval for Ghostscript's bounded run operator.
+    _inputQueue.push( Record( begin, end - begin ) );
 
     // Start processing the queue.
     if( _stdinReady )
@@ -199,12 +215,15 @@ void KPSWidget::setGhostscriptArguments( const TQStringList& arguments )
     }
 }
 
-void KPSWidget::setFileName( const TQString& fileName, bool usePipe )
+void KPSWidget::setFileName( const TQString& fileName, bool usePipe,
+                             const TQString& additionalReadFile )
 {
-    if(( _fileName != fileName ) || (_usePipe != usePipe))
+    if ( _fileName != fileName || _usePipe != usePipe ||
+         _additionalReadFile != additionalReadFile )
     {
         _usePipe = usePipe;
 	_fileName = fileName;
+	_additionalReadFile = additionalReadFile;
 	stopInterpreter();
 	_ghostscriptDirty = true;
     }
@@ -341,6 +360,7 @@ void KPSWidget::setupWidget()
 bool KPSWidget::startInterpreter()
 {
     setupWidget();
+    _gsOutputBuffer = TQString();
 
     _process = new TDEProcess;
     if ( _doubleBuffer ) _process->setEnvironment( "GHOSTVIEW", TQString(  "%1 %2" ).arg( winId() ).arg( _backgroundPixmap.handle() ) );
@@ -350,11 +370,36 @@ bool KPSWidget::startInterpreter()
     *_process << _ghostscriptArguments;
 
     if( _usePipe )
-	*_process << 
-	// The following two lines are their to ensure that we are allowed to read _fileName
-	"-dDELAYSAFER" << "-sInputFile="+_fileName << "-c" << 
-	"<< /PermitFileReading [ InputFile ] /PermitFileWriting [] /PermitFileControl [] >> setuserparams .locksafe" <<
-	"-";
+	{
+	// PermitFileReading uses filenameforall-style path patterns, where
+	// backslash quotes itself and the wildcard characters *, ?, [ and ].
+	// Escape the pattern syntax so this permission names only the input file.
+	TQString inputFilePattern = _fileName;
+	inputFilePattern.replace( "\\", "\\\\" );
+	inputFilePattern.replace( "*", "\\*" );
+	inputFilePattern.replace( "?", "\\?" );
+	inputFilePattern.replace( "[", "\\[" );
+	inputFilePattern.replace( "]", "\\]" );
+	TQString additionalReadPattern = _additionalReadFile;
+	additionalReadPattern.replace( "\\", "\\\\" );
+	additionalReadPattern.replace( "*", "\\*" );
+	additionalReadPattern.replace( "?", "\\?" );
+	additionalReadPattern.replace( "[", "\\[" );
+	additionalReadPattern.replace( "]", "\\]" );
+
+	*_process <<
+	// Keep the command channel interactive; run each DSC interval from InputFile.
+	"-dNOPROMPT" << "-dDELAYSAFER" << "-sInputFile="+_fileName << "-sKGVInputFilePattern="+inputFilePattern;
+	if ( !_additionalReadFile.isEmpty() )
+	    *_process << "-sKGVAdditionalReadPattern="+additionalReadPattern;
+	*_process << "-c";
+	if ( _additionalReadFile.isEmpty() )
+	    *_process << "<< /PermitFileReading [ KGVInputFilePattern ] /PermitFileWriting [] /PermitFileControl [] >> setuserparams .locksafe";
+	else
+	    *_process << "<< /PermitFileReading [ KGVInputFilePattern KGVAdditionalReadPattern ] /PermitFileWriting [] /PermitFileControl [] >> setuserparams .locksafe";
+	*_process << "-c" <<
+    "/KGVRangeState 4 dict def /KGVRunRange { KGVRangeState /Length 3 -1 roll put KGVRangeState /Offset 3 -1 roll put KGVRangeState /Source null put KGVRangeState /OperandDepth count 2 sub put { KGVRangeState /Source InputFile (r) file put KGVRangeState /Source get KGVRangeState /Offset get setfileposition KGVRangeState /Source get bytesavailable KGVRangeState /Length get exch gt { [] 0 get } if KGVRangeState /Source get KGVRangeState /Offset get setfileposition KGVRangeState /Source get KGVRangeState /Length get () /SubFileDecode filter run } stopped dup { (KGV-DSC-ERROR: ) print $error /errorname get == KGVRangeState /OperandDepth get count 1 sub exch sub { pop } repeat showpage } { pop } ifelse KGVRangeState /Source get dup null ne { pop KGVRangeState /OperandDepth count 2 sub put { KGVRangeState /Source get closefile } stopped dup { (KGV-DSC-ERROR: ) print $error /errorname get == KGVRangeState /OperandDepth get count 1 sub exch sub { pop } repeat } { pop } ifelse } { pop } ifelse } bind def";
+	}
     else
 	*_process << _fileName << "-c" << "quit";
 
@@ -433,6 +478,43 @@ void KPSWidget::slotProcessExited( TDEProcess* process )
 void KPSWidget::gs_output( TDEProcess*, char* buffer, int len )
 {
     emit output( buffer, len );
+
+    TQString outputText = TQString::fromLocal8Bit( buffer, len );
+    const int outputLength = outputText.length();
+    const TQString marker( "KGV-DSC-ERROR: " );
+    const int maxErrorLineLength = 4096;
+    const TQString truncated( "... [message truncated]" );
+    int offset = 0;
+    int lineEnd;
+    while ( offset < outputLength )
+    {
+        lineEnd = outputText.find( '\n', offset );
+        const bool completeLine = lineEnd >= 0;
+        const int segmentEnd = completeLine ? lineEnd : outputLength;
+        const int segmentLength = segmentEnd - offset;
+        // Keep one extra character to detect truncation when the line ends.
+        const int bufferSpace = maxErrorLineLength + 1 - (int)_gsOutputBuffer.length();
+        if ( segmentLength > 0 && bufferSpace > 0 )
+            _gsOutputBuffer += outputText.mid( offset, TQMIN( segmentLength, bufferSpace ) );
+
+        if ( !completeLine )
+            break;
+
+        const int lineLength = _gsOutputBuffer.length();
+        if ( _gsOutputBuffer.startsWith( marker ) )
+        {
+            int messageLength = lineLength - marker.length();
+            if ( lineLength > maxErrorLineLength )
+                messageLength = maxErrorLineLength - marker.length() - truncated.length();
+            TQString message = _gsOutputBuffer.mid( marker.length(), messageLength );
+            if ( lineLength > maxErrorLineLength )
+                message += truncated;
+            emit ghostscriptError( i18n( "A DSC page failed to render (%1)." ).arg( message ) );
+        }
+
+        _gsOutputBuffer = TQString();
+        offset = lineEnd + 1;
+    }
 }
 
 void KPSWidget::gs_input( TDEProcess* process )
@@ -446,34 +528,21 @@ void KPSWidget::gs_input( TDEProcess* process )
     }
     _stdinReady = true;
 
-    while( ! _inputQueue.empty() && _inputQueue.front().len == 0 ) _inputQueue.pop();
+    while( !_inputQueue.empty() && _inputQueue.front().len == 0 ) _inputQueue.pop();
     if( _inputQueue.empty() ) {
 	_interpreterReady = true;
 	return;
     }
 
-    Record& current = _inputQueue.front();
-
-    if ( fseek( current.fp, current.begin, SEEK_SET ) ) {
-	kdDebug(4500) << "KPSWidget::gs_input(): seek failed!" << endl;
-	interpreterFailed();
-	return;
-    }
-    Q_ASSERT( current.len > 0 );
-
-    const unsigned buffer_size = 4096;
-    if ( !_buffer ) _buffer = static_cast<char*>( operator new( buffer_size ) );
-    const int bytesRead = fread( _buffer, sizeof (char), 
-	    TQMIN( buffer_size, current.len ),
-	    current.fp );
-    if( bytesRead > 0 ) 
+    const Record current = _inputQueue.front();
+    char command[64];
+    const int commandLength = snprintf( command, sizeof( command ),
+	    "%lu %lu KGVRunRange\n", current.begin, current.len );
+    if( commandLength > 0 && commandLength < (int)sizeof( command ) &&
+	process && process->writeStdin( command, commandLength ) )
     {
-	current.begin += bytesRead;
-	current.len -= bytesRead;
-	if( process && process->writeStdin( _buffer, bytesRead ) )
-	    _stdinReady = false;
-	else
-	    interpreterFailed();
+	_inputQueue.pop();
+	_stdinReady = false;
     }
     else
 	interpreterFailed();

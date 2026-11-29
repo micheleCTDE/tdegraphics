@@ -251,6 +251,11 @@ void KGVDocument::openPDFFileContinue( bool pdf2dscResult )
     openPSFile(_tmpDSC->name());
 }
 
+TQString KGVDocument::dscFileName() const
+{
+    return _tmpDSC ? _tmpDSC->name() : _fileName;
+}
+
 void KGVDocument::openPSFile(const TQString &file)
 {
     TQString fileName = file.isEmpty() ? _fileName : file;
@@ -815,6 +820,16 @@ void Pdf2dsc::run( const TQString& pdfName, const TQString& dscName )
 {
     kill();
 
+    // PermitFileReading entries are filenameforall-style patterns, not
+    // PostScript string literals. Escape pattern metacharacters separately
+    // while keeping PDFname itself unchanged for pdf2dsc.ps.
+    TQString pdfNamePattern = pdfName;
+    pdfNamePattern.replace( "\\", "\\\\" );
+    pdfNamePattern.replace( "*", "\\*" );
+    pdfNamePattern.replace( "?", "\\?" );
+    pdfNamePattern.replace( "[", "\\[" );
+    pdfNamePattern.replace( "]", "\\]" );
+
     _process = new TDEProcess;
     *_process << _ghostscriptPath
               << "-dSAFER"
@@ -823,9 +838,10 @@ void Pdf2dsc::run( const TQString& pdfName, const TQString& dscName )
               << "-dNODISPLAY"
               << "-dQUIET"
               << TQString( "-sPDFname=%1" ).arg( pdfName )
+              << TQString( "-sPDFnamePattern=%1" ).arg( pdfNamePattern )
               << TQString( "-sDSCname=%1" ).arg( dscName )
               << "-c"
-              << "<< /PermitFileReading [ PDFname ] /PermitFileWriting [ DSCname ] /PermitFileControl [] >> setuserparams .locksafe"
+              << "<< /PermitFileReading [ PDFnamePattern ] /PermitFileWriting [ DSCname ] /PermitFileControl [] >> setuserparams .locksafe"
               << "-f"
               << "pdf2dsc.ps"
               << "-c"

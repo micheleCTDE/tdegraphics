@@ -130,7 +130,6 @@ void ThumbnailService::processOne()
 		return;
 	}
 	_busy = true;
-	FILE* file = _mini->psFile();
 	Request req = *pending.begin();
 	kdDebug( 4500 ) << "ThumbnailService::processOne(): processing " << req.page << "(of " << pending.size() << " requests)" << endl;
 	disconnect( TQ_SIGNAL( relayPixmap( TQPixmap ) ) );
@@ -143,17 +142,19 @@ void ThumbnailService::processOne()
 	_thumbnailDrawer->setBoundingBox( _mini->boundingBox( req.page ) );
 	_thumbnailDrawer->setMagnification(  0.2 );
 	if ( !_thumbnailDrawer->isInterpreterRunning() ) {
-		_thumbnailDrawer->setFileName( _mini->_document->fileName(), true );
+		_thumbnailDrawer->setFileName( _mini->_document->dscFileName(), true,
+			_mini->_document->format() == KGVDocument::PDF ?
+			_mini->_document->fileName() : TQString() );
 		_thumbnailDrawer->startInterpreter();
-		_thumbnailDrawer->sendPS(  file, _mini->dsc()->beginprolog(),
+		_thumbnailDrawer->sendPS(  _mini->dsc()->beginprolog(),
 				_mini->dsc()->endprolog() );
-		_thumbnailDrawer->sendPS(  file, _mini->dsc()->beginsetup(),
+		_thumbnailDrawer->sendPS(  _mini->dsc()->beginsetup(),
 				_mini->dsc()->endsetup() );
 	}
 	else {
 		_thumbnailDrawer->nextPage();
 	}
-	_thumbnailDrawer->sendPS(  file, _mini->dsc()->page()[ req.page ].begin,
+	_thumbnailDrawer->sendPS(  _mini->dsc()->page()[ req.page ].begin,
 			_mini->dsc()->page()[ req.page ].end );
 }
 
