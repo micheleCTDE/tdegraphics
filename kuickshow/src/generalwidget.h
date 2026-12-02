@@ -42,7 +42,7 @@ public:
     void 	applySettings( KuickData& data );
 
 private:
-    TQCheckBox *cbFullscreen, *cbActiveWindow, *cbPreload, *cbLastdir;
+    TQCheckBox *cbFullscreen, *cbAutoRotation, *cbPreload, *cbLastdir;
     TQCheckBox *cbSmoothScale, *cbDither16bit, *cbDither8bit;
 
     KLineEdit   	*editFilter;
