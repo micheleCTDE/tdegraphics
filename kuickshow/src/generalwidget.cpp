@@ -53,6 +53,8 @@ GeneralWidget::GeneralWidget( TQWidget *parent, const char *name )
   layout->addWidget( logo, 0, AlignRight );
 
   cbFullscreen = new TQCheckBox( i18n("Fullscreen mode"), this, "boscreen" );
+  cbAutoRotation = new TQCheckBox( i18n("Auto-rotate using EXIF information"),
+                                   this, "autorotate" );
 
   cbPreload = new TQCheckBox( i18n("Preload next image"), this, "preload");
   cbLastdir = new TQCheckBox( i18n("Remember last folder"), this, "restart_lastdir");
@@ -71,6 +73,7 @@ GeneralWidget::GeneralWidget( TQWidget *parent, const char *name )
   gridLayout->addWidget( editFilter, 1, 1 );
 
   layout->addWidget( cbFullscreen );
+  layout->addWidget( cbAutoRotation );
   layout->addWidget( cbPreload );
   layout->addWidget( cbLastdir );
   layout->addLayout( gridLayout );
@@ -115,6 +118,7 @@ void GeneralWidget::loadSettings( const KuickData& data )
     colorButton->setColor( data.backgroundColor );
     editFilter->setText( data.fileFilter );
     cbFullscreen->setChecked( data.fullScreen );
+    cbAutoRotation->setChecked( data.autoRotation );
     cbPreload->setChecked( data.preloadImage );
     cbLastdir->setChecked( data.startInLastDir );
     cbSmoothScale->setChecked( idata->smoothScale );
@@ -129,15 +133,16 @@ void GeneralWidget::applySettings( KuickData& data)
 
     data.backgroundColor = colorButton->color();
     data.fileFilter      = editFilter->text();
-    data.fullScreen  	  = cbFullscreen->isChecked();
-    data.preloadImage	  = cbPreload->isChecked();
-    data.startInLastDir   = cbLastdir->isChecked();
+    data.fullScreen      = cbFullscreen->isChecked();
+    data.autoRotation    = cbAutoRotation->isChecked();
+    data.preloadImage    = cbPreload->isChecked();
+    data.startInLastDir  = cbLastdir->isChecked();
 
-    idata->smoothScale    = cbSmoothScale->isChecked();
-    idata->dither16bit 	  = cbDither16bit->isChecked();
-    idata->dither8bit 	  = cbDither8bit->isChecked();
+    idata->smoothScale   = cbSmoothScale->isChecked();
+    idata->dither16bit   = cbDither16bit->isChecked();
+    idata->dither8bit    = cbDither8bit->isChecked();
 
-    idata->maxCache	  = (uint) maxCacheSpinBox->value() * 1024;
+    idata->maxCache = (uint) maxCacheSpinBox->value() * 1024;
 }
 
 #include "generalwidget.moc"
