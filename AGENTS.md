@@ -29,8 +29,9 @@ The direct dependencies are [tde-cmake](../../dependencies/tde-cmake/AGENTS.md),
 which supplies the CMake macros (`tde_add_library()`, `tde_add_kpart()`,
 `tde_create_handbook()`), and [tdelibs](../tdelibs/AGENTS.md), which supplies the
 link targets such as `tdeio-shared`, `tdeparts-shared`, `tdeui-shared` and
-`tdeutils-shared`. The graph records 2 direct consumers; their guides are absent here, so they are
-counted, not linked. Inside the module, `kooka` links
+`tdeutils-shared`. The graph records 2 direct consumers,
+[koffice](../../applications/office/koffice/AGENTS.md) and
+[tellico](../../applications/office/tellico/AGENTS.md). Inside the module, `kooka` links
 `kscan-shared` from `libkscan`, and `kdvi` and `kfaxview` import `kviewshell`.
 
 ## Layout
